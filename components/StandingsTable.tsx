@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { clubColorVars } from "@/lib/color";
 import type { Category, Club, StandingRow } from "@/lib/types";
 
 type Props = {
@@ -77,7 +78,7 @@ export function StandingsTable({ category, clubs, progress, round, onRoundChange
                   <td className="num">{row.rank}</td>
                   <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
                   <td className="club-name">
-                    <span className="swatch" style={{ background: club?.color }} aria-hidden />
+                    <span className="swatch" style={club ? clubColorVars(club.color) : undefined} aria-hidden />
                     <Link href={`/${category}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
                   </td>
                   <td className="num strong">{row.points}</td>

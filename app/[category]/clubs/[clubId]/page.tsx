@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BackToCategoryLink } from "@/components/BackToCategoryLink";
 import { ClubDetail } from "@/components/ClubDetail";
+import { clubColorVars } from "@/lib/color";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { findClub, getSeason, isCategory } from "@/lib/data";
 import { CATEGORIES } from "@/lib/types";
@@ -39,7 +40,7 @@ export default async function ClubPage({ params }: Props) {
     <>
       <BackToCategoryLink category={category} />
       <h1>
-        <span className="swatch" style={{ background: club.color }} aria-hidden />
+        <span className="swatch" style={clubColorVars(club.color)} aria-hidden />
         {club.name}
       </h1>
       <ClubDetail data={data} club={club} />

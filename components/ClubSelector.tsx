@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { clubColorVars } from "@/lib/color";
 import type { Category, Club } from "@/lib/types";
 
 type Props = {
@@ -51,7 +52,7 @@ export function ClubSelector({
                 onChange={() => onToggle(club.clubId)}
                 aria-label={`${club.name}を表示`}
               />
-              <span className="swatch" style={{ background: club.color }} aria-hidden />
+              <span className="swatch" style={clubColorVars(club.color)} aria-hidden />
               {club.shortName}
             </label>
             <Link

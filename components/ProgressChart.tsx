@@ -20,6 +20,7 @@ import {
   toChartRows,
   type ChartMode,
 } from "@/lib/chart";
+import { clubColorVars } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
 
 type Props = {
@@ -151,7 +152,7 @@ export function ProgressChart({
                 onMouseEnter={() => onHighlight?.(club.clubId)}
                 onMouseLeave={() => onHighlight?.(null)}
                 onClick={() => onSelectClub?.(club.clubId)}
-                style={onSelectClub ? { cursor: "pointer" } : undefined}
+                style={{ ...clubColorVars(club.color), ...(onSelectClub ? { cursor: "pointer" } : {}) }}
                 label={(props) => {
                   if (props.index !== rows.length - 1) return null;
                   const point = props.viewBox as { x?: number; y?: number } | undefined;
@@ -168,7 +169,7 @@ export function ProgressChart({
                       fillOpacity={dimmed ? 0.2 : 1}
                       fontSize={11}
                       fontWeight={700}
-                      style={onSelectClub ? { cursor: "pointer" } : undefined}
+                      style={{ ...clubColorVars(club.color), ...(onSelectClub ? { cursor: "pointer" } : {}) }}
                       {...(onSelectClub
                         ? {
                             role: "button",
@@ -223,7 +224,7 @@ function ChartTooltip({ active, label, payload, progress, clubsById, highlighted
           const club = clubsById.get(row.clubId);
           return (
             <li key={row.clubId}>
-              <span className="swatch" style={{ background: club?.color }} aria-hidden />
+              <span className="swatch" style={club ? clubColorVars(club.color) : undefined} aria-hidden />
               <span className="chart-tooltip-name">{club?.shortName ?? row.clubId}</span>
               <span className="num">{row.rank}位</span>
               <span className="num">{row.points}点</span>
