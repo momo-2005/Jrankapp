@@ -345,7 +345,8 @@ tbody tr + tr td {
 
 .club-summary dl {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin: 0;
 }
 
@@ -358,6 +359,49 @@ tbody tr + tr td {
   margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.summary-sub {
+  margin-left: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.club-summary .summary-next dd {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.recent-form {
+  display: flex;
+  gap: 4px;
+}
+
+.result-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: #fff;
+}
+
+.result-badge-win {
+  background: #0b7a3b;
+}
+
+.result-badge-draw {
+  background: #6b7480;
+}
+
+.result-badge-loss {
+  background: #b42318;
+}
+
+.row-pending td {
+  color: var(--ink-muted);
 }
 
 .club-charts {

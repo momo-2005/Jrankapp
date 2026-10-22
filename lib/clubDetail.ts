@@ -1,5 +1,5 @@
 import { computeProgress } from "./standings";
-import type { Club, Match, SeasonData } from "./types";
+import type { Club, Match, SeasonData, StandingRow } from "./types";
 
 export type MatchResult = "win" | "draw" | "loss" | "none";
 
@@ -80,4 +80,34 @@ const updatedAtFormat = new Intl.DateTimeFormat("ja-JP", {
 
 export function formatUpdatedAt(updatedAt: string): string {
   return updatedAtFormat.format(new Date(updatedAt));
+}
+
+export type ClubSummary = {
+  /** 消化済みの最大節の終了時点の成績。まだ 1 試合も無ければ null */
+  standing: StandingRow | null;
+  /** 1 節前の順位（前節比用）。第 1 節までしか無ければ undefined */
+  previousRank: number | undefined;
+  /** 直近 5 試合の結果（古い順。finished の試合のみ） */
+  recent: Exclude<MatchResult, "none">[];
+  /** updatedAt 以降にキックオフする finished 以外の最も早い試合 */
+  next: ClubMatchRow | null;
+};
+
+/** クラブ詳細の要約（spec 4 章 画面 3） */
+export function clubSummary(data: SeasonData, clubId: string, rows: ClubMatchRow[]): ClubSummary {
+  const progress = computeProgress(data);
+  const standing = progress.at(-1)?.find((r) => r.clubId === clubId) ?? null;
+  const previousRank = progress.at(-2)?.find((r) => r.clubId === clubId)?.rank;
+
+  const kickoffOf = (row: ClubMatchRow) => new Date(row.match.kickoff).getTime();
+  const played = rows.filter((row) => row.match.status === "finished").sort((a, b) => kickoffOf(a) - kickoffOf(b));
+  const recent = played.slice(-5).map((row) => row.result as Exclude<MatchResult, "none">);
+
+  const asOf = new Date(data.updatedAt).getTime();
+  const next =
+    rows
+      .filter((row) => row.match.status !== "finished" && kickoffOf(row) >= asOf)
+      .sort((a, b) => kickoffOf(a) - kickoffOf(b))[0] ?? null;
+
+  return { standing, previousRank, recent, next };
 }

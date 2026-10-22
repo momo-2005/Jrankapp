@@ -104,13 +104,21 @@ export function rankChangeLabel(previous: number | undefined, current: number): 
   return previous > current ? `↑${previous - current}` : `↓${current - previous}`;
 }
 
+/** 前節比の読み上げ文：2つ上昇 / 1つ下降 / 変化なし */
+export function rankChangeSpoken(previous: number | undefined, current: number): string {
+  const diff = previous === undefined ? 0 : previous - current;
+  return diff > 0 ? `${diff}つ上昇` : diff < 0 ? `${-diff}つ下降` : "変化なし";
+}
+
 function RankChange({ previous, current }: { previous: number | undefined; current: number }) {
   const diff = previous === undefined ? 0 : previous - current;
   const tone = diff > 0 ? "rank-up" : diff < 0 ? "rank-down" : "rank-same";
-  const spoken = diff > 0 ? `${diff}つ上昇` : diff < 0 ? `${-diff}つ下降` : "変化なし";
   return (
     <td className={`num ${tone}`}>
-      <span aria-label={spoken}>{rankChangeLabel(previous, current)}</span>
+      {/* 矢印の記号は読み上げが不確かなので、文章で読ませる */}
+      <span role="img" aria-label={rankChangeSpoken(previous, current)}>
+        {rankChangeLabel(previous, current)}
+      </span>
     </td>
   );
 }
