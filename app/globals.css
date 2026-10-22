@@ -244,11 +244,42 @@ h2 {
 .round-slider input {
   flex: 1;
   max-width: 480px;
+  min-width: 0;
+}
+
+.round-slider button {
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.round-slider button:disabled {
+  color: var(--axis);
+  cursor: default;
 }
 
 .round-slider output {
-  min-width: 2ch;
+  min-width: 4em;
   font-variant-numeric: tabular-nums;
+}
+
+.rank-up {
+  color: #0b7a3b;
+}
+
+.rank-down {
+  color: #b42318;
+}
+
+.rank-same {
+  color: var(--ink-muted);
 }
 
 .table-scroll {
@@ -333,4 +364,29 @@ tbody tr + tr td {
 .back-link {
   display: inline-block;
   margin-bottom: 8px;
+}
+
+/* 幅が狭いときは得点・失点を隠し、クラブ名を折り返して勝ち点を横スクロール無しで見せる（spec 4 章 画面 2）。
+   基本の th, td を同じ詳細度で上書きするため、ファイルの末尾に置く */
+@media (max-width: 639px) {
+  .hide-narrow {
+    display: none;
+  }
+
+  td.club-name {
+    white-space: normal;
+    min-width: 7em;
+  }
+
+  th,
+  td {
+    padding: 6px 4px;
+  }
+
+  .progress,
+  .standings,
+  .club-summary,
+  .club-matches {
+    padding: 12px;
+  }
 }

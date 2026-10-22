@@ -8,7 +8,7 @@ import { seasonFor } from "./uiFixture";
 function tableRows(container: HTMLElement) {
   return [...container.querySelectorAll("tr[data-club-id]")].map((tr) => {
     const cells = tr.querySelectorAll("td");
-    return [tr.getAttribute("data-club-id"), Number(cells[0].textContent), Number(cells[9].textContent)];
+    return [tr.getAttribute("data-club-id"), Number(cells[0].textContent), Number(cells[3].textContent)];
   });
 }
 

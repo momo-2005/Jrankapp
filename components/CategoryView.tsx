@@ -24,6 +24,8 @@ export function CategoryView({ data }: { data: SeasonData }) {
   );
   const [hovered, setHovered] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
+  // 初期値は消化済みの最大節（spec 4 章 画面 2）
+  const [round, setRound] = useState(progress.length);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // ホバー中のクラブを固定より優先する。非表示のクラブは強調しない
@@ -92,6 +94,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
               highlightedClubId={highlighted}
               onHighlight={setHovered}
               onSelectClub={togglePin}
+              markerRound={round}
             />
             <ClubSelector
               category={data.category}
@@ -106,7 +109,13 @@ export function CategoryView({ data }: { data: SeasonData }) {
         </section>
       )}
 
-      <StandingsTable category={data.category} clubs={data.clubs} progress={progress} />
+      <StandingsTable
+        category={data.category}
+        clubs={data.clubs}
+        progress={progress}
+        round={round}
+        onRoundChange={setRound}
+      />
     </>
   );
 }
