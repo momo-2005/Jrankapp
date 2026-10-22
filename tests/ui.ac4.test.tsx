@@ -35,7 +35,7 @@ describe("AC4 カテゴリ切り替え", () => {
     const panel = screen.getByRole("group", { name: "表示するクラブ" });
     expect(within(panel).getAllByRole("checkbox")).toHaveLength(j2Ids.length);
     for (const club of FIXTURES.j2.clubs) {
-      expect(within(panel).getByRole("link", { name: club.shortName })).toHaveAttribute(
+      expect(within(panel).getByRole("link", { name: `${club.name}の詳細` })).toHaveAttribute(
         "href",
         `/j2/clubs/${club.clubId}`,
       );

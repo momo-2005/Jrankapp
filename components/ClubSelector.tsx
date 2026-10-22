@@ -43,14 +43,24 @@ export function ClubSelector({
             onFocus={() => onHighlight(club.clubId)}
             onBlur={() => onHighlight(null)}
           >
-            <input
-              type="checkbox"
-              checked={selected.has(club.clubId)}
-              onChange={() => onToggle(club.clubId)}
-              aria-label={`${club.name}を表示`}
-            />
-            <span className="swatch" style={{ background: club.color }} aria-hidden />
-            <Link href={`/${category}/clubs/${club.clubId}`}>{club.shortName}</Link>
+            {/* 略称を押してもチェックが切り替わるよう、1 つのラベルにまとめる（spec 4 章 画面 1） */}
+            <label className="club-toggle">
+              <input
+                type="checkbox"
+                checked={selected.has(club.clubId)}
+                onChange={() => onToggle(club.clubId)}
+                aria-label={`${club.name}を表示`}
+              />
+              <span className="swatch" style={{ background: club.color }} aria-hidden />
+              {club.shortName}
+            </label>
+            <Link
+              href={`/${category}/clubs/${club.clubId}`}
+              className="club-detail-link"
+              aria-label={`${club.name}の詳細`}
+            >
+              →
+            </Link>
           </li>
         ))}
       </ul>

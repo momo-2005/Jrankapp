@@ -222,7 +222,7 @@ h2 {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
   gap: 2px 8px;
   font-size: 0.875rem;
 }
@@ -230,8 +230,29 @@ h2 {
 .club-selector li {
   display: flex;
   align-items: center;
+  gap: 2px;
+}
+
+.club-toggle {
+  display: flex;
+  align-items: center;
   gap: 4px;
-  padding: 2px 0;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.club-detail-link {
+  padding: 4px 6px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.club-detail-link:hover,
+.club-detail-link:focus-visible {
+  background: var(--accent-soft);
 }
 
 .round-slider {
