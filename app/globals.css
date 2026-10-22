@@ -1,49 +1,322 @@
+/* クラブカラーの線が紺〜黒系でも埋もれないよう、ライトテーマに固定する */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1b1f24;
+  --ink-muted: #5c6670;
+  --border: #dde1e6;
+  --grid: #eceef1;
+  --axis: #b8bfc7;
+  --accent: #0b5cad;
+  --accent-soft: #e6f0fa;
+  --radius: 8px;
+  font-family:
+    system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic UI", Meiryo, sans-serif;
 }
 
 * {
   box-sizing: border-box;
-  padding: 0;
+}
+
+html,
+body {
   margin: 0;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 a {
-  color: inherit;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: 1.5rem;
+  margin: 16px 0 4px;
+}
+
+h2 {
+  font-size: 1.125rem;
+  margin: 0 0 12px;
+}
+
+.site-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+.site-subtitle {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.site-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.site-footer {
+  max-width: 1120px;
+  margin: 32px auto 0;
+  padding: 16px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.tab {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab[aria-current="page"],
+.tab[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.updated-at {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  margin: 0 0 16px;
+}
+
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+
+.progress,
+.standings,
+.club-summary,
+.club-matches {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.progress-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .progress-body {
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.chart {
+  margin: 0;
+  min-width: 0;
+}
+
+.chart-tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  max-height: 320px;
+  overflow: auto;
+}
+
+.chart-tooltip-title {
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.chart-tooltip td {
+  padding: 1px 6px 1px 0;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: baseline;
+}
+
+.club-selector {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.club-selector legend {
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.club-selector-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.club-selector-actions button {
+  font: inherit;
+  font-size: 0.8125rem;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.club-selector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 2px 8px;
+  font-size: 0.875rem;
+}
+
+.club-selector li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.round-slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.round-slider input {
+  flex: 1;
+  max-width: 480px;
+}
+
+.round-slider output {
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.standings table,
+.club-matches table {
+  width: 100%;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th {
+  color: var(--ink-muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr + tr td {
+  border-top: 1px solid var(--grid);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.club-summary dl {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+}
+
+.club-summary dt {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.club-summary dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.club-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .club-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.result-win {
+  color: #0b7a3b;
+  font-weight: 700;
+}
+
+.result-loss {
+  color: #b42318;
+  font-weight: 700;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 8px;
 }
