@@ -1,0 +1,41 @@
+import type { ChartMode } from "./chart";
+
+/** 画面 1 の、URL のクエリに保つ状態（spec 4 章 画面 1「状態の URL 保持」） */
+export type ViewState = {
+  mode: ChartMode;
+  selected: ReadonlySet<string>;
+  pinned: string | null;
+};
+
+/** クエリ → 状態。知らない値・そのカテゴリに無い clubId は無視する */
+export function parseViewState(search: string, clubIds: readonly string[]): ViewState {
+  const params = new URLSearchParams(search);
+  const known = new Set(clubIds);
+  const mode: ChartMode = params.get("view") === "rank" ? "rank" : "points";
+  const clubs = params.get("clubs");
+  const selected =
+    clubs === null ? new Set(clubIds) : new Set(clubs.split(",").filter((id) => known.has(id)));
+  const focus = params.get("focus");
+  const pinned = focus !== null && selected.has(focus) ? focus : null;
+  return { mode, selected, pinned };
+}
+
+/**
+ * 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字）。
+ * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く
+ */
+export function serializeViewState(state: ViewState, clubIds: readonly string[]): string {
+  const parts: string[] = [];
+  if (state.mode === "rank") parts.push("view=rank");
+  if (clubIds.some((id) => !state.selected.has(id))) {
+    parts.push(`clubs=${clubIds.filter((id) => state.selected.has(id)).join(",")}`);
+  }
+  if (state.pinned !== null && state.selected.has(state.pinned)) parts.push(`focus=${state.pinned}`);
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
+}
+
+/** 「一覧へ戻る」用に、カテゴリごとの最後のクエリを覚えておく sessionStorage のキー */
+export const lastQueryKey = (category: string) => `jrank:last-query:${category}`;
+
+/** 覚えておいたクエリとして使ってよい形か（自分で書いた値だけを通す） */
+export const isStoredQuery = (value: string) => /^(\?[a-z0-9=,&-]*)?$/.test(value);

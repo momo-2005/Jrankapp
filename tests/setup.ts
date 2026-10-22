@@ -4,6 +4,9 @@ import { cleanup } from "@testing-library/react";
 
 afterEach(() => {
   cleanup();
+  // 画面 1 の状態は URL のクエリと sessionStorage に残るので、テストごとに初期化する
+  window.history.replaceState(null, "", "/");
+  window.sessionStorage.clear();
 });
 
 // jsdom はレイアウトをしないので要素の大きさが常に 0 になり、Recharts の

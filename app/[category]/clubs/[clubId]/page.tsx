@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { BackToCategoryLink } from "@/components/BackToCategoryLink";
 import { ClubDetail } from "@/components/ClubDetail";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { findClub, getSeason, isCategory } from "@/lib/data";
@@ -37,9 +37,7 @@ export default async function ClubPage({ params }: Props) {
 
   return (
     <>
-      <Link href={`/${category}`} className="back-link">
-        ← {CATEGORY_LABELS[category]} 一覧へ戻る
-      </Link>
+      <BackToCategoryLink category={category} />
       <h1>
         <span className="swatch" style={{ background: club.color }} aria-hidden />
         {club.name}

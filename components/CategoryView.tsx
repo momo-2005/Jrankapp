@@ -1,11 +1,12 @@
 "use client";
 
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import type { ChartMode } from "@/lib/chart";
 import { formatUpdatedAt } from "@/lib/clubDetail";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { computeProgress } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
+import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
 import { ClubSelector } from "./ClubSelector";
 import { ProgressChart } from "./ProgressChart";
 import { StandingsTable } from "./StandingsTable";
@@ -15,15 +16,31 @@ const MODES: { mode: ChartMode; label: string }[] = [
   { mode: "rank", label: "順位推移" },
 ];
 
+/** replaceState は popstate を出さないので、自前のイベントで購読者に知らせる */
+const URL_CHANGE = "jrank:urlchange";
+
+function subscribeSearch(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(URL_CHANGE, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(URL_CHANGE, onChange);
+  };
+}
+
 /** カテゴリ推移ページの本体（spec 4 章 画面 1・2） */
 export function CategoryView({ data }: { data: SeasonData }) {
   const progress = useMemo(() => computeProgress(data), [data]);
-  const [mode, setMode] = useState<ChartMode>("points");
-  const [selected, setSelected] = useState<ReadonlySet<string>>(
-    () => new Set(data.clubs.map((c) => c.clubId)),
+  const clubIds = useMemo(() => data.clubs.map((c) => c.clubId), [data]);
+  // グラフの種類・クラブ選択・強調の固定は URL のクエリが正（spec 4 章 画面 1）。
+  // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
+  const search = useSyncExternalStore(
+    subscribeSearch,
+    () => window.location.search,
+    () => "",
   );
+  const { mode, selected, pinned } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
   const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState<string | null>(null);
   // 初期値は消化済みの最大節（spec 4 章 画面 2）
   const [round, setRound] = useState(progress.length);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -31,11 +48,29 @@ export function CategoryView({ data }: { data: SeasonData }) {
   // ホバー中のクラブを固定より優先する。非表示のクラブは強調しない
   const highlighted = [hovered, pinned].find((id) => id !== null && selected.has(id)) ?? null;
 
-  const updateSelected = (next: ReadonlySet<string>) => {
-    setSelected(next);
+  const writeState = (patch: Partial<ViewState>) => {
+    // 描画時点ではなく今の URL を土台にし、続けて呼ばれても前の変更を消さない
+    const next = { ...parseViewState(window.location.search, clubIds), ...patch };
     // 固定中のクラブの線が消えたら固定を解除する（spec 4 章 画面 1）
-    if (pinned !== null && !next.has(pinned)) setPinned(null);
+    if (next.pinned !== null && !next.selected.has(next.pinned)) next.pinned = null;
+    const query = serializeViewState(next, clubIds);
+    // 操作のたびに履歴を増やさない
+    window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
+    window.dispatchEvent(new Event(URL_CHANGE));
   };
+
+  // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、表示中の状態を覚えておく（spec 4 章 画面 3）
+  const currentQuery = serializeViewState({ mode, selected, pinned }, clubIds);
+  useEffect(() => {
+    try {
+      window.sessionStorage.setItem(lastQueryKey(data.category), currentQuery);
+    } catch {
+      // 保存できなくても、戻ったときに省略時の状態になるだけ
+    }
+  }, [data.category, currentQuery]);
+
+  const setMode = (next: ChartMode) => writeState({ mode: next });
+  const updateSelected = (next: ReadonlySet<string>) => writeState({ selected: next });
 
   const toggle = (clubId: string) => {
     const next = new Set(selected);
@@ -44,7 +79,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
     updateSelected(next);
   };
 
-  const togglePin = (clubId: string) => setPinned((prev) => (prev === clubId ? null : clubId));
+  const togglePin = (clubId: string) => writeState({ pinned: pinned === clubId ? null : clubId });
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
