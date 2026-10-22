@@ -62,7 +62,19 @@ export function computeStandings(data: SeasonData, round: number): StandingRow[]
     addResult(away, match.awayScore, match.homeScore);
   }
 
-  return [...tallies.values()].map((tally, index) => ({ rank: index + 1, ...tally }));
+  return [...tallies.values()]
+    .sort(compareTallies)
+    .map((tally, index) => ({ rank: index + 1, ...tally }));
+}
+
+/** 勝ち点 → 得失点差 → 総得点（いずれも多い順）→ clubId の昇順（spec 5.2-2-3） */
+function compareTallies(a: Tally, b: Tally): number {
+  return (
+    b.points - a.points ||
+    b.goalDiff - a.goalDiff ||
+    b.goalsFor - a.goalsFor ||
+    (a.clubId < b.clubId ? -1 : a.clubId > b.clubId ? 1 : 0)
+  );
 }
 
 /** finished の試合がある最大の round。1 試合も無ければ 0 */
