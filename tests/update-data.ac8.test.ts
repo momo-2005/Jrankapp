@@ -272,6 +272,80 @@ describe("AC8 自動取り込み", () => {
   });
 });
 
+describe("AC8 HTTP 429 の再試行（spec 5.1-2-2）", () => {
+  let dataDir: string;
+  const sleeps: number[] = [];
+
+  beforeEach(async () => {
+    dataDir = await mkdtemp(path.join(tmpdir(), "jrank-ac8-429-"));
+    sleeps.length = 0;
+  });
+  afterEach(async () => {
+    await rm(dataDir, { recursive: true, force: true });
+  });
+
+  /** 第 2 節を 429 で failures 回断ってから返すモック */
+  function flaky(failures: number, retryAfter: string | null) {
+    let calls = 0;
+    const fetchImpl: FetchLike = async (url) => {
+      const round = Number(new URL(url).searchParams.get("r"));
+      if (round === 2 && calls++ < failures) {
+        return {
+          ok: false,
+          status: 429,
+          headers: { get: (name: string) => (name.toLowerCase() === "retry-after" ? retryAfter : null) },
+          text: async () => "",
+        };
+      }
+      const events = round === 2 ? [ev("e2a", 2, "a", "b", "2026-10-21T10:00:00", "FT", [2, 1])] : null;
+      return { ok: true, status: 200, text: async () => JSON.stringify({ events }) };
+    };
+    return fetchImpl;
+  }
+
+  async function run(fetchImpl: FetchLike) {
+    const file = path.join(dataDir, "j1.json");
+    const text = JSON.stringify(stored(seasonFixture()));
+    await writeFile(file, text);
+    const result = await runUpdate({
+      dataDir,
+      clubs,
+      fetchImpl,
+      key: "123",
+      now: () => NOW,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+      categories: ["j1"],
+    });
+    return { ...result, before: text, after: await readFile(file, "utf8") };
+  }
+
+  it("429 のあと成功したら、Retry-After 秒待って同じ節を取り込む", async () => {
+    const { exitCode, after } = await run(flaky(1, "79"));
+    expect(exitCode).toBe(0);
+    expect(sleeps).toContain(79_000);
+    const match = (JSON.parse(after) as SeasonData).matches.find((x) => x.matchId === "e2a");
+    expect(match).toMatchObject({ status: "finished", homeScore: 2, awayScore: 1 });
+  });
+
+  it("再試行 5 回でも 429 なら取得の失敗とし、既存の JSON は変わらず終了コード 1", async () => {
+    const { exitCode, before, after } = await run(flaky(6, "1"));
+    expect(exitCode).toBe(1);
+    expect(after).toBe(before);
+    expect(sleeps.filter((ms) => ms === 1000)).toHaveLength(5);
+  });
+
+  it("Retry-After が無ければ 60 秒、300 秒を超える値は 300 秒に抑える", async () => {
+    await run(flaky(1, null));
+    expect(sleeps).toContain(60_000);
+    sleeps.length = 0;
+    await run(flaky(1, "1000"));
+    expect(sleeps).toContain(300_000);
+    expect(sleeps.some((ms) => ms > 300_000)).toBe(false);
+  });
+});
+
 describe("AC8 取得する節の選び方（spec 5.1-2-1）", () => {
   it("試合が 1 件も無い節は取得対象になる", () => {
     const data = stored([m("x1", 1, "a", "b", "2026-08-07T10:00:00Z", [1, 0])]);

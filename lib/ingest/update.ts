@@ -3,10 +3,22 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { LEAGUE_IDS, SEASON, TOTAL_ROUNDS } from "../config";
 import { CATEGORIES, type Category, type Club, type Match, type SeasonData } from "../types";
-import { fetchRound, IngestError, normalizeEvent, type FetchLike } from "./thesportsdb";
+import {
+  fetchRound,
+  IngestError,
+  normalizeEvent,
+  RateLimitError,
+  type FetchLike,
+  type TsdbEvent,
+} from "./thesportsdb";
 
 /** リクエストの間隔（spec 3 章：5 秒以上） */
 export const REQUEST_INTERVAL_MS = 5000;
+
+/** HTTP 429 の再試行（spec 5.1-2-2） */
+export const RATE_LIMIT_MAX_RETRIES = 5;
+export const RATE_LIMIT_DEFAULT_WAIT_SEC = 60;
+export const RATE_LIMIT_MAX_WAIT_SEC = 300;
 
 export type UpdateDeps = {
   dataDir: string;
@@ -140,6 +152,28 @@ async function writeAtomic(file: string, data: SeasonData): Promise<void> {
 
 const withoutUpdatedAt = (data: SeasonData) => JSON.stringify({ ...data, updatedAt: "" });
 
+/** 429 なら Retry-After 秒待って同じ節を再試行する（spec 5.1-2-2） */
+async function fetchRoundWithRetry(
+  category: Category,
+  round: number,
+  deps: UpdateDeps,
+  throttle: () => Promise<void>,
+): Promise<TsdbEvent[]> {
+  const log = deps.log ?? (() => {});
+  for (let attempt = 0; ; attempt++) {
+    // 再試行でも 5 秒間隔を守るため、429 の待ちの後にも throttle が入る（待ちは Retry-After + 5 秒）
+    await throttle();
+    try {
+      return await fetchRound(deps.fetchImpl, deps.key, LEAGUE_IDS[category], round, SEASON);
+    } catch (err) {
+      if (!(err instanceof RateLimitError) || attempt >= RATE_LIMIT_MAX_RETRIES) throw err;
+      const waitSec = Math.min(err.retryAfterSec ?? RATE_LIMIT_DEFAULT_WAIT_SEC, RATE_LIMIT_MAX_WAIT_SEC);
+      log(`[${category}] 第${round}節が 429。${waitSec} 秒待って再試行します（${attempt + 1}/${RATE_LIMIT_MAX_RETRIES}）`);
+      await deps.sleep(waitSec * 1000);
+    }
+  }
+}
+
 async function updateCategory(
   category: Category,
   deps: UpdateDeps,
@@ -161,8 +195,7 @@ async function updateCategory(
 
   const fetched: Match[] = [];
   for (const round of rounds) {
-    await throttle();
-    const events = await fetchRound(deps.fetchImpl, deps.key, LEAGUE_IDS[category], round, SEASON);
+    const events = await fetchRoundWithRetry(category, round, deps, throttle);
     const matches = events.map((e) => normalizeEvent(e, bySourceId, warn));
     // 取得していない節の試合を黙って置き換えないよう、要求した節と一致するかを確かめる
     const stray = matches.find((m) => m.round !== round);

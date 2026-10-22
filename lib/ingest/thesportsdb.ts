@@ -18,7 +18,22 @@ export type TsdbEvent = {
 
 export class IngestError extends Error {}
 
-export type FetchLike = (url: string) => Promise<{ ok: boolean; status: number; text(): Promise<string> }>;
+/** HTTP 429。retryAfterSec は Retry-After ヘッダーの秒数（無い・読めないときは null） */
+export class RateLimitError extends IngestError {
+  constructor(
+    message: string,
+    readonly retryAfterSec: number | null,
+  ) {
+    super(message);
+  }
+}
+
+export type FetchLike = (url: string) => Promise<{
+  ok: boolean;
+  status: number;
+  headers?: { get(name: string): string | null };
+  text(): Promise<string>;
+}>;
 
 export function roundUrl(key: string, leagueId: string, round: number, season: string): string {
   const params = new URLSearchParams({ id: leagueId, r: String(round), s: season });
@@ -35,6 +50,11 @@ export async function fetchRound(
 ): Promise<TsdbEvent[]> {
   const res = await fetchImpl(roundUrl(key, leagueId, round, season));
   const body = await res.text();
+  if (res.status === 429) {
+    const header = res.headers?.get("retry-after");
+    const seconds = header !== null && header !== undefined && /^\d+$/.test(header.trim()) ? Number(header) : null;
+    throw new RateLimitError(`第${round}節の取得がレート制限されました（HTTP 429）`, seconds);
+  }
   if (!res.ok) {
     throw new IngestError(`第${round}節の取得に失敗しました（HTTP ${res.status}）`);
   }
