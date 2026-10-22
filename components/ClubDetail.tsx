@@ -37,7 +37,6 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
               clubs={[club]}
               mode="points"
               clubCount={data.clubs.length}
-              totalRounds={data.totalRounds}
               height={260}
             />
           </div>
@@ -48,7 +47,6 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
               clubs={[club]}
               mode="rank"
               clubCount={data.clubs.length}
-              totalRounds={data.totalRounds}
               height={260}
             />
           </div>

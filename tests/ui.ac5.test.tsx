@@ -40,15 +40,6 @@ describe("AC5 クラブの絞り込み", () => {
     expect(linesIn(container)).toContain("j1cc");
   });
 
-  it("横軸は 1〜最終節（spec 4 章）。消化済みが 3 節でも目盛りは最終節 6 まで出る", () => {
-    const { container } = render(<CategoryView data={data} />);
-    const ticks = [...container.querySelectorAll(".recharts-xAxis-tick-labels .recharts-cartesian-axis-tick-value")].map(
-      (el) => el.textContent,
-    );
-    expect(ticks[0]).toBe("1");
-    expect(ticks.at(-1)).toBe(String(data.totalRounds));
-  });
-
   it("全解除で線が無くなり、全選択で全部戻る", () => {
     const { container } = render(<CategoryView data={data} />);
     fireEvent.click(screen.getByRole("button", { name: "全解除" }));

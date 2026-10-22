@@ -153,8 +153,6 @@ h2 {
   padding: 8px 10px;
   font-size: 0.8125rem;
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
-  max-height: 320px;
-  overflow: auto;
 }
 
 .chart-tooltip-title {
@@ -162,8 +160,24 @@ h2 {
   font-weight: 700;
 }
 
-.chart-tooltip td {
-  padding: 1px 6px 1px 0;
+.chart-tooltip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 11 クラブ以上は 2 列にして縦に伸ばさない（ツールチップ内はスクロールできないため） */
+.chart-tooltip-list.two-columns {
+  column-count: 2;
+  column-gap: 16px;
+}
+
+.chart-tooltip-list li {
+  display: grid;
+  grid-template-columns: auto 5em 3em 3em;
+  align-items: center;
+  break-inside: avoid;
+  line-height: 1.5;
 }
 
 .swatch {
