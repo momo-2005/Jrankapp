@@ -1,0 +1,107 @@
+// TheSportsDB API v1 の形式はこのファイルの中に閉じ込める（spec 5.1-2-3）
+import type { Club, Match, MatchStatus } from "../types";
+
+export const DEFAULT_KEY = "123";
+
+/** eventsround.php が返す 1 試合のうち、使う項目だけ */
+export type TsdbEvent = {
+  idEvent?: string | null;
+  intRound?: string | null;
+  strTimestamp?: string | null;
+  idHomeTeam?: string | null;
+  idAwayTeam?: string | null;
+  intHomeScore?: string | null;
+  intAwayScore?: string | null;
+  strStatus?: string | null;
+  strPostponed?: string | null;
+};
+
+export class IngestError extends Error {}
+
+export type FetchLike = (url: string) => Promise<{ ok: boolean; status: number; text(): Promise<string> }>;
+
+export function roundUrl(key: string, leagueId: string, round: number, season: string): string {
+  const params = new URLSearchParams({ id: leagueId, r: String(round), s: season });
+  return `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(key)}/eventsround.php?${params}`;
+}
+
+/** 1 節分の試合を取得する。events が null（日程未公開）なら空配列 */
+export async function fetchRound(
+  fetchImpl: FetchLike,
+  key: string,
+  leagueId: string,
+  round: number,
+  season: string,
+): Promise<TsdbEvent[]> {
+  const res = await fetchImpl(roundUrl(key, leagueId, round, season));
+  const body = await res.text();
+  if (!res.ok) {
+    throw new IngestError(`第${round}節の取得に失敗しました（HTTP ${res.status}）`);
+  }
+  let json: unknown;
+  try {
+    json = JSON.parse(body);
+  } catch {
+    // Cloudflare の一時ブロック（error code: 1015）などは JSON でない本文で返る
+    throw new IngestError(`第${round}節の応答が JSON ではありません: ${body.slice(0, 60)}`);
+  }
+  const events = (json as { events?: unknown }).events;
+  if (events === null || events === undefined) return [];
+  if (!Array.isArray(events)) {
+    throw new IngestError(`第${round}節の応答の events が配列ではありません`);
+  }
+  return events as TsdbEvent[];
+}
+
+// spec 5.1-2-3 の状態の対応表
+const FINISHED = new Set(["FT", "AET", "PEN", "AWD", "WO"]);
+const POSTPONED = new Set(["PST", "CANC", "ABD"]);
+const SCHEDULED = new Set(["TBD", "NS", "1H", "HT", "2H", "ET", "BT", "P", "SUSP", "INT"]);
+
+export function toStatus(
+  strStatus: string | null | undefined,
+  strPostponed: string | null | undefined,
+  warn: (message: string) => void,
+): MatchStatus {
+  if (strPostponed === "yes") return "postponed";
+  const status = strStatus ?? "";
+  if (FINISHED.has(status)) return "finished";
+  if (POSTPONED.has(status)) return "postponed";
+  if (!SCHEDULED.has(status)) warn(`未知の strStatus "${status}" を scheduled として扱います`);
+  return "scheduled";
+}
+
+function toScore(value: string | null | undefined): number | null {
+  if (value === null || value === undefined || value === "") return null;
+  const n = Number(value);
+  return Number.isInteger(n) ? n : NaN;
+}
+
+/** タイムゾーン無しの strTimestamp は UTC（spec 5.1-2-3） */
+function toKickoff(value: string | null | undefined): string {
+  if (!value) return "";
+  return /(Z|[+-]\d{2}:?\d{2})$/.test(value) ? value : `${value}Z`;
+}
+
+/**
+ * TheSportsDB の 1 試合を Match に変換する。
+ * 値の妥当性（クラブの存在、スコアの有無など）はここでは判定せず、validateSeason に任せる。
+ */
+export function normalizeEvent(
+  event: TsdbEvent,
+  clubsBySourceId: ReadonlyMap<string, Club>,
+  warn: (message: string) => void,
+): Match {
+  const status = toStatus(event.strStatus, event.strPostponed, warn);
+  const finished = status === "finished";
+  return {
+    matchId: event.idEvent ?? "",
+    round: Number(event.intRound),
+    kickoff: toKickoff(event.strTimestamp),
+    homeClubId: clubsBySourceId.get(event.idHomeTeam ?? "")?.clubId ?? `unknown:${event.idHomeTeam}`,
+    awayClubId: clubsBySourceId.get(event.idAwayTeam ?? "")?.clubId ?? `unknown:${event.idAwayTeam}`,
+    status,
+    homeScore: finished ? toScore(event.intHomeScore) : null,
+    awayScore: finished ? toScore(event.intAwayScore) : null,
+  };
+}

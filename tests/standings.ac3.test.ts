@@ -3,7 +3,8 @@ import { computeProgress, computeStandings, lastPlayedRound } from "@/lib/standi
 import type { Match } from "@/lib/types";
 import { match, season } from "./helpers";
 
-const rowOf = (rows: { clubId: string }[], clubId: string) => rows.find((r) => r.clubId === clubId);
+const rowOf = <T extends { clubId: string }>(rows: T[], clubId: string) =>
+  rows.find((r) => r.clubId === clubId);
 
 // AC3：postponed / scheduled の試合は勝ち点・試合数に含まれない。
 //      後で finished になると、本来の節（round）の時点から集計に含まれる
