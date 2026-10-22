@@ -56,17 +56,17 @@ export function StandingsTable({ category, clubs, progress, round, onRoundChange
         <table>
           <thead>
             <tr>
-              <th scope="col">順位</th>
-              <th scope="col">前節比</th>
+              <th scope="col" className="num">順位</th>
+              <th scope="col" className="num">前節比</th>
               <th scope="col">クラブ</th>
-              <th scope="col">勝ち点</th>
-              <th scope="col">試合</th>
-              <th scope="col">勝</th>
-              <th scope="col">分</th>
-              <th scope="col">負</th>
-              <th scope="col" className="hide-narrow">得点</th>
-              <th scope="col" className="hide-narrow">失点</th>
-              <th scope="col">得失点差</th>
+              <th scope="col" className="num">勝ち点</th>
+              <th scope="col" className="num">試合</th>
+              <th scope="col" className="num">勝</th>
+              <th scope="col" className="num">分</th>
+              <th scope="col" className="num">負</th>
+              <th scope="col" className="num hide-narrow">得点</th>
+              <th scope="col" className="num hide-narrow">失点</th>
+              <th scope="col" className="num">得失点差</th>
             </tr>
           </thead>
           <tbody>

@@ -123,14 +123,14 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
           <table>
             <thead>
               <tr>
-                <th scope="col">節</th>
+                <th scope="col" className="num">節</th>
                 <th scope="col">日時</th>
                 <th scope="col">H/A</th>
                 <th scope="col">対戦相手</th>
-                <th scope="col">スコア</th>
+                <th scope="col" className="num">スコア</th>
                 <th scope="col">結果</th>
-                <th scope="col">累積勝ち点</th>
-                <th scope="col">節終了時の順位</th>
+                <th scope="col" className="num">累積勝ち点</th>
+                <th scope="col" className="num">節終了時の順位</th>
               </tr>
             </thead>
             <tbody>
