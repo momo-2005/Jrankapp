@@ -1,11 +1,14 @@
 import type { ChartMode } from "./chart";
 import { SEASON } from "./config";
+import { STANDINGS_TABLES, type StandingsTableKind } from "./standings";
 
 /** 画面 1 の、URL のクエリに保つ状態（spec 4 章 画面 1「状態の URL 保持」） */
 export type ViewState = {
   mode: ChartMode;
   selected: ReadonlySet<string>;
   pinned: string | null;
+  /** 画面 2 の順位表の種類 */
+  table: StandingsTableKind;
 };
 
 /** クエリ → 状態。知らない値・そのカテゴリに無い clubId は無視する */
@@ -18,7 +21,9 @@ export function parseViewState(search: string, clubIds: readonly string[]): View
     clubs === null ? new Set(clubIds) : new Set(clubs.split(",").filter((id) => known.has(id)));
   const focus = params.get("focus");
   const pinned = focus !== null && selected.has(focus) ? focus : null;
-  return { mode, selected, pinned };
+  const tableParam = params.get("table");
+  const table = STANDINGS_TABLES.find((t) => t === tableParam) ?? "all";
+  return { mode, selected, pinned, table };
 }
 
 /**
@@ -32,6 +37,7 @@ export function serializeViewState(state: ViewState, clubIds: readonly string[])
     parts.push(`clubs=${clubIds.filter((id) => state.selected.has(id)).join(",")}`);
   }
   if (state.pinned !== null && state.selected.has(state.pinned)) parts.push(`focus=${state.pinned}`);
+  if (state.table !== "all") parts.push(`table=${state.table}`);
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }
 

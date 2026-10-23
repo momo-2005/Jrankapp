@@ -58,6 +58,7 @@ describe("AC11 状態の URL 保持", () => {
       mode: "points",
       selected: new Set(["j1aa"]),
       pinned: null,
+      table: "all",
     });
     // 非表示のクラブの固定は無視
     expect(parseViewState("?clubs=j1aa&focus=j1bb", ids).pinned).toBeNull();
