@@ -1,0 +1,4828 @@
+{
+  "season": "2022",
+  "category": "j2",
+  "totalRounds": 42,
+  "updatedAt": "2026-10-23T04:10:21.701Z",
+  "clubs": [
+    {
+      "clubId": "mito",
+      "sourceTeamId": "139891",
+      "category": "j2",
+      "name": "水戸ホーリーホック",
+      "shortName": "水戸",
+      "color": "#1D3A8A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/i3km591590070924.png"
+    },
+    {
+      "clubId": "chiba",
+      "sourceTeamId": "139886",
+      "category": "j2",
+      "name": "ジェフユナイテッド千葉",
+      "shortName": "千葉",
+      "color": "#F2C700",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/no15iq1590070851.png"
+    },
+    {
+      "clubId": "tokyo-v",
+      "sourceTeamId": "139901",
+      "category": "j2",
+      "name": "東京ヴェルディ",
+      "shortName": "東京V",
+      "color": "#00A040",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/9dqjaw1590071011.png"
+    },
+    {
+      "clubId": "machida",
+      "sourceTeamId": "139889",
+      "category": "j2",
+      "name": "FC町田ゼルビア",
+      "shortName": "町田",
+      "color": "#0050A0",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/99zl6k1590070905.png"
+    },
+    {
+      "clubId": "okayama",
+      "sourceTeamId": "139884",
+      "category": "j2",
+      "name": "ファジアーノ岡山",
+      "shortName": "岡山",
+      "color": "#8E1B3A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/ts5p221590070816.png"
+    },
+    {
+      "clubId": "nagasaki",
+      "sourceTeamId": "139899",
+      "category": "j2",
+      "name": "V・ファーレン長崎",
+      "shortName": "長崎",
+      "color": "#F08300",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/m2heet1734627248.png"
+    },
+    {
+      "clubId": "sendai",
+      "sourceTeamId": "137718",
+      "category": "j2",
+      "name": "ベガルタ仙台",
+      "shortName": "仙台",
+      "color": "#E0A800",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/2xxh2c1578239899.png"
+    },
+    {
+      "clubId": "akita",
+      "sourceTeamId": "140509",
+      "category": "j2",
+      "name": "ブラウブリッツ秋田",
+      "shortName": "秋田",
+      "color": "#0059A9",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/mi64031706246538.png"
+    },
+    {
+      "clubId": "yamagata",
+      "sourceTeamId": "139892",
+      "category": "j2",
+      "name": "モンテディオ山形",
+      "shortName": "山形",
+      "color": "#00419A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/e9nykx1639487487.png"
+    },
+    {
+      "clubId": "omiya",
+      "sourceTeamId": "139893",
+      "category": "j2",
+      "name": "RB大宮アルディージャ",
+      "shortName": "大宮",
+      "color": "#F0640A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/5bcan31734626857.png"
+    },
+    {
+      "clubId": "yokohama-fc",
+      "sourceTeamId": "137720",
+      "category": "j2",
+      "name": "横浜FC",
+      "shortName": "横浜FC",
+      "color": "#00A0E9",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/k5f7kz1578240065.png"
+    },
+    {
+      "clubId": "kofu",
+      "sourceTeamId": "139900",
+      "category": "j2",
+      "name": "ヴァンフォーレ甲府",
+      "shortName": "甲府",
+      "color": "#004098",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/z37pbr1590071044.png"
+    },
+    {
+      "clubId": "niigata",
+      "sourceTeamId": "139881",
+      "category": "j2",
+      "name": "アルビレックス新潟",
+      "shortName": "新潟",
+      "color": "#FF6600",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/l16fvz1590070788.png"
+    },
+    {
+      "clubId": "tokushima",
+      "sourceTeamId": "139898",
+      "category": "j2",
+      "name": "徳島ヴォルティス",
+      "shortName": "徳島",
+      "color": "#1B2D8F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/s4i3311706245645.png"
+    },
+    {
+      "clubId": "oita",
+      "sourceTeamId": "137711",
+      "category": "j2",
+      "name": "大分トリニータ",
+      "shortName": "大分",
+      "color": "#0D2C84",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/kwyqsd1578239318.png"
+    },
+    {
+      "clubId": "tochigi-sc",
+      "sourceTeamId": "139896",
+      "category": "j2",
+      "name": "栃木SC",
+      "shortName": "栃木SC",
+      "color": "#003F8E",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/1n0cja1590070989.png"
+    },
+    {
+      "clubId": "gunma",
+      "sourceTeamId": "139897",
+      "category": "j2",
+      "name": "ザスパ群馬",
+      "shortName": "群馬",
+      "color": "#004C99",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/aj28b81705556703.png"
+    },
+    {
+      "clubId": "kanazawa",
+      "sourceTeamId": "139902",
+      "category": "j2",
+      "name": "ツエーゲン金沢",
+      "shortName": "金沢",
+      "color": "#B5001F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/3v2fml1590071063.png"
+    },
+    {
+      "clubId": "yamaguchi",
+      "sourceTeamId": "139894",
+      "category": "j2",
+      "name": "レノファ山口FC",
+      "shortName": "山口",
+      "color": "#F15A24",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/441dww1590070962.png"
+    },
+    {
+      "clubId": "kumamoto",
+      "sourceTeamId": "141253",
+      "category": "j2",
+      "name": "ロアッソ熊本",
+      "shortName": "熊本",
+      "color": "#A6192E",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/hbngx21617289707.png"
+    },
+    {
+      "clubId": "ryukyu",
+      "sourceTeamId": "139895",
+      "category": "j2",
+      "name": "FC琉球",
+      "shortName": "琉球",
+      "color": "#9E1B32",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/le6di21736954858.png"
+    },
+    {
+      "clubId": "iwate",
+      "sourceTeamId": "141248",
+      "name": "いわてグルージャ盛岡",
+      "shortName": "岩手",
+      "color": "#C8102E",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/vfkyao1617289665.png",
+      "category": "j2"
+    }
+  ],
+  "matches": [
+    {
+      "matchId": "1466173",
+      "round": 1,
+      "kickoff": "2022-02-19T04:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466174",
+      "round": 1,
+      "kickoff": "2022-02-19T05:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466175",
+      "round": 1,
+      "kickoff": "2022-02-19T05:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466176",
+      "round": 1,
+      "kickoff": "2022-02-19T05:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466177",
+      "round": 1,
+      "kickoff": "2022-02-19T05:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466178",
+      "round": 1,
+      "kickoff": "2022-02-19T05:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466180",
+      "round": 1,
+      "kickoff": "2022-02-20T04:30:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466181",
+      "round": 1,
+      "kickoff": "2022-02-20T05:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466182",
+      "round": 1,
+      "kickoff": "2022-02-20T05:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466183",
+      "round": 1,
+      "kickoff": "2022-02-20T05:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466179",
+      "round": 1,
+      "kickoff": "2022-03-09T10:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466184",
+      "round": 2,
+      "kickoff": "2022-02-26T04:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466185",
+      "round": 2,
+      "kickoff": "2022-02-26T06:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466186",
+      "round": 2,
+      "kickoff": "2022-02-27T04:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466187",
+      "round": 2,
+      "kickoff": "2022-02-27T04:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466188",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466189",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466190",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466191",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466192",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466193",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466194",
+      "round": 2,
+      "kickoff": "2022-02-27T05:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466195",
+      "round": 3,
+      "kickoff": "2022-03-05T04:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466196",
+      "round": 3,
+      "kickoff": "2022-03-05T04:30:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466197",
+      "round": 3,
+      "kickoff": "2022-03-05T05:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466198",
+      "round": 3,
+      "kickoff": "2022-03-05T05:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466199",
+      "round": 3,
+      "kickoff": "2022-03-05T07:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466200",
+      "round": 3,
+      "kickoff": "2022-03-06T05:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466201",
+      "round": 3,
+      "kickoff": "2022-03-06T05:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466202",
+      "round": 3,
+      "kickoff": "2022-03-06T05:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466203",
+      "round": 3,
+      "kickoff": "2022-03-06T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466204",
+      "round": 3,
+      "kickoff": "2022-03-06T05:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466205",
+      "round": 3,
+      "kickoff": "2022-03-06T05:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466206",
+      "round": 4,
+      "kickoff": "2022-03-12T04:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466207",
+      "round": 4,
+      "kickoff": "2022-03-12T05:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466208",
+      "round": 4,
+      "kickoff": "2022-03-12T05:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466209",
+      "round": 4,
+      "kickoff": "2022-03-12T05:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466210",
+      "round": 4,
+      "kickoff": "2022-03-12T05:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466211",
+      "round": 4,
+      "kickoff": "2022-03-13T04:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466212",
+      "round": 4,
+      "kickoff": "2022-03-13T05:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466213",
+      "round": 4,
+      "kickoff": "2022-03-13T05:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466214",
+      "round": 4,
+      "kickoff": "2022-03-13T05:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466215",
+      "round": 4,
+      "kickoff": "2022-03-13T05:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466216",
+      "round": 4,
+      "kickoff": "2022-03-13T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466217",
+      "round": 5,
+      "kickoff": "2022-03-19T04:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466218",
+      "round": 5,
+      "kickoff": "2022-03-19T04:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466219",
+      "round": 5,
+      "kickoff": "2022-03-19T05:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466220",
+      "round": 5,
+      "kickoff": "2022-03-19T05:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466221",
+      "round": 5,
+      "kickoff": "2022-03-19T07:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466222",
+      "round": 5,
+      "kickoff": "2022-03-20T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466223",
+      "round": 5,
+      "kickoff": "2022-03-20T05:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466224",
+      "round": 5,
+      "kickoff": "2022-03-20T05:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466225",
+      "round": 5,
+      "kickoff": "2022-03-20T05:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466226",
+      "round": 5,
+      "kickoff": "2022-03-20T05:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466227",
+      "round": 5,
+      "kickoff": "2022-03-21T04:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466228",
+      "round": 6,
+      "kickoff": "2022-03-23T10:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466229",
+      "round": 6,
+      "kickoff": "2022-03-23T10:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466230",
+      "round": 6,
+      "kickoff": "2022-03-26T04:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466231",
+      "round": 6,
+      "kickoff": "2022-03-26T04:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466232",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466233",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466234",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466235",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466236",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466237",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466238",
+      "round": 6,
+      "kickoff": "2022-03-26T05:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466239",
+      "round": 7,
+      "kickoff": "2022-03-30T10:30:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466240",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466241",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466242",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466243",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466244",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466245",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466246",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466247",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466248",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466249",
+      "round": 7,
+      "kickoff": "2022-03-30T11:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 5
+    },
+    {
+      "matchId": "1466250",
+      "round": 8,
+      "kickoff": "2022-04-03T05:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466251",
+      "round": 8,
+      "kickoff": "2022-04-03T05:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466252",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466253",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466254",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466255",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466256",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466257",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466258",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466259",
+      "round": 8,
+      "kickoff": "2022-04-03T06:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466260",
+      "round": 8,
+      "kickoff": "2022-04-03T09:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466261",
+      "round": 9,
+      "kickoff": "2022-04-09T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466262",
+      "round": 9,
+      "kickoff": "2022-04-09T06:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466263",
+      "round": 9,
+      "kickoff": "2022-04-09T06:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466264",
+      "round": 9,
+      "kickoff": "2022-04-09T07:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466265",
+      "round": 9,
+      "kickoff": "2022-04-09T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466266",
+      "round": 9,
+      "kickoff": "2022-04-10T06:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466267",
+      "round": 9,
+      "kickoff": "2022-04-10T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466268",
+      "round": 9,
+      "kickoff": "2022-04-10T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466269",
+      "round": 9,
+      "kickoff": "2022-04-10T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466270",
+      "round": 9,
+      "kickoff": "2022-04-10T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466271",
+      "round": 9,
+      "kickoff": "2022-04-10T06:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466272",
+      "round": 10,
+      "kickoff": "2022-04-16T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466273",
+      "round": 10,
+      "kickoff": "2022-04-16T06:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466274",
+      "round": 10,
+      "kickoff": "2022-04-16T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466275",
+      "round": 10,
+      "kickoff": "2022-04-16T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466276",
+      "round": 10,
+      "kickoff": "2022-04-17T05:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466277",
+      "round": 10,
+      "kickoff": "2022-04-17T06:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466278",
+      "round": 10,
+      "kickoff": "2022-04-17T06:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466279",
+      "round": 10,
+      "kickoff": "2022-04-17T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466280",
+      "round": 10,
+      "kickoff": "2022-04-17T06:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466281",
+      "round": 10,
+      "kickoff": "2022-04-17T06:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466282",
+      "round": 10,
+      "kickoff": "2022-04-17T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466283",
+      "round": 11,
+      "kickoff": "2022-04-20T11:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466284",
+      "round": 11,
+      "kickoff": "2022-04-20T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466285",
+      "round": 11,
+      "kickoff": "2022-04-22T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466286",
+      "round": 11,
+      "kickoff": "2022-04-23T06:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466287",
+      "round": 11,
+      "kickoff": "2022-04-23T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466288",
+      "round": 11,
+      "kickoff": "2022-04-23T06:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466289",
+      "round": 11,
+      "kickoff": "2022-04-23T06:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466290",
+      "round": 11,
+      "kickoff": "2022-04-23T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466291",
+      "round": 11,
+      "kickoff": "2022-04-23T08:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466292",
+      "round": 11,
+      "kickoff": "2022-04-23T08:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466293",
+      "round": 11,
+      "kickoff": "2022-04-24T09:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466294",
+      "round": 12,
+      "kickoff": "2022-04-27T10:30:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466295",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466296",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466297",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466298",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466299",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466300",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466301",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466302",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466303",
+      "round": 12,
+      "kickoff": "2022-04-27T11:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466304",
+      "round": 12,
+      "kickoff": "2022-04-27T11:30:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466305",
+      "round": 13,
+      "kickoff": "2022-04-30T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466306",
+      "round": 13,
+      "kickoff": "2022-04-30T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466307",
+      "round": 13,
+      "kickoff": "2022-04-30T08:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466308",
+      "round": 13,
+      "kickoff": "2022-04-30T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466309",
+      "round": 13,
+      "kickoff": "2022-05-01T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466310",
+      "round": 13,
+      "kickoff": "2022-05-01T05:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466311",
+      "round": 13,
+      "kickoff": "2022-05-01T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466312",
+      "round": 13,
+      "kickoff": "2022-05-01T06:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466313",
+      "round": 13,
+      "kickoff": "2022-05-01T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466314",
+      "round": 13,
+      "kickoff": "2022-05-01T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466315",
+      "round": 13,
+      "kickoff": "2022-05-01T08:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466316",
+      "round": 14,
+      "kickoff": "2022-05-04T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1466317",
+      "round": 14,
+      "kickoff": "2022-05-04T05:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466318",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466319",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466320",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466321",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466322",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466323",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466324",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466325",
+      "round": 14,
+      "kickoff": "2022-05-04T06:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466326",
+      "round": 14,
+      "kickoff": "2022-05-04T08:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466327",
+      "round": 15,
+      "kickoff": "2022-05-08T05:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466329",
+      "round": 15,
+      "kickoff": "2022-05-08T05:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466330",
+      "round": 15,
+      "kickoff": "2022-05-08T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466331",
+      "round": 15,
+      "kickoff": "2022-05-08T06:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466332",
+      "round": 15,
+      "kickoff": "2022-05-08T06:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466333",
+      "round": 15,
+      "kickoff": "2022-05-08T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466334",
+      "round": 15,
+      "kickoff": "2022-05-08T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466335",
+      "round": 15,
+      "kickoff": "2022-05-08T06:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466336",
+      "round": 15,
+      "kickoff": "2022-05-08T07:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466337",
+      "round": 15,
+      "kickoff": "2022-05-08T08:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466328",
+      "round": 15,
+      "kickoff": "2022-05-18T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466339",
+      "round": 16,
+      "kickoff": "2022-05-14T06:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466340",
+      "round": 16,
+      "kickoff": "2022-05-14T06:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466341",
+      "round": 16,
+      "kickoff": "2022-05-14T06:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466342",
+      "round": 16,
+      "kickoff": "2022-05-14T07:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466343",
+      "round": 16,
+      "kickoff": "2022-05-14T11:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466344",
+      "round": 16,
+      "kickoff": "2022-05-15T06:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466345",
+      "round": 16,
+      "kickoff": "2022-05-15T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466346",
+      "round": 16,
+      "kickoff": "2022-05-15T06:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466347",
+      "round": 16,
+      "kickoff": "2022-05-15T06:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466348",
+      "round": 16,
+      "kickoff": "2022-05-15T07:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466338",
+      "round": 16,
+      "kickoff": "2022-06-15T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466349",
+      "round": 17,
+      "kickoff": "2022-05-21T05:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466350",
+      "round": 17,
+      "kickoff": "2022-05-21T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466351",
+      "round": 17,
+      "kickoff": "2022-05-21T06:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1466352",
+      "round": 17,
+      "kickoff": "2022-05-21T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466353",
+      "round": 17,
+      "kickoff": "2022-05-21T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466354",
+      "round": 17,
+      "kickoff": "2022-05-21T06:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466355",
+      "round": 17,
+      "kickoff": "2022-05-21T08:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466356",
+      "round": 17,
+      "kickoff": "2022-05-21T10:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466357",
+      "round": 17,
+      "kickoff": "2022-05-21T11:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466358",
+      "round": 17,
+      "kickoff": "2022-05-22T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466359",
+      "round": 17,
+      "kickoff": "2022-05-22T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466360",
+      "round": 18,
+      "kickoff": "2022-05-25T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466361",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466362",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466363",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466364",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466365",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466366",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466367",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466368",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466369",
+      "round": 18,
+      "kickoff": "2022-05-25T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466370",
+      "round": 18,
+      "kickoff": "2022-05-25T11:30:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466371",
+      "round": 19,
+      "kickoff": "2022-05-28T05:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466372",
+      "round": 19,
+      "kickoff": "2022-05-28T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466373",
+      "round": 19,
+      "kickoff": "2022-05-29T06:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466374",
+      "round": 19,
+      "kickoff": "2022-05-29T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466375",
+      "round": 19,
+      "kickoff": "2022-05-29T06:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466376",
+      "round": 19,
+      "kickoff": "2022-05-29T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466377",
+      "round": 19,
+      "kickoff": "2022-05-29T06:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466378",
+      "round": 19,
+      "kickoff": "2022-05-29T07:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466379",
+      "round": 19,
+      "kickoff": "2022-05-29T10:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466380",
+      "round": 19,
+      "kickoff": "2022-05-29T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466381",
+      "round": 19,
+      "kickoff": "2022-05-29T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466400",
+      "round": 20,
+      "kickoff": "2022-06-04T08:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466382",
+      "round": 20,
+      "kickoff": "2022-06-04T10:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466383",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466384",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466385",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466386",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466387",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466388",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466401",
+      "round": 20,
+      "kickoff": "2022-06-05T06:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466389",
+      "round": 20,
+      "kickoff": "2022-06-05T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466390",
+      "round": 20,
+      "kickoff": "2022-06-05T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466391",
+      "round": 21,
+      "kickoff": "2022-06-11T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466392",
+      "round": 21,
+      "kickoff": "2022-06-11T10:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466479",
+      "round": 21,
+      "kickoff": "2022-06-11T10:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466393",
+      "round": 21,
+      "kickoff": "2022-06-11T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466480",
+      "round": 21,
+      "kickoff": "2022-06-11T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466394",
+      "round": 21,
+      "kickoff": "2022-06-12T05:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466395",
+      "round": 21,
+      "kickoff": "2022-06-12T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466396",
+      "round": 21,
+      "kickoff": "2022-06-12T06:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466397",
+      "round": 21,
+      "kickoff": "2022-06-12T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466398",
+      "round": 21,
+      "kickoff": "2022-06-12T10:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466399",
+      "round": 21,
+      "kickoff": "2022-06-12T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466402",
+      "round": 22,
+      "kickoff": "2022-06-18T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466403",
+      "round": 22,
+      "kickoff": "2022-06-18T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466404",
+      "round": 22,
+      "kickoff": "2022-06-18T10:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466405",
+      "round": 22,
+      "kickoff": "2022-06-18T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466406",
+      "round": 22,
+      "kickoff": "2022-06-18T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466407",
+      "round": 22,
+      "kickoff": "2022-06-18T10:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466408",
+      "round": 22,
+      "kickoff": "2022-06-18T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466409",
+      "round": 22,
+      "kickoff": "2022-06-18T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466410",
+      "round": 22,
+      "kickoff": "2022-06-18T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466411",
+      "round": 22,
+      "kickoff": "2022-06-19T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466412",
+      "round": 22,
+      "kickoff": "2022-06-19T10:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466413",
+      "round": 23,
+      "kickoff": "2022-06-25T08:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466414",
+      "round": 23,
+      "kickoff": "2022-06-25T10:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466415",
+      "round": 23,
+      "kickoff": "2022-06-25T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466416",
+      "round": 23,
+      "kickoff": "2022-06-25T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466417",
+      "round": 23,
+      "kickoff": "2022-06-26T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466418",
+      "round": 23,
+      "kickoff": "2022-06-26T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466419",
+      "round": 23,
+      "kickoff": "2022-06-26T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466420",
+      "round": 23,
+      "kickoff": "2022-06-26T10:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466421",
+      "round": 23,
+      "kickoff": "2022-06-26T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466422",
+      "round": 23,
+      "kickoff": "2022-06-26T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466423",
+      "round": 23,
+      "kickoff": "2022-06-26T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466424",
+      "round": 24,
+      "kickoff": "2022-07-02T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466425",
+      "round": 24,
+      "kickoff": "2022-07-02T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466426",
+      "round": 24,
+      "kickoff": "2022-07-02T10:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466427",
+      "round": 24,
+      "kickoff": "2022-07-02T10:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466428",
+      "round": 24,
+      "kickoff": "2022-07-02T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466429",
+      "round": 24,
+      "kickoff": "2022-07-02T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466430",
+      "round": 24,
+      "kickoff": "2022-07-02T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466431",
+      "round": 24,
+      "kickoff": "2022-07-02T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466432",
+      "round": 24,
+      "kickoff": "2022-07-02T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466433",
+      "round": 24,
+      "kickoff": "2022-07-02T11:30:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466434",
+      "round": 24,
+      "kickoff": "2022-07-03T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466435",
+      "round": 25,
+      "kickoff": "2022-07-06T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466436",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466437",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466438",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466439",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466440",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466441",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466442",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466443",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466444",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466445",
+      "round": 25,
+      "kickoff": "2022-07-06T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466446",
+      "round": 26,
+      "kickoff": "2022-07-10T10:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466447",
+      "round": 26,
+      "kickoff": "2022-07-10T10:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466448",
+      "round": 26,
+      "kickoff": "2022-07-10T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466449",
+      "round": 26,
+      "kickoff": "2022-07-10T10:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466450",
+      "round": 26,
+      "kickoff": "2022-07-10T10:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466451",
+      "round": 26,
+      "kickoff": "2022-07-10T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466452",
+      "round": 26,
+      "kickoff": "2022-07-10T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466453",
+      "round": 26,
+      "kickoff": "2022-07-10T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466454",
+      "round": 26,
+      "kickoff": "2022-07-10T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466455",
+      "round": 26,
+      "kickoff": "2022-07-10T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466456",
+      "round": 26,
+      "kickoff": "2022-07-10T11:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466457",
+      "round": 27,
+      "kickoff": "2022-07-16T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 5
+    },
+    {
+      "matchId": "1466459",
+      "round": 27,
+      "kickoff": "2022-07-16T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466460",
+      "round": 27,
+      "kickoff": "2022-07-16T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466461",
+      "round": 27,
+      "kickoff": "2022-07-16T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466462",
+      "round": 27,
+      "kickoff": "2022-07-17T10:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466463",
+      "round": 27,
+      "kickoff": "2022-07-17T10:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466464",
+      "round": 27,
+      "kickoff": "2022-07-17T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466465",
+      "round": 27,
+      "kickoff": "2022-07-17T10:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466466",
+      "round": 27,
+      "kickoff": "2022-07-17T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466467",
+      "round": 27,
+      "kickoff": "2022-07-18T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466458",
+      "round": 27,
+      "kickoff": "2022-08-24T11:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466468",
+      "round": 28,
+      "kickoff": "2022-07-23T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466471",
+      "round": 28,
+      "kickoff": "2022-07-23T10:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466472",
+      "round": 28,
+      "kickoff": "2022-07-23T10:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466473",
+      "round": 28,
+      "kickoff": "2022-07-23T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466474",
+      "round": 28,
+      "kickoff": "2022-07-23T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466475",
+      "round": 28,
+      "kickoff": "2022-07-23T11:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466476",
+      "round": 28,
+      "kickoff": "2022-07-23T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466477",
+      "round": 28,
+      "kickoff": "2022-07-24T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466478",
+      "round": 28,
+      "kickoff": "2022-07-24T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466470",
+      "round": 28,
+      "kickoff": "2022-08-17T11:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466469",
+      "round": 28,
+      "kickoff": "2022-08-23T11:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466481",
+      "round": 29,
+      "kickoff": "2022-07-30T10:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466482",
+      "round": 29,
+      "kickoff": "2022-07-30T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466483",
+      "round": 29,
+      "kickoff": "2022-07-30T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466484",
+      "round": 29,
+      "kickoff": "2022-07-30T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466485",
+      "round": 29,
+      "kickoff": "2022-07-30T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466486",
+      "round": 29,
+      "kickoff": "2022-07-30T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466487",
+      "round": 29,
+      "kickoff": "2022-07-30T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466488",
+      "round": 29,
+      "kickoff": "2022-07-30T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466489",
+      "round": 29,
+      "kickoff": "2022-07-30T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466490",
+      "round": 29,
+      "kickoff": "2022-07-30T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466491",
+      "round": 29,
+      "kickoff": "2022-07-31T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466492",
+      "round": 30,
+      "kickoff": "2022-08-06T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466493",
+      "round": 30,
+      "kickoff": "2022-08-06T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466494",
+      "round": 30,
+      "kickoff": "2022-08-06T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466495",
+      "round": 30,
+      "kickoff": "2022-08-06T10:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466496",
+      "round": 30,
+      "kickoff": "2022-08-06T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466497",
+      "round": 30,
+      "kickoff": "2022-08-06T11:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466498",
+      "round": 30,
+      "kickoff": "2022-08-06T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1466499",
+      "round": 30,
+      "kickoff": "2022-08-06T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466500",
+      "round": 30,
+      "kickoff": "2022-08-07T10:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466501",
+      "round": 30,
+      "kickoff": "2022-08-07T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466502",
+      "round": 30,
+      "kickoff": "2022-08-07T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466503",
+      "round": 31,
+      "kickoff": "2022-08-13T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466506",
+      "round": 31,
+      "kickoff": "2022-08-13T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466507",
+      "round": 31,
+      "kickoff": "2022-08-13T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466508",
+      "round": 31,
+      "kickoff": "2022-08-13T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466509",
+      "round": 31,
+      "kickoff": "2022-08-13T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466510",
+      "round": 31,
+      "kickoff": "2022-08-13T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466511",
+      "round": 31,
+      "kickoff": "2022-08-14T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466512",
+      "round": 31,
+      "kickoff": "2022-08-14T10:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466513",
+      "round": 31,
+      "kickoff": "2022-08-14T11:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466505",
+      "round": 31,
+      "kickoff": "2022-08-16T11:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466504",
+      "round": 31,
+      "kickoff": "2022-09-21T11:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466514",
+      "round": 32,
+      "kickoff": "2022-08-20T10:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466515",
+      "round": 32,
+      "kickoff": "2022-08-20T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466516",
+      "round": 32,
+      "kickoff": "2022-08-20T10:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466517",
+      "round": 32,
+      "kickoff": "2022-08-20T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466518",
+      "round": 32,
+      "kickoff": "2022-08-20T11:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466519",
+      "round": 32,
+      "kickoff": "2022-08-20T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466520",
+      "round": 32,
+      "kickoff": "2022-08-20T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466522",
+      "round": 32,
+      "kickoff": "2022-08-20T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466523",
+      "round": 32,
+      "kickoff": "2022-08-20T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466524",
+      "round": 32,
+      "kickoff": "2022-08-21T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466521",
+      "round": 32,
+      "kickoff": "2022-09-06T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466525",
+      "round": 33,
+      "kickoff": "2022-08-27T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466526",
+      "round": 33,
+      "kickoff": "2022-08-27T10:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466527",
+      "round": 33,
+      "kickoff": "2022-08-27T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466528",
+      "round": 33,
+      "kickoff": "2022-08-27T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466530",
+      "round": 33,
+      "kickoff": "2022-08-27T11:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466531",
+      "round": 33,
+      "kickoff": "2022-08-27T11:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466533",
+      "round": 33,
+      "kickoff": "2022-08-28T10:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466534",
+      "round": 33,
+      "kickoff": "2022-08-28T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466535",
+      "round": 33,
+      "kickoff": "2022-08-28T11:30:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466532",
+      "round": 33,
+      "kickoff": "2022-09-21T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466529",
+      "round": 33,
+      "kickoff": "2022-10-05T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466543",
+      "round": 34,
+      "kickoff": "2022-09-03T05:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466538",
+      "round": 34,
+      "kickoff": "2022-09-03T10:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466539",
+      "round": 34,
+      "kickoff": "2022-09-03T10:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466536",
+      "round": 34,
+      "kickoff": "2022-09-03T11:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466537",
+      "round": 34,
+      "kickoff": "2022-09-03T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466540",
+      "round": 34,
+      "kickoff": "2022-09-03T11:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466541",
+      "round": 34,
+      "kickoff": "2022-09-03T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466542",
+      "round": 34,
+      "kickoff": "2022-09-03T11:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466544",
+      "round": 34,
+      "kickoff": "2022-09-04T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466545",
+      "round": 34,
+      "kickoff": "2022-09-04T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466546",
+      "round": 34,
+      "kickoff": "2022-09-04T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466547",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466549",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466550",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466551",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466552",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466553",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466554",
+      "round": 35,
+      "kickoff": "2022-09-10T10:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466548",
+      "round": 35,
+      "kickoff": "2022-09-10T10:30:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466555",
+      "round": 35,
+      "kickoff": "2022-09-10T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466556",
+      "round": 35,
+      "kickoff": "2022-09-10T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466557",
+      "round": 35,
+      "kickoff": "2022-09-10T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466558",
+      "round": 36,
+      "kickoff": "2022-09-14T10:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466559",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466560",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466561",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466562",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466563",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466564",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466566",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466567",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466568",
+      "round": 36,
+      "kickoff": "2022-09-14T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466565",
+      "round": 36,
+      "kickoff": "2022-09-14T11:30:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466569",
+      "round": 37,
+      "kickoff": "2022-09-17T11:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466570",
+      "round": 37,
+      "kickoff": "2022-09-18T05:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466571",
+      "round": 37,
+      "kickoff": "2022-09-18T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466572",
+      "round": 37,
+      "kickoff": "2022-09-18T10:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466574",
+      "round": 37,
+      "kickoff": "2022-09-18T10:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466575",
+      "round": 37,
+      "kickoff": "2022-09-18T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466576",
+      "round": 37,
+      "kickoff": "2022-09-18T10:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466577",
+      "round": 37,
+      "kickoff": "2022-09-18T10:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466578",
+      "round": 37,
+      "kickoff": "2022-09-18T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466573",
+      "round": 37,
+      "kickoff": "2022-09-18T11:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466579",
+      "round": 37,
+      "kickoff": "2022-09-20T11:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466580",
+      "round": 38,
+      "kickoff": "2022-09-24T06:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 6
+    },
+    {
+      "matchId": "1466581",
+      "round": 38,
+      "kickoff": "2022-09-24T08:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466582",
+      "round": 38,
+      "kickoff": "2022-09-24T11:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466601",
+      "round": 38,
+      "kickoff": "2022-09-24T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466588",
+      "round": 38,
+      "kickoff": "2022-09-25T05:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466583",
+      "round": 38,
+      "kickoff": "2022-09-25T06:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466584",
+      "round": 38,
+      "kickoff": "2022-09-25T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466586",
+      "round": 38,
+      "kickoff": "2022-09-25T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466587",
+      "round": 38,
+      "kickoff": "2022-09-25T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466600",
+      "round": 38,
+      "kickoff": "2022-09-25T09:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466585",
+      "round": 38,
+      "kickoff": "2022-09-25T10:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466589",
+      "round": 39,
+      "kickoff": "2022-10-01T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466590",
+      "round": 39,
+      "kickoff": "2022-10-01T06:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466591",
+      "round": 39,
+      "kickoff": "2022-10-01T06:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466592",
+      "round": 39,
+      "kickoff": "2022-10-01T08:00:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466594",
+      "round": 39,
+      "kickoff": "2022-10-01T10:30:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466593",
+      "round": 39,
+      "kickoff": "2022-10-01T11:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466599",
+      "round": 39,
+      "kickoff": "2022-10-02T05:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466595",
+      "round": 39,
+      "kickoff": "2022-10-02T06:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466596",
+      "round": 39,
+      "kickoff": "2022-10-02T06:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466597",
+      "round": 39,
+      "kickoff": "2022-10-02T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466598",
+      "round": 39,
+      "kickoff": "2022-10-02T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466603",
+      "round": 40,
+      "kickoff": "2022-10-08T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466604",
+      "round": 40,
+      "kickoff": "2022-10-08T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466605",
+      "round": 40,
+      "kickoff": "2022-10-08T06:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466606",
+      "round": 40,
+      "kickoff": "2022-10-08T06:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466602",
+      "round": 40,
+      "kickoff": "2022-10-08T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "tokyo-v",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466611",
+      "round": 40,
+      "kickoff": "2022-10-09T05:05:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466607",
+      "round": 40,
+      "kickoff": "2022-10-09T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466608",
+      "round": 40,
+      "kickoff": "2022-10-09T06:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466609",
+      "round": 40,
+      "kickoff": "2022-10-09T06:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466612",
+      "round": 40,
+      "kickoff": "2022-10-09T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466610",
+      "round": 40,
+      "kickoff": "2022-10-09T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466613",
+      "round": 41,
+      "kickoff": "2022-10-15T06:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "niigata",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466614",
+      "round": 41,
+      "kickoff": "2022-10-15T06:00:00Z",
+      "homeClubId": "nagasaki",
+      "awayClubId": "yamaguchi",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466616",
+      "round": 41,
+      "kickoff": "2022-10-16T06:00:00Z",
+      "homeClubId": "tochigi-sc",
+      "awayClubId": "mito",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466617",
+      "round": 41,
+      "kickoff": "2022-10-16T06:00:00Z",
+      "homeClubId": "gunma",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466618",
+      "round": 41,
+      "kickoff": "2022-10-16T06:00:00Z",
+      "homeClubId": "chiba",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466621",
+      "round": 41,
+      "kickoff": "2022-10-16T06:00:00Z",
+      "homeClubId": "okayama",
+      "awayClubId": "akita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466623",
+      "round": 41,
+      "kickoff": "2022-10-16T06:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "yamagata",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466615",
+      "round": 41,
+      "kickoff": "2022-10-16T08:00:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "kumamoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466620",
+      "round": 41,
+      "kickoff": "2022-10-16T10:00:00Z",
+      "homeClubId": "yokohama-fc",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466622",
+      "round": 41,
+      "kickoff": "2022-10-16T10:30:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466619",
+      "round": 41,
+      "kickoff": "2022-10-19T11:00:00Z",
+      "homeClubId": "machida",
+      "awayClubId": "kofu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1466624",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "akita",
+      "awayClubId": "sendai",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466625",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "yamagata",
+      "awayClubId": "tokushima",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466626",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "mito",
+      "awayClubId": "gunma",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466627",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "nagasaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466628",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "tokyo-v",
+      "awayClubId": "okayama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466629",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "kofu",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466630",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "niigata",
+      "awayClubId": "machida",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1466631",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "tochigi-sc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1466632",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "yamaguchi",
+      "awayClubId": "chiba",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1466633",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "kumamoto",
+      "awayClubId": "yokohama-fc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1466634",
+      "round": 42,
+      "kickoff": "2022-10-23T06:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "oita",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ClubPageBody } from "@/components/ClubPageBody";
+import { CATEGORY_LABELS } from "@/lib/config";
+import { findClub, getSeason, isCategory } from "@/lib/data";
+import { clubOgPath, ogMetadata } from "@/lib/og";
+import { CATEGORIES } from "@/lib/types";
+
+type Props = PageProps<"/[category]/clubs/[clubId]">;
+
+// generateStaticParams に無いクラブ・カテゴリは、描画せずに 404 を返す
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return CATEGORIES.flatMap((category) =>
+    getSeason(category).clubs.map((club) => ({ category, clubId: club.clubId })),
+  );
+}
+
+async function resolve(params: Props["params"]) {
+  const { category, clubId } = await params;
+  if (!isCategory(category)) return null;
+  const data = getSeason(category);
+  const club = findClub(data, clubId);
+  return club ? { category, data, club } : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const found = await resolve(params);
+  if (!found) return {};
+  return ogMetadata(
+    `${found.club.name}（${CATEGORY_LABELS[found.category]}）｜Jrank`,
+    clubOgPath(found.data, found.club.clubId),
+  );
+}
+
+export default async function ClubPage({ params }: Props) {
+  const found = await resolve(params);
+  if (!found) notFound();
+  return <ClubPageBody data={found.data} club={found.club} />;
+}

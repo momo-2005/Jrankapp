@@ -1,0 +1,162 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo } from "react";
+import { clubMatchRows, clubSummary, formatKickoff, RESULT_LABELS } from "@/lib/clubDetail";
+import { clubPath } from "@/lib/seasons";
+import { computeProgress } from "@/lib/standings";
+import type { Club, SeasonData } from "@/lib/types";
+import { ProgressChart } from "./ProgressChart";
+import { RecentForm } from "./RecentForm";
+import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
+
+/** クラブ詳細ページの本体（spec 4 章 画面 3） */
+export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
+  const progress = useMemo(() => computeProgress(data), [data]);
+  const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
+  const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
+  const current = summary.standing;
+  const next = summary.next;
+
+  return (
+    <>
+      <section className="club-summary" aria-label="現在の成績">
+        <dl>
+          <div>
+            <dt>現在の順位</dt>
+            <dd>
+              <span>{current ? `${current.rank}位` : "—"}</span>
+              {current ? (
+                <span
+                  className="summary-sub"
+                  role="img"
+                  aria-label={`前節比 ${rankChangeSpoken(summary.previousRank, current.rank)}`}
+                >
+                  {rankChangeLabel(summary.previousRank, current.rank)}
+                </span>
+              ) : null}
+            </dd>
+          </div>
+          <div>
+            <dt>勝ち点</dt>
+            <dd>{current ? current.points : "—"}</dd>
+          </div>
+          <div>
+            <dt>試合</dt>
+            <dd>{current ? current.played : "—"}</dd>
+          </div>
+          <div>
+            <dt>成績</dt>
+            <dd>{current ? `${current.won}勝${current.drawn}分${current.lost}敗` : "—"}</dd>
+          </div>
+          <div>
+            <dt>得失点差</dt>
+            <dd>{current ? (current.goalDiff > 0 ? `+${current.goalDiff}` : current.goalDiff) : "—"}</dd>
+          </div>
+          <div className="summary-recent">
+            <dt>直近5試合</dt>
+            <dd
+              aria-label={
+                summary.recent.length > 0
+                  ? `古い順に ${summary.recent.map((r) => RESULT_LABELS[r]).join("・")}`
+                  : undefined
+              }
+            >
+              <RecentForm matches={summary.recentMatches} />
+            </dd>
+          </div>
+          <div className="summary-next">
+            <dt>次の試合</dt>
+            <dd>
+              {next ? (
+                <>
+                  第{next.match.round}節 {formatKickoff(next.match.kickoff)} {next.isHome ? "H" : "A"}{" "}
+                  {next.opponent ? (
+                    <Link href={clubPath(data.season, data.category, next.opponent.clubId)}>{next.opponent.name}</Link>
+                  ) : (
+                    "—"
+                  )}
+                </>
+              ) : (
+                "—"
+              )}
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      {progress.length > 0 ? (
+        <section className="club-charts progress">
+          <div>
+            <h2>勝ち点推移</h2>
+            <ProgressChart
+              progress={progress}
+              clubs={[club]}
+              mode="points"
+              clubCount={data.clubs.length}
+              height={260}
+            />
+          </div>
+          <div>
+            <h2>順位推移</h2>
+            <ProgressChart
+              progress={progress}
+              clubs={[club]}
+              mode="rank"
+              clubCount={data.clubs.length}
+              height={260}
+            />
+          </div>
+        </section>
+      ) : (
+        <p className="empty">まだ試合結果がありません</p>
+      )}
+
+      <section className="club-matches" aria-labelledby="club-matches-heading">
+        <h2 id="club-matches-heading">節ごとの結果</h2>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" className="num">節</th>
+                <th scope="col">日時</th>
+                <th scope="col">H/A</th>
+                <th scope="col">対戦相手</th>
+                <th scope="col" className="num">スコア</th>
+                <th scope="col">結果</th>
+                <th scope="col" className="num">累積勝ち点</th>
+                <th scope="col" className="num">節終了時の順位</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row) => (
+                <tr
+                  key={row.match.matchId}
+                  data-match-id={row.match.matchId}
+                  className={row.result === "none" ? "row-pending" : undefined}
+                >
+                  <td className="num">{row.match.round}</td>
+                  <td>{formatKickoff(row.match.kickoff)}</td>
+                  <td>{row.isHome ? "H" : "A"}</td>
+                  <td className="club-name">
+                    {row.opponent ? (
+                      <Link href={clubPath(data.season, data.category, row.opponent.clubId)}>{row.opponent.name}</Link>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+                  <td className="num">
+                    {row.goalsFor !== null ? `${row.goalsFor} - ${row.goalsAgainst}` : "—"}
+                  </td>
+                  <td className={`result-${row.result}`}>{RESULT_LABELS[row.result]}</td>
+                  <td className="num">{row.points ?? "—"}</td>
+                  <td className="num">{row.rank ?? "—"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}

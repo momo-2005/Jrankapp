@@ -1,0 +1,968 @@
+/* OS の配色設定に従ってライト / ダークを切り替える（spec 4 章「全画面共通：ライト / ダーク」） */
+:root {
+  color-scheme: light dark;
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --ink: #18181b;
+  --ink-muted: #71717a;
+  --border: #e4e4e7;
+  --grid: #f0f0f2;
+  --axis: #d4d4d8;
+  --accent: #2563eb;
+  --accent-soft: #eff4ff;
+  --win: #15803d;
+  --draw: #71717a;
+  --loss: #dc2626;
+  /* 勝・負のバッジは白文字なので、ダークでも濃い色のままにする */
+  --win-badge: #15803d;
+  --loss-badge: #dc2626;
+  --radius: 16px;
+  --radius-sm: 8px;
+  --content-width: 1120px;
+  font-family:
+    system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Yu Gothic UI", Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  --header-bg: rgb(255 255 255 / 0.8);
+  --tooltip-bg: rgb(255 255 255 / 0.96);
+  --shadow: rgb(0 0 0 / 0.08);
+}
+
+/* --surface は lib/color.ts の DARK_SURFACE と同じ値にする（クラブカラーのダーク用の色の基準） */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #09090b;
+    --surface: #18181b;
+    --surface-muted: #27272a;
+    --ink: #fafafa;
+    --ink-muted: #a1a1aa;
+    --border: #2e2e33;
+    --grid: #232327;
+    --axis: #52525b;
+    --accent: #60a5fa;
+    --accent-soft: #1e293b;
+    --win: #22c55e;
+    --draw: #71717a;
+    --loss: #f87171;
+    --header-bg: rgb(9 9 11 / 0.75);
+    --tooltip-bg: rgb(24 24 27 / 0.96);
+    --shadow: rgb(0 0 0 / 0.5);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 8px 0 24px;
+}
+
+h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 16px;
+}
+
+button {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  /* 中身の左端を本文（.site-main）の左端にそろえる */
+  padding: 14px max(16px, calc((100% - var(--content-width)) / 2 + 16px));
+  background: var(--header-bg);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-title {
+  font-weight: 800;
+  font-size: 1.125rem;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.site-title:hover {
+  text-decoration: none;
+}
+
+.site-subtitle {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.site-nav {
+  margin-left: auto;
+  font-size: 0.875rem;
+}
+
+/* 共有・ダウンロード・比較への入口を並べる行 */
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+  font-size: 0.875rem;
+}
+
+.share {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-button {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.action-button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.action-button:disabled {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.link-disabled {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.hint {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+/* 比較ページ（spec 4 章 画面 4） */
+.compare-add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.compare-add label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+}
+
+.compare-add select,
+.compare-add button {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.compare-add select {
+  max-width: 100%;
+}
+
+.compare-add button:disabled {
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+.compare-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.compare-items li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 4px 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.compare-items .remove {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.compare-items .remove:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.line-sample {
+  flex: none;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+
+.site-main {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+.site-footer {
+  max-width: var(--content-width);
+  margin: 48px auto 0;
+  padding: 24px 16px 40px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.site-footer a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* シーズン選択とカテゴリタブを 1 行に並べる（狭い画面では折り返す） */
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-nav .tabs {
+  margin-bottom: 0;
+}
+
+.season-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.season-select select {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+/* クラブ詳細の見出しの下の「2025 J2」 */
+.club-season {
+  margin: -8px 0 16px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+/* セグメント型のタブ（カテゴリ切り替え・グラフの種類） */
+.tabs {
+  display: inline-flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  padding: 3px;
+  margin-bottom: 16px;
+  background: var(--surface-muted);
+  border-radius: 10px;
+}
+
+.tab {
+  padding: 6px 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tab[aria-current="page"],
+.tab[aria-selected="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.06),
+    0 0 0 1px rgb(0 0 0 / 0.04);
+}
+
+.updated-at {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  margin: 0 0 16px;
+}
+
+.empty {
+  padding: 64px 16px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+
+.progress,
+.standings,
+.club-summary,
+.club-matches {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.progress-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 24px;
+}
+
+@media (max-width: 760px) {
+  .progress-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.chart {
+  margin: 0;
+  min-width: 0;
+}
+
+.chart-tooltip {
+  background: var(--tooltip-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.chart-tooltip-title {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.chart-tooltip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* 11 クラブ以上は 2 列にして縦に伸ばさない（ツールチップ内はスクロールできないため） */
+.chart-tooltip-list.two-columns {
+  column-count: 2;
+  column-gap: 16px;
+}
+
+.chart-tooltip-list li {
+  display: grid;
+  grid-template-columns: auto 5em 3em 3em;
+  align-items: center;
+  break-inside: avoid;
+  line-height: 1.6;
+}
+
+/* 順位ラインはクラブの一覧の下に区切って出す */
+.chart-tooltip-lines {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--grid);
+  color: var(--ink-muted);
+}
+
+.chart-tooltip-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.6;
+}
+
+.swatch {
+  display: inline-block;
+  background: var(--club);
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 8px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+h1 .swatch {
+  width: 12px;
+  height: 12px;
+  margin-right: 10px;
+  vertical-align: 0.1em;
+}
+
+.club-badge {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
+/* 読み上げだけに使う文字 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* お気に入り（spec 4 章「全画面共通：お気に入りクラブ」） */
+.club-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  /* h1 の余白をこちらに移し、☆ を見出しの文字の高さにそろえる */
+  margin: 8px 0 24px;
+}
+
+.club-heading h1 {
+  margin: 0;
+}
+
+.favorite-button {
+  margin-left: 10px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: #f59e0b;
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+.favorite-button:hover {
+  background: var(--surface-muted);
+}
+
+.favorite-button[aria-pressed="false"] {
+  color: var(--ink-muted);
+}
+
+tr.favorite td {
+  background: color-mix(in srgb, var(--club) 12%, transparent);
+}
+
+tr.favorite td:first-child {
+  box-shadow: inset 3px 0 0 var(--club);
+}
+
+/* 順位表のクラブ名の左（spec 4 章 画面 2） */
+.club-badge-small {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+.club-selector {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.club-selector legend {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
+
+.club-selector-actions {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.club-selector-actions button {
+  font: inherit;
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.club-selector-actions button:hover {
+  background: var(--surface-muted);
+}
+
+.club-selector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 0 8px;
+  font-size: 0.8125rem;
+}
+
+.club-selector li {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.club-toggle {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.club-toggle input {
+  accent-color: var(--ink);
+  margin: 0 2px 0 0;
+}
+
+.club-detail-link {
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--ink-muted);
+}
+
+.club-detail-link:hover,
+.club-detail-link:focus-visible {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.round-slider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.round-slider input {
+  flex: 1;
+  max-width: 480px;
+  min-width: 0;
+  accent-color: var(--ink);
+}
+
+.round-slider button {
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.round-slider button:hover:not(:disabled) {
+  background: var(--surface-muted);
+}
+
+.round-slider button:disabled {
+  color: var(--axis);
+  cursor: default;
+}
+
+.round-slider output {
+  min-width: 4em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rank-up {
+  color: var(--win);
+}
+
+.rank-down {
+  color: var(--loss);
+}
+
+.rank-same {
+  color: var(--axis);
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.standings table,
+.club-matches table {
+  width: 100%;
+}
+
+th,
+td {
+  padding: 10px 8px;
+  text-align: left;
+  white-space: nowrap;
+}
+
+thead th {
+  padding-top: 0;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--border);
+}
+
+tbody tr + tr td {
+  border-top: 1px solid var(--grid);
+}
+
+tbody tr:hover td {
+  background: var(--bg);
+}
+
+/* 表の中のリンクは本文色にして、青が並んでうるさくならないようにする */
+td a {
+  color: var(--ink);
+}
+
+td a:hover {
+  color: var(--accent);
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.club-summary dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  margin: 0;
+}
+
+.club-summary dt {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+
+.club-summary dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-sub {
+  margin-left: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--ink-muted);
+}
+
+.club-summary .summary-next dd {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.recent-form {
+  display: flex;
+  gap: 4px;
+}
+
+.result-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #fff;
+}
+
+/* 直近 5 試合の丸は押せるボタン（吹き出しを出す） */
+button.result-badge {
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.result-badge:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.recent-item {
+  position: relative;
+  display: inline-flex;
+}
+
+.recent-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 10;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.recent-tooltip-start {
+  left: 0;
+}
+
+.recent-tooltip-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.recent-tooltip-end {
+  right: 0;
+}
+
+.result-badge-win {
+  background: var(--win-badge);
+}
+
+.result-badge-draw {
+  background: var(--draw);
+}
+
+.result-badge-loss {
+  background: var(--loss-badge);
+}
+
+.row-pending td {
+  color: var(--ink-muted);
+}
+
+.club-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 760px) {
+  .club-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.result-win {
+  color: var(--win);
+  font-weight: 600;
+}
+
+.result-loss {
+  color: var(--loss);
+  font-weight: 600;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.back-link:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* 幅が狭いときは得点・失点を隠し、クラブ名を折り返して勝ち点を横スクロール無しで見せる（spec 4 章 画面 2）。
+   基本の th, td を同じ詳細度で上書きするため、ファイルの末尾に置く */
+@media (max-width: 639px) {
+  .hide-narrow {
+    display: none;
+  }
+
+  td.club-name {
+    white-space: normal;
+    min-width: 7em;
+  }
+
+  th,
+  td {
+    padding: 8px 4px;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .progress,
+  .standings,
+  .club-summary,
+  .club-matches {
+    padding: 12px;
+    border-radius: 12px;
+  }
+}
+
+/* ダーク表示ではクラブカラーをダーク用の色に差し替える（spec 4 章）。属性の stroke / fill より CSS が優先される。
+   基本の .swatch を同じ詳細度で上書きするため、ファイルの末尾に置く */
+@media (prefers-color-scheme: dark) {
+  .swatch {
+    background: var(--club-dark);
+  }
+
+  /* Recharts は className を線の <g> に、style（CSS 変数）を中の <path> に付ける */
+  .club-line .recharts-line-curve {
+    stroke: var(--club-dark);
+  }
+
+  .line-sample line {
+    stroke: var(--club-dark);
+  }
+
+  tr.favorite td {
+    background: color-mix(in srgb, var(--club-dark) 12%, transparent);
+  }
+
+  tr.favorite td:first-child {
+    box-shadow: inset 3px 0 0 var(--club-dark);
+  }
+
+  .end-label {
+    fill: var(--club-dark);
+  }
+}
+
+/* 狭い画面では直近 5 試合を行頭から 1 行で出し、吹き出しは丸ではなく列の左端に揃えて画面内に収める */
+@media (max-width: 640px) {
+  .club-summary .summary-recent {
+    flex-basis: 100%;
+  }
+
+  .recent-form {
+    position: relative;
+  }
+
+  .recent-item {
+    position: static;
+  }
+
+  .recent-tooltip,
+  .recent-tooltip-center,
+  .recent-tooltip-end {
+    left: 0;
+    right: auto;
+    transform: none;
+    max-width: calc(100vw - 32px);
+    white-space: normal;
+  }
+}
+
+/* クラブ数が今季と違う年の順位ラインの注意書き（spec 4 章 画面 4） */
+.line-notes {
+  margin: -8px 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--loss);
+  font-size: 0.8125rem;
+}

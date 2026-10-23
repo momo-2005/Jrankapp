@@ -1,0 +1,54 @@
+name: Update match data
+
+on:
+  schedule:
+    # JST 6:00（cron は UTC）
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "全節を取り直す（--full）"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # 全節取得（114 リクエスト）に 429 の待ちが重なっても収まるように
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Fetch results
+        env:
+          THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
+        run: npm run update-data -- ${{ inputs.full && '--full' || '' }}
+
+      # 取得に失敗したカテゴリがあっても、成功したカテゴリの更新はコミットする（spec 5.1-4）
+      - name: Commit changes
+        if: ${{ !cancelled() }}
+        run: |
+          # 初回は data/*.json が未追跡の新規ファイルなので、diff ではなく status で見る
+          if [ -z "$(git status --porcelain -- 'data/*.json')" ]; then
+            echo "変更なし"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add 'data/*.json'
+          git commit -m "chore(data): 試合結果を更新"
+          git push

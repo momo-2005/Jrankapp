@@ -1,0 +1,139 @@
+"use client";
+
+import Link from "next/link";
+import { badgeSrc } from "@/lib/badge";
+import { clubColorVars } from "@/lib/color";
+import { useFavorites } from "@/lib/favorites";
+import { rankChangeLabel } from "@/lib/standings";
+import type { Club, StandingRow } from "@/lib/types";
+import { ClubBadge } from "./ClubBadge";
+
+// CSV（lib/csv.ts）と同じ表記にするため lib/standings に置き、ここからも使えるようにしておく
+export { rankChangeLabel };
+
+type Props = {
+  /** 画面 1 の URL（例 `/j1`、`/seasons/2025/j2`）。詳細ページへのリンクの土台 */
+  basePath: string;
+  clubs: Club[];
+  /** computeProgress の結果。index 0 が第 1 節 */
+  progress: StandingRow[][];
+  /** 表示する節（1〜消化済みの最大節）。グラフの補助線と共有するため親が持つ */
+  round: number;
+  onRoundChange: (round: number) => void;
+};
+
+/** 節別順位表（spec 4 章 画面 2） */
+export function StandingsTable({ basePath, clubs, progress, round, onRoundChange }: Props) {
+  const lastRound = progress.length;
+  const clubsById = new Map(clubs.map((c) => [c.clubId, c]));
+  const rows = progress[round - 1] ?? [];
+  const previousRanks = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
+  const { favorites } = useFavorites();
+
+  if (lastRound === 0) return null;
+
+  return (
+    <section className="standings" aria-labelledby="standings-heading">
+      <h2 id="standings-heading">第{round}節終了時点</h2>
+      <div className="round-slider">
+        <button
+          type="button"
+          onClick={() => onRoundChange(round - 1)}
+          disabled={round <= 1}
+          aria-label="前の節"
+        >
+          ‹
+        </button>
+        <input
+          type="range"
+          min={1}
+          max={lastRound}
+          value={round}
+          onChange={(e) => onRoundChange(Number(e.target.value))}
+          aria-label="表示する節"
+        />
+        <button
+          type="button"
+          onClick={() => onRoundChange(round + 1)}
+          disabled={round >= lastRound}
+          aria-label="次の節"
+        >
+          ›
+        </button>
+        <output>第{round}節</output>
+      </div>
+      <div className="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col" className="num">順位</th>
+              <th scope="col" className="num">前節比</th>
+              <th scope="col">クラブ</th>
+              <th scope="col" className="num">勝ち点</th>
+              <th scope="col" className="num">試合</th>
+              <th scope="col" className="num">勝</th>
+              <th scope="col" className="num">分</th>
+              <th scope="col" className="num">負</th>
+              <th scope="col" className="num hide-narrow">得点</th>
+              <th scope="col" className="num hide-narrow">失点</th>
+              <th scope="col" className="num">得失点差</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => {
+              const club = clubsById.get(row.clubId);
+              const favorite = favorites.has(row.clubId);
+              return (
+                <tr
+                  key={row.clubId}
+                  data-club-id={row.clubId}
+                  className={favorite ? "favorite" : undefined}
+                  style={favorite && club ? clubColorVars(club.color) : undefined}
+                >
+                  <td className="num">{row.rank}</td>
+                  <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
+                  <td className="club-name">
+                    {club ? (
+                      <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" />
+                    ) : (
+                      <span className="swatch" aria-hidden />
+                    )}
+                    <Link href={`${basePath}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
+                    {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
+                  </td>
+                  <td className="num strong">{row.points}</td>
+                  <td className="num">{row.played}</td>
+                  <td className="num">{row.won}</td>
+                  <td className="num">{row.drawn}</td>
+                  <td className="num">{row.lost}</td>
+                  <td className="num hide-narrow">{row.goalsFor}</td>
+                  <td className="num hide-narrow">{row.goalsAgainst}</td>
+                  <td className="num">{row.goalDiff > 0 ? `+${row.goalDiff}` : row.goalDiff}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+/** 前節比の読み上げ文：2つ上昇 / 1つ下降 / 変化なし */
+export function rankChangeSpoken(previous: number | undefined, current: number): string {
+  const diff = previous === undefined ? 0 : previous - current;
+  return diff > 0 ? `${diff}つ上昇` : diff < 0 ? `${-diff}つ下降` : "変化なし";
+}
+
+function RankChange({ previous, current }: { previous: number | undefined; current: number }) {
+  const diff = previous === undefined ? 0 : previous - current;
+  const tone = diff > 0 ? "rank-up" : diff < 0 ? "rank-down" : "rank-same";
+  return (
+    <td className={`num ${tone}`}>
+      {/* 矢印の記号は読み上げが不確かなので、文章で読ませる */}
+      <span role="img" aria-label={rankChangeSpoken(previous, current)}>
+        {rankChangeLabel(previous, current)}
+      </span>
+    </td>
+  );
+}

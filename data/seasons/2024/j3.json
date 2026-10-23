@@ -1,0 +1,3990 @@
+{
+  "season": "2024",
+  "category": "j3",
+  "totalRounds": 38,
+  "updatedAt": "2026-10-23T03:09:30.800Z",
+  "clubs": [
+    {
+      "clubId": "hachinohe",
+      "sourceTeamId": "141255",
+      "category": "j3",
+      "name": "ヴァンラーレ八戸",
+      "shortName": "八戸",
+      "color": "#00843D",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/2tl5fv1617289724.png"
+    },
+    {
+      "clubId": "omiya",
+      "sourceTeamId": "139893",
+      "category": "j3",
+      "name": "RB大宮アルディージャ",
+      "shortName": "大宮",
+      "color": "#F0640A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/5bcan31734626857.png"
+    },
+    {
+      "clubId": "toyama",
+      "sourceTeamId": "141251",
+      "category": "j3",
+      "name": "カターレ富山",
+      "shortName": "富山",
+      "color": "#004DA0",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/wri77d1617289688.png"
+    },
+    {
+      "clubId": "imabari",
+      "sourceTeamId": "141249",
+      "category": "j3",
+      "name": "FC今治",
+      "shortName": "今治",
+      "color": "#002F6C",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/s3f0u11617289673.png"
+    },
+    {
+      "clubId": "miyazaki",
+      "sourceTeamId": "141254",
+      "category": "j3",
+      "name": "テゲバジャーロ宮崎",
+      "shortName": "宮崎",
+      "color": "#D9480F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/bz848c1617289716.png"
+    },
+    {
+      "clubId": "fukushima",
+      "sourceTeamId": "141246",
+      "category": "j3",
+      "name": "福島ユナイテッドFC",
+      "shortName": "福島",
+      "color": "#D7000F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/0a02h51786178627.png"
+    },
+    {
+      "clubId": "sagamihara",
+      "sourceTeamId": "140510",
+      "category": "j3",
+      "name": "SC相模原",
+      "shortName": "相模原",
+      "color": "#006934",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/5jo8su1706246155.png"
+    },
+    {
+      "clubId": "matsumoto",
+      "sourceTeamId": "139890",
+      "category": "j3",
+      "name": "松本山雅FC",
+      "shortName": "松本",
+      "color": "#006400",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/btuo1u1590070915.png"
+    },
+    {
+      "clubId": "nagano",
+      "sourceTeamId": "141252",
+      "category": "j3",
+      "name": "AC長野パルセイロ",
+      "shortName": "長野",
+      "color": "#F08300",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/e21v6l1782756856.png"
+    },
+    {
+      "clubId": "kanazawa",
+      "sourceTeamId": "139902",
+      "category": "j3",
+      "name": "ツエーゲン金沢",
+      "shortName": "金沢",
+      "color": "#B5001F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/3v2fml1590071063.png"
+    },
+    {
+      "clubId": "gifu",
+      "sourceTeamId": "139904",
+      "category": "j3",
+      "name": "FC岐阜",
+      "shortName": "岐阜",
+      "color": "#006837",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/6omgdc1590074208.png"
+    },
+    {
+      "clubId": "nara",
+      "sourceTeamId": "147069",
+      "category": "j3",
+      "name": "奈良クラブ",
+      "shortName": "奈良",
+      "color": "#1F2F6A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/n5qspt1674203368.png"
+    },
+    {
+      "clubId": "fc-osaka",
+      "sourceTeamId": "147070",
+      "category": "j3",
+      "name": "FC大阪",
+      "shortName": "FC大阪",
+      "color": "#00A0E9",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/irkwxf1674203370.png"
+    },
+    {
+      "clubId": "tottori",
+      "sourceTeamId": "141247",
+      "category": "j3",
+      "name": "ガイナーレ鳥取",
+      "shortName": "鳥取",
+      "color": "#009A44",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/c6w78x1617289656.png"
+    },
+    {
+      "clubId": "sanuki",
+      "sourceTeamId": "141250",
+      "category": "j3",
+      "name": "カマタマーレ讃岐",
+      "shortName": "讃岐",
+      "color": "#00A0C6",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/zc78dv1617289679.png"
+    },
+    {
+      "clubId": "kitakyushu",
+      "sourceTeamId": "139885",
+      "category": "j3",
+      "name": "ギラヴァンツ北九州",
+      "shortName": "北九州",
+      "color": "#E8B000",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/h5g6xb1590070832.png"
+    },
+    {
+      "clubId": "ryukyu",
+      "sourceTeamId": "139895",
+      "category": "j3",
+      "name": "FC琉球",
+      "shortName": "琉球",
+      "color": "#9E1B32",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/le6di21736954858.png"
+    },
+    {
+      "clubId": "yscc",
+      "sourceTeamId": "141256",
+      "name": "Y.S.C.C.横浜",
+      "shortName": "YS横浜",
+      "color": "#0068B7",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/li7d5v1617289806.png",
+      "category": "j3"
+    },
+    {
+      "clubId": "iwate",
+      "sourceTeamId": "141248",
+      "name": "いわてグルージャ盛岡",
+      "shortName": "岩手",
+      "color": "#C8102E",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/vfkyao1617289665.png",
+      "category": "j3"
+    },
+    {
+      "clubId": "numazu",
+      "sourceTeamId": "141244",
+      "name": "アスルクラロ沼津",
+      "shortName": "沼津",
+      "color": "#3AA6DD",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/mqknj41617289634.png",
+      "category": "j3"
+    }
+  ],
+  "matches": [
+    {
+      "matchId": "1927893",
+      "round": 1,
+      "kickoff": "2024-02-24T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1927898",
+      "round": 1,
+      "kickoff": "2024-02-24T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1927901",
+      "round": 1,
+      "kickoff": "2024-02-24T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1927896",
+      "round": 1,
+      "kickoff": "2024-02-24T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1927900",
+      "round": 1,
+      "kickoff": "2024-02-25T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1927894",
+      "round": 1,
+      "kickoff": "2024-02-25T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1927895",
+      "round": 1,
+      "kickoff": "2024-02-25T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1927899",
+      "round": 1,
+      "kickoff": "2024-02-25T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1927902",
+      "round": 1,
+      "kickoff": "2024-02-25T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1927897",
+      "round": 1,
+      "kickoff": "2024-02-25T10:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939637",
+      "round": 2,
+      "kickoff": "2024-03-02T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939638",
+      "round": 2,
+      "kickoff": "2024-03-02T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939639",
+      "round": 2,
+      "kickoff": "2024-03-02T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939640",
+      "round": 2,
+      "kickoff": "2024-03-02T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939641",
+      "round": 2,
+      "kickoff": "2024-03-02T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939642",
+      "round": 2,
+      "kickoff": "2024-03-02T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939643",
+      "round": 2,
+      "kickoff": "2024-03-02T07:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939644",
+      "round": 2,
+      "kickoff": "2024-03-03T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939645",
+      "round": 2,
+      "kickoff": "2024-03-03T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939646",
+      "round": 2,
+      "kickoff": "2024-03-03T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939647",
+      "round": 3,
+      "kickoff": "2024-03-09T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939648",
+      "round": 3,
+      "kickoff": "2024-03-09T05:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939649",
+      "round": 3,
+      "kickoff": "2024-03-09T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939650",
+      "round": 3,
+      "kickoff": "2024-03-09T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 6
+    },
+    {
+      "matchId": "1939651",
+      "round": 3,
+      "kickoff": "2024-03-10T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939652",
+      "round": 3,
+      "kickoff": "2024-03-10T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939653",
+      "round": 3,
+      "kickoff": "2024-03-10T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939723",
+      "round": 3,
+      "kickoff": "2024-04-20T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939725",
+      "round": 3,
+      "kickoff": "2024-04-21T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939726",
+      "round": 3,
+      "kickoff": "2024-04-21T04:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939654",
+      "round": 4,
+      "kickoff": "2024-03-16T04:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939655",
+      "round": 4,
+      "kickoff": "2024-03-16T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939656",
+      "round": 4,
+      "kickoff": "2024-03-16T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939657",
+      "round": 4,
+      "kickoff": "2024-03-16T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939658",
+      "round": 4,
+      "kickoff": "2024-03-16T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939659",
+      "round": 4,
+      "kickoff": "2024-03-16T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939660",
+      "round": 4,
+      "kickoff": "2024-03-17T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939661",
+      "round": 4,
+      "kickoff": "2024-03-17T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939662",
+      "round": 4,
+      "kickoff": "2024-03-17T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939663",
+      "round": 4,
+      "kickoff": "2024-03-17T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939664",
+      "round": 5,
+      "kickoff": "2024-03-20T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939665",
+      "round": 5,
+      "kickoff": "2024-03-20T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939666",
+      "round": 5,
+      "kickoff": "2024-03-20T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939667",
+      "round": 5,
+      "kickoff": "2024-03-20T05:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939668",
+      "round": 5,
+      "kickoff": "2024-03-20T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939669",
+      "round": 5,
+      "kickoff": "2024-03-20T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939670",
+      "round": 5,
+      "kickoff": "2024-03-20T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939671",
+      "round": 5,
+      "kickoff": "2024-03-20T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939672",
+      "round": 5,
+      "kickoff": "2024-03-20T06:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939673",
+      "round": 5,
+      "kickoff": "2024-03-20T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939674",
+      "round": 6,
+      "kickoff": "2024-03-23T04:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939675",
+      "round": 6,
+      "kickoff": "2024-03-23T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939676",
+      "round": 6,
+      "kickoff": "2024-03-24T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939677",
+      "round": 6,
+      "kickoff": "2024-03-24T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939678",
+      "round": 6,
+      "kickoff": "2024-03-24T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939679",
+      "round": 6,
+      "kickoff": "2024-03-24T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939680",
+      "round": 6,
+      "kickoff": "2024-03-24T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939681",
+      "round": 6,
+      "kickoff": "2024-03-24T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939682",
+      "round": 6,
+      "kickoff": "2024-03-24T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939683",
+      "round": 6,
+      "kickoff": "2024-03-24T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939684",
+      "round": 7,
+      "kickoff": "2024-03-30T04:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939685",
+      "round": 7,
+      "kickoff": "2024-03-30T04:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939686",
+      "round": 7,
+      "kickoff": "2024-03-30T05:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939687",
+      "round": 7,
+      "kickoff": "2024-03-30T07:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939688",
+      "round": 7,
+      "kickoff": "2024-03-31T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939689",
+      "round": 7,
+      "kickoff": "2024-03-31T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939690",
+      "round": 7,
+      "kickoff": "2024-03-31T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939691",
+      "round": 7,
+      "kickoff": "2024-03-31T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939692",
+      "round": 7,
+      "kickoff": "2024-03-31T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939693",
+      "round": 7,
+      "kickoff": "2024-03-31T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939694",
+      "round": 8,
+      "kickoff": "2024-04-06T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939695",
+      "round": 8,
+      "kickoff": "2024-04-06T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939696",
+      "round": 8,
+      "kickoff": "2024-04-06T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939697",
+      "round": 8,
+      "kickoff": "2024-04-06T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939698",
+      "round": 8,
+      "kickoff": "2024-04-06T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939699",
+      "round": 8,
+      "kickoff": "2024-04-06T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 6,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939700",
+      "round": 8,
+      "kickoff": "2024-04-06T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939701",
+      "round": 8,
+      "kickoff": "2024-04-06T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939702",
+      "round": 8,
+      "kickoff": "2024-04-07T05:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939703",
+      "round": 8,
+      "kickoff": "2024-04-07T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939704",
+      "round": 9,
+      "kickoff": "2024-04-10T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939705",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939706",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939707",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939708",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939709",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939710",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939711",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939712",
+      "round": 9,
+      "kickoff": "2024-04-10T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939724",
+      "round": 9,
+      "kickoff": "2024-04-20T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939713",
+      "round": 10,
+      "kickoff": "2024-04-13T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939714",
+      "round": 10,
+      "kickoff": "2024-04-13T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939715",
+      "round": 10,
+      "kickoff": "2024-04-14T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939716",
+      "round": 10,
+      "kickoff": "2024-04-14T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939717",
+      "round": 10,
+      "kickoff": "2024-04-14T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939718",
+      "round": 10,
+      "kickoff": "2024-04-14T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939719",
+      "round": 10,
+      "kickoff": "2024-04-14T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939720",
+      "round": 10,
+      "kickoff": "2024-04-14T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939721",
+      "round": 10,
+      "kickoff": "2024-04-14T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939722",
+      "round": 10,
+      "kickoff": "2024-04-14T07:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939727",
+      "round": 11,
+      "kickoff": "2024-04-27T04:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939728",
+      "round": 11,
+      "kickoff": "2024-04-27T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939729",
+      "round": 11,
+      "kickoff": "2024-04-27T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939730",
+      "round": 11,
+      "kickoff": "2024-04-27T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939731",
+      "round": 11,
+      "kickoff": "2024-04-28T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939732",
+      "round": 11,
+      "kickoff": "2024-04-28T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 9,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939733",
+      "round": 11,
+      "kickoff": "2024-04-28T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939734",
+      "round": 11,
+      "kickoff": "2024-04-28T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939735",
+      "round": 11,
+      "kickoff": "2024-04-28T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939736",
+      "round": 11,
+      "kickoff": "2024-04-28T06:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939737",
+      "round": 12,
+      "kickoff": "2024-05-03T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939738",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939739",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939740",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939741",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939742",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939743",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939744",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939745",
+      "round": 12,
+      "kickoff": "2024-05-03T05:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939746",
+      "round": 12,
+      "kickoff": "2024-05-03T07:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939747",
+      "round": 13,
+      "kickoff": "2024-05-06T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939748",
+      "round": 13,
+      "kickoff": "2024-05-06T04:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939749",
+      "round": 13,
+      "kickoff": "2024-05-06T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939750",
+      "round": 13,
+      "kickoff": "2024-05-06T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939751",
+      "round": 13,
+      "kickoff": "2024-05-06T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939752",
+      "round": 13,
+      "kickoff": "2024-05-06T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939753",
+      "round": 13,
+      "kickoff": "2024-05-06T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939754",
+      "round": 13,
+      "kickoff": "2024-05-06T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939755",
+      "round": 13,
+      "kickoff": "2024-05-06T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939756",
+      "round": 13,
+      "kickoff": "2024-05-06T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939757",
+      "round": 14,
+      "kickoff": "2024-05-18T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939758",
+      "round": 14,
+      "kickoff": "2024-05-18T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939759",
+      "round": 14,
+      "kickoff": "2024-05-18T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939760",
+      "round": 14,
+      "kickoff": "2024-05-18T05:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939761",
+      "round": 14,
+      "kickoff": "2024-05-18T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939762",
+      "round": 14,
+      "kickoff": "2024-05-18T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939763",
+      "round": 14,
+      "kickoff": "2024-05-18T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939764",
+      "round": 14,
+      "kickoff": "2024-05-18T08:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939765",
+      "round": 14,
+      "kickoff": "2024-05-19T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939766",
+      "round": 14,
+      "kickoff": "2024-05-19T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939767",
+      "round": 15,
+      "kickoff": "2024-06-01T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939768",
+      "round": 15,
+      "kickoff": "2024-06-01T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939769",
+      "round": 15,
+      "kickoff": "2024-06-02T05:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939770",
+      "round": 15,
+      "kickoff": "2024-06-02T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939771",
+      "round": 15,
+      "kickoff": "2024-06-02T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939772",
+      "round": 15,
+      "kickoff": "2024-06-02T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939773",
+      "round": 15,
+      "kickoff": "2024-06-02T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939774",
+      "round": 15,
+      "kickoff": "2024-06-02T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939775",
+      "round": 15,
+      "kickoff": "2024-06-02T07:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939776",
+      "round": 15,
+      "kickoff": "2024-06-02T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939777",
+      "round": 16,
+      "kickoff": "2024-06-08T09:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939778",
+      "round": 16,
+      "kickoff": "2024-06-08T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939779",
+      "round": 16,
+      "kickoff": "2024-06-08T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939780",
+      "round": 16,
+      "kickoff": "2024-06-08T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 5
+    },
+    {
+      "matchId": "1939781",
+      "round": 16,
+      "kickoff": "2024-06-08T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939782",
+      "round": 16,
+      "kickoff": "2024-06-09T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939784",
+      "round": 16,
+      "kickoff": "2024-06-09T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939785",
+      "round": 16,
+      "kickoff": "2024-06-09T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939786",
+      "round": 16,
+      "kickoff": "2024-06-09T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939783",
+      "round": 16,
+      "kickoff": "2024-06-26T10:30:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939788",
+      "round": 17,
+      "kickoff": "2024-06-15T06:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939787",
+      "round": 17,
+      "kickoff": "2024-06-15T09:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939789",
+      "round": 17,
+      "kickoff": "2024-06-16T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939790",
+      "round": 17,
+      "kickoff": "2024-06-16T04:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939791",
+      "round": 17,
+      "kickoff": "2024-06-16T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939792",
+      "round": 17,
+      "kickoff": "2024-06-16T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939793",
+      "round": 17,
+      "kickoff": "2024-06-16T05:05:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939794",
+      "round": 17,
+      "kickoff": "2024-06-16T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939795",
+      "round": 17,
+      "kickoff": "2024-06-16T09:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939796",
+      "round": 17,
+      "kickoff": "2024-06-16T10:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939797",
+      "round": 18,
+      "kickoff": "2024-06-22T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939798",
+      "round": 18,
+      "kickoff": "2024-06-22T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939799",
+      "round": 18,
+      "kickoff": "2024-06-22T09:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939800",
+      "round": 18,
+      "kickoff": "2024-06-22T10:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939801",
+      "round": 18,
+      "kickoff": "2024-06-22T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939802",
+      "round": 18,
+      "kickoff": "2024-06-22T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939803",
+      "round": 18,
+      "kickoff": "2024-06-23T05:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939804",
+      "round": 18,
+      "kickoff": "2024-06-23T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939805",
+      "round": 18,
+      "kickoff": "2024-06-23T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939806",
+      "round": 18,
+      "kickoff": "2024-06-23T09:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939807",
+      "round": 19,
+      "kickoff": "2024-06-29T07:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939808",
+      "round": 19,
+      "kickoff": "2024-06-29T08:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939809",
+      "round": 19,
+      "kickoff": "2024-06-29T09:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939810",
+      "round": 19,
+      "kickoff": "2024-06-29T09:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939811",
+      "round": 19,
+      "kickoff": "2024-06-29T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939812",
+      "round": 19,
+      "kickoff": "2024-06-29T09:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939813",
+      "round": 19,
+      "kickoff": "2024-06-29T10:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939814",
+      "round": 19,
+      "kickoff": "2024-06-29T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939815",
+      "round": 19,
+      "kickoff": "2024-06-30T09:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939816",
+      "round": 19,
+      "kickoff": "2024-06-30T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939817",
+      "round": 20,
+      "kickoff": "2024-07-06T09:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939818",
+      "round": 20,
+      "kickoff": "2024-07-06T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939819",
+      "round": 20,
+      "kickoff": "2024-07-06T09:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939820",
+      "round": 20,
+      "kickoff": "2024-07-06T09:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939821",
+      "round": 20,
+      "kickoff": "2024-07-06T09:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939822",
+      "round": 20,
+      "kickoff": "2024-07-06T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939823",
+      "round": 20,
+      "kickoff": "2024-07-06T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939824",
+      "round": 20,
+      "kickoff": "2024-07-07T06:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939825",
+      "round": 20,
+      "kickoff": "2024-07-07T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939826",
+      "round": 20,
+      "kickoff": "2024-07-07T09:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939827",
+      "round": 21,
+      "kickoff": "2024-07-13T09:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939828",
+      "round": 21,
+      "kickoff": "2024-07-13T09:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939829",
+      "round": 21,
+      "kickoff": "2024-07-13T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939830",
+      "round": 21,
+      "kickoff": "2024-07-13T09:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939831",
+      "round": 21,
+      "kickoff": "2024-07-13T09:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939832",
+      "round": 21,
+      "kickoff": "2024-07-13T10:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939833",
+      "round": 21,
+      "kickoff": "2024-07-13T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939834",
+      "round": 21,
+      "kickoff": "2024-07-14T09:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939835",
+      "round": 21,
+      "kickoff": "2024-07-14T09:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939836",
+      "round": 21,
+      "kickoff": "2024-07-14T10:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939837",
+      "round": 22,
+      "kickoff": "2024-07-20T09:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939838",
+      "round": 22,
+      "kickoff": "2024-07-20T09:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939839",
+      "round": 22,
+      "kickoff": "2024-07-20T09:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939840",
+      "round": 22,
+      "kickoff": "2024-07-20T09:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939841",
+      "round": 22,
+      "kickoff": "2024-07-20T09:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939842",
+      "round": 22,
+      "kickoff": "2024-07-20T09:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939843",
+      "round": 22,
+      "kickoff": "2024-07-20T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939844",
+      "round": 22,
+      "kickoff": "2024-07-21T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939845",
+      "round": 22,
+      "kickoff": "2024-07-21T09:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939846",
+      "round": 22,
+      "kickoff": "2024-07-21T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939847",
+      "round": 23,
+      "kickoff": "2024-07-27T09:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939848",
+      "round": 23,
+      "kickoff": "2024-07-27T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939849",
+      "round": 23,
+      "kickoff": "2024-07-27T09:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939850",
+      "round": 23,
+      "kickoff": "2024-07-27T09:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939851",
+      "round": 23,
+      "kickoff": "2024-07-27T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939852",
+      "round": 23,
+      "kickoff": "2024-07-27T10:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939853",
+      "round": 23,
+      "kickoff": "2024-07-27T10:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939854",
+      "round": 23,
+      "kickoff": "2024-07-27T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939855",
+      "round": 23,
+      "kickoff": "2024-07-27T10:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939856",
+      "round": 23,
+      "kickoff": "2024-07-28T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939857",
+      "round": 24,
+      "kickoff": "2024-08-17T09:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939858",
+      "round": 24,
+      "kickoff": "2024-08-17T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939859",
+      "round": 24,
+      "kickoff": "2024-08-17T09:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939860",
+      "round": 24,
+      "kickoff": "2024-08-17T09:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939861",
+      "round": 24,
+      "kickoff": "2024-08-17T09:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939862",
+      "round": 24,
+      "kickoff": "2024-08-17T09:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939863",
+      "round": 24,
+      "kickoff": "2024-08-17T10:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939864",
+      "round": 24,
+      "kickoff": "2024-08-17T10:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939865",
+      "round": 24,
+      "kickoff": "2024-08-17T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939866",
+      "round": 24,
+      "kickoff": "2024-08-17T10:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939867",
+      "round": 25,
+      "kickoff": "2024-08-24T09:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939869",
+      "round": 25,
+      "kickoff": "2024-08-24T09:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939870",
+      "round": 25,
+      "kickoff": "2024-08-24T09:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939871",
+      "round": 25,
+      "kickoff": "2024-08-24T09:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939872",
+      "round": 25,
+      "kickoff": "2024-08-24T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939873",
+      "round": 25,
+      "kickoff": "2024-08-24T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939874",
+      "round": 25,
+      "kickoff": "2024-08-24T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939875",
+      "round": 25,
+      "kickoff": "2024-08-25T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939868",
+      "round": 25,
+      "kickoff": "2024-09-11T09:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939876",
+      "round": 25,
+      "kickoff": "2024-10-02T10:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939885",
+      "round": 26,
+      "kickoff": "2024-08-30T10:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939877",
+      "round": 26,
+      "kickoff": "2024-08-31T09:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939878",
+      "round": 26,
+      "kickoff": "2024-08-31T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939879",
+      "round": 26,
+      "kickoff": "2024-08-31T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939880",
+      "round": 26,
+      "kickoff": "2024-08-31T09:30:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939881",
+      "round": 26,
+      "kickoff": "2024-08-31T10:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939882",
+      "round": 26,
+      "kickoff": "2024-08-31T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939883",
+      "round": 26,
+      "kickoff": "2024-08-31T10:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 6,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939884",
+      "round": 26,
+      "kickoff": "2024-08-31T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939886",
+      "round": 26,
+      "kickoff": "2024-09-01T09:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939887",
+      "round": 27,
+      "kickoff": "2024-09-06T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939888",
+      "round": 27,
+      "kickoff": "2024-09-07T09:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939889",
+      "round": 27,
+      "kickoff": "2024-09-07T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939890",
+      "round": 27,
+      "kickoff": "2024-09-07T09:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939893",
+      "round": 27,
+      "kickoff": "2024-09-07T09:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939894",
+      "round": 27,
+      "kickoff": "2024-09-07T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939891",
+      "round": 27,
+      "kickoff": "2024-09-07T10:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939892",
+      "round": 27,
+      "kickoff": "2024-09-07T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939895",
+      "round": 27,
+      "kickoff": "2024-09-08T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939896",
+      "round": 27,
+      "kickoff": "2024-09-08T09:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939897",
+      "round": 28,
+      "kickoff": "2024-09-14T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939902",
+      "round": 28,
+      "kickoff": "2024-09-14T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939900",
+      "round": 28,
+      "kickoff": "2024-09-14T09:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939901",
+      "round": 28,
+      "kickoff": "2024-09-14T09:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939898",
+      "round": 28,
+      "kickoff": "2024-09-14T10:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939899",
+      "round": 28,
+      "kickoff": "2024-09-14T10:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939903",
+      "round": 28,
+      "kickoff": "2024-09-14T10:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939904",
+      "round": 28,
+      "kickoff": "2024-09-15T09:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939905",
+      "round": 28,
+      "kickoff": "2024-09-15T09:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939906",
+      "round": 28,
+      "kickoff": "2024-09-15T10:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939907",
+      "round": 29,
+      "kickoff": "2024-09-21T09:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939908",
+      "round": 29,
+      "kickoff": "2024-09-21T09:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939910",
+      "round": 29,
+      "kickoff": "2024-09-21T09:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939911",
+      "round": 29,
+      "kickoff": "2024-09-21T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939909",
+      "round": 29,
+      "kickoff": "2024-09-21T10:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939912",
+      "round": 29,
+      "kickoff": "2024-09-22T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939913",
+      "round": 29,
+      "kickoff": "2024-09-22T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939915",
+      "round": 29,
+      "kickoff": "2024-09-22T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939914",
+      "round": 29,
+      "kickoff": "2024-09-22T09:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939916",
+      "round": 29,
+      "kickoff": "2024-09-23T05:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939917",
+      "round": 30,
+      "kickoff": "2024-09-28T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939918",
+      "round": 30,
+      "kickoff": "2024-09-28T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939919",
+      "round": 30,
+      "kickoff": "2024-09-28T09:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939920",
+      "round": 30,
+      "kickoff": "2024-09-28T09:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939922",
+      "round": 30,
+      "kickoff": "2024-09-29T04:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939921",
+      "round": 30,
+      "kickoff": "2024-09-29T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939923",
+      "round": 30,
+      "kickoff": "2024-09-29T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939925",
+      "round": 30,
+      "kickoff": "2024-09-29T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939924",
+      "round": 30,
+      "kickoff": "2024-09-29T05:05:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939926",
+      "round": 30,
+      "kickoff": "2024-09-29T09:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939936",
+      "round": 31,
+      "kickoff": "2024-10-04T10:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939928",
+      "round": 31,
+      "kickoff": "2024-10-05T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939930",
+      "round": 31,
+      "kickoff": "2024-10-05T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939929",
+      "round": 31,
+      "kickoff": "2024-10-05T07:30:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939933",
+      "round": 31,
+      "kickoff": "2024-10-06T03:55:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939927",
+      "round": 31,
+      "kickoff": "2024-10-06T04:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939931",
+      "round": 31,
+      "kickoff": "2024-10-06T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939932",
+      "round": 31,
+      "kickoff": "2024-10-06T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939934",
+      "round": 31,
+      "kickoff": "2024-10-06T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939935",
+      "round": 31,
+      "kickoff": "2024-10-06T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939937",
+      "round": 32,
+      "kickoff": "2024-10-11T10:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939938",
+      "round": 32,
+      "kickoff": "2024-10-12T03:55:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939939",
+      "round": 32,
+      "kickoff": "2024-10-12T04:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939940",
+      "round": 32,
+      "kickoff": "2024-10-12T07:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939941",
+      "round": 32,
+      "kickoff": "2024-10-12T08:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939943",
+      "round": 32,
+      "kickoff": "2024-10-13T04:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939946",
+      "round": 32,
+      "kickoff": "2024-10-13T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939942",
+      "round": 32,
+      "kickoff": "2024-10-13T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939944",
+      "round": 32,
+      "kickoff": "2024-10-13T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939945",
+      "round": 32,
+      "kickoff": "2024-10-13T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939949",
+      "round": 33,
+      "kickoff": "2024-10-19T04:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939947",
+      "round": 33,
+      "kickoff": "2024-10-19T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939948",
+      "round": 33,
+      "kickoff": "2024-10-19T06:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939950",
+      "round": 33,
+      "kickoff": "2024-10-20T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939951",
+      "round": 33,
+      "kickoff": "2024-10-20T04:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 6
+    },
+    {
+      "matchId": "1939955",
+      "round": 33,
+      "kickoff": "2024-10-20T04:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939952",
+      "round": 33,
+      "kickoff": "2024-10-20T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939953",
+      "round": 33,
+      "kickoff": "2024-10-20T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939954",
+      "round": 33,
+      "kickoff": "2024-10-20T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939956",
+      "round": 33,
+      "kickoff": "2024-10-20T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939957",
+      "round": 34,
+      "kickoff": "2024-10-26T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939959",
+      "round": 34,
+      "kickoff": "2024-10-26T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939960",
+      "round": 34,
+      "kickoff": "2024-10-26T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939958",
+      "round": 34,
+      "kickoff": "2024-10-26T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939961",
+      "round": 34,
+      "kickoff": "2024-10-26T08:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939964",
+      "round": 34,
+      "kickoff": "2024-10-27T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939966",
+      "round": 34,
+      "kickoff": "2024-10-27T04:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939962",
+      "round": 34,
+      "kickoff": "2024-10-27T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939963",
+      "round": 34,
+      "kickoff": "2024-10-27T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939965",
+      "round": 34,
+      "kickoff": "2024-10-27T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939967",
+      "round": 35,
+      "kickoff": "2024-11-02T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939968",
+      "round": 35,
+      "kickoff": "2024-11-02T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939969",
+      "round": 35,
+      "kickoff": "2024-11-02T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939970",
+      "round": 35,
+      "kickoff": "2024-11-02T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939972",
+      "round": 35,
+      "kickoff": "2024-11-02T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939973",
+      "round": 35,
+      "kickoff": "2024-11-02T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939971",
+      "round": 35,
+      "kickoff": "2024-11-02T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939974",
+      "round": 35,
+      "kickoff": "2024-11-03T04:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1939976",
+      "round": 35,
+      "kickoff": "2024-11-03T04:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939975",
+      "round": 35,
+      "kickoff": "2024-11-03T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939979",
+      "round": 36,
+      "kickoff": "2024-11-09T04:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939977",
+      "round": 36,
+      "kickoff": "2024-11-09T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 6
+    },
+    {
+      "matchId": "1939978",
+      "round": 36,
+      "kickoff": "2024-11-09T05:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939984",
+      "round": 36,
+      "kickoff": "2024-11-10T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 5
+    },
+    {
+      "matchId": "1939980",
+      "round": 36,
+      "kickoff": "2024-11-10T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939981",
+      "round": 36,
+      "kickoff": "2024-11-10T05:00:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939982",
+      "round": 36,
+      "kickoff": "2024-11-10T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939983",
+      "round": 36,
+      "kickoff": "2024-11-10T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939985",
+      "round": 36,
+      "kickoff": "2024-11-10T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939986",
+      "round": 36,
+      "kickoff": "2024-11-10T06:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939987",
+      "round": 37,
+      "kickoff": "2024-11-15T10:00:00Z",
+      "homeClubId": "fc-osaka",
+      "awayClubId": "sagamihara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939988",
+      "round": 37,
+      "kickoff": "2024-11-16T05:00:00Z",
+      "homeClubId": "matsumoto",
+      "awayClubId": "ryukyu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939990",
+      "round": 37,
+      "kickoff": "2024-11-16T05:00:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "imabari",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939991",
+      "round": 37,
+      "kickoff": "2024-11-16T05:00:00Z",
+      "homeClubId": "kitakyushu",
+      "awayClubId": "nagano",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939989",
+      "round": 37,
+      "kickoff": "2024-11-16T06:00:00Z",
+      "homeClubId": "gifu",
+      "awayClubId": "omiya",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939995",
+      "round": 37,
+      "kickoff": "2024-11-17T04:00:00Z",
+      "homeClubId": "tottori",
+      "awayClubId": "kanazawa",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939993",
+      "round": 37,
+      "kickoff": "2024-11-17T04:05:00Z",
+      "homeClubId": "toyama",
+      "awayClubId": "hachinohe",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939992",
+      "round": 37,
+      "kickoff": "2024-11-17T05:00:00Z",
+      "homeClubId": "fukushima",
+      "awayClubId": "numazu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939994",
+      "round": 37,
+      "kickoff": "2024-11-17T05:00:00Z",
+      "homeClubId": "nara",
+      "awayClubId": "iwate",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1939996",
+      "round": 37,
+      "kickoff": "2024-11-17T05:00:00Z",
+      "homeClubId": "miyazaki",
+      "awayClubId": "yscc",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1939997",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "hachinohe",
+      "awayClubId": "fc-osaka",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1939998",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "iwate",
+      "awayClubId": "fukushima",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4
+    },
+    {
+      "matchId": "1939999",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "omiya",
+      "awayClubId": "toyama",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1940000",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "yscc",
+      "awayClubId": "kitakyushu",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3
+    },
+    {
+      "matchId": "1940001",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "sagamihara",
+      "awayClubId": "tottori",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1940002",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "nagano",
+      "awayClubId": "sanuki",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    },
+    {
+      "matchId": "1940003",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "kanazawa",
+      "awayClubId": "nara",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1940004",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "numazu",
+      "awayClubId": "matsumoto",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
+    },
+    {
+      "matchId": "1940005",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "miyazaki",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
+    },
+    {
+      "matchId": "1940006",
+      "round": 38,
+      "kickoff": "2024-11-24T05:00:00Z",
+      "homeClubId": "ryukyu",
+      "awayClubId": "gifu",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
+    }
+  ]
+}
