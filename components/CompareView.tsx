@@ -19,10 +19,18 @@ import {
 } from "@/lib/compare";
 import { CATEGORY_LABELS, SEASON } from "@/lib/config";
 import { compareCsv, downloadCsv } from "@/lib/csv";
+import {
+  formatLineValue,
+  lineRefKey,
+  MAX_RANK_LINES,
+  RANK_LINE_OPTIONS,
+  type RankLine,
+  type RankLineRef,
+} from "@/lib/rankLines";
 import { categoriesOf, clubPath, SEASONS, seasonLabel } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { Category, SeasonData } from "@/lib/types";
-import { CompareChart, LineSample } from "./CompareChart";
+import { CompareChart, LineSample, RankLineSample } from "./CompareChart";
 import { ShareButton } from "./ShareButton";
 
 type Props = {
@@ -30,6 +38,10 @@ type Props = {
   mode: ChartMode;
   /** 項目が使うシーズンのデータ。キーは datasetKey */
   datasets: Record<string, SeasonData>;
+  /** URL の lines。追加の上限・重複の判定に使う */
+  lineRefs: RankLineRef[];
+  /** 値を集計できた順位ライン（参考シーズンの無いラインは入らない） */
+  rankLines: RankLine[];
   catalog: CatalogEntry[];
 };
 
@@ -41,14 +53,18 @@ const MODES: { mode: ChartMode; label: string }[] = [
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
 /** 比較ページの本体（spec 4 章 画面 4）。項目とグラフの種類は URL のクエリが正で、サーバーから受け取る */
-export function CompareView({ items, mode, datasets, catalog }: Props) {
+export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalog }: Props) {
   const router = useRouter();
   // 描き直しの途中に次の操作をすると、古い items から URL を作って前の操作を上書きするので、終わるまで押せなくする
   const [pending, startTransition] = useTransition();
   // 操作のたびに履歴を増やさない。項目が変わるとサーバーが新しい項目のデータを渡し直す
-  const navigate = (nextItems: readonly CompareItem[], nextMode: ChartMode) =>
+  const navigate = (
+    nextItems: readonly CompareItem[],
+    nextMode: ChartMode,
+    nextLines: readonly RankLineRef[] = lineRefs,
+  ) =>
     startTransition(() =>
-      router.replace(`/compare${serializeCompareState(nextItems, nextMode)}`, { scroll: false }),
+      router.replace(`/compare${serializeCompareState(nextItems, nextMode, nextLines)}`, { scroll: false }),
     );
 
   const progressByDataset = useMemo(
@@ -75,6 +91,9 @@ export function CompareView({ items, mode, datasets, catalog }: Props) {
   const keys = new Set(items.map(itemKey));
   const add = (item: CompareItem) => navigate([...items, item], mode);
   const remove = (key: string) => navigate(items.filter((i) => itemKey(i) !== key), mode);
+  const lineKeys = new Set(lineRefs.map(lineRefKey));
+  const addLine = (ref: RankLineRef) => navigate(items, mode, [...lineRefs, ref]);
+  const removeLine = (key: string) => navigate(items, mode, lineRefs.filter((r) => lineRefKey(r) !== key));
 
   return (
     <>
@@ -94,34 +113,57 @@ export function CompareView({ items, mode, datasets, catalog }: Props) {
         canAdd={(item) => !pending && items.length < MAX_COMPARE_ITEMS && !keys.has(itemKey(item))}
         onAdd={add}
       />
+      <AddLineForm
+        canAdd={(ref) => !pending && lineRefs.length < MAX_RANK_LINES && !lineKeys.has(lineRefKey(ref))}
+        onAdd={addLine}
+      />
+
+      {series.length > 0 || rankLines.length > 0 ? (
+        <ul className="compare-items" aria-label="比較する項目">
+          {series.map((s) => (
+            <li key={s.id}>
+              <LineSample color={s.club.color} dash={s.dash} />
+              <Link href={clubPath(s.item.season, s.item.category, s.club.clubId)}>
+                {seriesName(s)} {CATEGORY_LABELS[s.item.category]}
+              </Link>
+              <button
+                type="button"
+                className="remove"
+                aria-label={`${seriesName(s)}を削除`}
+                disabled={pending}
+                onClick={() => remove(itemKey(s.item))}
+              >
+                ×
+              </button>
+            </li>
+          ))}
+          {rankLines.map((line) => (
+            <li key={line.key}>
+              <RankLineSample />
+              <span>{line.name}</span>
+              <button
+                type="button"
+                className="remove"
+                aria-label={`${line.name}を削除`}
+                disabled={pending}
+                onClick={() => removeLine(lineRefKey(line))}
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       {series.length === 0 ? (
         <p className="empty">比較するクラブを追加してください</p>
       ) : (
         <>
-          <ul className="compare-items" aria-label="比較する項目">
-            {series.map((s) => (
-              <li key={s.id}>
-                <LineSample color={s.club.color} dash={s.dash} />
-                <Link href={clubPath(s.item.season, s.item.category, s.club.clubId)}>
-                  {seriesName(s)} {CATEGORY_LABELS[s.item.category]}
-                </Link>
-                <button
-                  type="button"
-                  className="remove"
-                  aria-label={`${seriesName(s)}を削除`}
-                  disabled={pending}
-                  onClick={() => remove(itemKey(s.item))}
-                >
-                  ×
-                </button>
-              </li>
-            ))}
-          </ul>
           {/* 項目が変わったら比較節を初期値に戻す（spec 4 章 画面 4） */}
           <CompareBody
             key={items.map(itemKey).join(",")}
             series={series}
+            rankLines={rankLines}
             mode={mode}
             pending={pending}
             onMode={(m) => navigate(items, m)}
@@ -134,11 +176,13 @@ export function CompareView({ items, mode, datasets, catalog }: Props) {
 
 function CompareBody({
   series,
+  rankLines,
   mode,
   pending,
   onMode,
 }: {
   series: CompareSeries[];
+  rankLines: RankLine[];
   mode: ChartMode;
   pending: boolean;
   onMode: (mode: ChartMode) => void;
@@ -165,7 +209,8 @@ function CompareBody({
             </button>
           ))}
         </div>
-        <CompareChart series={series} mode={mode} markerRound={round} />
+        {/* 順位推移では横一直線になって意味が無いので引かない（spec 4 章 画面 4） */}
+        <CompareChart series={series} rankLines={mode === "points" ? rankLines : []} mode={mode} markerRound={round} />
       </section>
 
       <section className="standings" aria-labelledby="compare-heading">
@@ -217,6 +262,26 @@ function CompareBody({
                     <td className="num">{at ? signed(at.goalDiff) : "—"}</td>
                     <td className="num">
                       {final ? `${final.rank}位・勝ち点 ${final.points}（第 ${s.progress.length} 節）` : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+              {rankLines.map((line) => {
+                const at = line.values[round - 1];
+                const last = line.values.findLastIndex((v) => v !== null);
+                return (
+                  <tr key={line.key}>
+                    <th scope="row">
+                      <RankLineSample />
+                      {line.name}
+                    </th>
+                    <td className="num">—</td>
+                    <td className="num">{at !== null && at !== undefined ? formatLineValue(at) : "—"}</td>
+                    <td className="num">—</td>
+                    <td className="num">—</td>
+                    <td className="num">—</td>
+                    <td className="num">
+                      {last >= 0 ? `勝ち点 ${formatLineValue(line.values[last]!)}（第 ${last + 1} 節）` : "—"}
                     </td>
                   </tr>
                 );
@@ -293,6 +358,38 @@ function AddItemForm({
         </select>
       </label>
       <button type="submit" disabled={!clubId || !canAdd(item)}>
+        追加
+      </button>
+    </form>
+  );
+}
+
+/** 順位ラインの追加：ライン（全カテゴリ）→「追加」 */
+function AddLineForm({ canAdd, onAdd }: { canAdd: (ref: RankLineRef) => boolean; onAdd: (ref: RankLineRef) => void }) {
+  const [key, setKey] = useState(lineRefKey(RANK_LINE_OPTIONS[0]));
+  const option = RANK_LINE_OPTIONS.find((o) => lineRefKey(o) === key) ?? RANK_LINE_OPTIONS[0];
+  const ref: RankLineRef = { category: option.category, rank: option.rank };
+
+  return (
+    <form
+      className="compare-add"
+      aria-label="順位ラインを追加"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (canAdd(ref)) onAdd(ref);
+      }}
+    >
+      <label>
+        ライン
+        <select value={key} onChange={(e) => setKey(e.target.value)}>
+          {RANK_LINE_OPTIONS.map((o) => (
+            <option key={lineRefKey(o)} value={lineRefKey(o)}>
+              {o.name}（{o.rank}位）
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="submit" disabled={!canAdd(ref)}>
         追加
       </button>
     </form>

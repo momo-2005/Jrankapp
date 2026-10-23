@@ -21,7 +21,6 @@ import {
   type ChartMode,
 } from "@/lib/chart";
 import { clubColorVars } from "@/lib/color";
-import { formatLineValue, type RankLine } from "@/lib/rankLines";
 import type { Club, StandingRow } from "@/lib/types";
 
 type Props = {
@@ -38,8 +37,6 @@ type Props = {
   markerRound?: number;
   /** お気に入りのクラブ。線を少し太くして手前に描く */
   favoriteClubIds?: ReadonlySet<string>;
-  /** 順位ライン（勝ち点推移のときだけ渡す）。強調・固定の対象にはしない */
-  rankLines?: RankLine[];
   height?: number;
 };
 
@@ -59,24 +56,15 @@ export function ProgressChart({
   onSelectClub,
   markerRound,
   favoriteClubIds,
-  rankLines = [],
   height = 380,
 }: Props) {
   const rows = toChartRows(progress, mode);
-  for (const line of rankLines) {
-    rows.forEach((row, i) => {
-      const value = line.values[i];
-      if (value !== null && value !== undefined) row[line.key] = value;
-    });
-  }
   const clubsById = new Map(clubs.map((c) => [c.clubId, c]));
   const label = mode === "points" ? "勝ち点推移" : "順位推移";
   const axisEnd = roundAxisEnd(progress.length);
 
   // 目盛りは表示中のクラブにかかわらず全クラブの最大で決め、絞り込みで軸が動かないようにする
-  // 順位ラインが上で切れないよう、横軸の範囲にあるラインの値も含める（spec 4 章 画面 1）
-  const lineValues = rankLines.flatMap((line) => rows.map((row) => row[line.key]).filter((v) => v !== undefined));
-  const maxPoints = Math.max(0, ...(progress.at(-1) ?? []).map((r) => r.points), ...lineValues);
+  const maxPoints = Math.max(0, ...(progress.at(-1) ?? []).map((r) => r.points));
   const yTicks = mode === "points" ? pointTicks(maxPoints) : rankTicks(clubCount);
   const yDomain: [number, number] =
     mode === "points" ? [0, yTicks.at(-1)!] : [1, Math.max(clubCount, 1)];
@@ -90,12 +78,7 @@ export function ProgressChart({
   };
   const lastRow = rows.at(-1);
   const labelOffsets = layoutEndLabels(
-    [
-      ...clubs.map((club) => ({ id: club.clubId, y: toPixel(lastRow?.[club.clubId] ?? 0) })),
-      ...rankLines
-        .filter((line) => lastRow?.[line.key] !== undefined)
-        .map((line) => ({ id: line.key, y: toPixel(lastRow![line.key]) })),
-    ],
+    clubs.map((club) => ({ id: club.clubId, y: toPixel(lastRow?.[club.clubId] ?? 0) })),
     LABEL_GAP,
     MARGIN.top + plotHeight,
   );
@@ -154,48 +137,10 @@ export function ProgressChart({
                 progress={progress}
                 clubsById={clubsById}
                 highlightedClubId={highlightedClubId}
-                rankLines={rankLines}
               />
             )}
             cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
           />
-          {/* 順位ラインはクラブの線より奥に描く。押しても何も起きない */}
-          {rankLines.map((line) => (
-            <Line
-              key={line.key}
-              className={`rank-line rank-line-${line.rank}`}
-              dataKey={line.key}
-              name={line.label}
-              type="linear"
-              stroke="var(--ink-muted)"
-              strokeWidth={1.5}
-              strokeDasharray="3 3"
-              dot={false}
-              activeDot={false}
-              isAnimationActive={false}
-              style={{ pointerEvents: "none" }}
-              label={(props) => {
-                if (props.index !== rows.length - 1) return null;
-                const point = props.viewBox as { x?: number; y?: number } | undefined;
-                const x = Number(point?.x ?? props.x ?? 0);
-                const y = Number(point?.y ?? props.y ?? 0) + (labelOffsets.get(line.key) ?? 0);
-                return (
-                  <text
-                    className="rank-line-label"
-                    data-offset={labelOffsets.get(line.key) ?? 0}
-                    x={x + 6}
-                    y={y}
-                    dominantBaseline="middle"
-                    fill="var(--ink-muted)"
-                    fontSize={10}
-                    style={{ pointerEvents: "none" }}
-                  >
-                    {line.label}
-                  </text>
-                );
-              }}
-            />
-          ))}
           {orderedClubs.map((club) => {
             const dimmed = isDimmed(club.clubId);
             return (
@@ -267,29 +212,21 @@ type TooltipProps = {
   progress: StandingRow[][];
   clubsById: Map<string, Club>;
   highlightedClubId: string | null;
-  rankLines: RankLine[];
 };
 
 /** その節の、表示中クラブの順位・勝ち点（順位順）。強調中のクラブがあればそのクラブだけ */
-export function ChartTooltip({ active, label, payload, progress, clubsById, highlightedClubId, rankLines }: TooltipProps) {
+function ChartTooltip({ active, label, payload, progress, clubsById, highlightedClubId }: TooltipProps) {
   if (!active || !payload?.length || typeof label !== "number") return null;
   const shown = new Set(payload.map((p) => String(p.dataKey)));
   const focus = highlightedClubId !== null && shown.has(highlightedClubId) ? highlightedClubId : null;
   const standings = (progress[label - 1] ?? []).filter((r) =>
     focus !== null ? r.clubId === focus : shown.has(r.clubId),
   );
-  // 順位ラインは強調の有無にかかわらず最後に区切って出す
-  const lines = rankLines.flatMap((line) => {
-    const value = line.values[label - 1];
-    return value === null || value === undefined ? [] : [{ line, value }];
-  });
 
   return (
     <div className="chart-tooltip">
       <p className="chart-tooltip-title">第{label}節</p>
-      {/* クラブを全解除しているときは、順位ラインだけを出す */}
-      {standings.length > 0 ? (
-        <ol className={standings.length > 10 ? "chart-tooltip-list two-columns" : "chart-tooltip-list"}>
+      <ol className={standings.length > 10 ? "chart-tooltip-list two-columns" : "chart-tooltip-list"}>
         {standings.map((row) => {
           const club = clubsById.get(row.clubId);
           return (
@@ -301,18 +238,7 @@ export function ChartTooltip({ active, label, payload, progress, clubsById, high
             </li>
           );
         })}
-        </ol>
-      ) : null}
-      {lines.length > 0 ? (
-        <ul className="chart-tooltip-lines">
-          {lines.map(({ line, value }) => (
-            <li key={line.key}>
-              <span className="chart-tooltip-name">{line.label}</span>
-              <span className="num">{formatLineValue(value)}</span>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      </ol>
     </div>
   );
 }

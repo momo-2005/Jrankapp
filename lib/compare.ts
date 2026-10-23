@@ -1,5 +1,6 @@
 // 比較ページ（spec 4 章 画面 4）の状態・線の種類・グラフの行。React に依存しない
 import type { ChartMode, ChartRow } from "./chart";
+import { lineRefKey, type RankLineRef } from "./rankLines";
 import { seasonLabel } from "./seasons";
 import { CATEGORIES, type Category, type Club, type StandingRow } from "./types";
 
@@ -32,10 +33,15 @@ export function parseItems(value: string | null, exists: (item: CompareItem) => 
 export const comparePath = (items: readonly CompareItem[]) => `/compare${serializeCompareState(items, "points")}`;
 
 /** 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字） */
-export function serializeCompareState(items: readonly CompareItem[], mode: ChartMode): string {
+export function serializeCompareState(
+  items: readonly CompareItem[],
+  mode: ChartMode,
+  lines: readonly RankLineRef[] = [],
+): string {
   const parts: string[] = [];
   if (items.length > 0) parts.push(`items=${items.map(itemKey).join(",")}`);
   if (mode === "rank") parts.push("view=rank");
+  if (lines.length > 0) parts.push(`lines=${lines.map(lineRefKey).join(",")}`);
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }
 

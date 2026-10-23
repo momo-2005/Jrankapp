@@ -1,7 +1,15 @@
 // 比較ページ（spec 4 章 画面 4）のサーバー側のデータ集め
 import type { ChartMode } from "./chart";
 import { datasetKey, parseItems, type CatalogEntry, type CompareItem } from "./compare";
-import { getAnySeason } from "./data";
+import { getAnySeason, getPastSeasonsOf, getSeason } from "./data";
+import {
+  computeRankLine,
+  lineRefKey,
+  parseLines,
+  referenceSeasons,
+  type RankLine,
+  type RankLineRef,
+} from "./rankLines";
 import { categoriesOf, SEASONS } from "./seasons";
 import { computeStandings, lastPlayedRound } from "./standings";
 import type { SeasonData } from "./types";
@@ -25,11 +33,20 @@ export function buildCatalog(): CatalogEntry[] {
   ));
 }
 
-/** クエリ → 項目・グラフの種類と、項目が使うシーズンのデータ（キーは datasetKey） */
-export function loadCompare(query: { items?: string | string[]; view?: string | string[] }): {
+/**
+ * クエリ → 項目・グラフの種類・順位ラインと、項目が使うシーズンのデータ（キーは datasetKey）。
+ * 順位ラインは過去シーズンのデータをここで集計し、値だけをブラウザに渡す
+ */
+export function loadCompare(query: {
+  items?: string | string[];
+  view?: string | string[];
+  lines?: string | string[];
+}): {
   items: CompareItem[];
   mode: ChartMode;
   datasets: Record<string, SeasonData>;
+  lineRefs: RankLineRef[];
+  rankLines: RankLine[];
 } {
   const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? null;
   const items = parseItems(first(query.items), (item) =>
@@ -39,5 +56,17 @@ export function loadCompare(query: { items?: string | string[]; view?: string | 
   for (const item of items) {
     datasets[datasetKey(item.season, item.category)] ??= getAnySeason(item.season, item.category)!;
   }
-  return { items, mode: first(query.view) === "rank" ? "rank" : "points", datasets };
+  // 参考シーズンが無いラインは無視し、3 本の数にも入れない（消せないまま枠を使わないように。spec 4 章 画面 4）
+  const computed = new Map<string, RankLine | null>();
+  const lineOf = (ref: RankLineRef) => {
+    const key = lineRefKey(ref);
+    if (!computed.has(key)) {
+      const references = referenceSeasons(getSeason(ref.category), getPastSeasonsOf(ref.category));
+      computed.set(key, computeRankLine(ref, references));
+    }
+    return computed.get(key)!;
+  };
+  const lineRefs = parseLines(first(query.lines), (ref) => lineOf(ref) !== null);
+  const rankLines = lineRefs.map((ref) => lineOf(ref)!);
+  return { items, mode: first(query.view) === "rank" ? "rank" : "points", datasets, lineRefs, rankLines };
 }
