@@ -124,3 +124,21 @@ export function nextMatchRow(rows: ClubMatchRow[], updatedAt: string): ClubMatch
 export function recentMatchLabel(row: ClubMatchRow): string {
   return `第${row.match.round}節 ${row.isHome ? "H" : "A"} ${row.opponent?.name ?? "—"} ${row.goalsFor}–${row.goalsAgainst}`;
 }
+
+export type PointsOutlook = {
+  /** 勝ち点 ÷ 試合数 × 全試合数 の四捨五入。試合数 0 なら null */
+  pace: number | null;
+  /** 残り全勝したときの勝ち点 */
+  max: number;
+};
+
+/** 最終勝ち点の見込み（spec 4 章 画面 3）。全試合数は、そのクラブの未実施・延期も含めた全試合の数 */
+export function pointsOutlook(data: SeasonData, clubId: string, standing: StandingRow | null): PointsOutlook {
+  const total = data.matches.filter((m) => m.homeClubId === clubId || m.awayClubId === clubId).length;
+  const points = standing?.points ?? 0;
+  const played = standing?.played ?? 0;
+  return {
+    pace: played === 0 ? null : Math.round((points * total) / played),
+    max: points + 3 * (total - played),
+  };
+}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { clubMatchRows, clubSummary, formatKickoff, RESULT_LABELS } from "@/lib/clubDetail";
+import { clubMatchRows, clubSummary, formatKickoff, pointsOutlook, RESULT_LABELS } from "@/lib/clubDetail";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { Club, SeasonData } from "@/lib/types";
@@ -17,6 +17,7 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
   const current = summary.standing;
   const next = summary.next;
+  const outlook = pointsOutlook(data, club.clubId, current);
 
   return (
     <>
@@ -52,6 +53,13 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
           <div>
             <dt>得失点差</dt>
             <dd>{current ? (current.goalDiff > 0 ? `+${current.goalDiff}` : current.goalDiff) : "—"}</dd>
+          </div>
+          <div className="summary-outlook">
+            <dt>最終勝ち点の見込み</dt>
+            <dd>
+              <span>このペースなら {outlook.pace ?? "—"} 点</span>
+              <span className="summary-sub">最大 {outlook.max} 点</span>
+            </dd>
           </div>
           <div className="summary-recent">
             <dt>直近5試合</dt>

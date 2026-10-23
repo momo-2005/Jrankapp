@@ -808,7 +808,8 @@ td a:hover {
   color: var(--ink-muted);
 }
 
-.club-summary .summary-next dd {
+.club-summary .summary-next dd,
+.club-summary .summary-outlook dd {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0;
