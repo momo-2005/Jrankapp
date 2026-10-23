@@ -2,7 +2,15 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { clubMatchRows, clubSummary, formatKickoff, pointsOutlook, RESULT_LABELS } from "@/lib/clubDetail";
+import {
+  clubMatchRows,
+  clubRecords,
+  clubSummary,
+  formatKickoff,
+  pointsOutlook,
+  RESULT_LABELS,
+  streakLabel,
+} from "@/lib/clubDetail";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { Club, SeasonData } from "@/lib/types";
@@ -18,6 +26,7 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
   const current = summary.standing;
   const next = summary.next;
   const outlook = pointsOutlook(data, club.clubId, current);
+  const records = useMemo(() => clubRecords(rows), [rows]);
 
   return (
     <>
@@ -89,6 +98,36 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
                 "—"
               )}
             </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section className="club-summary club-records" aria-labelledby="club-records-heading">
+        <h2 id="club-records-heading">記録</h2>
+        <dl>
+          <div>
+            <dt>最長連勝</dt>
+            <dd>{streakLabel(records.winStreak)}</dd>
+          </div>
+          <div>
+            <dt>最長連敗</dt>
+            <dd>{streakLabel(records.lossStreak)}</dd>
+          </div>
+          <div>
+            <dt>最長無敗</dt>
+            <dd>{streakLabel(records.unbeatenStreak)}</dd>
+          </div>
+          <div>
+            <dt>最長未勝利</dt>
+            <dd>{streakLabel(records.winlessStreak)}</dd>
+          </div>
+          <div>
+            <dt>クリーンシート</dt>
+            <dd>{records.cleanSheets}試合</dd>
+          </div>
+          <div>
+            <dt>無得点</dt>
+            <dd>{records.scoreless}試合</dd>
           </div>
         </dl>
       </section>

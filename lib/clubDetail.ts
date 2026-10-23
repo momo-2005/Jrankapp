@@ -142,3 +142,60 @@ export function pointsOutlook(data: SeasonData, clubId: string, standing: Standi
     max: points + 3 * (total - played),
   };
 }
+
+export type Streak = {
+  length: number;
+  /** 記録の最初と最後の試合の節。length が 0 なら null */
+  fromRound: number | null;
+  toRound: number | null;
+};
+
+export type ClubRecords = {
+  winStreak: Streak;
+  lossStreak: Streak;
+  unbeatenStreak: Streak;
+  winlessStreak: Streak;
+  cleanSheets: number;
+  scoreless: number;
+};
+
+/** 条件を満たす試合が最も長く続いたところ。同じ長さなら早い方（spec 4 章 画面 3「記録」） */
+function longestStreak(rows: ClubMatchRow[], matches: (row: ClubMatchRow) => boolean): Streak {
+  let best: Streak = { length: 0, fromRound: null, toRound: null };
+  let start = 0;
+  rows.forEach((row, i) => {
+    if (!matches(row)) {
+      start = i + 1;
+      return;
+    }
+    const length = i - start + 1;
+    if (length > best.length) best = { length, fromRound: rows[start].match.round, toRound: row.match.round };
+  });
+  return best;
+}
+
+/** シーズンの記録。finished の試合をキックオフの早い順（同じなら matchId の昇順）に並べて数える */
+export function clubRecords(rows: ClubMatchRow[]): ClubRecords {
+  const played = rows
+    .filter((row) => row.result !== "none")
+    .sort(
+      (a, b) =>
+        Date.parse(a.match.kickoff) - Date.parse(b.match.kickoff) ||
+        (a.match.matchId < b.match.matchId ? -1 : a.match.matchId > b.match.matchId ? 1 : 0),
+    );
+  return {
+    winStreak: longestStreak(played, (row) => row.result === "win"),
+    lossStreak: longestStreak(played, (row) => row.result === "loss"),
+    unbeatenStreak: longestStreak(played, (row) => row.result !== "loss"),
+    winlessStreak: longestStreak(played, (row) => row.result !== "win"),
+    cleanSheets: played.filter((row) => row.goalsAgainst === 0).length,
+    scoreless: played.filter((row) => row.goalsFor === 0).length,
+  };
+}
+
+/** 「3試合（第1節〜第3節）」「1試合（第4節）」「0試合」 */
+export function streakLabel(streak: Streak): string {
+  if (streak.length === 0) return "0試合";
+  if (streak.length === 1) return `1試合（第${streak.fromRound}節）`;
+  return `${streak.length}試合（第${streak.fromRound}節〜第${streak.toRound}節）`;
+}
