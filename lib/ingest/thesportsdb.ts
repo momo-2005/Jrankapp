@@ -40,6 +40,31 @@ export function roundUrl(key: string, leagueId: string, round: number, season: s
   return `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(key)}/eventsround.php?${params}`;
 }
 
+export function teamUrl(key: string, sourceTeamId: string): string {
+  const params = new URLSearchParams({ id: sourceTeamId });
+  return `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(key)}/lookupteam.php?${params}`;
+}
+
+/** 取得して JSON として読む。label はエラーメッセージ用（例「第3節」） */
+async function fetchJson(fetchImpl: FetchLike, url: string, label: string): Promise<unknown> {
+  const res = await fetchImpl(url);
+  const body = await res.text();
+  if (res.status === 429) {
+    const header = res.headers?.get("retry-after");
+    const seconds = header !== null && header !== undefined && /^\d+$/.test(header.trim()) ? Number(header) : null;
+    throw new RateLimitError(`${label}の取得がレート制限されました（HTTP 429）`, seconds);
+  }
+  if (!res.ok) {
+    throw new IngestError(`${label}の取得に失敗しました（HTTP ${res.status}）`);
+  }
+  try {
+    return JSON.parse(body);
+  } catch {
+    // Cloudflare の一時ブロック（error code: 1015）などは JSON でない本文で返る
+    throw new IngestError(`${label}の応答が JSON ではありません: ${body.slice(0, 60)}`);
+  }
+}
+
 /** 1 節分の試合を取得する。events が null（日程未公開）なら空配列 */
 export async function fetchRound(
   fetchImpl: FetchLike,
@@ -48,29 +73,29 @@ export async function fetchRound(
   round: number,
   season: string,
 ): Promise<TsdbEvent[]> {
-  const res = await fetchImpl(roundUrl(key, leagueId, round, season));
-  const body = await res.text();
-  if (res.status === 429) {
-    const header = res.headers?.get("retry-after");
-    const seconds = header !== null && header !== undefined && /^\d+$/.test(header.trim()) ? Number(header) : null;
-    throw new RateLimitError(`第${round}節の取得がレート制限されました（HTTP 429）`, seconds);
-  }
-  if (!res.ok) {
-    throw new IngestError(`第${round}節の取得に失敗しました（HTTP ${res.status}）`);
-  }
-  let json: unknown;
-  try {
-    json = JSON.parse(body);
-  } catch {
-    // Cloudflare の一時ブロック（error code: 1015）などは JSON でない本文で返る
-    throw new IngestError(`第${round}節の応答が JSON ではありません: ${body.slice(0, 60)}`);
-  }
-  const events = (json as { events?: unknown }).events;
+  const json = await fetchJson(fetchImpl, roundUrl(key, leagueId, round, season), `第${round}節`);
+  const events = (json as { events?: unknown } | null)?.events;
   if (events === null || events === undefined) return [];
   if (!Array.isArray(events)) {
     throw new IngestError(`第${round}節の応答の events が配列ではありません`);
   }
   return events as TsdbEvent[];
+}
+
+/**
+ * 1 クラブの strBadge を取得する（spec 5.3-2）。エンブレムが無ければ null。
+ * teams が無い・別のクラブが返ったときは取得の失敗にする
+ */
+export async function fetchTeamBadge(fetchImpl: FetchLike, key: string, sourceTeamId: string): Promise<string | null> {
+  const label = `クラブ ${sourceTeamId} `;
+  const json = await fetchJson(fetchImpl, teamUrl(key, sourceTeamId), label);
+  const teams = (json as { teams?: unknown } | null)?.teams;
+  const team = Array.isArray(teams) ? (teams[0] as { idTeam?: unknown; strBadge?: unknown } | undefined) : undefined;
+  if (!team) throw new IngestError(`${label}の応答に teams がありません`);
+  if (team.idTeam !== sourceTeamId) {
+    throw new IngestError(`${label}の応答が別のクラブです (idTeam=${String(team.idTeam)})`);
+  }
+  return typeof team.strBadge === "string" && team.strBadge !== "" ? team.strBadge : null;
 }
 
 // spec 5.1-2-3 の状態の対応表

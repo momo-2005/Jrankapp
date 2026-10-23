@@ -283,6 +283,14 @@ h1 .swatch {
   vertical-align: 0.1em;
 }
 
+.club-badge {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-right: 12px;
+  vertical-align: middle;
+}
+
 .club-selector {
   border: 0;
   margin: 0;

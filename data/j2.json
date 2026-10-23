@@ -10,7 +10,8 @@
       "category": "j2",
       "name": "北海道コンサドーレ札幌",
       "shortName": "札幌",
-      "color": "#D3000F"
+      "color": "#D3000F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/it2q671578253723.png"
     },
     {
       "clubId": "hachinohe",
@@ -18,7 +19,8 @@
       "category": "j2",
       "name": "ヴァンラーレ八戸",
       "shortName": "八戸",
-      "color": "#00843D"
+      "color": "#00843D",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/2tl5fv1617289724.png"
     },
     {
       "clubId": "sendai",
@@ -26,7 +28,8 @@
       "category": "j2",
       "name": "ベガルタ仙台",
       "shortName": "仙台",
-      "color": "#E0A800"
+      "color": "#E0A800",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/2xxh2c1578239899.png"
     },
     {
       "clubId": "akita",
@@ -34,7 +37,8 @@
       "category": "j2",
       "name": "ブラウブリッツ秋田",
       "shortName": "秋田",
-      "color": "#0059A9"
+      "color": "#0059A9",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/mi64031706246538.png"
     },
     {
       "clubId": "yamagata",
@@ -42,7 +46,8 @@
       "category": "j2",
       "name": "モンテディオ山形",
       "shortName": "山形",
-      "color": "#00419A"
+      "color": "#00419A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/e9nykx1639487487.png"
     },
     {
       "clubId": "iwaki",
@@ -50,7 +55,8 @@
       "category": "j2",
       "name": "いわきFC",
       "shortName": "いわき",
-      "color": "#E60012"
+      "color": "#E60012",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/w3igvh1638823138.png"
     },
     {
       "clubId": "tochigi-city",
@@ -58,7 +64,8 @@
       "category": "j2",
       "name": "栃木シティ",
       "shortName": "栃木C",
-      "color": "#1D2088"
+      "color": "#1D2088",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/29x1qq1734321870.png"
     },
     {
       "clubId": "omiya",
@@ -66,7 +73,8 @@
       "category": "j2",
       "name": "RB大宮アルディージャ",
       "shortName": "大宮",
-      "color": "#F0640A"
+      "color": "#F0640A",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/5bcan31734626857.png"
     },
     {
       "clubId": "yokohama-fc",
@@ -74,7 +82,8 @@
       "category": "j2",
       "name": "横浜FC",
       "shortName": "横浜FC",
-      "color": "#00A0E9"
+      "color": "#00A0E9",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/k5f7kz1578240065.png"
     },
     {
       "clubId": "shonan",
@@ -82,7 +91,8 @@
       "category": "j2",
       "name": "湘南ベルマーレ",
       "shortName": "湘南",
-      "color": "#8DC21F"
+      "color": "#8DC21F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/mnfxtl1578239658.png"
     },
     {
       "clubId": "kofu",
@@ -90,7 +100,8 @@
       "category": "j2",
       "name": "ヴァンフォーレ甲府",
       "shortName": "甲府",
-      "color": "#004098"
+      "color": "#004098",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/z37pbr1590071044.png"
     },
     {
       "clubId": "niigata",
@@ -98,7 +109,8 @@
       "category": "j2",
       "name": "アルビレックス新潟",
       "shortName": "新潟",
-      "color": "#FF6600"
+      "color": "#FF6600",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/l16fvz1590070788.png"
     },
     {
       "clubId": "toyama",
@@ -106,7 +118,8 @@
       "category": "j2",
       "name": "カターレ富山",
       "shortName": "富山",
-      "color": "#004DA0"
+      "color": "#004DA0",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/wri77d1617289688.png"
     },
     {
       "clubId": "iwata",
@@ -114,7 +127,8 @@
       "category": "j2",
       "name": "ジュビロ磐田",
       "shortName": "磐田",
-      "color": "#6CACE4"
+      "color": "#6CACE4",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/bmdnci1590070867.png"
     },
     {
       "clubId": "fujieda",
@@ -122,7 +136,8 @@
       "category": "j2",
       "name": "藤枝MYFC",
       "shortName": "藤枝",
-      "color": "#6A2C91"
+      "color": "#6A2C91",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/4vjy3y1617289642.png"
     },
     {
       "clubId": "tokushima",
@@ -130,7 +145,8 @@
       "category": "j2",
       "name": "徳島ヴォルティス",
       "shortName": "徳島",
-      "color": "#1B2D8F"
+      "color": "#1B2D8F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/s4i3311706245645.png"
     },
     {
       "clubId": "imabari",
@@ -138,7 +154,8 @@
       "category": "j2",
       "name": "FC今治",
       "shortName": "今治",
-      "color": "#002F6C"
+      "color": "#002F6C",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/s3f0u11617289673.png"
     },
     {
       "clubId": "tosu",
@@ -146,7 +163,8 @@
       "category": "j2",
       "name": "サガン鳥栖",
       "shortName": "鳥栖",
-      "color": "#1E90D2"
+      "color": "#1E90D2",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/jsepp91578250937.png"
     },
     {
       "clubId": "oita",
@@ -154,7 +172,8 @@
       "category": "j2",
       "name": "大分トリニータ",
       "shortName": "大分",
-      "color": "#0D2C84"
+      "color": "#0D2C84",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/kwyqsd1578239318.png"
     },
     {
       "clubId": "miyazaki",
@@ -162,7 +181,8 @@
       "category": "j2",
       "name": "テゲバジャーロ宮崎",
       "shortName": "宮崎",
-      "color": "#D9480F"
+      "color": "#D9480F",
+      "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/bz848c1617289716.png"
     }
   ],
   "matches": [

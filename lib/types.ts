@@ -10,6 +10,8 @@ export type Club = {
   name: string;
   shortName: string;
   color: string;
+  /** エンブレム画像の URL。無いクラブは省略（spec 5.3 のスクリプトが書き込む） */
+  badgeUrl?: string;
 };
 
 export type MatchStatus = "scheduled" | "finished" | "postponed";
