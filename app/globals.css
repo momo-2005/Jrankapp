@@ -371,6 +371,7 @@ button {
 
 .progress,
 .standings,
+.next-round,
 .club-summary,
 .club-matches {
   background: var(--surface);
@@ -527,6 +528,45 @@ tr.favorite td {
 
 tr.favorite td:first-child {
   box-shadow: inset 3px 0 0 var(--club);
+}
+
+/* 次節の対戦カード（spec 4 章「画面 2 の下：次節の対戦カード」） */
+.next-round-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.next-round-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.next-round-time {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  min-width: 8.5em;
+}
+
+.next-round-club {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-left: 6px;
+}
+
+.next-round-club.favorite-club {
+  box-shadow: inset 3px 0 0 var(--club);
+}
+
+.next-round-standing,
+.next-round-vs {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
 }
 
 /* 順位表のクラブ名の左（spec 4 章 画面 2） */
@@ -925,6 +965,10 @@ button.result-badge:focus-visible {
   }
 
   tr.favorite td:first-child {
+    box-shadow: inset 3px 0 0 var(--club-dark);
+  }
+
+  .next-round-club.favorite-club {
     box-shadow: inset 3px 0 0 var(--club-dark);
   }
 
