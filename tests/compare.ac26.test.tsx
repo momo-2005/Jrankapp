@@ -51,6 +51,7 @@ vi.mock("@/lib/data", () => ({
   getSeason: (c: string) => CURRENT[c],
   // J2 だけ過去シーズンがある（J1・J3 のラインは参考シーズンが無いので出ない）
   getPastSeasonsOf: (c: string) => (c === "j2" ? [ref1, ref2, bigger] : []),
+  getPastSeason: (s: string, c: string) => (c === "j2" ? ({ "2025": ref1, "2024": ref2 } as Record<string, SeasonData>)[s] : undefined),
 }));
 
 const { default: ComparePage } = await import("@/app/compare/page");
@@ -150,7 +151,8 @@ describe("AC26 比較ページの表示と操作", () => {
     expect(within(form).getByRole("button", { name: "追加" })).toBeDisabled();
 
     document.body.innerHTML = "";
-    await open({ items: ITEM, lines: "j2:2,j2:6,j2:17" });
+    // 4 クラブのフィクスチャでは 6 位・17 位のラインは値が無く無視されるので、平均と年ごとで 3 本にする（AC27）
+    await open({ items: ITEM, lines: "j2:2,j2:2:2025,j2:2:2024" });
     form = screen.getByRole("form", { name: "順位ラインを追加" });
     fireEvent.change(within(form).getByRole("combobox", { name: "ライン" }), { target: { value: "j3:2" } });
     expect(within(form).getByRole("button", { name: "追加" })).toBeDisabled();
@@ -199,6 +201,7 @@ describe("AC26 グラフとツールチップ", () => {
     rank,
     key: `l_j2_${rank}`,
     name: rank === 2 ? "J2 自動昇格ライン" : "J2 残留ライン",
+    clubCountNote: null,
     values,
   });
 

@@ -114,6 +114,7 @@ export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalo
         onAdd={add}
       />
       <AddLineForm
+        catalog={catalog}
         canAdd={(ref) => !pending && lineRefs.length < MAX_RANK_LINES && !lineKeys.has(lineRefKey(ref))}
         onAdd={addLine}
       />
@@ -152,6 +153,18 @@ export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalo
               </button>
             </li>
           ))}
+        </ul>
+      ) : null}
+      {rankLines.some((line) => line.clubCountNote) ? (
+        <ul className="line-notes">
+          {rankLines.map((line) =>
+            line.clubCountNote && line.season ? (
+              <li key={line.key}>
+                {seasonLabel(line.season)} は {line.clubCountNote.clubs} クラブ（今季は {line.clubCountNote.current}{" "}
+                クラブ）のため、順位の意味が今季と違います
+              </li>
+            ) : null,
+          )}
         </ul>
       ) : null}
 
@@ -364,11 +377,24 @@ function AddItemForm({
   );
 }
 
-/** 順位ラインの追加：ライン（全カテゴリ）→「追加」 */
-function AddLineForm({ canAdd, onAdd }: { canAdd: (ref: RankLineRef) => boolean; onAdd: (ref: RankLineRef) => void }) {
+/** 順位ラインの追加：ライン（全カテゴリ）→ シーズン（平均か、データのある過去シーズン）→「追加」 */
+function AddLineForm({
+  catalog,
+  canAdd,
+  onAdd,
+}: {
+  catalog: CatalogEntry[];
+  canAdd: (ref: RankLineRef) => boolean;
+  onAdd: (ref: RankLineRef) => void;
+}) {
   const [key, setKey] = useState(lineRefKey(RANK_LINE_OPTIONS[0]));
+  // 空文字は「平均」
+  const [season, setSeason] = useState("");
   const option = RANK_LINE_OPTIONS.find((o) => lineRefKey(o) === key) ?? RANK_LINE_OPTIONS[0];
-  const ref: RankLineRef = { category: option.category, rank: option.rank };
+  const ref: RankLineRef = { category: option.category, rank: option.rank, ...(season ? { season } : {}) };
+  // catalog は新しい順。クラブ数が今季と違うシーズンはクラブ数を添える（spec 4 章 画面 4）
+  const currentCount = catalog.find((e) => e.season === SEASON && e.category === option.category)?.clubs.length;
+  const pastSeasons = catalog.filter((e) => e.season !== SEASON && e.category === option.category);
 
   return (
     <form
@@ -381,10 +407,27 @@ function AddLineForm({ canAdd, onAdd }: { canAdd: (ref: RankLineRef) => boolean;
     >
       <label>
         ライン
-        <select value={key} onChange={(e) => setKey(e.target.value)}>
+        <select
+          value={key}
+          onChange={(e) => {
+            setKey(e.target.value);
+            setSeason("");
+          }}
+        >
           {RANK_LINE_OPTIONS.map((o) => (
             <option key={lineRefKey(o)} value={lineRefKey(o)}>
               {o.name}（{o.rank}位）
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        シーズン
+        <select value={season} onChange={(e) => setSeason(e.target.value)}>
+          <option value="">平均</option>
+          {pastSeasons.map((e) => (
+            <option key={e.season} value={e.season}>
+              {e.clubs.length === currentCount ? seasonLabel(e.season) : `${seasonLabel(e.season)}（${e.clubs.length}クラブ）`}
             </option>
           ))}
         </select>

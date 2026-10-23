@@ -1,7 +1,7 @@
 // 比較ページ（spec 4 章 画面 4）のサーバー側のデータ集め
 import type { ChartMode } from "./chart";
 import { datasetKey, parseItems, type CatalogEntry, type CompareItem } from "./compare";
-import { getAnySeason, getPastSeasonsOf, getSeason } from "./data";
+import { getAnySeason, getPastSeason, getPastSeasonsOf, getSeason } from "./data";
 import {
   computeRankLine,
   lineRefKey,
@@ -61,8 +61,17 @@ export function loadCompare(query: {
   const lineOf = (ref: RankLineRef) => {
     const key = lineRefKey(ref);
     if (!computed.has(key)) {
-      const references = referenceSeasons(getSeason(ref.category), getPastSeasonsOf(ref.category));
-      computed.set(key, computeRankLine(ref, references));
+      const current = getSeason(ref.category);
+      if (ref.season) {
+        // 年ごとのライン：そのシーズン 1 つだけを参考にする。クラブ数が違っても使い、注意書きを付ける
+        const past = getPastSeason(ref.season, ref.category);
+        const note = past && past.clubs.length !== current.clubs.length
+          ? { clubs: past.clubs.length, current: current.clubs.length }
+          : null;
+        computed.set(key, past ? computeRankLine(ref, [past], note) : null);
+      } else {
+        computed.set(key, computeRankLine(ref, referenceSeasons(current, getPastSeasonsOf(ref.category))));
+      }
     }
     return computed.get(key)!;
   };

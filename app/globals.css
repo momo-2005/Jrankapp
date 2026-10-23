@@ -957,3 +957,12 @@ button.result-badge:focus-visible {
     white-space: normal;
   }
 }
+
+/* クラブ数が今季と違う年の順位ラインの注意書き（spec 4 章 画面 4） */
+.line-notes {
+  margin: -8px 0 16px;
+  padding: 0;
+  list-style: none;
+  color: var(--loss);
+  font-size: 0.8125rem;
+}
