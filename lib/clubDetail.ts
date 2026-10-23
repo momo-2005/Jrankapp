@@ -106,13 +106,18 @@ export function clubSummary(data: SeasonData, clubId: string, rows: ClubMatchRow
   const recentMatches = played.slice(-5);
   const recent = recentMatches.map((row) => row.result as Exclude<MatchResult, "none">);
 
-  const asOf = new Date(data.updatedAt).getTime();
-  const next =
+  return { standing, previousRank, recent, recentMatches, next: nextMatchRow(rows, data.updatedAt) };
+}
+
+/** updatedAt 以降にキックオフする finished 以外の最も早い試合（画面 3 の要約・画面 1 のお気に入りの次の試合） */
+export function nextMatchRow(rows: ClubMatchRow[], updatedAt: string): ClubMatchRow | null {
+  const kickoffOf = (row: ClubMatchRow) => new Date(row.match.kickoff).getTime();
+  const asOf = new Date(updatedAt).getTime();
+  return (
     rows
       .filter((row) => row.match.status !== "finished" && kickoffOf(row) >= asOf)
-      .sort((a, b) => kickoffOf(a) - kickoffOf(b))[0] ?? null;
-
-  return { standing, previousRank, recent, recentMatches, next };
+      .sort((a, b) => kickoffOf(a) - kickoffOf(b))[0] ?? null
+  );
 }
 
 /** 直近 5 試合の吹き出しの文（例「第12節 H 鹿島アントラーズ 2–1」。spec 4 章 画面 3） */

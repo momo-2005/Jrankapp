@@ -13,6 +13,7 @@ import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
 import { ClubSelector } from "./ClubSelector";
+import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { NextRound } from "./NextRound";
 import { ProgressChart } from "./ProgressChart";
 import { ShareButton } from "./ShareButton";
@@ -114,6 +115,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
 
   return (
     <>
+      <FavoriteNextMatches data={data} basePath={basePath} />
       {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
 
       <div className="page-actions">
