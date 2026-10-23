@@ -89,6 +89,8 @@ export type ClubSummary = {
   previousRank: number | undefined;
   /** 直近 5 試合の結果（古い順。finished の試合のみ） */
   recent: Exclude<MatchResult, "none">[];
+  /** recent と同じ 5 試合の行（吹き出し用） */
+  recentMatches: ClubMatchRow[];
   /** updatedAt 以降にキックオフする finished 以外の最も早い試合 */
   next: ClubMatchRow | null;
 };
@@ -101,7 +103,8 @@ export function clubSummary(data: SeasonData, clubId: string, rows: ClubMatchRow
 
   const kickoffOf = (row: ClubMatchRow) => new Date(row.match.kickoff).getTime();
   const played = rows.filter((row) => row.match.status === "finished").sort((a, b) => kickoffOf(a) - kickoffOf(b));
-  const recent = played.slice(-5).map((row) => row.result as Exclude<MatchResult, "none">);
+  const recentMatches = played.slice(-5);
+  const recent = recentMatches.map((row) => row.result as Exclude<MatchResult, "none">);
 
   const asOf = new Date(data.updatedAt).getTime();
   const next =
@@ -109,5 +112,10 @@ export function clubSummary(data: SeasonData, clubId: string, rows: ClubMatchRow
       .filter((row) => row.match.status !== "finished" && kickoffOf(row) >= asOf)
       .sort((a, b) => kickoffOf(a) - kickoffOf(b))[0] ?? null;
 
-  return { standing, previousRank, recent, next };
+  return { standing, previousRank, recent, recentMatches, next };
+}
+
+/** 直近 5 試合の吹き出しの文（例「第12節 H 鹿島アントラーズ 2–1」。spec 4 章 画面 3） */
+export function recentMatchLabel(row: ClubMatchRow): string {
+  return `第${row.match.round}節 ${row.isHome ? "H" : "A"} ${row.opponent?.name ?? "—"} ${row.goalsFor}–${row.goalsAgainst}`;
 }

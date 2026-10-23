@@ -7,6 +7,7 @@ import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { Club, SeasonData } from "@/lib/types";
 import { ProgressChart } from "./ProgressChart";
+import { RecentForm } from "./RecentForm";
 import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
 
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
@@ -52,23 +53,16 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
             <dt>得失点差</dt>
             <dd>{current ? (current.goalDiff > 0 ? `+${current.goalDiff}` : current.goalDiff) : "—"}</dd>
           </div>
-          <div>
+          <div className="summary-recent">
             <dt>直近5試合</dt>
             <dd
-              className="recent-form"
               aria-label={
                 summary.recent.length > 0
                   ? `古い順に ${summary.recent.map((r) => RESULT_LABELS[r]).join("・")}`
                   : undefined
               }
             >
-              {summary.recent.length > 0
-                ? summary.recent.map((result, i) => (
-                    <span key={i} className={`result-badge result-badge-${result}`}>
-                      {RESULT_LABELS[result]}
-                    </span>
-                  ))
-                : "—"}
+              <RecentForm matches={summary.recentMatches} />
             </dd>
           </div>
           <div className="summary-next">

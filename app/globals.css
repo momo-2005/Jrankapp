@@ -763,6 +763,51 @@ td a:hover {
   color: #fff;
 }
 
+/* 直近 5 試合の丸は押せるボタン（吹き出しを出す） */
+button.result-badge {
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.result-badge:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.recent-item {
+  position: relative;
+  display: inline-flex;
+}
+
+.recent-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  z-index: 10;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.recent-tooltip-start {
+  left: 0;
+}
+
+.recent-tooltip-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.recent-tooltip-end {
+  right: 0;
+}
+
 .result-badge-win {
   background: var(--win-badge);
 }
@@ -869,5 +914,30 @@ td a:hover {
 
   .end-label {
     fill: var(--club-dark);
+  }
+}
+
+/* 狭い画面では直近 5 試合を行頭から 1 行で出し、吹き出しは丸ではなく列の左端に揃えて画面内に収める */
+@media (max-width: 640px) {
+  .club-summary .summary-recent {
+    flex-basis: 100%;
+  }
+
+  .recent-form {
+    position: relative;
+  }
+
+  .recent-item {
+    position: static;
+  }
+
+  .recent-tooltip,
+  .recent-tooltip-center,
+  .recent-tooltip-end {
+    left: 0;
+    right: auto;
+    transform: none;
+    max-width: calc(100vw - 32px);
+    white-space: normal;
   }
 }
