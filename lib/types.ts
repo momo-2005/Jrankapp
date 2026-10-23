@@ -14,6 +14,9 @@ export type Club = {
   badgeUrl?: string;
 };
 
+/** data/clubs.json の 1 行。category は現行シーズンの所属で、現行シーズンにいないクラブは省略（spec 6 章） */
+export type ClubEntry = Omit<Club, "category"> & { category?: Category };
+
 export type MatchStatus = "scheduled" | "finished" | "postponed";
 
 export type Match = {

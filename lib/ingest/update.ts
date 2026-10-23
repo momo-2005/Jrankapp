@@ -2,7 +2,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { LEAGUE_IDS, SEASON, TOTAL_ROUNDS } from "../config";
-import { CATEGORIES, type Category, type Club, type Match, type SeasonData } from "../types";
+import { CATEGORIES, type Category, type Club, type ClubEntry, type Match, type SeasonData } from "../types";
 import {
   fetchRound,
   IngestError,
@@ -22,7 +22,7 @@ export const RATE_LIMIT_MAX_WAIT_SEC = 300;
 
 export type UpdateDeps = {
   dataDir: string;
-  clubs: Club[];
+  clubs: ClubEntry[];
   fetchImpl: FetchLike;
   key: string;
   now: () => Date;
@@ -183,15 +183,16 @@ export async function withRateLimitRetry<T>(
   }
 }
 
-function fetchRoundWithRetry(
+export function fetchRoundWithRetry(
   category: Category,
   round: number,
-  deps: UpdateDeps,
+  season: string,
+  deps: Pick<UpdateDeps, "fetchImpl" | "key" | "sleep" | "log">,
   throttle: () => Promise<void>,
 ): Promise<TsdbEvent[]> {
   return withRateLimitRetry(
     `[${category}] 第${round}節`,
-    () => fetchRound(deps.fetchImpl, deps.key, LEAGUE_IDS[category], round, SEASON),
+    () => fetchRound(deps.fetchImpl, deps.key, LEAGUE_IDS[category], round, season),
     deps,
     throttle,
   );
@@ -212,13 +213,13 @@ async function updateCategory(
   });
   const rounds = selectRounds(existing, TOTAL_ROUNDS, deps.now(), deps.full);
 
-  const clubs = deps.clubs.filter((c) => c.category === category);
+  const clubs = deps.clubs.filter((c): c is Club => c.category === category);
   const bySourceId = new Map(clubs.map((c) => [c.sourceTeamId, c]));
   const warn = (message: string) => log(`[${category}] 警告: ${message}`);
 
   const fetched: Match[] = [];
   for (const round of rounds) {
-    const events = await fetchRoundWithRetry(category, round, deps, throttle);
+    const events = await fetchRoundWithRetry(category, round, SEASON, deps, throttle);
     const matches = events.map((e) => normalizeEvent(e, bySourceId, warn));
     // 取得していない節の試合を黙って置き換えないよう、要求した節と一致するかを確かめる
     const stray = matches.find((m) => m.round !== round);

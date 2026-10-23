@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fireEvent, render } from "@testing-library/react";
@@ -138,6 +138,27 @@ describe("AC15 npm run update-badges（spec 5.3）", () => {
 
     // リクエストの間は 5 秒以上あける
     expect(sleeps).toEqual([5000, 5000]);
+  });
+
+  it("過去シーズンの data/seasons/{season}/{category}.json も badgeUrl だけを揃え、category はそのシーズンのまま（spec 5.3-3）", async () => {
+    const pastFile = path.join(dataDir, "seasons", "2025", "j2.json");
+    await mkdir(path.dirname(pastFile), { recursive: true });
+    // a は現行 j1 だが 2025 は j2
+    const base = season("j2", ["a", "c"]);
+    const past: SeasonData = { ...base, season: "2025", clubs: base.clubs.map((c) => ({ ...c, category: "j2" })) };
+    await writeFile(pastFile, JSON.stringify(past, null, 2));
+
+    const { exitCode } = await run(api({ "1": `${R2}/new-a.png`, "2": null, "3": null }));
+    expect(exitCode).toBe(0);
+
+    const after = JSON.parse(await readFile(pastFile, "utf8")) as SeasonData;
+    expect(after.clubs).toEqual([
+      { ...past.clubs[0], badgeUrl: `${R2}/new-a.png` },
+      { clubId: "c", sourceTeamId: "3", category: "j2", name: "C FC", shortName: "C", color: "#336699" },
+    ]);
+    expect(after.clubs[0].category).toBe("j2");
+    expect(after.matches).toEqual(past.matches);
+    expect(after.updatedAt).toBe(past.updatedAt);
   });
 
   it("1 クラブでも取得に失敗すると、どの JSON も変えず終了コード 1", async () => {

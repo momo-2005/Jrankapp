@@ -10,6 +10,8 @@ export type TsdbEvent = {
   strTimestamp?: string | null;
   idHomeTeam?: string | null;
   idAwayTeam?: string | null;
+  strHomeTeam?: string | null;
+  strAwayTeam?: string | null;
   intHomeScore?: string | null;
   intAwayScore?: string | null;
   strStatus?: string | null;
