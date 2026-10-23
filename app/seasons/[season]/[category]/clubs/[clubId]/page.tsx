@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClubPageBody } from "@/components/ClubPageBody";
 import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
-import { findClub, getPastSeason } from "@/lib/data";
+import { findClub, getAllSeasons, getPastSeason } from "@/lib/data";
+import { clubHistory } from "@/lib/headToHead";
 import { clubOgPath, ogMetadata } from "@/lib/og";
 import { seasonLabel } from "@/lib/seasons";
 
@@ -39,5 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PastClubPage({ params }: Props) {
   const found = await resolve(params);
   if (!found) notFound();
-  return <ClubPageBody data={found.data} club={found.club} />;
+  return (
+    <ClubPageBody
+      data={found.data}
+      club={found.club}
+      history={clubHistory(getAllSeasons(), found.club.clubId)}
+    />
+  );
 }

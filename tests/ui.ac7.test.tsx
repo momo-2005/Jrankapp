@@ -12,6 +12,7 @@ vi.mock("next/navigation", () => ({
 vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: "j1" | "j2" | "j3") => FIXTURES[c],
+  getAllSeasons: () => Object.values(FIXTURES),
   findClub: (d: { clubs: { clubId: string }[] }, id: string) => d.clubs.find((c) => c.clubId === id),
 }));
 

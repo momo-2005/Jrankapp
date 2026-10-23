@@ -384,6 +384,7 @@ button {
 .progress,
 .standings,
 .next-round,
+.head-to-head,
 .club-summary,
 .club-matches {
   background: var(--surface);
@@ -540,6 +541,24 @@ tr.favorite td {
 
 tr.favorite td:first-child {
   box-shadow: inset 3px 0 0 var(--club);
+}
+
+/* 対戦成績（spec 4 章 画面 3） */
+.head-to-head-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.head-to-head-total {
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.head-to-head-empty {
+  color: var(--ink-muted);
+  margin: 0;
 }
 
 /* 次節の対戦カード（spec 4 章「画面 2 の下：次節の対戦カード」） */
@@ -951,6 +970,8 @@ button.result-badge:focus-visible {
 
   .progress,
   .standings,
+  .next-round,
+  .head-to-head,
   .club-summary,
   .club-matches {
     padding: 12px;

@@ -1,6 +1,7 @@
 import { badgeSrc } from "@/lib/badge";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { seasonLabel } from "@/lib/seasons";
+import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
 import { BackToCategoryLink } from "./BackToCategoryLink";
 import { ClubBadge } from "./ClubBadge";
@@ -8,8 +9,15 @@ import { ClubActions } from "./ClubActions";
 import { ClubDetail } from "./ClubDetail";
 import { FavoriteButton } from "./FavoriteButton";
 
+type Props = {
+  data: SeasonData;
+  club: Club;
+  /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合（lib/headToHead の clubHistory）。省略時は対戦記録なし */
+  history?: readonly HistoryMatch[];
+};
+
 /** 画面 3 の中身。現行シーズンと過去シーズンで共通 */
-export function ClubPageBody({ data, club }: { data: SeasonData; club: Club }) {
+export function ClubPageBody({ data, club, history }: Props) {
   return (
     <>
       <BackToCategoryLink category={data.category} season={data.season} />
@@ -25,7 +33,7 @@ export function ClubPageBody({ data, club }: { data: SeasonData; club: Club }) {
         {seasonLabel(data.season)} {CATEGORY_LABELS[data.category]}
       </p>
       <ClubActions data={data} clubId={club.clubId} />
-      <ClubDetail data={data} club={club} />
+      <ClubDetail data={data} club={club} history={history} />
     </>
   );
 }

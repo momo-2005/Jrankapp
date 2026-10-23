@@ -13,13 +13,24 @@ import {
 } from "@/lib/clubDetail";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
+import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
+import { HeadToHead } from "./HeadToHead";
 import { ProgressChart } from "./ProgressChart";
 import { RecentForm } from "./RecentForm";
 import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
 
+type Props = {
+  data: SeasonData;
+  club: Club;
+  /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合。省略時は対戦記録なし */
+  history?: readonly HistoryMatch[];
+};
+
+const NO_HISTORY: readonly HistoryMatch[] = [];
+
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
-export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
+export function ClubDetail({ data, club, history = NO_HISTORY }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
@@ -204,6 +215,8 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
           </table>
         </div>
       </section>
+
+      <HeadToHead data={data} club={club} history={history} initialOpponentId={next?.opponent?.clubId ?? null} />
     </>
   );
 }
