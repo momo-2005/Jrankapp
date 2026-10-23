@@ -15,6 +15,11 @@ import s2023j3 from "@/data/seasons/2023/j3.json";
 import s2022j1 from "@/data/seasons/2022/j1.json";
 import s2022j2 from "@/data/seasons/2022/j2.json";
 import s2022j3 from "@/data/seasons/2022/j3.json";
+import s2021j1 from "@/data/seasons/2021/j1.json";
+import s2021j2 from "@/data/seasons/2021/j2.json";
+import s2021j3 from "@/data/seasons/2021/j3.json";
+import s2020j1 from "@/data/seasons/2020/j1.json";
+import s2020j2 from "@/data/seasons/2020/j2.json";
 import { SEASON } from "./config";
 import { CATEGORIES, type Category, type Club, type SeasonData } from "./types";
 
@@ -23,6 +28,8 @@ const PAST: Record<string, Partial<Record<Category, unknown>>> = {
   "2024": { j1: s2024j1, j2: s2024j2, j3: s2024j3 },
   "2023": { j1: s2023j1, j2: s2023j2, j3: s2023j3 },
   "2022": { j1: s2022j1, j2: s2022j2, j3: s2022j3 },
+  "2021": { j1: s2021j1, j2: s2021j2, j3: s2021j3 },
+  "2020": { j1: s2020j1, j2: s2020j2 },
 };
 
 const SEASONS: Record<Category, SeasonData> = {
