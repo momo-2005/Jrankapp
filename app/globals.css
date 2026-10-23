@@ -431,6 +431,22 @@ button {
   line-height: 1.6;
 }
 
+/* 順位ラインはクラブの一覧の下に区切って出す */
+.chart-tooltip-lines {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 4px 0 0;
+  border-top: 1px solid var(--grid);
+  color: var(--ink-muted);
+}
+
+.chart-tooltip-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.6;
+}
+
 .swatch {
   display: inline-block;
   background: var(--club);

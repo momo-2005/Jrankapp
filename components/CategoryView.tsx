@@ -9,6 +9,7 @@ import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
+import type { RankLine } from "@/lib/rankLines";
 import { computeProgress } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
@@ -35,7 +36,7 @@ function subscribeSearch(onChange: () => void) {
 }
 
 /** カテゴリ推移ページの本体（spec 4 章 画面 1・2） */
-export function CategoryView({ data }: { data: SeasonData }) {
+export function CategoryView({ data, rankLines = [] }: { data: SeasonData; rankLines?: RankLine[] }) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const clubIds = useMemo(() => data.clubs.map((c) => c.clubId), [data]);
   const basePath = categoryPath(data.season, data.category);
@@ -176,6 +177,8 @@ export function CategoryView({ data }: { data: SeasonData }) {
               onSelectClub={togglePin}
               markerRound={round}
               favoriteClubIds={favorites}
+              // 順位推移グラフでは横一直線になって意味が無いので引かない（spec 4 章 画面 1）
+              rankLines={mode === "points" ? rankLines : []}
             />
             <ClubSelector
               basePath={basePath}

@@ -7,12 +7,22 @@ import s2025j1 from "@/data/seasons/2025/j1.json";
 import s2025j2 from "@/data/seasons/2025/j2.json";
 import s2025j3 from "@/data/seasons/2025/j3.json";
 import s2024j1 from "@/data/seasons/2024/j1.json";
+import s2024j2 from "@/data/seasons/2024/j2.json";
+import s2024j3 from "@/data/seasons/2024/j3.json";
+import s2023j1 from "@/data/seasons/2023/j1.json";
+import s2023j2 from "@/data/seasons/2023/j2.json";
+import s2023j3 from "@/data/seasons/2023/j3.json";
+import s2022j1 from "@/data/seasons/2022/j1.json";
+import s2022j2 from "@/data/seasons/2022/j2.json";
+import s2022j3 from "@/data/seasons/2022/j3.json";
 import { SEASON } from "./config";
 import { CATEGORIES, type Category, type Club, type SeasonData } from "./types";
 
 const PAST: Record<string, Partial<Record<Category, unknown>>> = {
   "2025": { j1: s2025j1, j2: s2025j2, j3: s2025j3 },
-  "2024": { j1: s2024j1 },
+  "2024": { j1: s2024j1, j2: s2024j2, j3: s2024j3 },
+  "2023": { j1: s2023j1, j2: s2023j2, j3: s2023j3 },
+  "2022": { j1: s2022j1, j2: s2022j2, j3: s2022j3 },
 };
 
 const SEASONS: Record<Category, SeasonData> = {
@@ -43,4 +53,12 @@ export function getPastSeason(season: string, category: string): SeasonData | un
 export function getAnySeason(season: string, category: string): SeasonData | undefined {
   if (season === SEASON) return isCategory(category) ? getSeason(category) : undefined;
   return getPastSeason(season, category);
+}
+
+/** そのカテゴリの過去シーズンのうち、データのあるもの（新しい順） */
+export function getPastSeasonsOf(category: Category): SeasonData[] {
+  return Object.keys(PAST)
+    .sort()
+    .reverse()
+    .flatMap((season) => getPastSeason(season, category) ?? []);
 }

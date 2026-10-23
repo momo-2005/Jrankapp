@@ -27,3 +27,20 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   j2: "J2",
   j3: "J3",
 };
+
+/** 画面 1 の勝ち点推移グラフに引く順位ライン（spec 4 章 画面 1。今季の昇格・降格の枠に合わせる） */
+export const RANK_LINES: Record<Category, readonly { label: string; rank: number }[]> = {
+  j1: [
+    { label: "優勝ライン", rank: 1 },
+    { label: "残留ライン", rank: 17 },
+  ],
+  j2: [
+    { label: "自動昇格ライン", rank: 2 },
+    { label: "プレーオフライン", rank: 6 },
+    { label: "残留ライン", rank: 17 },
+  ],
+  j3: [
+    { label: "自動昇格ライン", rank: 2 },
+    { label: "プレーオフライン", rank: 6 },
+  ],
+};
