@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { clubColorVars } from "@/lib/color";
-import type { Category, Club } from "@/lib/types";
+import type { Club } from "@/lib/types";
 
 type Props = {
-  category: Category;
+  /** 画面 1 の URL（例 `/j1`、`/seasons/2025/j2`）。詳細ページへのリンクの土台 */
+  basePath: string;
   clubs: Club[];
   selected: ReadonlySet<string>;
   onToggle: (clubId: string) => void;
@@ -16,7 +17,7 @@ type Props = {
 
 /** クラブ選択パネル。グラフの凡例を兼ねる（色だけでクラブを見分けさせないため） */
 export function ClubSelector({
-  category,
+  basePath,
   clubs,
   selected,
   onToggle,
@@ -56,7 +57,7 @@ export function ClubSelector({
               {club.shortName}
             </label>
             <Link
-              href={`/${category}/clubs/${club.clubId}`}
+              href={`${basePath}/clubs/${club.clubId}`}
               className="club-detail-link"
               aria-label={`${club.name}の詳細`}
             >

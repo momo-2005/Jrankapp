@@ -60,5 +60,9 @@
   { "clubId": "kitakyushu", "sourceTeamId": "139885", "category": "j3", "name": "ギラヴァンツ北九州", "shortName": "北九州", "color": "#E8B000", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/h5g6xb1590070832.png" },
   { "clubId": "kumamoto", "sourceTeamId": "141253", "category": "j3", "name": "ロアッソ熊本", "shortName": "熊本", "color": "#A6192E", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/hbngx21617289707.png" },
   { "clubId": "kagoshima", "sourceTeamId": "139903", "category": "j3", "name": "鹿児島ユナイテッドFC", "shortName": "鹿児島", "color": "#002F87", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/r0unuj1590074379.png" },
-  { "clubId": "ryukyu", "sourceTeamId": "139895", "category": "j3", "name": "FC琉球", "shortName": "琉球", "color": "#9E1B32", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/le6di21736954858.png" }
+  { "clubId": "ryukyu", "sourceTeamId": "139895", "category": "j3", "name": "FC琉球", "shortName": "琉球", "color": "#9E1B32", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/le6di21736954858.png" },
+
+  { "clubId": "yscc", "sourceTeamId": "141256", "name": "Y.S.C.C.横浜", "shortName": "YS横浜", "color": "#0068B7", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/li7d5v1617289806.png" },
+  { "clubId": "iwate", "sourceTeamId": "141248", "name": "いわてグルージャ盛岡", "shortName": "岩手", "color": "#C8102E", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/vfkyao1617289665.png" },
+  { "clubId": "numazu", "sourceTeamId": "141244", "name": "アスルクラロ沼津", "shortName": "沼津", "color": "#3AA6DD", "badgeUrl": "https://r2.thesportsdb.com/images/media/team/badge/mqknj41617289634.png" }
 ]

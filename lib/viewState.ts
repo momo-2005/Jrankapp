@@ -1,4 +1,5 @@
 import type { ChartMode } from "./chart";
+import { SEASON } from "./config";
 
 /** 画面 1 の、URL のクエリに保つ状態（spec 4 章 画面 1「状態の URL 保持」） */
 export type ViewState = {
@@ -34,8 +35,8 @@ export function serializeViewState(state: ViewState, clubIds: readonly string[])
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }
 
-/** 「一覧へ戻る」用に、カテゴリごとの最後のクエリを覚えておく sessionStorage のキー */
-export const lastQueryKey = (category: string) => `jrank:last-query:${category}`;
+/** 「一覧へ戻る」用に、シーズン・カテゴリごとの最後のクエリを覚えておく sessionStorage のキー */
+export const lastQueryKey = (category: string, season: string = SEASON) => `jrank:last-query:${season}:${category}`;
 
 /** 覚えておいたクエリとして使ってよい形か（自分で書いた値だけを通す） */
 export const isStoredQuery = (value: string) => /^(\?[a-z0-9=,&-]*)?$/.test(value);

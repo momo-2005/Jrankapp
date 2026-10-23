@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BackToCategoryLink } from "@/components/BackToCategoryLink";
-import { ClubBadge } from "@/components/ClubBadge";
-import { ClubDetail } from "@/components/ClubDetail";
-import { badgeSrc } from "@/lib/badge";
+import { ClubPageBody } from "@/components/ClubPageBody";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { findClub, getSeason, isCategory } from "@/lib/data";
+import { clubOgPath, ogMetadata } from "@/lib/og";
 import { CATEGORIES } from "@/lib/types";
 
 type Props = PageProps<"/[category]/clubs/[clubId]">;
@@ -29,22 +27,15 @@ async function resolve(params: Props["params"]) {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await resolve(params);
-  return found ? { title: `${found.club.name}（${CATEGORY_LABELS[found.category]}）｜Jrank` } : {};
+  if (!found) return {};
+  return ogMetadata(
+    `${found.club.name}（${CATEGORY_LABELS[found.category]}）｜Jrank`,
+    clubOgPath(found.data, found.club.clubId),
+  );
 }
 
 export default async function ClubPage({ params }: Props) {
   const found = await resolve(params);
   if (!found) notFound();
-  const { category, data, club } = found;
-
-  return (
-    <>
-      <BackToCategoryLink category={category} />
-      <h1>
-        <ClubBadge src={badgeSrc(club)} color={club.color} />
-        {club.name}
-      </h1>
-      <ClubDetail data={data} club={club} />
-    </>
-  );
+  return <ClubPageBody data={found.data} club={found.club} />;
 }

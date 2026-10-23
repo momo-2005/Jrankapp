@@ -2,13 +2,19 @@
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import type { ChartMode } from "@/lib/chart";
+import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
+import { comparePath, MAX_COMPARE_ITEMS } from "@/lib/compare";
+import { useFavorites } from "@/lib/favorites";
+import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
+import { categoryPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
 import { ClubSelector } from "./ClubSelector";
 import { ProgressChart } from "./ProgressChart";
+import { ShareButton } from "./ShareButton";
 import { StandingsTable } from "./StandingsTable";
 
 const MODES: { mode: ChartMode; label: string }[] = [
@@ -32,6 +38,7 @@ function subscribeSearch(onChange: () => void) {
 export function CategoryView({ data }: { data: SeasonData }) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const clubIds = useMemo(() => data.clubs.map((c) => c.clubId), [data]);
+  const basePath = categoryPath(data.season, data.category);
   // グラフの種類・クラブ選択・強調の固定は URL のクエリが正（spec 4 章 画面 1）。
   // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
   const search = useSyncExternalStore(
@@ -41,6 +48,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
   );
   const { mode, selected, pinned } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
   const [hovered, setHovered] = useState<string | null>(null);
+  const { favorites } = useFavorites();
   // 初期値は消化済みの最大節（spec 4 章 画面 2）
   const [round, setRound] = useState(progress.length);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -63,11 +71,11 @@ export function CategoryView({ data }: { data: SeasonData }) {
   const currentQuery = serializeViewState({ mode, selected, pinned }, clubIds);
   useEffect(() => {
     try {
-      window.sessionStorage.setItem(lastQueryKey(data.category), currentQuery);
+      window.sessionStorage.setItem(lastQueryKey(data.category, data.season), currentQuery);
     } catch {
       // 保存できなくても、戻ったときに省略時の状態になるだけ
     }
-  }, [data.category, currentQuery]);
+  }, [data.category, data.season, currentQuery]);
 
   const setMode = (next: ChartMode) => writeState({ mode: next });
   const updateSelected = (next: ReadonlySet<string>) => writeState({ selected: next });
@@ -91,10 +99,47 @@ export function CategoryView({ data }: { data: SeasonData }) {
   };
 
   const shownClubs = data.clubs.filter((c) => selected.has(c.clubId));
+  // 「選択中のクラブを比較」：順位表の今の順位順（spec 4 章 画面 1）
+  const compareItems = (progress[round - 1] ?? [])
+    .filter((row) => selected.has(row.clubId))
+    .map((row) => ({ season: data.season, category: data.category, clubId: row.clubId }));
+  const canCompare = compareItems.length >= 1 && compareItems.length <= MAX_COMPARE_ITEMS;
 
   return (
     <>
       {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
+
+      <div className="page-actions">
+        <ShareButton />
+        <button
+          type="button"
+          className="action-button"
+          disabled={progress.length === 0}
+          onClick={() => downloadCsv(standingsCsv(data, progress, round))}
+        >
+          順位表 CSV
+        </button>
+        <button
+          type="button"
+          className="action-button"
+          disabled={progress.length === 0 || selected.size === 0}
+          onClick={() => downloadCsv(progressCsv(data, progress, selected))}
+        >
+          推移 CSV
+        </button>
+        {progress.length > 0 ? (
+          canCompare ? (
+            <Link href={comparePath(compareItems)}>選択中のクラブを比較</Link>
+          ) : (
+            <>
+              <span className="link-disabled" aria-disabled="true">
+                選択中のクラブを比較
+              </span>
+              <span className="hint">比較できるのは {MAX_COMPARE_ITEMS} クラブまでです</span>
+            </>
+          )
+        ) : null}
+      </div>
 
       {progress.length === 0 ? (
         <p className="empty">まだ試合結果がありません</p>
@@ -130,9 +175,10 @@ export function CategoryView({ data }: { data: SeasonData }) {
               onHighlight={setHovered}
               onSelectClub={togglePin}
               markerRound={round}
+              favoriteClubIds={favorites}
             />
             <ClubSelector
-              category={data.category}
+              basePath={basePath}
               clubs={data.clubs}
               selected={selected}
               onToggle={toggle}
@@ -145,7 +191,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
       )}
 
       <StandingsTable
-        category={data.category}
+        basePath={basePath}
         clubs={data.clubs}
         progress={progress}
         round={round}

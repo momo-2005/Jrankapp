@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { BADGE_SIZE } from "@/lib/badge";
+import { BADGE_SIZES, type BadgeVariant } from "@/lib/badge";
 import { clubColorVars } from "@/lib/color";
 
 type Props = {
   /** badgeSrc() の結果。null なら色見本を出す */
   src: string | null;
   color: string;
+  /** large は詳細ページの見出し（48px）、small は順位表（20px） */
+  variant?: BadgeVariant;
 };
 
-/** クラブ名の左のエンブレム。無い・読み込めないときは色見本（spec 4 章 画面 3） */
-export function ClubBadge({ src, color }: Props) {
+/** クラブ名の左のエンブレム。無い・読み込めないときは色見本（spec 4 章 画面 2・画面 3） */
+export function ClubBadge({ src, color, variant = "large" }: Props) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -28,11 +30,11 @@ export function ClubBadge({ src, color }: Props) {
     // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={ref}
-      className="club-badge"
+      className={variant === "small" ? "club-badge club-badge-small" : "club-badge"}
       src={src}
       alt=""
-      width={BADGE_SIZE}
-      height={BADGE_SIZE}
+      width={BADGE_SIZES[variant]}
+      height={BADGE_SIZES[variant]}
       onError={() => setFailed(true)}
     />
   );

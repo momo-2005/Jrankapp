@@ -90,3 +90,9 @@ export function computeProgress(data: SeasonData): StandingRow[][] {
   const last = lastPlayedRound(data);
   return Array.from({ length: last }, (_, i) => computeStandings(data, i + 1));
 }
+
+/** 前節比：↑2（上昇）/ ↓1（下降）/ –（変化なし・第 1 節） */
+export function rankChangeLabel(previous: number | undefined, current: number): string {
+  if (previous === undefined || previous === current) return "–";
+  return previous > current ? `↑${previous - current}` : `↓${current - previous}`;
+}

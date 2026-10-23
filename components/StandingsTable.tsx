@@ -1,11 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { badgeSrc } from "@/lib/badge";
 import { clubColorVars } from "@/lib/color";
-import type { Category, Club, StandingRow } from "@/lib/types";
+import { useFavorites } from "@/lib/favorites";
+import { rankChangeLabel } from "@/lib/standings";
+import type { Club, StandingRow } from "@/lib/types";
+import { ClubBadge } from "./ClubBadge";
+
+// CSV（lib/csv.ts）と同じ表記にするため lib/standings に置き、ここからも使えるようにしておく
+export { rankChangeLabel };
 
 type Props = {
-  category: Category;
+  /** 画面 1 の URL（例 `/j1`、`/seasons/2025/j2`）。詳細ページへのリンクの土台 */
+  basePath: string;
   clubs: Club[];
   /** computeProgress の結果。index 0 が第 1 節 */
   progress: StandingRow[][];
@@ -15,11 +23,12 @@ type Props = {
 };
 
 /** 節別順位表（spec 4 章 画面 2） */
-export function StandingsTable({ category, clubs, progress, round, onRoundChange }: Props) {
+export function StandingsTable({ basePath, clubs, progress, round, onRoundChange }: Props) {
   const lastRound = progress.length;
   const clubsById = new Map(clubs.map((c) => [c.clubId, c]));
   const rows = progress[round - 1] ?? [];
   const previousRanks = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
+  const { favorites } = useFavorites();
 
   if (lastRound === 0) return null;
 
@@ -73,13 +82,24 @@ export function StandingsTable({ category, clubs, progress, round, onRoundChange
           <tbody>
             {rows.map((row) => {
               const club = clubsById.get(row.clubId);
+              const favorite = favorites.has(row.clubId);
               return (
-                <tr key={row.clubId} data-club-id={row.clubId}>
+                <tr
+                  key={row.clubId}
+                  data-club-id={row.clubId}
+                  className={favorite ? "favorite" : undefined}
+                  style={favorite && club ? clubColorVars(club.color) : undefined}
+                >
                   <td className="num">{row.rank}</td>
                   <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
                   <td className="club-name">
-                    <span className="swatch" style={club ? clubColorVars(club.color) : undefined} aria-hidden />
-                    <Link href={`/${category}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
+                    {club ? (
+                      <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" />
+                    ) : (
+                      <span className="swatch" aria-hidden />
+                    )}
+                    <Link href={`${basePath}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
+                    {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
                   </td>
                   <td className="num strong">{row.points}</td>
                   <td className="num">{row.played}</td>
@@ -97,12 +117,6 @@ export function StandingsTable({ category, clubs, progress, round, onRoundChange
       </div>
     </section>
   );
-}
-
-/** 前節比：↑2（上昇）/ ↓1（下降）/ –（変化なし・第 1 節） */
-export function rankChangeLabel(previous: number | undefined, current: number): string {
-  if (previous === undefined || previous === current) return "–";
-  return previous > current ? `↑${previous - current}` : `↓${current - previous}`;
 }
 
 /** 前節比の読み上げ文：2つ上昇 / 1つ下降 / 変化なし */

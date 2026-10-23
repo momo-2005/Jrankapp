@@ -1,0 +1,300 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useMemo, useState, useTransition } from "react";
+import type { ChartMode } from "@/lib/chart";
+import {
+  assignDashes,
+  initialCompareRound,
+  itemKey,
+  MAX_COMPARE_ITEMS,
+  serializeCompareState,
+  seriesName,
+  standingAt,
+  type CatalogEntry,
+  type CompareItem,
+  type CompareSeries,
+  datasetKey,
+} from "@/lib/compare";
+import { CATEGORY_LABELS, SEASON } from "@/lib/config";
+import { compareCsv, downloadCsv } from "@/lib/csv";
+import { categoriesOf, clubPath, SEASONS, seasonLabel } from "@/lib/seasons";
+import { computeProgress } from "@/lib/standings";
+import type { Category, SeasonData } from "@/lib/types";
+import { CompareChart, LineSample } from "./CompareChart";
+import { ShareButton } from "./ShareButton";
+
+type Props = {
+  items: CompareItem[];
+  mode: ChartMode;
+  /** 項目が使うシーズンのデータ。キーは datasetKey */
+  datasets: Record<string, SeasonData>;
+  catalog: CatalogEntry[];
+};
+
+const MODES: { mode: ChartMode; label: string }[] = [
+  { mode: "points", label: "勝ち点推移" },
+  { mode: "rank", label: "順位推移" },
+];
+
+const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
+
+/** 比較ページの本体（spec 4 章 画面 4）。項目とグラフの種類は URL のクエリが正で、サーバーから受け取る */
+export function CompareView({ items, mode, datasets, catalog }: Props) {
+  const router = useRouter();
+  // 描き直しの途中に次の操作をすると、古い items から URL を作って前の操作を上書きするので、終わるまで押せなくする
+  const [pending, startTransition] = useTransition();
+  // 操作のたびに履歴を増やさない。項目が変わるとサーバーが新しい項目のデータを渡し直す
+  const navigate = (nextItems: readonly CompareItem[], nextMode: ChartMode) =>
+    startTransition(() =>
+      router.replace(`/compare${serializeCompareState(nextItems, nextMode)}`, { scroll: false }),
+    );
+
+  const progressByDataset = useMemo(
+    () => new Map(Object.entries(datasets).map(([key, data]) => [key, computeProgress(data)])),
+    [datasets],
+  );
+  const series = useMemo<CompareSeries[]>(() => {
+    const resolved = items.flatMap((item) => {
+      const data = datasets[datasetKey(item.season, item.category)];
+      const club = data?.clubs.find((c) => c.clubId === item.clubId);
+      return data && club ? [{ item, club, data }] : [];
+    });
+    const dashes = assignDashes(resolved.map((r) => r.club.color));
+    return resolved.map(({ item, club, data }, i) => ({
+      id: `s${i}`,
+      item,
+      club,
+      progress: progressByDataset.get(datasetKey(item.season, item.category)) ?? [],
+      clubCount: data.clubs.length,
+      dash: dashes[i],
+    }));
+  }, [items, datasets, progressByDataset]);
+
+  const keys = new Set(items.map(itemKey));
+  const add = (item: CompareItem) => navigate([...items, item], mode);
+  const remove = (key: string) => navigate(items.filter((i) => itemKey(i) !== key), mode);
+
+  return (
+    <>
+      <div className="page-actions">
+        <ShareButton />
+        <button
+          type="button"
+          className="action-button"
+          disabled={series.length === 0}
+          onClick={() => downloadCsv(compareCsv(series))}
+        >
+          比較 CSV
+        </button>
+      </div>
+      <AddItemForm
+        catalog={catalog}
+        canAdd={(item) => !pending && items.length < MAX_COMPARE_ITEMS && !keys.has(itemKey(item))}
+        onAdd={add}
+      />
+
+      {series.length === 0 ? (
+        <p className="empty">比較するクラブを追加してください</p>
+      ) : (
+        <>
+          <ul className="compare-items" aria-label="比較する項目">
+            {series.map((s) => (
+              <li key={s.id}>
+                <LineSample color={s.club.color} dash={s.dash} />
+                <Link href={clubPath(s.item.season, s.item.category, s.club.clubId)}>
+                  {seriesName(s)} {CATEGORY_LABELS[s.item.category]}
+                </Link>
+                <button
+                  type="button"
+                  className="remove"
+                  aria-label={`${seriesName(s)}を削除`}
+                  disabled={pending}
+                  onClick={() => remove(itemKey(s.item))}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+          {/* 項目が変わったら比較節を初期値に戻す（spec 4 章 画面 4） */}
+          <CompareBody
+            key={items.map(itemKey).join(",")}
+            series={series}
+            mode={mode}
+            pending={pending}
+            onMode={(m) => navigate(items, m)}
+          />
+        </>
+      )}
+    </>
+  );
+}
+
+function CompareBody({
+  series,
+  mode,
+  pending,
+  onMode,
+}: {
+  series: CompareSeries[];
+  mode: ChartMode;
+  pending: boolean;
+  onMode: (mode: ChartMode) => void;
+}) {
+  const lastRound = Math.max(2, ...series.map((s) => s.progress.length));
+  const [round, setRound] = useState(() => initialCompareRound(series));
+
+  return (
+    <>
+      <section className="progress" aria-label="比較の推移">
+        <div className="tabs" role="tablist" aria-label="グラフの種類">
+          {MODES.map(({ mode: m, label }) => (
+            <button
+              key={m}
+              type="button"
+              role="tab"
+              className="tab"
+              aria-selected={mode === m}
+              tabIndex={mode === m ? 0 : -1}
+              disabled={pending}
+              onClick={() => onMode(m)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        <CompareChart series={series} mode={mode} markerRound={round} />
+      </section>
+
+      <section className="standings" aria-labelledby="compare-heading">
+        <h2 id="compare-heading">第{round}節終了時点</h2>
+        <div className="round-slider">
+          <button type="button" onClick={() => setRound(round - 1)} disabled={round <= 1} aria-label="前の節">
+            ‹
+          </button>
+          <input
+            type="range"
+            min={1}
+            max={lastRound}
+            value={round}
+            onChange={(e) => setRound(Number(e.target.value))}
+            aria-label="比較する節"
+          />
+          <button type="button" onClick={() => setRound(round + 1)} disabled={round >= lastRound} aria-label="次の節">
+            ›
+          </button>
+          <output>第{round}節</output>
+        </div>
+        <div className="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">項目</th>
+                <th scope="col" className="num">順位</th>
+                <th scope="col" className="num">勝ち点</th>
+                <th scope="col" className="num">試合</th>
+                <th scope="col" className="num">勝分負</th>
+                <th scope="col" className="num">得失点差</th>
+                <th scope="col" className="num">最終</th>
+              </tr>
+            </thead>
+            <tbody>
+              {series.map((s) => {
+                const at = standingAt(s, round);
+                const final = standingAt(s, s.progress.length);
+                return (
+                  <tr key={s.id}>
+                    <th scope="row">
+                      <LineSample color={s.club.color} dash={s.dash} />
+                      {seriesName(s)} {CATEGORY_LABELS[s.item.category]}
+                    </th>
+                    <td className="num">{at ? `${at.rank}位` : "—"}</td>
+                    <td className="num">{at ? at.points : "—"}</td>
+                    <td className="num">{at ? at.played : "—"}</td>
+                    <td className="num">{at ? `${at.won}勝${at.drawn}分${at.lost}敗` : "—"}</td>
+                    <td className="num">{at ? signed(at.goalDiff) : "—"}</td>
+                    <td className="num">
+                      {final ? `${final.rank}位・勝ち点 ${final.points}（第 ${s.progress.length} 節）` : "—"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}
+
+/** 項目の追加：シーズン → カテゴリ → クラブ（順位順）→「追加」 */
+function AddItemForm({
+  catalog,
+  canAdd,
+  onAdd,
+}: {
+  catalog: CatalogEntry[];
+  canAdd: (item: CompareItem) => boolean;
+  onAdd: (item: CompareItem) => void;
+}) {
+  const [season, setSeason] = useState(SEASON);
+  const [category, setCategory] = useState<Category>("j1");
+  const entry = catalog.find((e) => e.season === season && e.category === category);
+  const [clubId, setClubId] = useState(entry?.clubs[0]?.clubId ?? "");
+  const item: CompareItem = { season, category, clubId };
+
+  const pickEntry = (nextSeason: string, nextCategory: Category) => {
+    const categories = categoriesOf(nextSeason);
+    const cat = categories.includes(nextCategory) ? nextCategory : categories[0];
+    setSeason(nextSeason);
+    setCategory(cat);
+    setClubId(catalog.find((e) => e.season === nextSeason && e.category === cat)?.clubs[0]?.clubId ?? "");
+  };
+
+  return (
+    <form
+      className="compare-add"
+      aria-label="比較するクラブを追加"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (clubId && canAdd(item)) onAdd(item);
+      }}
+    >
+      <label>
+        シーズン
+        <select value={season} onChange={(e) => pickEntry(e.target.value, category)}>
+          {SEASONS.map((s) => (
+            <option key={s} value={s}>
+              {s === SEASON ? `${seasonLabel(s)}（今季）` : seasonLabel(s)}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        カテゴリ
+        <select value={category} onChange={(e) => pickEntry(season, e.target.value as Category)}>
+          {categoriesOf(season).map((c) => (
+            <option key={c} value={c}>
+              {CATEGORY_LABELS[c]}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        クラブ
+        <select value={clubId} onChange={(e) => setClubId(e.target.value)}>
+          {(entry?.clubs ?? []).map((c) => (
+            <option key={c.clubId} value={c.clubId}>
+              {c.rank}位 {c.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="submit" disabled={!clubId || !canAdd(item)}>
+        追加
+      </button>
+    </form>
+  );
+}

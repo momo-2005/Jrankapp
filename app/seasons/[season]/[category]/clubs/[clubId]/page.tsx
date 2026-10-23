@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ClubPageBody } from "@/components/ClubPageBody";
+import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
+import { findClub, getPastSeason } from "@/lib/data";
+import { clubOgPath, ogMetadata } from "@/lib/og";
+import { seasonLabel } from "@/lib/seasons";
+
+type Props = PageProps<"/seasons/[season]/[category]/clubs/[clubId]">;
+
+// 過去シーズンの画面 3（spec 4 章）。データの無いシーズン・カテゴリ・クラブは 404
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.entries(PAST_SEASONS).flatMap(([season, categories]) =>
+    categories.flatMap((category) =>
+      (getPastSeason(season, category)?.clubs ?? []).map((club) => ({ season, category, clubId: club.clubId })),
+    ),
+  );
+}
+
+async function resolve(params: Props["params"]) {
+  const { season, category, clubId } = await params;
+  const data = getPastSeason(season, category);
+  const club = data && findClub(data, clubId);
+  return data && club ? { data, club } : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const found = await resolve(params);
+  if (!found) return {};
+  const { data, club } = found;
+  return ogMetadata(
+    `${club.name}（${seasonLabel(data.season)} ${CATEGORY_LABELS[data.category]}）｜Jrank`,
+    clubOgPath(data, club.clubId),
+  );
+}
+
+export default async function PastClubPage({ params }: Props) {
+  const found = await resolve(params);
+  if (!found) notFound();
+  return <ClubPageBody data={found.data} club={found.club} />;
+}

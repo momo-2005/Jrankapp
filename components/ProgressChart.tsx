@@ -35,6 +35,8 @@ type Props = {
   onSelectClub?: (clubId: string) => void;
   /** 縦の補助線を引く節（画面 2 のスライダーと連動） */
   markerRound?: number;
+  /** お気に入りのクラブ。線を少し太くして手前に描く */
+  favoriteClubIds?: ReadonlySet<string>;
   height?: number;
 };
 
@@ -53,6 +55,7 @@ export function ProgressChart({
   onHighlight,
   onSelectClub,
   markerRound,
+  favoriteClubIds,
   height = 380,
 }: Props) {
   const rows = toChartRows(progress, mode);
@@ -85,6 +88,10 @@ export function ProgressChart({
     event.preventDefault();
     onSelectClub?.(clubId);
   };
+
+  // SVG は後に描いたものが手前に来るので、お気に入りの線を最後に並べる
+  const isFavorite = (clubId: string) => favoriteClubIds?.has(clubId) ?? false;
+  const orderedClubs = [...clubs].sort((a, b) => Number(isFavorite(a.clubId)) - Number(isFavorite(b.clubId)));
 
   const isDimmed = (clubId: string) => highlightedClubId !== null && highlightedClubId !== clubId;
 
@@ -134,7 +141,7 @@ export function ProgressChart({
             )}
             cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
           />
-          {clubs.map((club) => {
+          {orderedClubs.map((club) => {
             const dimmed = isDimmed(club.clubId);
             return (
               <Line
@@ -144,7 +151,7 @@ export function ProgressChart({
                 name={club.shortName}
                 type="linear"
                 stroke={club.color}
-                strokeWidth={highlightedClubId === club.clubId ? 3 : 2}
+                strokeWidth={highlightedClubId === club.clubId || isFavorite(club.clubId) ? 3 : 2}
                 strokeOpacity={dimmed ? 0.15 : 1}
                 dot={false}
                 activeDot={dimmed ? false : { r: 4 }}

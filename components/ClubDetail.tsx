@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { clubMatchRows, clubSummary, formatKickoff, RESULT_LABELS } from "@/lib/clubDetail";
+import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { Club, SeasonData } from "@/lib/types";
 import { ProgressChart } from "./ProgressChart";
@@ -77,7 +78,7 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
                 <>
                   第{next.match.round}節 {formatKickoff(next.match.kickoff)} {next.isHome ? "H" : "A"}{" "}
                   {next.opponent ? (
-                    <Link href={`/${data.category}/clubs/${next.opponent.clubId}`}>{next.opponent.name}</Link>
+                    <Link href={clubPath(data.season, data.category, next.opponent.clubId)}>{next.opponent.name}</Link>
                   ) : (
                     "—"
                   )}
@@ -145,7 +146,7 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
                   <td>{row.isHome ? "H" : "A"}</td>
                   <td className="club-name">
                     {row.opponent ? (
-                      <Link href={`/${data.category}/clubs/${row.opponent.clubId}`}>{row.opponent.name}</Link>
+                      <Link href={clubPath(data.season, data.category, row.opponent.clubId)}>{row.opponent.name}</Link>
                     ) : (
                       "—"
                     )}

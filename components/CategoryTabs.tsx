@@ -1,14 +1,16 @@
 import Link from "next/link";
-import { CATEGORY_LABELS } from "@/lib/config";
-import { CATEGORIES, type Category } from "@/lib/types";
+import { CATEGORY_LABELS, SEASON } from "@/lib/config";
+import { categoriesOf, categoryPath } from "@/lib/seasons";
+import type { Category } from "@/lib/types";
 
-export function CategoryTabs({ current }: { current: Category }) {
+/** カテゴリタブ。そのシーズンにデータのあるカテゴリだけ出す（spec 4 章 画面 1） */
+export function CategoryTabs({ current, season = SEASON }: { current: Category; season?: string }) {
   return (
     <nav className="tabs" aria-label="カテゴリ">
-      {CATEGORIES.map((category) => (
+      {categoriesOf(season).map((category) => (
         <Link
           key={category}
-          href={`/${category}`}
+          href={categoryPath(season, category)}
           className="tab"
           aria-current={category === current ? "page" : undefined}
         >
