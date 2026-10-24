@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-10-22T06:48:46.897Z",
+  "updatedAt": "2026-10-24T22:51:44.220Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -1392,9 +1392,9 @@
       "kickoff": "2026-10-24T05:00:00Z",
       "homeClubId": "omiya",
       "awayClubId": "yokohama-fc",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
     },
     {
       "matchId": "2551828",
@@ -1402,9 +1402,9 @@
       "kickoff": "2026-10-24T05:00:00Z",
       "homeClubId": "fujieda",
       "awayClubId": "tokushima",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
     },
     {
       "matchId": "2551829",
