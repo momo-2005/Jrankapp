@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j1",
   "totalRounds": 38,
-  "updatedAt": "2026-10-31T23:57:19.931Z",
+  "updatedAt": "2026-11-02T00:12:26.391Z",
   "clubs": [
     {
       "clubId": "kashima",
@@ -1452,9 +1452,9 @@
       "kickoff": "2026-11-01T04:00:00Z",
       "homeClubId": "yokohama-fm",
       "awayClubId": "kawasaki",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 2
     },
     {
       "matchId": "2492900",
@@ -1462,9 +1462,9 @@
       "kickoff": "2026-11-01T05:00:00Z",
       "homeClubId": "chiba",
       "awayClubId": "fukuoka",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
     },
     {
       "matchId": "2492908",
@@ -1472,9 +1472,9 @@
       "kickoff": "2026-11-01T05:00:00Z",
       "homeClubId": "nagasaki",
       "awayClubId": "tokyo-v",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
     },
     {
       "matchId": "2492904",
@@ -1482,9 +1482,9 @@
       "kickoff": "2026-11-01T07:00:00Z",
       "homeClubId": "machida",
       "awayClubId": "gamba-osaka",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "matchId": "2492917",
