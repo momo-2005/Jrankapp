@@ -20,3 +20,20 @@ export function nextRound(data: SeasonData): NextRound | null {
   const round = upcoming[0].round;
   return { round, matches: upcoming.filter((m) => m.round === round) };
 }
+
+/** 第 round 節の全試合（状態を問わない）をキックオフ順（同じなら matchId の昇順）に（spec 4 章「画面 2 の下：節の試合結果」） */
+export function roundMatches(data: SeasonData, round: number): Match[] {
+  return data.matches
+    .filter((m) => m.round === round)
+    .sort(
+      (a, b) =>
+        Date.parse(a.kickoff) - Date.parse(b.kickoff) ||
+        (a.matchId < b.matchId ? -1 : a.matchId > b.matchId ? 1 : 0),
+    );
+}
+
+/** 節の試合結果のスコア欄：`2–1` / 延期 / 未実施 */
+export function scoreLabel(match: Match): string {
+  if (match.status === "finished") return `${match.homeScore}–${match.awayScore}`;
+  return match.status === "postponed" ? "延期" : "未実施";
+}

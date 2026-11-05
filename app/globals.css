@@ -594,6 +594,20 @@ tr.favorite td:first-child {
   box-shadow: inset 3px 0 0 var(--club);
 }
 
+/* 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
+.round-score {
+  min-width: 3em;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.round-score.pending {
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
 .next-round-standing,
 .next-round-vs {
   color: var(--ink-muted);

@@ -16,6 +16,7 @@ import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { NextRound } from "./NextRound";
 import { ProgressChart } from "./ProgressChart";
+import { RoundResults } from "./RoundResults";
 import { ShareButton } from "./ShareButton";
 import { StandingsTable } from "./StandingsTable";
 
@@ -209,6 +210,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
         table={table}
         onTableChange={setTable}
       />
+      {progress.length > 0 ? <RoundResults data={data} basePath={basePath} round={round} /> : null}
       <NextRound data={data} basePath={basePath} latest={progress.at(-1) ?? []} />
     </>
   );
