@@ -1229,3 +1229,12 @@ button.result-badge:focus-visible {
     border-radius: 12px;
   }
 }
+
+/* 最終順位の範囲の注記（spec 4 章 画面 3） */
+.summary-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}

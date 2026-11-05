@@ -1,5 +1,6 @@
 import { badgeSrc } from "@/lib/badge";
 import { CATEGORY_LABELS } from "@/lib/config";
+import { computeRankRange } from "@/lib/rankRange";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
@@ -33,7 +34,8 @@ export function ClubPageBody({ data, club, history }: Props) {
         {seasonLabel(data.season)} {CATEGORY_LABELS[data.category]}
       </p>
       <ClubActions data={data} clubId={club.clubId} />
-      <ClubDetail data={data} club={club} history={history} />
+      {/* 最終順位の範囲はサーバー側（ページを作るとき）で計算する（spec 5.7） */}
+      <ClubDetail data={data} club={club} history={history} rankRange={computeRankRange(data, club.clubId)} />
     </>
   );
 }

@@ -17,6 +17,7 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { HistoryMatch } from "@/lib/headToHead";
+import type { RankRange } from "@/lib/rankRange";
 import type { Club, SeasonData } from "@/lib/types";
 import { HeadToHead } from "./HeadToHead";
 import { ProgressChart } from "./ProgressChart";
@@ -28,12 +29,14 @@ type Props = {
   club: Club;
   /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合。省略時は対戦記録なし */
   history?: readonly HistoryMatch[];
+  /** 最終順位の範囲（spec 5.7。サーバー側で計算して渡す）。省略時は出さない */
+  rankRange?: RankRange;
 };
 
 const NO_HISTORY: readonly HistoryMatch[] = [];
 
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
-export function ClubDetail({ data, club, history = NO_HISTORY }: Props) {
+export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
@@ -88,6 +91,14 @@ export function ClubDetail({ data, club, history = NO_HISTORY }: Props) {
               <span className="summary-sub">最大 {outlook.max} 点</span>
             </dd>
           </div>
+          {rankRange ? (
+            <div className="summary-range">
+              <dt>順位の見通し</dt>
+              <dd>
+                <RankRangeText range={rankRange} settled={data.matches.every((m) => m.status === "finished")} />
+              </dd>
+            </div>
+          ) : null}
           {scheduleLabel !== null ? (
             <div className="summary-schedule">
               <dt>残り日程の難しさ</dt>
@@ -230,6 +241,21 @@ export function ClubDetail({ data, club, history = NO_HISTORY }: Props) {
       </section>
 
       <HeadToHead data={data} club={club} history={history} initialOpponentId={next?.opponent?.clubId ?? null} />
+    </>
+  );
+}
+
+/** 最終順位の範囲の表示（spec 4 章 画面 3）。「昇格」「降格」などの言葉は出さない */
+function RankRangeText({ range, settled }: { range: RankRange; settled: boolean }) {
+  if (settled) return <>最終順位 {range.best}位</>;
+  const span = range.best === range.worst ? `${range.best}位` : `${range.best}〜${range.worst}位`;
+  return (
+    <>
+      <span>
+        最終順位の範囲{range.estimated ? "（目安）" : " "}
+        {span}
+      </span>
+      <span className="summary-note">勝ち点だけで数えた範囲です。同じ勝ち点のときの順位（得失点差など）は数えていません</span>
     </>
   );
 }
