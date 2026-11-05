@@ -1281,3 +1281,41 @@ button.result-badge:focus-visible {
     fill: var(--club-dark);
   }
 }
+
+/* 年ごとの特徴（spec 4 章 画面 3） */
+.season-trends-chart {
+  margin: 0 0 12px;
+}
+
+.season-trends table {
+  width: 100%;
+}
+
+.trend-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.trend-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trend-sample {
+  width: 20px;
+  border-top: 2px solid;
+}
+
+.trend-sample-scored {
+  border-color: var(--win);
+}
+
+.trend-sample-conceded {
+  border-color: var(--loss);
+}

@@ -1,6 +1,7 @@
 import { badgeSrc } from "@/lib/badge";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { computeRankRange } from "@/lib/rankRange";
+import type { SeasonTrend } from "@/lib/seasonTrends";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
@@ -9,16 +10,19 @@ import { ClubBadge } from "./ClubBadge";
 import { ClubActions } from "./ClubActions";
 import { ClubDetail } from "./ClubDetail";
 import { FavoriteButton } from "./FavoriteButton";
+import { SeasonTrends } from "./SeasonTrends";
 
 type Props = {
   data: SeasonData;
   club: Club;
   /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合（lib/headToHead の clubHistory）。省略時は対戦記録なし */
   history?: readonly HistoryMatch[];
+  /** 年ごとの特徴（lib/seasonTrends の clubSeasonTrends）。省略時は出さない */
+  trends?: readonly SeasonTrend[];
 };
 
 /** 画面 3 の中身。現行シーズンと過去シーズンで共通 */
-export function ClubPageBody({ data, club, history }: Props) {
+export function ClubPageBody({ data, club, history, trends }: Props) {
   return (
     <>
       <BackToCategoryLink category={data.category} season={data.season} />
@@ -36,6 +40,7 @@ export function ClubPageBody({ data, club, history }: Props) {
       <ClubActions data={data} clubId={club.clubId} />
       {/* 最終順位の範囲はサーバー側（ページを作るとき）で計算する（spec 5.7） */}
       <ClubDetail data={data} club={club} history={history} rankRange={computeRankRange(data, club.clubId)} />
+      {trends ? <SeasonTrends clubId={club.clubId} season={data.season} trends={trends} /> : null}
     </>
   );
 }

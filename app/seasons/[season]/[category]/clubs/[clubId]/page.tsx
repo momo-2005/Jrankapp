@@ -4,6 +4,7 @@ import { ClubPageBody } from "@/components/ClubPageBody";
 import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
 import { findClub, getAllSeasons, getPastSeason } from "@/lib/data";
 import { clubHistory } from "@/lib/headToHead";
+import { clubSeasonTrends } from "@/lib/seasonTrends";
 import { clubOgPath, ogMetadata } from "@/lib/og";
 import { seasonLabel } from "@/lib/seasons";
 
@@ -45,6 +46,7 @@ export default async function PastClubPage({ params }: Props) {
       data={found.data}
       club={found.club}
       history={clubHistory(getAllSeasons(), found.club.clubId)}
+      trends={clubSeasonTrends(getAllSeasons(), found.club.clubId)}
     />
   );
 }
