@@ -1,10 +1,10 @@
-import type { ChartMode } from "./chart";
+import type { ProgressMode } from "./chart";
 import { SEASON } from "./config";
 import { STANDINGS_TABLES, type StandingsTableKind } from "./standings";
 
 /** 画面 1 の、URL のクエリに保つ状態（spec 4 章 画面 1「状態の URL 保持」） */
 export type ViewState = {
-  mode: ChartMode;
+  mode: ProgressMode;
   selected: ReadonlySet<string>;
   pinned: string | null;
   /** 画面 2 の順位表の種類 */
@@ -15,7 +15,8 @@ export type ViewState = {
 export function parseViewState(search: string, clubIds: readonly string[]): ViewState {
   const params = new URLSearchParams(search);
   const known = new Set(clubIds);
-  const mode: ChartMode = params.get("view") === "rank" ? "rank" : "points";
+  const view = params.get("view");
+  const mode: ProgressMode = view === "rank" || view === "gap" ? view : "points";
   const clubs = params.get("clubs");
   const selected =
     clubs === null ? new Set(clubIds) : new Set(clubs.split(",").filter((id) => known.has(id)));
@@ -32,7 +33,7 @@ export function parseViewState(search: string, clubIds: readonly string[]): View
  */
 export function serializeViewState(state: ViewState, clubIds: readonly string[]): string {
   const parts: string[] = [];
-  if (state.mode === "rank") parts.push("view=rank");
+  if (state.mode !== "points") parts.push(`view=${state.mode}`);
   if (clubIds.some((id) => !state.selected.has(id))) {
     parts.push(`clubs=${clubIds.filter((id) => state.selected.has(id)).join(",")}`);
   }

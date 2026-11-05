@@ -1,6 +1,6 @@
 // SNS 用のプレビュー画像（spec 5.6）の中身を組み立てる。描画は app/og/route.tsx
 import type { Metadata } from "next";
-import { pointTicks, roundAxisEnd, type ChartMode } from "./chart";
+import { gapToLeader, pointTicks, roundAxisEnd, type ProgressMode } from "./chart";
 import { assignDashes, itemKey, seriesLabel, standingAt, type CompareSeries } from "./compare";
 import { loadCompare } from "./compareData";
 import { CATEGORY_LABELS } from "./config";
@@ -21,7 +21,7 @@ export type OgCard = {
   title: string;
   subtitle: string;
   legend: { color: string; dash: string; label: string }[];
-  mode: ChartMode;
+  mode: ProgressMode;
   lines: OgLine[];
   /** 横軸の右端の節 */
   axisEnd: number;
@@ -33,12 +33,15 @@ export type OgCard = {
 
 type Query = { get(name: string): string | null };
 
-const modeLabel = (mode: ChartMode) => (mode === "points" ? "勝ち点推移" : "順位推移");
+const MODE_LABELS: Record<ProgressMode, string> = { points: "勝ち点推移", rank: "順位推移", gap: "首位との差" };
+const modeLabel = (mode: ProgressMode) => MODE_LABELS[mode];
 
-function axisOf(lines: OgLine[], mode: ChartMode, clubCount: number) {
+function axisOf(lines: OgLine[], mode: ProgressMode, clubCount: number) {
   const axisEnd = roundAxisEnd(Math.max(0, ...lines.map((l) => l.values.length)));
-  const maxPoints = Math.max(0, ...lines.map((l) => l.values.at(-1) ?? 0));
-  return { axisEnd, yMax: mode === "points" ? pointTicks(maxPoints).at(-1)! : Math.max(clubCount, 2) };
+  if (mode === "rank") return { axisEnd, yMax: Math.max(clubCount, 2) };
+  // 勝ち点は最終節が最大。首位との差は途中の節が最大のこともあるので全節で見る
+  const max = Math.max(0, ...lines.flatMap((l) => (mode === "points" ? [l.values.at(-1) ?? 0] : l.values)));
+  return { axisEnd, yMax: pointTicks(max).at(-1)! };
 }
 
 function categoryCard(data: SeasonData, q: Query): OgCard {
@@ -55,7 +58,7 @@ function categoryCard(data: SeasonData, q: Query): OgCard {
       dash: "",
       values: progress.map((rows) => {
         const row = rows.find((r) => r.clubId === club.clubId)!;
-        return mode === "points" ? row.points : row.rank;
+        return mode === "points" ? row.points : mode === "gap" ? gapToLeader(rows, row) : row.rank;
       }),
     }));
   const head = `${CATEGORY_LABELS[data.category]} ${seasonLabel(data.season)}`;
@@ -171,7 +174,7 @@ export function categoryOgPath(data: SeasonData, searchParams: SearchParams): st
   }
   const { mode, selected } = parseViewState(`?${raw}`, clubIds);
   const q = new URLSearchParams({ page: "category", season: data.season, category: data.category });
-  if (mode === "rank") q.set("view", "rank");
+  if (mode !== "points") q.set("view", mode);
   if (clubIds.some((id) => !selected.has(id))) q.set("clubs", clubIds.filter((id) => selected.has(id)).join(","));
   return `/og?${q}`;
 }

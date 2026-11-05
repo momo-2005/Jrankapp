@@ -72,14 +72,16 @@ function Card({ card }: { card: OgCard }) {
   );
 }
 
-/** 折れ線。勝ち点は 0 が下、順位は 1 位が上 */
+/** 折れ線。勝ち点は 0 が下、順位は 1 位が上、首位との差は 0 が上 */
 function Chart({ card }: { card: OgCard }) {
   const { width, height } = CHART;
   const x = (round: number) => ((round - 1) / Math.max(card.axisEnd - 1, 1)) * width;
   const y = (value: number) =>
     card.mode === "points"
       ? height - (value / Math.max(card.yMax, 1)) * height
-      : ((value - 1) / Math.max(card.yMax - 1, 1)) * height;
+      : card.mode === "gap"
+        ? (value / Math.max(card.yMax, 1)) * height
+        : ((value - 1) / Math.max(card.yMax - 1, 1)) * height;
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`}>
       {[0, 0.25, 0.5, 0.75, 1].map((r) => (

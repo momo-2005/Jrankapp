@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import type { ChartMode } from "@/lib/chart";
+import type { ProgressMode } from "@/lib/chart";
 import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
 import { comparePath, MAX_COMPARE_ITEMS } from "@/lib/compare";
@@ -19,9 +19,10 @@ import { ProgressChart } from "./ProgressChart";
 import { ShareButton } from "./ShareButton";
 import { StandingsTable } from "./StandingsTable";
 
-const MODES: { mode: ChartMode; label: string }[] = [
+const MODES: { mode: ProgressMode; label: string }[] = [
   { mode: "points", label: "勝ち点推移" },
   { mode: "rank", label: "順位推移" },
+  { mode: "gap", label: "首位との差" },
 ];
 
 /** replaceState は popstate を出さないので、自前のイベントで購読者に知らせる */
@@ -84,7 +85,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
     }
   }, [data.category, data.season, currentQuery]);
 
-  const setMode = (next: ChartMode) => writeState({ mode: next });
+  const setMode = (next: ProgressMode) => writeState({ mode: next });
   const setTable = (next: StandingsTableKind) => writeState({ table: next });
   const updateSelected = (next: ReadonlySet<string>) => writeState({ selected: next });
 

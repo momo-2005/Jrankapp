@@ -12,13 +12,15 @@ import {
   YAxis,
 } from "recharts";
 import {
+  gapToLeader,
   layoutEndLabels,
+  maxGap,
   pointTicks,
   rankTicks,
   roundAxisEnd,
   roundTicks,
   toChartRows,
-  type ChartMode,
+  type ProgressMode,
 } from "@/lib/chart";
 import { clubColorVars } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
@@ -26,7 +28,7 @@ import type { Club, StandingRow } from "@/lib/types";
 type Props = {
   progress: StandingRow[][];
   clubs: Club[];
-  mode: ChartMode;
+  mode: ProgressMode;
   /** 順位軸の下端（カテゴリのクラブ数） */
   clubCount: number;
   highlightedClubId?: string | null;
@@ -38,6 +40,12 @@ type Props = {
   /** お気に入りのクラブ。線を少し太くして手前に描く */
   favoriteClubIds?: ReadonlySet<string>;
   height?: number;
+};
+
+const MODE_LABELS: Record<ProgressMode, string> = {
+  points: "勝ち点推移",
+  rank: "順位推移",
+  gap: "首位との差",
 };
 
 const MARGIN = { top: 8, right: 64, bottom: 8, left: 0 };
@@ -60,14 +68,15 @@ export function ProgressChart({
 }: Props) {
   const rows = toChartRows(progress, mode);
   const clubsById = new Map(clubs.map((c) => [c.clubId, c]));
-  const label = mode === "points" ? "勝ち点推移" : "順位推移";
+  const label = MODE_LABELS[mode];
   const axisEnd = roundAxisEnd(progress.length);
 
   // 目盛りは表示中のクラブにかかわらず全クラブの最大で決め、絞り込みで軸が動かないようにする
   const maxPoints = Math.max(0, ...(progress.at(-1) ?? []).map((r) => r.points));
-  const yTicks = mode === "points" ? pointTicks(maxPoints) : rankTicks(clubCount);
-  const yDomain: [number, number] =
-    mode === "points" ? [0, yTicks.at(-1)!] : [1, Math.max(clubCount, 1)];
+  // 首位との差は勝ち点と同じ目盛りの規則で、0 を上にする（spec 4 章 画面 1）
+  const yTicks =
+    mode === "points" ? pointTicks(maxPoints) : mode === "gap" ? pointTicks(maxGap(progress)) : rankTicks(clubCount);
+  const yDomain: [number, number] = mode === "rank" ? [1, Math.max(clubCount, 1)] : [0, yTicks.at(-1)!];
 
   // 右端ラベルの重なり回避。描画前に Recharts の座標が分からないので、余白と軸の高さから見積もる
   const plotHeight = height - MARGIN.top - MARGIN.bottom - X_AXIS_HEIGHT;
@@ -115,7 +124,7 @@ export function ProgressChart({
             tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
             width={40}
             allowDecimals={false}
-            reversed={mode === "rank"}
+            reversed={mode !== "points"}
             domain={yDomain}
             ticks={yTicks}
           />
@@ -137,6 +146,7 @@ export function ProgressChart({
                 progress={progress}
                 clubsById={clubsById}
                 highlightedClubId={highlightedClubId}
+                mode={mode}
               />
             )}
             cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
@@ -212,14 +222,16 @@ type TooltipProps = {
   progress: StandingRow[][];
   clubsById: Map<string, Club>;
   highlightedClubId: string | null;
+  mode: ProgressMode;
 };
 
 /** その節の、表示中クラブの順位・勝ち点（順位順）。強調中のクラブがあればそのクラブだけ */
-function ChartTooltip({ active, label, payload, progress, clubsById, highlightedClubId }: TooltipProps) {
+export function ChartTooltip({ active, label, payload, progress, clubsById, highlightedClubId, mode }: TooltipProps) {
   if (!active || !payload?.length || typeof label !== "number") return null;
   const shown = new Set(payload.map((p) => String(p.dataKey)));
   const focus = highlightedClubId !== null && shown.has(highlightedClubId) ? highlightedClubId : null;
-  const standings = (progress[label - 1] ?? []).filter((r) =>
+  const roundRows = progress[label - 1] ?? [];
+  const standings = roundRows.filter((r) =>
     focus !== null ? r.clubId === focus : shown.has(r.clubId),
   );
 
@@ -234,11 +246,20 @@ function ChartTooltip({ active, label, payload, progress, clubsById, highlighted
               <span className="swatch" style={club ? clubColorVars(club.color) : undefined} aria-hidden />
               <span className="chart-tooltip-name">{club?.shortName ?? row.clubId}</span>
               <span className="num">{row.rank}位</span>
-              <span className="num">{row.points}点</span>
+              {mode === "gap" ? (
+                <span className="num">{gapLabel(gapToLeader(roundRows, row))}</span>
+              ) : (
+                <span className="num">{row.points}点</span>
+              )}
             </li>
           );
         })}
       </ol>
     </div>
   );
+}
+
+/** ツールチップの首位との差：「首位まで 3点」、首位は「首位」 */
+function gapLabel(gap: number): string {
+  return gap === 0 ? "首位" : `首位まで ${gap}点`;
 }
