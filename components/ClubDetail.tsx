@@ -8,9 +8,12 @@ import {
   clubSummary,
   formatKickoff,
   pointsOutlook,
+  remainingSchedule,
+  remainingScheduleLabel,
   RESULT_LABELS,
   streakLabel,
 } from "@/lib/clubDetail";
+import { CATEGORY_LABELS } from "@/lib/config";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { HistoryMatch } from "@/lib/headToHead";
@@ -38,6 +41,10 @@ export function ClubDetail({ data, club, history = NO_HISTORY }: Props) {
   const next = summary.next;
   const outlook = pointsOutlook(data, club.clubId, current);
   const records = useMemo(() => clubRecords(rows), [rows]);
+  const scheduleLabel = useMemo(
+    () => remainingScheduleLabel(remainingSchedule(data, club.clubId), CATEGORY_LABELS[data.category]),
+    [data, club.clubId],
+  );
 
   return (
     <>
@@ -81,6 +88,12 @@ export function ClubDetail({ data, club, history = NO_HISTORY }: Props) {
               <span className="summary-sub">最大 {outlook.max} 点</span>
             </dd>
           </div>
+          {scheduleLabel !== null ? (
+            <div className="summary-schedule">
+              <dt>残り日程の難しさ</dt>
+              <dd>{scheduleLabel}</dd>
+            </div>
+          ) : null}
           <div className="summary-recent">
             <dt>直近5試合</dt>
             <dd

@@ -1,4 +1,4 @@
-import { computeProgress } from "./standings";
+import { computeProgress, computeStandings, lastPlayedRound } from "./standings";
 import type { Club, Match, SeasonData, StandingRow } from "./types";
 
 export type MatchResult = "win" | "draw" | "loss" | "none";
@@ -198,4 +198,57 @@ export function streakLabel(streak: Streak): string {
   if (streak.length === 0) return "0試合";
   if (streak.length === 1) return `1試合（第${streak.fromRound}節）`;
   return `${streak.length}試合（第${streak.fromRound}節〜第${streak.toRound}節）`;
+}
+
+export type RemainingSchedule =
+  /** 消化済みの試合が無いシーズン：行ごと出さない */
+  | { kind: "hidden" }
+  /** 残りの試合が 0 */
+  | { kind: "none" }
+  | {
+      kind: "some";
+      count: number;
+      /** 相手の順位の平均（四捨五入する前） */
+      average: number;
+      /** カテゴリ内で何番目に楽か（同じ値は同じ番号、次は飛ばす） */
+      easeRank: number;
+    };
+
+/** 残りの試合（finished 以外。延期も含む）の相手の順位の平均（spec 4 章 画面 3「残り日程の難しさ」） */
+function remainingAverages(data: SeasonData): Map<string, { count: number; average: number }> {
+  const last = lastPlayedRound(data);
+  const rankOf = new Map(computeStandings(data, last).map((r) => [r.clubId, r.rank]));
+  const sums = new Map<string, { count: number; total: number }>();
+  const add = (clubId: string, opponentId: string) => {
+    const rank = rankOf.get(opponentId);
+    if (rank === undefined || !rankOf.has(clubId)) return;
+    const entry = sums.get(clubId) ?? { count: 0, total: 0 };
+    entry.count += 1;
+    entry.total += rank;
+    sums.set(clubId, entry);
+  };
+  for (const m of data.matches) {
+    if (m.status === "finished") continue;
+    add(m.homeClubId, m.awayClubId);
+    add(m.awayClubId, m.homeClubId);
+  }
+  return new Map([...sums].map(([id, { count, total }]) => [id, { count, average: total / count }]));
+}
+
+export function remainingSchedule(data: SeasonData, clubId: string): RemainingSchedule {
+  if (lastPlayedRound(data) === 0) return { kind: "hidden" };
+  const averages = remainingAverages(data);
+  const own = averages.get(clubId);
+  if (!own) return { kind: "none" };
+  // 平均の大きい順（＝相手の順位が低い＝楽な順）。自分より大きいクラブの数 + 1
+  const easeRank = [...averages.values()].filter((v) => v.average > own.average).length + 1;
+  return { kind: "some", count: own.count, average: own.average, easeRank };
+}
+
+/** 「残り 3 試合の相手の平均順位 5.3 位（J1で 2 番目に楽）」 */
+export function remainingScheduleLabel(schedule: RemainingSchedule, categoryLabel: string): string | null {
+  if (schedule.kind === "hidden") return null;
+  if (schedule.kind === "none") return "残り試合はありません";
+  const average = (Math.round(schedule.average * 10) / 10).toFixed(1);
+  return `残り ${schedule.count} 試合の相手の平均順位 ${average} 位（${categoryLabel}で ${schedule.easeRank} 番目に楽）`;
 }

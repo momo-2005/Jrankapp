@@ -829,6 +829,8 @@ td a:hover {
 
 .club-summary .summary-next dd,
 .club-summary .summary-outlook dd,
+.club-summary .summary-schedule dd,
+.club-summary .summary-range dd,
 .club-records dd {
   font-size: 1rem;
   font-weight: 600;
