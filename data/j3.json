@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-11-04T01:02:40.743Z",
+  "updatedAt": "2026-11-05T01:17:38.093Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -1682,9 +1682,9 @@
       "kickoff": "2026-11-04T05:00:00Z",
       "homeClubId": "fc-osaka",
       "awayClubId": "kumamoto",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
     },
     {
       "matchId": "2492533",
