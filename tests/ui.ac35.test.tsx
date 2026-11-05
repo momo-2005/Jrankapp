@@ -10,7 +10,7 @@ import { seasonFor } from "./uiFixture";
 const openAt = (query: string) => window.history.replaceState(null, "", `/j1${query}`);
 
 const yTickLabels = (container: HTMLElement) =>
-  [...container.querySelectorAll(".recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value")].map((el) => ({
+  [...container.querySelectorAll("figure.chart .recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value")].map((el) => ({
     text: el.textContent,
     y: Number(el.getAttribute("y")),
   }));

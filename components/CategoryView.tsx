@@ -12,6 +12,7 @@ import { categoryPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
+import { AttackDefenseChart } from "./AttackDefenseChart";
 import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { NextRound } from "./NextRound";
@@ -212,6 +213,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
       />
       {progress.length > 0 ? <RoundResults data={data} basePath={basePath} round={round} /> : null}
       <NextRound data={data} basePath={basePath} latest={progress.at(-1) ?? []} />
+      <AttackDefenseChart data={data} basePath={basePath} />
     </>
   );
 }

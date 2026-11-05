@@ -1238,3 +1238,46 @@ button.result-badge:focus-visible {
   font-weight: 400;
   color: var(--ink-muted);
 }
+
+/* 攻撃と守備の散布図（spec 4 章「画面 1 の下：攻撃と守備の散布図」） */
+.attack-defense {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.attack-defense h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.attack-defense-note {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.attack-defense-chart {
+  margin: 0;
+}
+
+.scatter-point:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+@media (max-width: 640px) {
+  .attack-defense {
+    padding: 12px;
+    border-radius: 12px;
+  }
+}
+
+/* ダークでは、点と略称をダーク用のクラブカラーにする（ほかのグラフの線・ラベルと同じ） */
+@media (prefers-color-scheme: dark) {
+  .scatter-point circle,
+  .scatter-point text {
+    fill: var(--club-dark);
+  }
+}
