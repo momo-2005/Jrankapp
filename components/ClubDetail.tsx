@@ -17,6 +17,7 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { HistoryMatch } from "@/lib/headToHead";
+import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
 import type { RankRange } from "@/lib/rankRange";
 import type { Club, SeasonData } from "@/lib/types";
 import { HeadToHead } from "./HeadToHead";
@@ -44,6 +45,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Prop
   const next = summary.next;
   const outlook = pointsOutlook(data, club.clubId, current);
   const records = useMemo(() => clubRecords(rows), [rows]);
+  const split = useMemo(() => opponentSplit(data, club.clubId), [data, club.clubId]);
   const scheduleLabel = useMemo(
     () => remainingScheduleLabel(remainingSchedule(data, club.clubId), CATEGORY_LABELS[data.category]),
     [data, club.clubId],
@@ -166,6 +168,22 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Prop
           </div>
         </dl>
       </section>
+
+      {split ? (
+        <section className="club-summary club-records club-split" aria-labelledby="club-split-heading">
+          <h2 id="club-split-heading">上位・下位との相性</h2>
+          <dl>
+            {[split.upper, split.lower].map((side, i) => (
+              <div key={i}>
+                <dt>
+                  {i === 0 ? "上位" : "下位"}（{side.fromRank}〜{side.toRank}位）との試合
+                </dt>
+                <dd>{splitLabel(side)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
 
       {progress.length > 0 ? (
         <section className="club-charts progress">
