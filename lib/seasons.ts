@@ -22,6 +22,11 @@ export function categoryPath(season: string, category: Category): string {
   return season === SEASON ? `/${category}` : `/seasons/${season}/${category}`;
 }
 
+/** 画面 5（対戦表）の URL */
+export function resultsPath(season: string, category: Category): string {
+  return `${categoryPath(season, category)}/results`;
+}
+
 /** 画面 3 の URL */
 export function clubPath(season: string, category: Category, clubId: string): string {
   return `${categoryPath(season, category)}/clubs/${clubId}`;

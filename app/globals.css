@@ -1061,3 +1061,131 @@ button.result-badge:focus-visible {
   color: var(--loss);
   font-size: 0.8125rem;
 }
+
+/* 画面 5：対戦表（spec 4 章 画面 5）。行がホーム、列がアウェイ */
+.page-links {
+  margin: -4px 0 16px;
+}
+
+.results-grid {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.results-note {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.results-legend {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.results-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.results-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.results-grid table {
+  font-size: 0.8125rem;
+}
+
+.results-grid th,
+.results-grid td {
+  border: 1px solid var(--border);
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.results-grid thead th {
+  padding: 6px 4px;
+  min-width: 3.25em;
+  font-weight: 600;
+}
+
+/* 横スクロールしても行見出し（ホームのクラブ）は左に固定する */
+.results-grid .results-row-head,
+.results-grid .results-corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-align: left;
+  padding: 6px 8px;
+}
+
+.results-rank {
+  display: inline-block;
+  min-width: 1.75em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.results-cell {
+  height: 2.25em;
+}
+
+.results-score {
+  display: block;
+  padding: 6px 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-score + .results-score {
+  border-top: 1px solid var(--surface);
+}
+
+.results-score.pending {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* 背景は勝・負のバッジと同じ濃い色（白文字とのコントラスト 4.5:1 以上。ライト・ダーク共通） */
+.result-cell-win {
+  background: var(--win-badge);
+  color: #fff;
+}
+
+.result-cell-draw {
+  background: var(--draw);
+  color: #fff;
+}
+
+.result-cell-loss {
+  background: var(--loss-badge);
+  color: #fff;
+}
+
+.results-self {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--surface-muted),
+    var(--surface-muted) 4px,
+    var(--border) 4px,
+    var(--border) 5px
+  );
+}
+
+@media (max-width: 640px) {
+  .results-grid {
+    padding: 12px;
+    border-radius: 12px;
+  }
+}

@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { CATEGORY_LABELS } from "@/lib/config";
-import { seasonLabel } from "@/lib/seasons";
+import { resultsPath, seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
 import { CategoryTabs } from "./CategoryTabs";
 import { CategoryView } from "./CategoryView";
@@ -16,6 +17,9 @@ export function CategoryPageBody({ data }: { data: SeasonData }) {
       <h1>
         {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} シーズン
       </h1>
+      <p className="page-links">
+        <Link href={resultsPath(data.season, data.category)}>対戦表</Link>
+      </p>
       <CategoryView data={data} />
     </>
   );
