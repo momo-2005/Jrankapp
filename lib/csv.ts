@@ -3,7 +3,7 @@ import { clubMatchRows, RESULT_LABELS } from "./clubDetail";
 import { standingAt, type CompareSeries } from "./compare";
 import { CATEGORY_LABELS } from "./config";
 import { seasonLabel } from "./seasons";
-import { rankChangeLabel } from "./standings";
+import { rankChangeLabel, type StandingsTableKind } from "./standings";
 import type { SeasonData, StandingRow } from "./types";
 
 type Cell = string | number | null;
@@ -43,8 +43,13 @@ const nameOf = (data: SeasonData) => {
   return (clubId: string) => names.get(clubId) ?? clubId;
 };
 
-/** 順位表 CSV（画面 1）：第 round 節終了時点の全クラブ */
-export function standingsCsv(data: SeasonData, progress: StandingRow[][], round: number) {
+/** 順位表 CSV（画面 1）：第 round 節終了時点の全クラブ。progress は画面 2 で選んでいる種類の表 */
+export function standingsCsv(
+  data: SeasonData,
+  progress: StandingRow[][],
+  round: number,
+  table: StandingsTableKind = "all",
+) {
   const name = nameOf(data);
   const previous = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
   const rows = (progress[round - 1] ?? []).map((r) => [
@@ -61,7 +66,7 @@ export function standingsCsv(data: SeasonData, progress: StandingRow[][], round:
     r.goalDiff,
   ]);
   return {
-    filename: `jrank_${data.season}_${data.category}_r${round}.csv`,
+    filename: `jrank_${data.season}_${data.category}_${table === "all" ? "" : `${table}_`}r${round}.csv`,
     text: toCsv([["順位", "前節比", "クラブ", "勝ち点", "試合数", "勝", "分", "負", "得点", "失点", "得失点差"], ...rows]),
   };
 }

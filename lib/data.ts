@@ -69,3 +69,11 @@ export function getPastSeasonsOf(category: Category): SeasonData[] {
     .reverse()
     .flatMap((season) => getPastSeason(season, category) ?? []);
 }
+
+/** サイトにある全シーズン・全カテゴリのデータ（現行シーズンも含む） */
+export function getAllSeasons(): SeasonData[] {
+  return [
+    ...CATEGORIES.map(getSeason),
+    ...Object.keys(PAST).flatMap((season) => CATEGORIES.flatMap((category) => getPastSeason(season, category) ?? [])),
+  ];
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
-import type { ChartMode } from "@/lib/chart";
+import type { ProgressMode } from "@/lib/chart";
 import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
 import { comparePath, MAX_COMPARE_ITEMS } from "@/lib/compare";
@@ -9,17 +9,22 @@ import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
-import { computeProgress } from "@/lib/standings";
+import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
+import { AttackDefenseChart } from "./AttackDefenseChart";
 import { ClubSelector } from "./ClubSelector";
+import { FavoriteNextMatches } from "./FavoriteNextMatches";
+import { NextRound } from "./NextRound";
 import { ProgressChart } from "./ProgressChart";
+import { RoundResults } from "./RoundResults";
 import { ShareButton } from "./ShareButton";
 import { StandingsTable } from "./StandingsTable";
 
-const MODES: { mode: ChartMode; label: string }[] = [
+const MODES: { mode: ProgressMode; label: string }[] = [
   { mode: "points", label: "勝ち点推移" },
   { mode: "rank", label: "順位推移" },
+  { mode: "gap", label: "首位との差" },
 ];
 
 /** replaceState は popstate を出さないので、自前のイベントで購読者に知らせる */
@@ -46,7 +51,12 @@ export function CategoryView({ data }: { data: SeasonData }) {
     () => window.location.search,
     () => "",
   );
-  const { mode, selected, pinned } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
+  const { mode, selected, pinned, table } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
+  // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
+  const tableProgress = useMemo(
+    () => (table === "all" ? progress : computeProgress(data, table)),
+    [data, progress, table],
+  );
   const [hovered, setHovered] = useState<string | null>(null);
   const { favorites } = useFavorites();
   // 初期値は消化済みの最大節（spec 4 章 画面 2）
@@ -68,7 +78,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
   };
 
   // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、表示中の状態を覚えておく（spec 4 章 画面 3）
-  const currentQuery = serializeViewState({ mode, selected, pinned }, clubIds);
+  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds);
   useEffect(() => {
     try {
       window.sessionStorage.setItem(lastQueryKey(data.category, data.season), currentQuery);
@@ -77,7 +87,8 @@ export function CategoryView({ data }: { data: SeasonData }) {
     }
   }, [data.category, data.season, currentQuery]);
 
-  const setMode = (next: ChartMode) => writeState({ mode: next });
+  const setMode = (next: ProgressMode) => writeState({ mode: next });
+  const setTable = (next: StandingsTableKind) => writeState({ table: next });
   const updateSelected = (next: ReadonlySet<string>) => writeState({ selected: next });
 
   const toggle = (clubId: string) => {
@@ -107,6 +118,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
 
   return (
     <>
+      <FavoriteNextMatches data={data} basePath={basePath} />
       {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
 
       <div className="page-actions">
@@ -115,7 +127,7 @@ export function CategoryView({ data }: { data: SeasonData }) {
           type="button"
           className="action-button"
           disabled={progress.length === 0}
-          onClick={() => downloadCsv(standingsCsv(data, progress, round))}
+          onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
         >
           順位表 CSV
         </button>
@@ -193,10 +205,15 @@ export function CategoryView({ data }: { data: SeasonData }) {
       <StandingsTable
         basePath={basePath}
         clubs={data.clubs}
-        progress={progress}
+        progress={tableProgress}
         round={round}
         onRoundChange={setRound}
+        table={table}
+        onTableChange={setTable}
       />
+      {progress.length > 0 ? <RoundResults data={data} basePath={basePath} round={round} /> : null}
+      <NextRound data={data} basePath={basePath} latest={progress.at(-1) ?? []} />
+      <AttackDefenseChart data={data} basePath={basePath} />
     </>
   );
 }

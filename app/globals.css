@@ -361,6 +361,18 @@ button {
   margin: 0 0 16px;
 }
 
+/* 画面 1 の見出しの下：お気に入りクラブの次の試合 */
+.favorite-next {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.favorite-next li + li {
+  margin-top: 4px;
+}
+
 .empty {
   padding: 64px 16px;
   text-align: center;
@@ -371,6 +383,8 @@ button {
 
 .progress,
 .standings,
+.next-round,
+.head-to-head,
 .club-summary,
 .club-matches {
   background: var(--surface);
@@ -527,6 +541,77 @@ tr.favorite td {
 
 tr.favorite td:first-child {
   box-shadow: inset 3px 0 0 var(--club);
+}
+
+/* 対戦成績（spec 4 章 画面 3） */
+.head-to-head-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+
+.head-to-head-total {
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.head-to-head-empty {
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+/* 次節の対戦カード（spec 4 章「画面 2 の下：次節の対戦カード」） */
+.next-round-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.next-round-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.next-round-time {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  min-width: 8.5em;
+}
+
+.next-round-club {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding-left: 6px;
+}
+
+.next-round-club.favorite-club {
+  box-shadow: inset 3px 0 0 var(--club);
+}
+
+/* 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
+.round-score {
+  min-width: 3em;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.round-score.pending {
+  color: var(--ink-muted);
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+
+.next-round-standing,
+.next-round-vs {
+  color: var(--ink-muted);
+  font-size: 0.875rem;
 }
 
 /* 順位表のクラブ名の左（spec 4 章 画面 2） */
@@ -756,7 +841,11 @@ td a:hover {
   color: var(--ink-muted);
 }
 
-.club-summary .summary-next dd {
+.club-summary .summary-next dd,
+.club-summary .summary-outlook dd,
+.club-summary .summary-schedule dd,
+.club-summary .summary-range dd,
+.club-records dd {
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: 0;
@@ -897,6 +986,8 @@ button.result-badge:focus-visible {
 
   .progress,
   .standings,
+  .next-round,
+  .head-to-head,
   .club-summary,
   .club-matches {
     padding: 12px;
@@ -925,6 +1016,10 @@ button.result-badge:focus-visible {
   }
 
   tr.favorite td:first-child {
+    box-shadow: inset 3px 0 0 var(--club-dark);
+  }
+
+  .next-round-club.favorite-club {
     box-shadow: inset 3px 0 0 var(--club-dark);
   }
 
@@ -965,4 +1060,262 @@ button.result-badge:focus-visible {
   list-style: none;
   color: var(--loss);
   font-size: 0.8125rem;
+}
+
+/* 画面 5：対戦表（spec 4 章 画面 5）。行がホーム、列がアウェイ */
+.page-links {
+  margin: -4px 0 16px;
+}
+
+.results-grid {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.results-note {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.results-legend {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.results-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.results-swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.results-grid table {
+  font-size: 0.8125rem;
+}
+
+.results-grid th,
+.results-grid td {
+  border: 1px solid var(--border);
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.results-grid thead th {
+  padding: 6px 4px;
+  min-width: 3.25em;
+  font-weight: 600;
+}
+
+/* 横スクロールしても行見出し（ホームのクラブ）は左に固定する */
+.results-grid .results-row-head,
+.results-grid .results-corner {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  text-align: left;
+  padding: 6px 8px;
+}
+
+.results-rank {
+  display: inline-block;
+  min-width: 1.75em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.results-cell {
+  height: 2.25em;
+}
+
+.results-score {
+  display: block;
+  padding: 6px 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.results-score + .results-score {
+  border-top: 1px solid var(--surface);
+}
+
+.results-score.pending {
+  color: var(--ink-muted);
+  font-weight: 400;
+}
+
+/* 背景は勝・負のバッジと同じ濃い色（白文字とのコントラスト 4.5:1 以上。ライト・ダーク共通） */
+.result-cell-win {
+  background: var(--win-badge);
+  color: #fff;
+}
+
+.result-cell-draw {
+  background: var(--draw);
+  color: #fff;
+}
+
+.result-cell-loss {
+  background: var(--loss-badge);
+  color: #fff;
+}
+
+.results-self {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--surface-muted),
+    var(--surface-muted) 4px,
+    var(--border) 4px,
+    var(--border) 5px
+  );
+}
+
+@media (max-width: 640px) {
+  .results-grid {
+    padding: 12px;
+    border-radius: 12px;
+  }
+}
+
+/* シーズンの振り返り（spec 4 章 画面 1。過去シーズンだけ） */
+.season-review {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 0 0 20px;
+}
+
+.season-review h2 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+}
+
+.season-review dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+}
+
+.season-review dt {
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  margin-bottom: 2px;
+}
+
+.season-review dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .season-review {
+    padding: 12px;
+    border-radius: 12px;
+  }
+}
+
+/* 最終順位の範囲の注記（spec 4 章 画面 3） */
+.summary-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+/* 攻撃と守備の散布図（spec 4 章「画面 1 の下：攻撃と守備の散布図」） */
+.attack-defense {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.attack-defense h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+}
+
+.attack-defense-note {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.attack-defense-chart {
+  margin: 0;
+}
+
+.scatter-point:focus-visible circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+@media (max-width: 640px) {
+  .attack-defense {
+    padding: 12px;
+    border-radius: 12px;
+  }
+}
+
+/* ダークでは、点と略称をダーク用のクラブカラーにする（ほかのグラフの線・ラベルと同じ） */
+@media (prefers-color-scheme: dark) {
+  .scatter-point circle,
+  .scatter-point text {
+    fill: var(--club-dark);
+  }
+}
+
+/* 年ごとの特徴（spec 4 章 画面 3） */
+.season-trends-chart {
+  margin: 0 0 12px;
+}
+
+.season-trends table {
+  width: 100%;
+}
+
+.trend-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  font-size: 0.8125rem;
+}
+
+.trend-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trend-sample {
+  width: 20px;
+  border-top: 2px solid;
+}
+
+.trend-sample-scored {
+  border-color: var(--win);
+}
+
+.trend-sample-conceded {
+  border-color: var(--loss);
 }

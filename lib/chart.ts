@@ -1,15 +1,28 @@
 import type { StandingRow } from "./types";
 
 export type ChartMode = "points" | "rank";
+/** 画面 1 のグラフの種類。比較ページ（ChartMode）に「首位との差」を足したもの */
+export type ProgressMode = ChartMode | "gap";
+
+/** 第 N 節の首位との差：その節の 1 位の勝ち点 − そのクラブの勝ち点（spec 4 章 画面 1） */
+export function gapToLeader(rows: StandingRow[], standing: StandingRow): number {
+  return (rows[0]?.points ?? standing.points) - standing.points;
+}
+
+/** 全節・全クラブの首位との差の最大（縦軸の目盛り用） */
+export function maxGap(progress: StandingRow[][]): number {
+  return Math.max(0, ...progress.flatMap((rows) => rows.map((r) => gapToLeader(rows, r))));
+}
 
 /** Recharts 用の行：{ round: 1, kashima: 3, urawa: 0, ... } */
 export type ChartRow = { round: number } & Record<string, number>;
 
-export function toChartRows(progress: StandingRow[][], mode: ChartMode): ChartRow[] {
+export function toChartRows(progress: StandingRow[][], mode: ProgressMode): ChartRow[] {
   return progress.map((rows, index) => {
     const row: ChartRow = { round: index + 1 };
     for (const standing of rows) {
-      row[standing.clubId] = mode === "points" ? standing.points : standing.rank;
+      row[standing.clubId] =
+        mode === "points" ? standing.points : mode === "gap" ? gapToLeader(rows, standing) : standing.rank;
     }
     return row;
   });

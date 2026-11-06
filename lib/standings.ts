@@ -47,19 +47,49 @@ function isCounted(match: Match, round: number): match is CountedMatch {
   );
 }
 
+/** 順位表の種類：全体 / ホーム / アウェイ / 直近 5 試合（spec 5.2） */
+export const STANDINGS_TABLES = ["all", "home", "away", "form"] as const;
+export type StandingsTableKind = (typeof STANDINGS_TABLES)[number];
+
+/** 直近 5 試合の表で数える試合数 */
+const FORM_MATCHES = 5;
+
+/** キックオフの遅い順（同じなら matchId の大きい方が先） */
+function byKickoffDesc(a: Match, b: Match): number {
+  const diff = Date.parse(b.kickoff) - Date.parse(a.kickoff);
+  return diff || (a.matchId < b.matchId ? 1 : a.matchId > b.matchId ? -1 : 0);
+}
+
 /** 第 round 節終了時点の順位表（spec 5.2） */
-export function computeStandings(data: SeasonData, round: number): StandingRow[] {
+export function computeStandings(
+  data: SeasonData,
+  round: number,
+  table: StandingsTableKind = "all",
+): StandingRow[] {
   const tallies = new Map<string, Tally>(
     data.clubs.map((club) => [club.clubId, emptyTally(club.clubId)]),
   );
+  const counted = data.matches.filter((match) => isCounted(match, round));
+  // 直近 5 試合：クラブごとに、キックオフの遅い 5 試合だけを数える
+  const formMatches = new Map<string, Set<string>>();
+  if (table === "form") {
+    const latestFirst = [...counted].sort(byKickoffDesc);
+    for (const clubId of tallies.keys()) {
+      const own = latestFirst.filter((m) => m.homeClubId === clubId || m.awayClubId === clubId);
+      formMatches.set(clubId, new Set(own.slice(0, FORM_MATCHES).map((m) => m.matchId)));
+    }
+  }
+  const countsFor = (match: CountedMatch, clubId: string, side: "home" | "away") =>
+    table === "all" ||
+    table === side ||
+    (table === "form" && (formMatches.get(clubId)?.has(match.matchId) ?? false));
 
-  for (const match of data.matches) {
-    if (!isCounted(match, round)) continue;
+  for (const match of counted) {
     const home = tallies.get(match.homeClubId);
     const away = tallies.get(match.awayClubId);
     if (!home || !away) continue;
-    addResult(home, match.homeScore, match.awayScore);
-    addResult(away, match.awayScore, match.homeScore);
+    if (countsFor(match, match.homeClubId, "home")) addResult(home, match.homeScore, match.awayScore);
+    if (countsFor(match, match.awayClubId, "away")) addResult(away, match.awayScore, match.homeScore);
   }
 
   return [...tallies.values()]
@@ -86,9 +116,9 @@ export function lastPlayedRound(data: SeasonData): number {
 }
 
 /** 第 1 節〜消化済みの最大節 それぞれの順位表。index 0 が第 1 節 */
-export function computeProgress(data: SeasonData): StandingRow[][] {
+export function computeProgress(data: SeasonData, table: StandingsTableKind = "all"): StandingRow[][] {
   const last = lastPlayedRound(data);
-  return Array.from({ length: last }, (_, i) => computeStandings(data, i + 1));
+  return Array.from({ length: last }, (_, i) => computeStandings(data, i + 1, table));
 }
 
 /** 前節比：↑2（上昇）/ ↓1（下降）/ –（変化なし・第 1 節） */

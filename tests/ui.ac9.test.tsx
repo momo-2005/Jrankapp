@@ -4,12 +4,13 @@ import { CategoryView } from "@/components/CategoryView";
 import { layoutEndLabels, pointTicks, roundTicks } from "@/lib/chart";
 import { seasonFor } from "./uiFixture";
 
+/** 推移グラフ（figure.chart）の目盛りだけ。画面 1 には散布図の軸もある */
 const xTicks = (container: HTMLElement) =>
-  [...container.querySelectorAll(".recharts-xAxis-tick-labels .recharts-cartesian-axis-tick-value")].map(
+  [...container.querySelectorAll("figure.chart .recharts-xAxis-tick-labels .recharts-cartesian-axis-tick-value")].map(
     (el) => el.textContent,
   );
 const yTicks = (container: HTMLElement) =>
-  [...container.querySelectorAll(".recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value")].map(
+  [...container.querySelectorAll("figure.chart .recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value")].map(
     (el) => el.textContent,
   );
 const endLabels = (container: HTMLElement) =>

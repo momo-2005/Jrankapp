@@ -1,0 +1,80 @@
+import Link from "next/link";
+import { CATEGORY_LABELS } from "@/lib/config";
+import { cellKey, cellLabel, homeResult, resultsGrid } from "@/lib/results";
+import { categoryPath, clubPath, seasonLabel } from "@/lib/seasons";
+import type { SeasonData } from "@/lib/types";
+
+/** 画面 5：対戦表（星取表）。現行シーズンと過去シーズンで共通 */
+export function ResultsPageBody({ data }: { data: SeasonData }) {
+  const { clubs, cells } = resultsGrid(data);
+
+  return (
+    <>
+      <Link href={categoryPath(data.season, data.category)} className="back-link">
+        一覧へ戻る
+      </Link>
+      <h1>
+        {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} 対戦表
+      </h1>
+      <section className="results-grid" aria-labelledby="results-caption">
+        <p id="results-caption" className="results-note">
+          行がホーム、列がアウェイ。色はホームから見た結果です
+        </p>
+        <ul className="results-legend" aria-hidden>
+          <li><span className="results-swatch result-cell-win" />勝</li>
+          <li><span className="results-swatch result-cell-draw" />分</li>
+          <li><span className="results-swatch result-cell-loss" />負</li>
+        </ul>
+        <div className="table-scroll">
+          <table aria-labelledby="results-caption">
+            <thead>
+              <tr>
+                <td className="results-corner" />
+                {clubs.map(({ club }) => (
+                  <th key={club.clubId} scope="col" aria-label={club.name}>
+                    {club.shortName}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {clubs.map(({ club: home, rank }) => (
+                <tr key={home.clubId} data-club-id={home.clubId}>
+                  <th scope="row" className="results-row-head">
+                    <span className="results-rank">{rank}</span>
+                    <Link href={clubPath(data.season, data.category, home.clubId)} aria-label={home.name}>
+                      {home.shortName}
+                    </Link>
+                  </th>
+                  {clubs.map(({ club: away }) => {
+                    if (away.clubId === home.clubId) {
+                      return <td key={away.clubId} className="results-cell results-self" aria-label="同じクラブ" />;
+                    }
+                    const matches = cells.get(cellKey(home.clubId, away.clubId)) ?? [];
+                    return (
+                      <td key={away.clubId} className="results-cell" data-away={away.clubId}>
+                        {matches.map((match) => {
+                          const result = homeResult(match);
+                          return (
+                            <span
+                              key={match.matchId}
+                              className={result ? `results-score result-cell-${result}` : "results-score pending"}
+                              role="img"
+                              aria-label={cellLabel(match, home.name, away.name)}
+                            >
+                              {result ? `${match.homeScore}–${match.awayScore}` : "—"}
+                            </span>
+                          );
+                        })}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </>
+  );
+}

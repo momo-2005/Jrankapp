@@ -2,21 +2,54 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { clubMatchRows, clubSummary, formatKickoff, RESULT_LABELS } from "@/lib/clubDetail";
+import {
+  clubMatchRows,
+  clubRecords,
+  clubSummary,
+  formatKickoff,
+  pointsOutlook,
+  remainingSchedule,
+  remainingScheduleLabel,
+  RESULT_LABELS,
+  streakLabel,
+} from "@/lib/clubDetail";
+import { CATEGORY_LABELS } from "@/lib/config";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
+import type { HistoryMatch } from "@/lib/headToHead";
+import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
+import type { RankRange } from "@/lib/rankRange";
 import type { Club, SeasonData } from "@/lib/types";
+import { HeadToHead } from "./HeadToHead";
 import { ProgressChart } from "./ProgressChart";
 import { RecentForm } from "./RecentForm";
 import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
 
+type Props = {
+  data: SeasonData;
+  club: Club;
+  /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合。省略時は対戦記録なし */
+  history?: readonly HistoryMatch[];
+  /** 最終順位の範囲（spec 5.7。サーバー側で計算して渡す）。省略時は出さない */
+  rankRange?: RankRange;
+};
+
+const NO_HISTORY: readonly HistoryMatch[] = [];
+
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
-export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
+export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
   const current = summary.standing;
   const next = summary.next;
+  const outlook = pointsOutlook(data, club.clubId, current);
+  const records = useMemo(() => clubRecords(rows), [rows]);
+  const split = useMemo(() => opponentSplit(data, club.clubId), [data, club.clubId]);
+  const scheduleLabel = useMemo(
+    () => remainingScheduleLabel(remainingSchedule(data, club.clubId), CATEGORY_LABELS[data.category]),
+    [data, club.clubId],
+  );
 
   return (
     <>
@@ -53,6 +86,27 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
             <dt>得失点差</dt>
             <dd>{current ? (current.goalDiff > 0 ? `+${current.goalDiff}` : current.goalDiff) : "—"}</dd>
           </div>
+          <div className="summary-outlook">
+            <dt>最終勝ち点の見込み</dt>
+            <dd>
+              <span>このペースなら {outlook.pace ?? "—"} 点</span>
+              <span className="summary-sub">最大 {outlook.max} 点</span>
+            </dd>
+          </div>
+          {rankRange ? (
+            <div className="summary-range">
+              <dt>順位の見通し</dt>
+              <dd>
+                <RankRangeText range={rankRange} settled={data.matches.every((m) => m.status === "finished")} />
+              </dd>
+            </div>
+          ) : null}
+          {scheduleLabel !== null ? (
+            <div className="summary-schedule">
+              <dt>残り日程の難しさ</dt>
+              <dd>{scheduleLabel}</dd>
+            </div>
+          ) : null}
           <div className="summary-recent">
             <dt>直近5試合</dt>
             <dd
@@ -84,6 +138,52 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
           </div>
         </dl>
       </section>
+
+      <section className="club-summary club-records" aria-labelledby="club-records-heading">
+        <h2 id="club-records-heading">記録</h2>
+        <dl>
+          <div>
+            <dt>最長連勝</dt>
+            <dd>{streakLabel(records.winStreak)}</dd>
+          </div>
+          <div>
+            <dt>最長連敗</dt>
+            <dd>{streakLabel(records.lossStreak)}</dd>
+          </div>
+          <div>
+            <dt>最長無敗</dt>
+            <dd>{streakLabel(records.unbeatenStreak)}</dd>
+          </div>
+          <div>
+            <dt>最長未勝利</dt>
+            <dd>{streakLabel(records.winlessStreak)}</dd>
+          </div>
+          <div>
+            <dt>クリーンシート</dt>
+            <dd>{records.cleanSheets}試合</dd>
+          </div>
+          <div>
+            <dt>無得点</dt>
+            <dd>{records.scoreless}試合</dd>
+          </div>
+        </dl>
+      </section>
+
+      {split ? (
+        <section className="club-summary club-records club-split" aria-labelledby="club-split-heading">
+          <h2 id="club-split-heading">上位・下位との相性</h2>
+          <dl>
+            {[split.upper, split.lower].map((side, i) => (
+              <div key={i}>
+                <dt>
+                  {i === 0 ? "上位" : "下位"}（{side.fromRank}〜{side.toRank}位）との試合
+                </dt>
+                <dd>{splitLabel(side)}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : null}
 
       {progress.length > 0 ? (
         <section className="club-charts progress">
@@ -157,6 +257,23 @@ export function ClubDetail({ data, club }: { data: SeasonData; club: Club }) {
           </table>
         </div>
       </section>
+
+      <HeadToHead data={data} club={club} history={history} initialOpponentId={next?.opponent?.clubId ?? null} />
+    </>
+  );
+}
+
+/** 最終順位の範囲の表示（spec 4 章 画面 3）。「昇格」「降格」などの言葉は出さない */
+function RankRangeText({ range, settled }: { range: RankRange; settled: boolean }) {
+  if (settled) return <>最終順位 {range.best}位</>;
+  const span = range.best === range.worst ? `${range.best}位` : `${range.best}〜${range.worst}位`;
+  return (
+    <>
+      <span>
+        最終順位の範囲{range.estimated ? "（目安）" : " "}
+        {span}
+      </span>
+      <span className="summary-note">勝ち点だけで数えた範囲です。同じ勝ち点のときの順位（得失点差など）は数えていません</span>
     </>
   );
 }

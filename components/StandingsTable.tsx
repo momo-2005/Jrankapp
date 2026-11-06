@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRef, type KeyboardEvent } from "react";
 import { badgeSrc } from "@/lib/badge";
 import { clubColorVars } from "@/lib/color";
 import { useFavorites } from "@/lib/favorites";
-import { rankChangeLabel } from "@/lib/standings";
+import { rankChangeLabel, type StandingsTableKind } from "@/lib/standings";
 import type { Club, StandingRow } from "@/lib/types";
 import { ClubBadge } from "./ClubBadge";
 
@@ -20,17 +21,45 @@ type Props = {
   /** 表示する節（1〜消化済みの最大節）。グラフの補助線と共有するため親が持つ */
   round: number;
   onRoundChange: (round: number) => void;
+  /** 順位表の種類。URL のクエリに保つため親が持つ */
+  table: StandingsTableKind;
+  onTableChange: (table: StandingsTableKind) => void;
 };
 
+const TABLES: { table: StandingsTableKind; label: string }[] = [
+  { table: "all", label: "全体" },
+  { table: "home", label: "ホーム" },
+  { table: "away", label: "アウェイ" },
+  { table: "form", label: "直近 5 試合" },
+];
+
 /** 節別順位表（spec 4 章 画面 2） */
-export function StandingsTable({ basePath, clubs, progress, round, onRoundChange }: Props) {
+export function StandingsTable({
+  basePath,
+  clubs,
+  progress,
+  round,
+  onRoundChange,
+  table,
+  onTableChange,
+}: Props) {
   const lastRound = progress.length;
   const clubsById = new Map(clubs.map((c) => [c.clubId, c]));
   const rows = progress[round - 1] ?? [];
   const previousRanks = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
   const { favorites } = useFavorites();
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   if (lastRound === 0) return null;
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const index = TABLES.findIndex((t) => t.table === table);
+    const next = (index + (event.key === "ArrowRight" ? 1 : TABLES.length - 1)) % TABLES.length;
+    onTableChange(TABLES[next].table);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
     <section className="standings" aria-labelledby="standings-heading">
@@ -62,7 +91,32 @@ export function StandingsTable({ basePath, clubs, progress, round, onRoundChange
         </button>
         <output>第{round}節</output>
       </div>
-      <div className="table-scroll">
+      <div className="tabs" role="tablist" aria-label="順位表の種類" onKeyDown={onTabKeyDown}>
+        {TABLES.map(({ table: t, label }, i) => (
+          <button
+            key={t}
+            ref={(el) => {
+              tabRefs.current[i] = el;
+            }}
+            id={`table-tab-${t}`}
+            type="button"
+            role="tab"
+            className="tab"
+            aria-selected={table === t}
+            aria-controls="standings-panel"
+            tabIndex={table === t ? 0 : -1}
+            onClick={() => onTableChange(t)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div
+        className="table-scroll"
+        id="standings-panel"
+        role="tabpanel"
+        aria-labelledby={`table-tab-${table}`}
+      >
         <table>
           <thead>
             <tr>
