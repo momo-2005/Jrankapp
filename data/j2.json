@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-11-08T00:10:30.363Z",
+  "updatedAt": "2026-11-09T00:29:14.463Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -1752,9 +1752,9 @@
       "kickoff": "2026-11-08T04:00:00Z",
       "homeClubId": "hachinohe",
       "awayClubId": "sapporo",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
     },
     {
       "matchId": "2551864",
@@ -1762,9 +1762,9 @@
       "kickoff": "2026-11-08T05:00:00Z",
       "homeClubId": "iwata",
       "awayClubId": "shonan",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2551865",
@@ -1772,9 +1772,9 @@
       "kickoff": "2026-11-08T05:00:00Z",
       "homeClubId": "tochigi-city",
       "awayClubId": "omiya",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
     },
     {
       "matchId": "2551866",
@@ -1782,9 +1782,9 @@
       "kickoff": "2026-11-08T06:00:00Z",
       "homeClubId": "sendai",
       "awayClubId": "kofu",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1
     },
     {
       "matchId": "2551867",
@@ -1847,21 +1847,21 @@
       "awayScore": null
     },
     {
-      "matchId": "2551873",
-      "round": 17,
-      "kickoff": "2026-11-15T04:00:00Z",
-      "homeClubId": "sendai",
-      "awayClubId": "akita",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
       "matchId": "2551874",
       "round": 17,
       "kickoff": "2026-11-15T04:00:00Z",
       "homeClubId": "hachinohe",
       "awayClubId": "iwaki",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchId": "2551873",
+      "round": 17,
+      "kickoff": "2026-11-15T04:05:00Z",
+      "homeClubId": "sendai",
+      "awayClubId": "akita",
       "status": "scheduled",
       "homeScore": null,
       "awayScore": null
