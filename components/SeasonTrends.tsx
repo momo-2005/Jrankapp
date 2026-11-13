@@ -6,6 +6,7 @@ import { axisEnd, axisTicks, twoDecimals } from "@/lib/attackDefense";
 import { CATEGORY_LABELS } from "@/lib/config";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import { clubPath, seasonLabel } from "@/lib/seasons";
+import { IGNORE_TOUCH } from "@/lib/touch";
 
 type Props = {
   clubId: string;
@@ -34,7 +35,7 @@ export function SeasonTrends({ clubId, season, trends }: Props) {
     <section className="club-matches season-trends" aria-labelledby="season-trends-heading">
       <h2 id="season-trends-heading">年ごとの特徴</h2>
       {points.length >= 2 ? (
-        <figure className="season-trends-chart" aria-label="年ごとの平均得点・平均失点">
+        <figure className="season-trends-chart" aria-label="年ごとの平均得点・平均失点" {...IGNORE_TOUCH}>
           <ResponsiveContainer width="100%" height={240} initialDimension={{ width: 720, height: 240 }}>
             <LineChart data={points} margin={{ top: 8, right: 24, bottom: 8, left: 0 }}>
               <CartesianGrid stroke="var(--grid)" vertical={false} />

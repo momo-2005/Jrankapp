@@ -6,6 +6,7 @@ import { attackDefense, axisTicks, twoDecimals, type AttackDefensePoint } from "
 import { clubColorVars } from "@/lib/color";
 import { useFavorites } from "@/lib/favorites";
 import type { SeasonData } from "@/lib/types";
+import { IGNORE_TOUCH } from "@/lib/touch";
 
 type Props = {
   data: SeasonData;
@@ -57,7 +58,7 @@ export function AttackDefenseChart({ data, basePath, height = 420 }: Props) {
       <p className="attack-defense-note">
         右ほど得点が多く、上ほど失点が少ないクラブです（第{chart.round}節終了時点）
       </p>
-      <figure className="attack-defense-chart" aria-label="攻撃と守備の散布図">
+      <figure className="attack-defense-chart" aria-label="攻撃と守備の散布図" {...IGNORE_TOUCH}>
         <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 720, height }}>
           <ScatterChart margin={MARGIN}>
             <XAxis

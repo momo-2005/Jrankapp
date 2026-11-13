@@ -1541,15 +1541,22 @@ button.result-badge:focus-visible {
   margin-bottom: 16px;
 }
 
+/* タブの列の開閉ボタン（サイドバーの形のアイコン） */
 .section-nav-toggle {
-  padding: 6px 12px;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink-muted);
-  font: inherit;
-  font-size: 0.75rem;
   cursor: pointer;
+}
+
+.section-nav-toggle[aria-expanded="true"] {
+  color: var(--ink);
 }
 
 .section-nav-toggle:hover {
@@ -1564,7 +1571,7 @@ button.result-badge:focus-visible {
   border-left: 1px solid var(--border);
 }
 
-.section-layout[data-collapsed="true"] .section-tabs {
+.section-nav[data-open="false"] .section-tabs {
   display: none;
 }
 
@@ -1592,55 +1599,70 @@ button.result-badge:focus-visible {
 }
 
 @media (max-width: 759px) {
+  /* グリッドにすると sticky がグリッドの 1 行目の中でしか効かないので、ふつうの縦並びにする */
   .section-layout,
   .section-layout[data-collapsed="true"] {
-    grid-template-columns: minmax(0, 1fr);
+    display: block;
   }
 
-  .section-nav,
-  .section-layout[data-collapsed="true"] .section-nav {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 20;
-    margin: 0;
-    padding: 0 0 env(safe-area-inset-bottom);
-    background: var(--header-bg);
-    backdrop-filter: saturate(180%) blur(12px);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
-    border-top: 1px solid var(--border);
-  }
-
-  .section-nav-toggle {
+  /* ドロワーは data-drawer="true" のときだけ出す（広い画面の畳む／開くとは別） */
+  .section-nav .section-tabs {
     display: none;
   }
 
-  .section-tabs,
-  .section-layout[data-collapsed="true"] .section-tabs {
+  .section-nav[data-drawer="true"] .section-tabs {
     display: flex;
-    flex-direction: row;
+  }
+
+  /* 開閉ボタンは本文の左上。下へスクロールしてもヘッダーの下に残る */
+  .section-nav,
+  .section-layout[data-collapsed="true"] .section-nav {
+    position: sticky;
+    top: 76px;
+    z-index: 15;
+    width: max-content;
+    margin: 0 0 12px;
+    padding: 0;
+  }
+
+  .section-nav-toggle {
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+
+  /* タブの列は、本文の幅を狭めないよう左端から重ねて出す（ドロワー） */
+  .section-tabs {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 31;
+    width: min(240px, 75vw);
     margin: 0;
+    padding: calc(20px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));
+    overflow-y: auto;
     border-left: 0;
-    overflow-x: auto;
-    scrollbar-width: none;
+    border-right: 1px solid var(--border);
+    background: var(--bg);
+    box-shadow: 8px 0 24px var(--shadow);
   }
 
   .section-tab {
-    flex: 1 0 auto;
-    padding: 14px 12px 12px;
-    border-left: 0;
-    border-top: 2px solid transparent;
-    margin: -1px 0 0;
-    font-size: 0.8125rem;
-    text-align: center;
-    white-space: nowrap;
+    padding: 14px 20px;
+    margin-left: 0;
+    font-size: 0.9375rem;
   }
 
-  .section-tab[aria-selected="true"] {
-    border-top-color: var(--ink);
+  .section-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgb(0 0 0 / 0.32);
   }
+}
 
-  /* 下端のタブバーにフッターが隠れないよう、その分だけ下を空ける */
-  body:has(.section-nav) {
-    padding-bottom: calc(56px + env(safe-area-inset-bottom));
-  }
+/* グラフは長押しで文字選択・画像メニューを出さない（spec 4 章「グラフのタッチ操作」） */
+.chart,
+.attack-defense-chart,
+.season-trends-chart {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
 }
