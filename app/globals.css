@@ -84,7 +84,6 @@ a:hover {
 td a,
 .tab,
 .site-title,
-.site-nav a,
 .club-detail-link,
 .back-link,
 .match-side a {
@@ -92,7 +91,6 @@ td a,
 }
 
 td a:hover,
-.site-nav a:hover,
 .match-side a:hover {
   text-decoration: underline;
 }
@@ -150,36 +148,6 @@ button {
 .site-subtitle {
   color: var(--ink-muted);
   font-size: 0.8125rem;
-}
-
-.site-nav {
-  margin-left: auto;
-  font-size: 0.875rem;
-}
-
-.site-nav a {
-  color: var(--ink-muted);
-}
-
-.site-nav a:hover {
-  color: var(--ink);
-}
-
-/* 比較ページへの入口。初見の人にも押せる物と分かるようボタン風にする（spec 4 章 全画面共通） */
-.site-nav .site-nav-cta {
-  display: inline-block;
-  padding: 6px 16px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  color: var(--accent);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.site-nav .site-nav-cta:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
-  text-decoration: none;
 }
 
 @media (max-width: 640px) {
@@ -1638,6 +1606,28 @@ button.result-badge:focus-visible {
   border-left: 1px solid var(--border);
 }
 
+.section-tablist {
+  display: flex;
+  flex-direction: column;
+}
+
+/* タブの列の下の、比較ページへの入口（spec 4 章「画面 1：セクションタブ」） */
+.section-link {
+  margin-top: 8px;
+  padding: 9px 16px;
+  border-top: 1px solid var(--border);
+  /* 文字の始まりをタブ（.section-tab）とそろえる */
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.section-link:hover {
+  text-decoration: underline;
+}
+
 .section-nav[data-open="false"] .section-tabs {
   display: none;
 }
@@ -1711,7 +1701,8 @@ button.result-badge:focus-visible {
     box-shadow: 8px 0 24px var(--shadow);
   }
 
-  .section-tab {
+  .section-tab,
+  .section-link {
     padding: 14px 20px;
     margin-left: 0;
     font-size: 0.9375rem;

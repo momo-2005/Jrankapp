@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useIsNarrow } from "@/lib/media";
 import type { Section } from "@/lib/viewState";
@@ -52,6 +53,7 @@ export function SectionNav({ sections, current, onChange, collapsed, onToggleCol
   const open = narrow ? drawerOpen : !collapsed;
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const compareRef = useRef<HTMLAnchorElement>(null);
   const currentIndex = sections.indexOf(current);
 
   // ドロワーを開いたら、選んでいるタブへフォーカスを移す
@@ -85,12 +87,16 @@ export function SectionNav({ sections, current, onChange, collapsed, onToggleCol
     if (narrow) closeDrawer(true);
   };
 
+  // ドロワーは本文に重ねて出すので、Tab キーで背面の本文へ抜けさせない（閉じるのは Esc・タブの選択）。
+  // 中でフォーカスできるのは選んでいるタブと「データを比較」だけなので、その 2 つを行き来する
+  const onMenuKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key !== "Tab" || !drawer) return;
+    event.preventDefault();
+    if (document.activeElement === compareRef.current) tabRefs.current[currentIndex]?.focus();
+    else compareRef.current?.focus();
+  };
+
   const onTabsKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    // ドロワーは本文に重ねて出すので、Tab キーで背面の本文へ抜けさせない（閉じるのは Esc・タブの選択）
-    if (event.key === "Tab" && drawer) {
-      event.preventDefault();
-      return;
-    }
     const step = NEXT_KEYS.has(event.key) ? 1 : PREV_KEYS.has(event.key) ? -1 : 0;
     if (step === 0) return;
     event.preventDefault();
@@ -122,32 +128,37 @@ export function SectionNav({ sections, current, onChange, collapsed, onToggleCol
         // ドロワーの外を押したら閉じる（読み上げでは Esc・タブの選択で閉じられる）
         <div className="section-backdrop" aria-hidden onClick={() => closeDrawer(false)} />
       ) : null}
-      <div
-        id="section-tablist"
-        className="section-tabs"
-        role="tablist"
-        aria-label="表示する内容"
-        aria-orientation="vertical"
-        onKeyDown={onTabsKeyDown}
-      >
-        {sections.map((section, i) => (
-          <button
-            key={section}
-            ref={(el) => {
-              tabRefs.current[i] = el;
-            }}
-            id={`section-tab-${section}`}
-            type="button"
-            role="tab"
-            className="section-tab"
-            aria-selected={current === section}
-            aria-controls={`section-panel-${section}`}
-            tabIndex={current === section ? 0 : -1}
-            onClick={() => select(section)}
-          >
-            {SECTION_LABELS[section]}
-          </button>
-        ))}
+      <div id="section-tablist" className="section-tabs" onKeyDown={onMenuKeyDown}>
+        <div
+          className="section-tablist"
+          role="tablist"
+          aria-label="表示する内容"
+          aria-orientation="vertical"
+          onKeyDown={onTabsKeyDown}
+        >
+          {sections.map((section, i) => (
+            <button
+              key={section}
+              ref={(el) => {
+                tabRefs.current[i] = el;
+              }}
+              id={`section-tab-${section}`}
+              type="button"
+              role="tab"
+              className="section-tab"
+              aria-selected={current === section}
+              aria-controls={`section-panel-${section}`}
+              tabIndex={current === section ? 0 : -1}
+              onClick={() => select(section)}
+            >
+              {SECTION_LABELS[section]}
+            </button>
+          ))}
+        </div>
+        {/* セクションではなく比較ページへの入口なので、タブの列の外に置く */}
+        <Link ref={compareRef} href="/compare" className="section-link">
+          データを比較
+        </Link>
       </div>
     </nav>
   );
