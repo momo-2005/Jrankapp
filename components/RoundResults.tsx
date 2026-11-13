@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { formatKickoff } from "@/lib/clubDetail";
 import { roundMatches, scoreLabel } from "@/lib/nextRound";
 import type { SeasonData } from "@/lib/types";
+import { MatchSide } from "./MatchSide";
 
 type Props = {
   data: SeasonData;
@@ -14,12 +14,7 @@ type Props = {
 /** 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
 export function RoundResults({ data, basePath, round }: Props) {
   const matches = roundMatches(data, round);
-  const nameOf = new Map(data.clubs.map((c) => [c.clubId, c.name]));
-  const club = (clubId: string) => (
-    <span className="next-round-club" data-club-id={clubId}>
-      <Link href={`${basePath}/clubs/${clubId}`}>{nameOf.get(clubId) ?? clubId}</Link>
-    </span>
-  );
+  const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
 
   return (
     <section className="next-round round-results" aria-labelledby="round-results-heading">
@@ -31,11 +26,21 @@ export function RoundResults({ data, basePath, round }: Props) {
           {matches.map((match) => (
             <li key={match.matchId} data-match-id={match.matchId} data-status={match.status}>
               <span className="next-round-time">{formatKickoff(match.kickoff)}</span>
-              {club(match.homeClubId)}
+              <MatchSide
+                clubId={match.homeClubId}
+                club={clubsById.get(match.homeClubId)}
+                side="home"
+                basePath={basePath}
+              />
               <span className={match.status === "finished" ? "round-score" : "round-score pending"}>
                 {scoreLabel(match)}
               </span>
-              {club(match.awayClubId)}
+              <MatchSide
+                clubId={match.awayClubId}
+                club={clubsById.get(match.awayClubId)}
+                side="away"
+                basePath={basePath}
+              />
             </li>
           ))}
         </ul>

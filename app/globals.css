@@ -568,11 +568,14 @@ tr.favorite td:first-child {
   padding: 0;
 }
 
+/* 節の試合結果・次節の対戦カードの行（spec 4 章「試合の行の見た目」）
+   日時 / ホーム（右寄せ）/ スコア・vs（中央・固定幅）/ アウェイ（左寄せ）の 4 列で、どの行も縦に揃える */
 .next-round-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1fr) 4.5em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
   padding: 10px 0;
   border-top: 1px solid var(--border);
 }
@@ -580,14 +583,46 @@ tr.favorite td:first-child {
 .next-round-time {
   color: var(--ink-muted);
   font-size: 0.875rem;
-  min-width: 8.5em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.next-round-club {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding-left: 6px;
+.match-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 6px;
+}
+
+.match-home {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.match-away {
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.match-side-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+/* エンブレムと色見本を同じ 20px の枠に収め、どちらでも名前の位置が揃うようにする */
+.match-side .club-badge-small {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.match-side .swatch {
+  width: 10px;
+  height: 10px;
+  margin: 0 5px;
 }
 
 .next-round-club.favorite-club {
@@ -595,11 +630,15 @@ tr.favorite td:first-child {
 }
 
 /* 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
-.round-score {
-  min-width: 3em;
+.round-score,
+.next-round-vs {
   text-align: center;
+}
+
+.round-score {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .round-score.pending {
@@ -608,10 +647,31 @@ tr.favorite td:first-child {
   font-size: 0.875rem;
 }
 
-.next-round-standing,
 .next-round-vs {
   color: var(--ink-muted);
   font-size: 0.875rem;
+}
+
+.next-round-standing {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 狭い画面では日時を行の上に出し、その下にホーム / スコア / アウェイの 3 列 */
+@media (max-width: 640px) {
+  .next-round-list li {
+    grid-template-columns: minmax(0, 1fr) 3.5em minmax(0, 1fr);
+    column-gap: 6px;
+  }
+
+  .next-round-time {
+    grid-column: 1 / -1;
+  }
+
+  .match-side {
+    gap: 6px;
+  }
 }
 
 /* 順位表のクラブ名の左（spec 4 章 画面 2） */
