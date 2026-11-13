@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CompareView } from "@/components/CompareView";
-import { buildCatalog, buildExamples, loadCompare } from "@/lib/compareData";
+import { buildCatalog, loadCompare } from "@/lib/compareData";
 import { compareOgPath, ogMetadata } from "@/lib/og";
 
 export async function generateMetadata({ searchParams }: PageProps<"/compare">): Promise<Metadata> {
@@ -20,7 +20,6 @@ export default async function ComparePage({ searchParams }: PageProps<"/compare"
         lineRefs={lineRefs}
         rankLines={rankLines}
         catalog={buildCatalog()}
-        examples={buildExamples()}
       />
     </>
   );

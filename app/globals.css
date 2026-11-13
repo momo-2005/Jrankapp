@@ -207,7 +207,7 @@ button {
 }
 
 /* 比較ページ（spec 4 章 画面 4） */
-/* はじめての人向けの案内：説明文と、押すとすぐ比較が出る例 */
+/* はじめての人向けの案内：何ができるかの説明文 */
 .compare-intro {
   margin: 0 0 20px;
   padding: 16px 20px;
@@ -217,44 +217,9 @@ button {
 }
 
 .compare-intro-lead {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 0.875rem;
   line-height: 1.7;
-}
-
-.compare-intro-lead:last-child {
-  margin-bottom: 0;
-}
-
-.compare-intro h2 {
-  margin: 0 0 8px;
-  color: var(--ink-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.compare-examples {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.compare-examples a {
-  display: inline-block;
-  padding: 6px 14px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--accent);
-  font-size: 0.8125rem;
-  text-decoration: none;
-}
-
-.compare-examples a:hover {
-  background: var(--accent-soft);
 }
 
 .compare-add {
