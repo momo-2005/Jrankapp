@@ -108,6 +108,7 @@ export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalo
           比較 CSV
         </button>
       </div>
+      {items.length === 0 ? <CompareIntro /> : null}
       <AddItemForm
         catalog={catalog}
         canAdd={(item) => !pending && items.length < MAX_COMPARE_ITEMS && !keys.has(itemKey(item))}
@@ -374,6 +375,17 @@ function AddItemForm({
         追加
       </button>
     </form>
+  );
+}
+
+/** はじめての人向けの案内：何ができるかの説明文だけを出す（spec 4 章 画面 4） */
+function CompareIntro() {
+  return (
+    <section className="compare-intro" aria-label="比較ページの使い方">
+      <p className="compare-intro-lead">
+        {`シーズンやカテゴリをまたいで、最大 ${MAX_COMPARE_ITEMS} クラブの勝ち点・順位の推移を 1 つのグラフに重ねて比べられます。今季と過去のシーズンや、過去の昇格・優勝ラインとも比べられます。`}
+      </p>
+    </section>
   );
 }
 

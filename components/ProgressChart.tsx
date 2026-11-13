@@ -24,6 +24,7 @@ import {
 } from "@/lib/chart";
 import { clubColorVars } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
+import { IGNORE_TOUCH } from "@/lib/touch";
 
 type Props = {
   progress: StandingRow[][];
@@ -105,7 +106,7 @@ export function ProgressChart({
   const isDimmed = (clubId: string) => highlightedClubId !== null && highlightedClubId !== clubId;
 
   return (
-    <figure className="chart" aria-label={label}>
+    <figure className="chart" aria-label={label} {...IGNORE_TOUCH}>
       <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 720, height }}>
         <LineChart data={rows} margin={MARGIN}>
           <CartesianGrid stroke="var(--grid)" vertical={false} />

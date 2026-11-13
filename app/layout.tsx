@@ -19,9 +19,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             Jrank
           </Link>
           <span className="site-subtitle">Jリーグ 勝ち点・順位推移</span>
-          <nav className="site-nav" aria-label="サイト">
-            <Link href="/compare">比較</Link>
-          </nav>
         </header>
         <main className="site-main">{children}</main>
         {/* TheSportsDB の利用規約：データ元の明記とリンク（spec 4 章 画面 1） */}

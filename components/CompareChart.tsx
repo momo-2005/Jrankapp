@@ -5,6 +5,7 @@ import { layoutEndLabels, pointTicks, rankTicks, roundAxisEnd, roundTicks, type 
 import { clubColorVars } from "@/lib/color";
 import { compareRows, seriesLabel, seriesName, standingAt, type CompareSeries } from "@/lib/compare";
 import { formatLineValue, type RankLine } from "@/lib/rankLines";
+import { IGNORE_TOUCH } from "@/lib/touch";
 
 type Props = {
   series: CompareSeries[];
@@ -67,7 +68,7 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, height
   }
 
   return (
-    <figure className="chart" aria-label={label}>
+    <figure className="chart" aria-label={label} {...IGNORE_TOUCH}>
       <ResponsiveContainer width="100%" height={height} initialDimension={{ width: 720, height }}>
         <LineChart data={rows} margin={MARGIN}>
           <CartesianGrid stroke="var(--grid)" vertical={false} />

@@ -24,9 +24,24 @@ const markerX = (container: HTMLElement) =>
 describe("AC10 順位表の前節比とスライダー連動", () => {
   const data = seasonFor("j1");
 
-  it("列は 順位 / 前節比 / クラブ / 勝ち点 / 試合 / 勝 / 分 / 負 / 得点 / 失点 / 得失点差 の順", () => {
+  // 列の全体（平均勝ち点・直近 5 試合を含む）は AC45 で決まる
+  it("列は 順位 / 前節比 / クラブ / 勝ち点 / 試合 / 勝 / 分 / 負 / 得点 / 失点 / 得失点差 / 平均勝ち点 / 直近 5 試合 の順", () => {
     render(<CategoryView data={data} />);
-    expect(headers()).toEqual(["順位", "前節比", "クラブ", "勝ち点", "試合", "勝", "分", "負", "得点", "失点", "得失点差"]);
+    expect(headers()).toEqual([
+      "順位",
+      "前節比",
+      "クラブ",
+      "勝ち点",
+      "試合",
+      "勝",
+      "分",
+      "負",
+      "得点",
+      "失点",
+      "得失点差",
+      "平均勝ち点",
+      "直近 5 試合",
+    ]);
   });
 
   it("前節比：第 3 節（手計算：第 2 節 AA1・BB2・DD3・CC4 → 第 3 節 AA1・BB2・CC3・DD4）", () => {
@@ -75,12 +90,9 @@ describe("AC10 順位表の前節比とスライダー連動", () => {
     expect(Number(atFirst)).toBeLessThan(Number(atLast));
   });
 
-  it("得点・失点の列は幅が狭いときに隠す対象になっている", () => {
-    render(<CategoryView data={data} />);
-    const ths = within(screen.getByRole("region", { name: /節終了時点/ })).getAllByRole("columnheader");
-    expect(ths.filter((th) => th.classList.contains("hide-narrow")).map((th) => th.textContent)).toEqual([
-      "得点",
-      "失点",
-    ]);
+  // 幅が狭いときも列は隠さず横スクロールにする（spec 4 章 画面 2・AC45）
+  it("どの列も幅が狭いときに隠す対象になっていない", () => {
+    const { container } = render(<CategoryView data={data} />);
+    expect(container.querySelectorAll(".standings .hide-narrow")).toHaveLength(0);
   });
 });
