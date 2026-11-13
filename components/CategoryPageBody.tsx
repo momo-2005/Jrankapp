@@ -11,13 +11,14 @@ import { SeasonSelect } from "./SeasonSelect";
 export function CategoryPageBody({ data }: { data: SeasonData }) {
   return (
     <>
-      <div className="page-nav">
+      {/* 見出しの右にシーズン選択、その下にカテゴリタブ（Figma 01 カテゴリトップ / Overview） */}
+      <div className="page-head">
+        <h1>
+          {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} シーズン
+        </h1>
         <SeasonSelect season={data.season} category={data.category} />
-        <CategoryTabs season={data.season} current={data.category} />
       </div>
-      <h1>
-        {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} シーズン
-      </h1>
+      <CategoryTabs season={data.season} current={data.category} />
       <p className="page-links">
         <Link href={resultsPath(data.season, data.category)}>対戦表</Link>
       </p>

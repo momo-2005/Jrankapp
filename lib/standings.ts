@@ -121,6 +121,37 @@ export function computeProgress(data: SeasonData, table: StandingsTableKind = "a
   return Array.from({ length: last }, (_, i) => computeStandings(data, i + 1, table));
 }
 
+export type FormResult = "win" | "draw" | "loss";
+
+/**
+ * 順位表の「直近 5 試合」の列（spec 4 章 画面 2）。第 round 節までの finished の試合のうち、
+ * キックオフの遅い 5 試合を古い順に並べる。home / away はその会場の試合だけから選ぶ
+ */
+export function recentFormByClub(
+  data: SeasonData,
+  round: number,
+  table: StandingsTableKind = "all",
+): Map<string, FormResult[]> {
+  const forms = new Map<string, FormResult[]>(data.clubs.map((c) => [c.clubId, []]));
+  const latestFirst = data.matches.filter((m) => isCounted(m, round)).sort(byKickoffDesc);
+  const push = (clubId: string, scored: number, conceded: number) => {
+    const form = forms.get(clubId);
+    if (!form || form.length >= FORM_MATCHES) return;
+    form.push(scored > conceded ? "win" : scored === conceded ? "draw" : "loss");
+  };
+  for (const match of latestFirst) {
+    if (table !== "away") push(match.homeClubId, match.homeScore, match.awayScore);
+    if (table !== "home") push(match.awayClubId, match.awayScore, match.homeScore);
+  }
+  for (const form of forms.values()) form.reverse();
+  return forms;
+}
+
+/** 平均勝ち点（小数 2 桁）。試合数 0 なら — */
+export function pointsPerGameLabel(row: Pick<StandingRow, "points" | "played">): string {
+  return row.played === 0 ? "—" : (row.points / row.played).toFixed(2);
+}
+
 /** 前節比：↑2（上昇）/ ↓1（下降）/ –（変化なし・第 1 節） */
 export function rankChangeLabel(previous: number | undefined, current: number): string {
   if (previous === undefined || previous === current) return "–";

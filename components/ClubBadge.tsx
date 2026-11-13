@@ -10,10 +10,12 @@ type Props = {
   color: string;
   /** large は詳細ページの見出し（48px）、small は順位表（20px） */
   variant?: BadgeVariant;
+  /** 無い・読み込めないときに出すもの。none はクラブ選択パネル用（色見本を別に出しているため） */
+  fallback?: "swatch" | "none";
 };
 
 /** クラブ名の左のエンブレム。無い・読み込めないときは色見本（spec 4 章 画面 2・画面 3） */
-export function ClubBadge({ src, color, variant = "large" }: Props) {
+export function ClubBadge({ src, color, variant = "large", fallback = "swatch" }: Props) {
   const [failed, setFailed] = useState(false);
   const ref = useRef<HTMLImageElement>(null);
 
@@ -23,7 +25,9 @@ export function ClubBadge({ src, color, variant = "large" }: Props) {
     if (img?.complete && img.naturalWidth === 0) setFailed(true);
   }, [src]);
 
-  if (!src || failed) return <span className="swatch" style={clubColorVars(color)} aria-hidden />;
+  if (!src || failed) {
+    return fallback === "none" ? null : <span className="swatch" style={clubColorVars(color)} aria-hidden />;
+  }
 
   return (
     // 外部の小さな画像を 1 枚出すだけなので、next/image の最適化（Vercel の変換枠を使う）は通さない

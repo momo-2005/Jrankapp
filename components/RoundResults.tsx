@@ -9,16 +9,44 @@ type Props = {
   basePath: string;
   /** スライダーで選んでいる節 */
   round: number;
+  /** 渡すと見出しの横に前後の節へのボタンを出す（spec 4 章「画面 1：セクションタブ」）。節は順位表と共有 */
+  onRoundChange?: (round: number) => void;
+  /** 消化済みの最大節（「次の節」を押せる上限） */
+  lastRound?: number;
 };
 
 /** 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
-export function RoundResults({ data, basePath, round }: Props) {
+export function RoundResults({ data, basePath, round, onRoundChange, lastRound = round }: Props) {
   const matches = roundMatches(data, round);
   const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
 
   return (
     <section className="next-round round-results" aria-labelledby="round-results-heading">
-      <h2 id="round-results-heading">第{round}節の試合結果</h2>
+      <div className="section-heading">
+        <h2 id="round-results-heading">第{round}節の試合結果</h2>
+        {onRoundChange ? (
+          <div className="round-step">
+            <button
+              type="button"
+              className="action-button"
+              onClick={() => onRoundChange(round - 1)}
+              disabled={round <= 1}
+              aria-label="前の節の試合結果"
+            >
+              ‹ 前の節
+            </button>
+            <button
+              type="button"
+              className="action-button"
+              onClick={() => onRoundChange(round + 1)}
+              disabled={round >= lastRound}
+              aria-label="次の節の試合結果"
+            >
+              次の節 ›
+            </button>
+          </div>
+        ) : null}
+      </div>
       {matches.length === 0 ? (
         <p className="empty">この節の試合はありません</p>
       ) : (

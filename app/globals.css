@@ -1,52 +1,58 @@
 /* OS の配色設定に従ってライト / ダークを切り替える（spec 4 章「全画面共通：ライト / ダーク」） */
+/* 配色は Figma「Jrank / Design system」の意味で切り替える色（spec 4 章「全画面共通：見た目」）。
+   Figma の bg / surface / ink / muted / rule は、ここでは --bg / --surface-muted / --ink / --ink-muted / --border */
 :root {
   color-scheme: light dark;
-  --bg: #fafafa;
-  --surface: #ffffff;
-  --surface-muted: #f4f4f5;
-  --ink: #18181b;
-  --ink-muted: #71717a;
-  --border: #e4e4e7;
-  --grid: #f0f0f2;
-  --axis: #d4d4d8;
-  --accent: #2563eb;
-  --accent-soft: #eff4ff;
-  --win: #15803d;
-  --draw: #71717a;
-  --loss: #dc2626;
-  /* 勝・負のバッジは白文字なので、ダークでも濃い色のままにする */
-  --win-badge: #15803d;
-  --loss-badge: #dc2626;
-  --radius: 16px;
-  --radius-sm: 8px;
-  --content-width: 1120px;
+  --bg: #fafaf8;
+  /* 入力欄・ツールチップ・固定列の面。欄はカードで囲まないので、ライトでは地と同じ色 */
+  --surface: #fafaf8;
+  --surface-muted: #f0f1ed;
+  --ink: #181c1a;
+  --ink-muted: #626a64;
+  --border: #dcdfd9;
+  --grid: #e8eae5;
+  --axis: #c2c7c0;
+  --accent: #181c1a;
+  --accent-soft: #f0f1ed;
+  --win: #176442;
+  --draw: #735517;
+  --loss: #ae313a;
+  /* 白文字を載せる面（対戦表のセル）は、ダークでも濃い色のままにする */
+  --win-badge: #176442;
+  --draw-badge: #735517;
+  --loss-badge: #ae313a;
+  --radius: 0;
+  --radius-sm: 3px;
+  --content-width: 1184px;
+  --font-num: "IBM Plex Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   font-family:
-    system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+    "Noto Sans JP", system-ui, -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN",
     "Yu Gothic UI", Meiryo, sans-serif;
   -webkit-font-smoothing: antialiased;
-  --header-bg: rgb(255 255 255 / 0.8);
-  --tooltip-bg: rgb(255 255 255 / 0.96);
-  --shadow: rgb(0 0 0 / 0.08);
+  --header-bg: rgb(250 250 248 / 0.88);
+  --tooltip-bg: rgb(250 250 248 / 0.97);
+  --shadow: rgb(24 28 26 / 0.08);
 }
 
 /* --surface は lib/color.ts の DARK_SURFACE と同じ値にする（クラブカラーのダーク用の色の基準） */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #09090b;
+    --bg: #141616;
     --surface: #18181b;
-    --surface-muted: #27272a;
-    --ink: #fafafa;
-    --ink-muted: #a1a1aa;
-    --border: #2e2e33;
-    --grid: #232327;
-    --axis: #52525b;
-    --accent: #60a5fa;
-    --accent-soft: #1e293b;
-    --win: #22c55e;
-    --draw: #71717a;
-    --loss: #f87171;
-    --header-bg: rgb(9 9 11 / 0.75);
-    --tooltip-bg: rgb(24 24 27 / 0.96);
+    --surface-muted: #29302a;
+    --ink: #f2f3ee;
+    --ink-muted: #a4ada5;
+    --border: #363d37;
+    --grid: #262b27;
+    --axis: #4b534c;
+    --accent: #f2f3ee;
+    --accent-soft: #29302a;
+    /* ダークの地（#141616）に対して 4.5:1 以上 */
+    --win: #5fbf8a;
+    --draw: #c9a24f;
+    --loss: #f0767f;
+    --header-bg: rgb(20 22 22 / 0.85);
+    --tooltip-bg: rgb(24 24 27 / 0.97);
     --shadow: rgb(0 0 0 / 0.5);
   }
 }
@@ -63,14 +69,32 @@ body {
   line-height: 1.6;
 }
 
+/* 本文中のリンクは本文色＋淡い下線（青を使わない静かな見た目）。表・タブ・ナビの中では下線を消す */
 a {
   color: var(--accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
 }
 
 a:hover {
+  text-decoration-color: currentColor;
+}
+
+td a,
+.tab,
+.site-title,
+.site-nav a,
+.club-detail-link,
+.back-link,
+.match-side a {
+  text-decoration: none;
+}
+
+td a:hover,
+.site-nav a:hover,
+.match-side a:hover {
   text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 :focus-visible {
@@ -87,8 +111,8 @@ h1 {
 }
 
 h2 {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 1.125rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
   margin: 0 0 16px;
 }
@@ -105,10 +129,10 @@ button {
   top: 0;
   z-index: 10;
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 32px;
   /* 中身の左端を本文（.site-main）の左端にそろえる */
-  padding: 14px max(16px, calc((100% - var(--content-width)) / 2 + 16px));
+  padding: 18px max(16px, calc((100% - var(--content-width)) / 2 + 16px));
   background: var(--header-bg);
   backdrop-filter: saturate(180%) blur(12px);
   -webkit-backdrop-filter: saturate(180%) blur(12px);
@@ -116,14 +140,11 @@ button {
 }
 
 .site-title {
-  font-weight: 800;
-  font-size: 1.125rem;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--ink);
-}
-
-.site-title:hover {
-  text-decoration: none;
 }
 
 .site-subtitle {
@@ -134,6 +155,24 @@ button {
 .site-nav {
   margin-left: auto;
   font-size: 0.875rem;
+}
+
+.site-nav a {
+  color: var(--ink-muted);
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .site-header {
+    gap: 16px;
+  }
+
+  .site-subtitle {
+    display: none;
+  }
 }
 
 /* 共有・ダウンロード・比較への入口を並べる行 */
@@ -153,7 +192,7 @@ button {
 }
 
 .action-button {
-  padding: 5px 12px;
+  padding: 7px 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -168,7 +207,7 @@ button {
 }
 
 .action-button:disabled {
-  color: var(--ink-muted);
+  opacity: 0.38;
   cursor: not-allowed;
 }
 
@@ -302,7 +341,7 @@ button {
 }
 
 .season-select select {
-  padding: 6px 10px;
+  padding: 8px 14px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--surface);
@@ -317,42 +356,44 @@ button {
   font-size: 0.875rem;
 }
 
-/* セグメント型のタブ（カテゴリ切り替え・グラフの種類） */
+/* 下線型のタブ（カテゴリ切り替え・グラフの種類・順位表の種類）。選んでいるものを太字＋下線 2px で示す */
 .tabs {
   display: inline-flex;
-  gap: 2px;
   flex-wrap: wrap;
-  padding: 3px;
   margin-bottom: 16px;
-  background: var(--surface-muted);
-  border-radius: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 .tab {
-  padding: 6px 16px;
+  min-width: 96px;
+  padding: 9px 16px;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
   background: transparent;
   color: var(--ink-muted);
   font: inherit;
   font-size: 0.875rem;
-  font-weight: 500;
+  text-align: left;
   cursor: pointer;
 }
 
 .tab:hover {
   color: var(--ink);
-  text-decoration: none;
 }
 
 .tab[aria-current="page"],
 .tab[aria-selected="true"] {
-  background: var(--surface);
   color: var(--ink);
-  font-weight: 600;
-  box-shadow:
-    0 1px 2px rgb(0 0 0 / 0.06),
-    0 0 0 1px rgb(0 0 0 / 0.04);
+  font-weight: 700;
+  border-bottom-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .tab {
+    min-width: 0;
+    padding: 9px 12px;
+  }
 }
 
 .updated-at {
@@ -377,21 +418,19 @@ button {
   padding: 64px 16px;
   text-align: center;
   border: 1px dashed var(--border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   color: var(--ink-muted);
 }
 
+/* 各欄はカードで囲まず、上の罫線で区切る（spec 4 章「全画面共通：見た目」） */
 .progress,
 .standings,
 .next-round,
 .head-to-head,
 .club-summary,
 .club-matches {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  margin-bottom: 20px;
+  border-top: 1px solid var(--border);
+  padding: 24px 0 32px;
 }
 
 .progress-body {
@@ -414,7 +453,7 @@ button {
 .chart-tooltip {
   background: var(--tooltip-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 10px 12px;
   font-size: 0.75rem;
   box-shadow: 0 8px 24px var(--shadow);
@@ -535,8 +574,9 @@ h1 .swatch {
   color: var(--ink-muted);
 }
 
+/* 地の色と混ぜて不透明にする（横スクロールで左に固定した列の下に、ほかの列が透けないように） */
 tr.favorite td {
-  background: color-mix(in srgb, var(--club) 12%, transparent);
+  background: color-mix(in srgb, var(--club) 12%, var(--bg));
 }
 
 tr.favorite td:first-child {
@@ -850,7 +890,75 @@ tbody tr + tr td {
 }
 
 tbody tr:hover td {
+  background: var(--surface-muted);
+}
+
+/* 順位表：順位とクラブ名の 2 列は横スクロールしても左に固定する（spec 4 章 画面 2） */
+.standings .sticky-rank,
+.standings .sticky-club {
+  position: sticky;
+  z-index: 1;
   background: var(--bg);
+}
+
+.standings .sticky-rank {
+  left: 0;
+  width: 3.25rem;
+  min-width: 3.25rem;
+}
+
+.standings .sticky-club {
+  left: 3.25rem;
+  box-shadow: inset -1px 0 0 var(--grid);
+}
+
+.standings tbody tr:hover td.sticky-rank,
+.standings tbody tr:hover td.sticky-club {
+  background: var(--surface-muted);
+}
+
+/* お気に入りの行は、固定した 2 列もほかの列と同じ薄いクラブカラーにする */
+.standings tr.favorite td.sticky-rank,
+.standings tr.favorite td.sticky-club {
+  background: color-mix(in srgb, var(--club) 12%, var(--bg));
+}
+
+@media (prefers-color-scheme: dark) {
+  .standings tr.favorite td.sticky-rank,
+  .standings tr.favorite td.sticky-club {
+    background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
+  }
+}
+
+/* 直近 5 試合の丸：勝敗の色の枠と文字（Figma の Result） */
+.form-list {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.form-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.form-win {
+  color: var(--win);
+}
+
+.form-draw {
+  color: var(--draw);
+}
+
+.form-loss {
+  color: var(--loss);
 }
 
 /* 表の中のリンクは本文色にして、青が並んでうるさくならないようにする */
@@ -865,6 +973,28 @@ td a:hover {
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* 数字は等幅の字体で出す（spec 4 章「全画面共通：見た目」） */
+td.num,
+.round-score,
+.next-round-time,
+.next-round-standing,
+.results-score,
+.round-slider output,
+.club-summary dd,
+.season-review dd,
+.updated-at {
+  font-family: var(--font-num);
+}
+
+td.num {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+td.num.strong {
+  color: var(--ink);
 }
 
 .strong {
@@ -916,23 +1046,24 @@ td a:hover {
   gap: 4px;
 }
 
+/* 直近 5 試合の丸（画面 3）：勝敗の色の枠と文字（Figma の Result） */
 .result-badge {
   display: inline-grid;
   place-items: center;
-  width: 1.625rem;
-  height: 1.625rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid currentColor;
   border-radius: 999px;
+  background: transparent;
+  font-family: inherit;
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0;
-  color: #fff;
 }
 
 /* 直近 5 試合の丸は押せるボタン（吹き出しを出す） */
 button.result-badge {
-  border: 0;
   padding: 0;
-  font-family: inherit;
   cursor: pointer;
 }
 
@@ -974,15 +1105,15 @@ button.result-badge:focus-visible {
 }
 
 .result-badge-win {
-  background: var(--win-badge);
+  color: var(--win);
 }
 
 .result-badge-draw {
-  background: var(--draw);
+  color: var(--draw);
 }
 
 .result-badge-loss {
-  background: var(--loss-badge);
+  color: var(--loss);
 }
 
 .row-pending td {
@@ -1023,21 +1154,12 @@ button.result-badge:focus-visible {
   text-decoration: none;
 }
 
-/* 幅が狭いときは得点・失点を隠し、クラブ名を折り返して勝ち点を横スクロール無しで見せる（spec 4 章 画面 2）。
-   基本の th, td を同じ詳細度で上書きするため、ファイルの末尾に置く */
+/* 幅が狭いときは表の余白を詰める。列は隠さず、表だけを横スクロールさせる（spec 4 章 画面 2）。
+   基本の th, td を同じ詳細度で上書きするため、ファイルの末尾側に置く */
 @media (max-width: 639px) {
-  .hide-narrow {
-    display: none;
-  }
-
-  td.club-name {
-    white-space: normal;
-    min-width: 7em;
-  }
-
   th,
   td {
-    padding: 8px 4px;
+    padding: 8px 6px;
   }
 
   h1 {
@@ -1050,8 +1172,7 @@ button.result-badge:focus-visible {
   .head-to-head,
   .club-summary,
   .club-matches {
-    padding: 12px;
-    border-radius: 12px;
+    padding: 16px 0 24px;
   }
 }
 
@@ -1072,7 +1193,7 @@ button.result-badge:focus-visible {
   }
 
   tr.favorite td {
-    background: color-mix(in srgb, var(--club-dark) 12%, transparent);
+    background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
   tr.favorite td:first-child {
@@ -1128,10 +1249,8 @@ button.result-badge:focus-visible {
 }
 
 .results-grid {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
 }
 
 .results-note {
@@ -1224,7 +1343,7 @@ button.result-badge:focus-visible {
 }
 
 .result-cell-draw {
-  background: var(--draw);
+  background: var(--draw-badge);
   color: #fff;
 }
 
@@ -1243,20 +1362,11 @@ button.result-badge:focus-visible {
   );
 }
 
-@media (max-width: 640px) {
-  .results-grid {
-    padding: 12px;
-    border-radius: 12px;
-  }
-}
-
 /* シーズンの振り返り（spec 4 章 画面 1。過去シーズンだけ） */
 .season-review {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 20px;
-  margin: 0 0 20px;
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  margin: 0 0 8px;
 }
 
 .season-review h2 {
@@ -1283,13 +1393,6 @@ button.result-badge:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 640px) {
-  .season-review {
-    padding: 12px;
-    border-radius: 12px;
-  }
-}
-
 /* 最終順位の範囲の注記（spec 4 章 画面 3） */
 .summary-note {
   display: block;
@@ -1301,10 +1404,8 @@ button.result-badge:focus-visible {
 
 /* 攻撃と守備の散布図（spec 4 章「画面 1 の下：攻撃と守備の散布図」） */
 .attack-defense {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  padding: 24px 0 32px;
 }
 
 .attack-defense h2 {
@@ -1325,13 +1426,6 @@ button.result-badge:focus-visible {
 .scatter-point:focus-visible circle {
   stroke: var(--ink);
   stroke-width: 2;
-}
-
-@media (max-width: 640px) {
-  .attack-defense {
-    padding: 12px;
-    border-radius: 12px;
-  }
 }
 
 /* ダークでは、点と略称をダーク用のクラブカラーにする（ほかのグラフの線・ラベルと同じ） */
@@ -1378,4 +1472,175 @@ button.result-badge:focus-visible {
 
 .trend-sample-conceded {
   border-color: var(--loss);
+}
+
+/* 画面 1 の見出しの行：見出しの右にシーズン選択（Figma 01 カテゴリトップ / Overview） */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 8px 0 16px;
+}
+
+.page-head h1 {
+  margin: 0;
+}
+
+.page-head + .tabs {
+  display: flex;
+  margin-bottom: 20px;
+}
+
+/* 見出しの横に前後の節のボタン（試合結果のセクション） */
+.section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.round-step {
+  display: flex;
+  gap: 8px;
+}
+
+/* 画面 1 のセクションタブ（spec 4 章「画面 1：セクションタブ」）。
+   幅が広いときは左のサイドバー（畳める）、狭いときは画面の下端に固定したタブバー */
+.section-layout {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 0 40px;
+  align-items: start;
+}
+
+.section-layout[data-collapsed="true"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.section-panel[data-active="false"] {
+  display: none;
+}
+
+.section-nav {
+  position: sticky;
+  top: 88px;
+  padding-top: 24px;
+}
+
+.section-layout[data-collapsed="true"] .section-nav {
+  position: static;
+  padding-top: 0;
+  margin-bottom: 16px;
+}
+
+.section-nav-toggle {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.section-nav-toggle:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.section-tabs {
+  display: flex;
+  flex-direction: column;
+  margin-top: 16px;
+  border-left: 1px solid var(--border);
+}
+
+.section-layout[data-collapsed="true"] .section-tabs {
+  display: none;
+}
+
+.section-tab {
+  padding: 9px 16px;
+  border: 0;
+  border-left: 2px solid transparent;
+  margin-left: -1px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-tab:hover {
+  color: var(--ink);
+}
+
+.section-tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+  border-left-color: var(--ink);
+}
+
+@media (max-width: 759px) {
+  .section-layout,
+  .section-layout[data-collapsed="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-nav,
+  .section-layout[data-collapsed="true"] .section-nav {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    margin: 0;
+    padding: 0 0 env(safe-area-inset-bottom);
+    background: var(--header-bg);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border-top: 1px solid var(--border);
+  }
+
+  .section-nav-toggle {
+    display: none;
+  }
+
+  .section-tabs,
+  .section-layout[data-collapsed="true"] .section-tabs {
+    display: flex;
+    flex-direction: row;
+    margin: 0;
+    border-left: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .section-tab {
+    flex: 1 0 auto;
+    padding: 14px 12px 12px;
+    border-left: 0;
+    border-top: 2px solid transparent;
+    margin: -1px 0 0;
+    font-size: 0.8125rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .section-tab[aria-selected="true"] {
+    border-top-color: var(--ink);
+  }
+
+  /* 下端のタブバーにフッターが隠れないよう、その分だけ下を空ける */
+  body:has(.section-nav) {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom));
+  }
 }

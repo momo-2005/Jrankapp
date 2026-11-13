@@ -1,12 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, type KeyboardEvent } from "react";
+import { useMemo, useRef, type KeyboardEvent } from "react";
 import { badgeSrc } from "@/lib/badge";
 import { clubColorVars } from "@/lib/color";
 import { useFavorites } from "@/lib/favorites";
-import { rankChangeLabel, type StandingsTableKind } from "@/lib/standings";
-import type { Club, StandingRow } from "@/lib/types";
+import {
+  pointsPerGameLabel,
+  rankChangeLabel,
+  recentFormByClub,
+  type FormResult,
+  type StandingsTableKind,
+} from "@/lib/standings";
+import type { Club, SeasonData, StandingRow } from "@/lib/types";
 import { ClubBadge } from "./ClubBadge";
 
 // CSV（lib/csv.ts）と同じ表記にするため lib/standings に置き、ここからも使えるようにしておく
@@ -15,6 +21,8 @@ export { rankChangeLabel };
 type Props = {
   /** 画面 1 の URL（例 `/j1`、`/seasons/2025/j2`）。詳細ページへのリンクの土台 */
   basePath: string;
+  /** 直近 5 試合の列を数えるための試合データ */
+  data: SeasonData;
   clubs: Club[];
   /** computeProgress の結果。index 0 が第 1 節 */
   progress: StandingRow[][];
@@ -36,6 +44,7 @@ const TABLES: { table: StandingsTableKind; label: string }[] = [
 /** 節別順位表（spec 4 章 画面 2） */
 export function StandingsTable({
   basePath,
+  data,
   clubs,
   progress,
   round,
@@ -49,6 +58,7 @@ export function StandingsTable({
   const previousRanks = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
   const { favorites } = useFavorites();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const forms = useMemo(() => recentFormByClub(data, round, table), [data, round, table]);
 
   if (lastRound === 0) return null;
 
@@ -120,17 +130,19 @@ export function StandingsTable({
         <table>
           <thead>
             <tr>
-              <th scope="col" className="num">順位</th>
+              <th scope="col" className="num sticky-rank">順位</th>
               <th scope="col" className="num">前節比</th>
-              <th scope="col">クラブ</th>
+              <th scope="col" className="sticky-club">クラブ</th>
               <th scope="col" className="num">勝ち点</th>
               <th scope="col" className="num">試合</th>
               <th scope="col" className="num">勝</th>
               <th scope="col" className="num">分</th>
               <th scope="col" className="num">負</th>
-              <th scope="col" className="num hide-narrow">得点</th>
-              <th scope="col" className="num hide-narrow">失点</th>
+              <th scope="col" className="num">得点</th>
+              <th scope="col" className="num">失点</th>
               <th scope="col" className="num">得失点差</th>
+              <th scope="col" className="num">平均勝ち点</th>
+              <th scope="col">直近 5 試合</th>
             </tr>
           </thead>
           <tbody>
@@ -144,9 +156,9 @@ export function StandingsTable({
                   className={favorite ? "favorite" : undefined}
                   style={favorite && club ? clubColorVars(club.color) : undefined}
                 >
-                  <td className="num">{row.rank}</td>
+                  <td className="num sticky-rank">{row.rank}</td>
                   <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
-                  <td className="club-name">
+                  <td className="club-name sticky-club">
                     {club ? (
                       <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" />
                     ) : (
@@ -160,9 +172,11 @@ export function StandingsTable({
                   <td className="num">{row.won}</td>
                   <td className="num">{row.drawn}</td>
                   <td className="num">{row.lost}</td>
-                  <td className="num hide-narrow">{row.goalsFor}</td>
-                  <td className="num hide-narrow">{row.goalsAgainst}</td>
+                  <td className="num">{row.goalsFor}</td>
+                  <td className="num">{row.goalsAgainst}</td>
                   <td className="num">{row.goalDiff > 0 ? `+${row.goalDiff}` : row.goalDiff}</td>
+                  <td className="num">{pointsPerGameLabel(row)}</td>
+                  <FormCell form={forms.get(row.clubId) ?? []} />
                 </tr>
               );
             })}
@@ -170,6 +184,25 @@ export function StandingsTable({
         </table>
       </div>
     </section>
+  );
+}
+
+const FORM_LABELS: Record<FormResult, string> = { win: "勝", draw: "分", loss: "負" };
+
+/** 直近 5 試合の丸（古い順に左から）。並べた数と結果を読み上げる */
+function FormCell({ form }: { form: FormResult[] }) {
+  if (form.length === 0) return <td>—</td>;
+  const labels = form.map((r) => FORM_LABELS[r]);
+  return (
+    <td>
+      <span className="form-list" role="img" aria-label={`直近${form.length}試合 ${labels.join(" ")}`}>
+        {form.map((r, i) => (
+          <span key={i} className={`form-mark form-${r}`} aria-hidden>
+            {FORM_LABELS[r]}
+          </span>
+        ))}
+      </span>
+    </td>
   );
 }
 

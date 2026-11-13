@@ -1,6 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import type { ProgressMode } from "@/lib/chart";
 import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
@@ -11,13 +19,24 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
-import { lastQueryKey, parseViewState, serializeViewState, type ViewState } from "@/lib/viewState";
+import { nextRound } from "@/lib/nextRound";
+import { useSidebarCollapsed } from "@/lib/sidebar";
+import {
+  lastQueryKey,
+  parseSection,
+  parseViewState,
+  SECTIONS,
+  serializeViewState,
+  type Section,
+  type ViewState,
+} from "@/lib/viewState";
 import { AttackDefenseChart } from "./AttackDefenseChart";
 import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { NextRound } from "./NextRound";
 import { ProgressChart } from "./ProgressChart";
 import { RoundResults } from "./RoundResults";
+import { SectionNav } from "./SectionNav";
 import { ShareButton } from "./ShareButton";
 import { StandingsTable } from "./StandingsTable";
 
@@ -52,6 +71,15 @@ export function CategoryView({ data }: { data: SeasonData }) {
     () => "",
   );
   const { mode, selected, pinned, table } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
+  // 出せるセクション（spec 4 章「画面 1：セクションタブ」）。次節・消化済みの試合の有無で決まる
+  const hasNext = useMemo(() => nextRound(data) !== null, [data]);
+  const sections = useMemo(
+    () => SECTIONS.filter((s) => s === "chart" || (s === "next" ? hasNext : progress.length > 0)),
+    [hasNext, progress.length],
+  );
+  const available = useMemo(() => new Set<Section>(sections), [sections]);
+  const section = parseSection(search, available);
+  const { collapsed, toggle: toggleSidebar } = useSidebarCollapsed();
   // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
   const tableProgress = useMemo(
     () => (table === "all" ? progress : computeProgress(data, table)),
@@ -66,19 +94,23 @@ export function CategoryView({ data }: { data: SeasonData }) {
   // ホバー中のクラブを固定より優先する。非表示のクラブは強調しない
   const highlighted = [hovered, pinned].find((id) => id !== null && selected.has(id)) ?? null;
 
-  const writeState = (patch: Partial<ViewState>) => {
+  const writeState = (patch: Partial<ViewState>, nextSection?: Section) => {
     // 描画時点ではなく今の URL を土台にし、続けて呼ばれても前の変更を消さない
     const next = { ...parseViewState(window.location.search, clubIds), ...patch };
     // 固定中のクラブの線が消えたら固定を解除する（spec 4 章 画面 1）
     if (next.pinned !== null && !next.selected.has(next.pinned)) next.pinned = null;
-    const query = serializeViewState(next, clubIds);
+    const query = serializeViewState(
+      next,
+      clubIds,
+      nextSection ?? parseSection(window.location.search, available),
+    );
     // 操作のたびに履歴を増やさない
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
     window.dispatchEvent(new Event(URL_CHANGE));
   };
 
   // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、表示中の状態を覚えておく（spec 4 章 画面 3）
-  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds);
+  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds, section);
   useEffect(() => {
     try {
       window.sessionStorage.setItem(lastQueryKey(data.category, data.season), currentQuery);
@@ -89,6 +121,21 @@ export function CategoryView({ data }: { data: SeasonData }) {
 
   const setMode = (next: ProgressMode) => writeState({ mode: next });
   const setTable = (next: StandingsTableKind) => writeState({ table: next });
+  const setSection = (next: Section) => writeState({}, next);
+
+  /** セクションの入れ物。選んでいないものは CSS で隠す（.section-panel[data-active="false"]） */
+  const panel = (id: Section, children: ReactNode) =>
+    available.has(id) ? (
+      <div
+        className="section-panel"
+        id={`section-panel-${id}`}
+        role="tabpanel"
+        aria-labelledby={`section-tab-${id}`}
+        data-active={section === id}
+      >
+        {children}
+      </div>
+    ) : null;
   const updateSelected = (next: ReadonlySet<string>) => writeState({ selected: next });
 
   const toggle = (clubId: string) => {
@@ -153,67 +200,98 @@ export function CategoryView({ data }: { data: SeasonData }) {
         ) : null}
       </div>
 
-      {progress.length === 0 ? (
-        <p className="empty">まだ試合結果がありません</p>
-      ) : (
-        <section className="progress" aria-label={`${CATEGORY_LABELS[data.category]} の推移`}>
-          <div className="tabs" role="tablist" aria-label="グラフの種類" onKeyDown={onTabKeyDown}>
-            {MODES.map(({ mode: m, label }, i) => (
-              <button
-                key={m}
-                ref={(el) => {
-                  tabRefs.current[i] = el;
-                }}
-                id={`tab-${m}`}
-                type="button"
-                role="tab"
-                className="tab"
-                aria-selected={mode === m}
-                aria-controls="progress-panel"
-                tabIndex={mode === m ? 0 : -1}
-                onClick={() => setMode(m)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <div className="progress-body" id="progress-panel" role="tabpanel" aria-labelledby={`tab-${mode}`}>
-            <ProgressChart
-              progress={progress}
-              clubs={shownClubs}
-              mode={mode}
-              clubCount={data.clubs.length}
-              highlightedClubId={highlighted}
-              onHighlight={setHovered}
-              onSelectClub={togglePin}
-              markerRound={round}
-              favoriteClubIds={favorites}
-            />
-            <ClubSelector
+      <div className="section-layout" data-collapsed={collapsed}>
+        <SectionNav
+          sections={sections}
+          current={section}
+          onChange={setSection}
+          collapsed={collapsed}
+          onToggleCollapsed={toggleSidebar}
+        />
+        <div className="section-panels">
+          {panel(
+            "chart",
+            progress.length === 0 ? (
+              <p className="empty">まだ試合結果がありません</p>
+            ) : (
+              <section className="progress" aria-label={`${CATEGORY_LABELS[data.category]} の推移`}>
+                <div className="tabs" role="tablist" aria-label="グラフの種類" onKeyDown={onTabKeyDown}>
+                  {MODES.map(({ mode: m, label }, i) => (
+                    <button
+                      key={m}
+                      ref={(el) => {
+                        tabRefs.current[i] = el;
+                      }}
+                      id={`tab-${m}`}
+                      type="button"
+                      role="tab"
+                      className="tab"
+                      aria-selected={mode === m}
+                      aria-controls="progress-panel"
+                      tabIndex={mode === m ? 0 : -1}
+                      onClick={() => setMode(m)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  className="progress-body"
+                  id="progress-panel"
+                  role="tabpanel"
+                  aria-labelledby={`tab-${mode}`}
+                >
+                  <ProgressChart
+                    progress={progress}
+                    clubs={shownClubs}
+                    mode={mode}
+                    clubCount={data.clubs.length}
+                    highlightedClubId={highlighted}
+                    onHighlight={setHovered}
+                    onSelectClub={togglePin}
+                    markerRound={round}
+                    favoriteClubIds={favorites}
+                  />
+                  <ClubSelector
+                    basePath={basePath}
+                    clubs={data.clubs}
+                    selected={selected}
+                    onToggle={toggle}
+                    onSelectAll={() => updateSelected(new Set(data.clubs.map((c) => c.clubId)))}
+                    onClearAll={() => updateSelected(new Set())}
+                    onHighlight={setHovered}
+                  />
+                </div>
+              </section>
+            ),
+          )}
+          {panel(
+            "standings",
+            <StandingsTable
               basePath={basePath}
+              data={data}
               clubs={data.clubs}
-              selected={selected}
-              onToggle={toggle}
-              onSelectAll={() => updateSelected(new Set(data.clubs.map((c) => c.clubId)))}
-              onClearAll={() => updateSelected(new Set())}
-              onHighlight={setHovered}
-            />
-          </div>
-        </section>
-      )}
-
-      <StandingsTable
-        basePath={basePath}
-        clubs={data.clubs}
-        progress={tableProgress}
-        round={round}
-        onRoundChange={setRound}
-        table={table}
-        onTableChange={setTable}
-      />
-      {progress.length > 0 ? <RoundResults data={data} basePath={basePath} round={round} /> : null}
-      <NextRound data={data} basePath={basePath} latest={progress.at(-1) ?? []} />
-      <AttackDefenseChart data={data} basePath={basePath} />
+              progress={tableProgress}
+              round={round}
+              onRoundChange={setRound}
+              table={table}
+              onTableChange={setTable}
+            />,
+          )}
+          {panel(
+            "results",
+            <RoundResults
+              data={data}
+              basePath={basePath}
+              round={round}
+              onRoundChange={setRound}
+              lastRound={progress.length}
+            />,
+          )}
+          {panel("next", <NextRound data={data} basePath={basePath} latest={progress.at(-1) ?? []} />)}
+          {panel("scatter", <AttackDefenseChart data={data} basePath={basePath} />)}
+        </div>
+      </div>
     </>
   );
 }

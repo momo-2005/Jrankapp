@@ -27,11 +27,26 @@ export function parseViewState(search: string, clubIds: readonly string[]): View
   return { mode, selected, pinned, table };
 }
 
+/** 画面 1 のセクション（spec 4 章「画面 1：セクションタブ」）。先頭が省略時の値 */
+export const SECTIONS = ["chart", "standings", "results", "next", "scatter"] as const;
+export type Section = (typeof SECTIONS)[number];
+
+/** クエリ `section` → セクション。知らない値・出せないセクションは chart */
+export function parseSection(search: string, available: ReadonlySet<Section>): Section {
+  const value = new URLSearchParams(search).get("section");
+  const section = SECTIONS.find((s) => s === value);
+  return section !== undefined && available.has(section) ? section : "chart";
+}
+
 /**
  * 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字）。
  * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く
  */
-export function serializeViewState(state: ViewState, clubIds: readonly string[]): string {
+export function serializeViewState(
+  state: ViewState,
+  clubIds: readonly string[],
+  section: Section = "chart",
+): string {
   const parts: string[] = [];
   if (state.mode !== "points") parts.push(`view=${state.mode}`);
   if (clubIds.some((id) => !state.selected.has(id))) {
@@ -39,6 +54,7 @@ export function serializeViewState(state: ViewState, clubIds: readonly string[])
   }
   if (state.pinned !== null && state.selected.has(state.pinned)) parts.push(`focus=${state.pinned}`);
   if (state.table !== "all") parts.push(`table=${state.table}`);
+  if (section !== "chart") parts.push(`section=${section}`);
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }
 

@@ -60,10 +60,14 @@ describe("AC23 順位表のエンブレム", () => {
     expect(cell.querySelector(".swatch")).not.toBeNull();
   });
 
-  it("クラブ選択パネルは色見本のまま", () => {
+  // 色見本（線の凡例）は残り、その右にエンブレムが足される（AC46）
+  it("クラブ選択パネルは色見本を残したまま、エンブレムが足される", () => {
     render(<CategoryView data={data} />);
     const panel = screen.getByRole("group", { name: "表示するクラブ" });
-    expect(panel.querySelectorAll("img")).toHaveLength(0);
     expect(panel.querySelectorAll(".swatch")).toHaveLength(data.clubs.length);
+    // エンブレムがあるのは aa だけ（bb は r2 以外、cc・dd は無し）
+    const imgs = panel.querySelectorAll("img");
+    expect(imgs).toHaveLength(1);
+    expect(imgs[0].getAttribute("src")).toBe(`${R2}/aa.png/tiny`);
   });
 });
