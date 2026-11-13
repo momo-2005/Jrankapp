@@ -18,6 +18,7 @@ import {
   datasetKey,
 } from "@/lib/compare";
 import { CATEGORY_LABELS, SEASON } from "@/lib/config";
+import type { CompareExample } from "@/lib/compareData";
 import { compareCsv, downloadCsv } from "@/lib/csv";
 import {
   formatLineValue,
@@ -43,6 +44,8 @@ type Props = {
   /** 値を集計できた順位ライン（参考シーズンの無いラインは入らない） */
   rankLines: RankLine[];
   catalog: CatalogEntry[];
+  /** はじめての人向けの案内の例（クラブの項目が 0 のときだけ出す） */
+  examples: CompareExample[];
 };
 
 const MODES: { mode: ChartMode; label: string }[] = [
@@ -53,7 +56,7 @@ const MODES: { mode: ChartMode; label: string }[] = [
 const signed = (n: number) => (n > 0 ? `+${n}` : String(n));
 
 /** 比較ページの本体（spec 4 章 画面 4）。項目とグラフの種類は URL のクエリが正で、サーバーから受け取る */
-export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalog }: Props) {
+export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalog, examples }: Props) {
   const router = useRouter();
   // 描き直しの途中に次の操作をすると、古い items から URL を作って前の操作を上書きするので、終わるまで押せなくする
   const [pending, startTransition] = useTransition();
@@ -108,6 +111,7 @@ export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalo
           比較 CSV
         </button>
       </div>
+      {items.length === 0 ? <CompareIntro examples={examples} /> : null}
       <AddItemForm
         catalog={catalog}
         canAdd={(item) => !pending && items.length < MAX_COMPARE_ITEMS && !keys.has(itemKey(item))}
@@ -374,6 +378,32 @@ function AddItemForm({
         追加
       </button>
     </form>
+  );
+}
+
+/** はじめての人向けの案内：何ができるかの説明と、押すとすぐ比較が出る例（spec 4 章 画面 4） */
+function CompareIntro({ examples }: { examples: CompareExample[] }) {
+  return (
+    <section className="compare-intro" aria-label="比較ページの使い方">
+      <p className="compare-intro-lead">
+        {`シーズンやカテゴリをまたいで、最大 ${MAX_COMPARE_ITEMS} クラブの勝ち点・順位の推移を 1 つのグラフに重ねて比べられます。今季と過去のシーズンや、過去の昇格・優勝ラインとも比べられます。`}
+      </p>
+      {examples.length > 0 ? (
+        <>
+          <h2>例（押すとすぐ比較できます）</h2>
+          <ul className="compare-examples">
+            {examples.map((example) => (
+              <li key={example.href}>
+                {/* 他の操作と同じく履歴を増やさない */}
+                <Link href={example.href} replace scroll={false}>
+                  {example.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : null}
+    </section>
   );
 }
 

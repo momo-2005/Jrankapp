@@ -1,6 +1,7 @@
 // 比較ページ（spec 4 章 画面 4）のサーバー側のデータ集め
 import type { ChartMode } from "./chart";
-import { datasetKey, parseItems, type CatalogEntry, type CompareItem } from "./compare";
+import { datasetKey, parseItems, serializeCompareState, type CatalogEntry, type CompareItem } from "./compare";
+import { SEASON } from "./config";
 import { getAnySeason, getPastSeason, getPastSeasonsOf, getSeason } from "./data";
 import {
   computeRankLine,
@@ -12,7 +13,7 @@ import {
 } from "./rankLines";
 import { categoriesOf, SEASONS } from "./seasons";
 import { computeStandings, lastPlayedRound } from "./standings";
-import type { SeasonData } from "./types";
+import type { Category, SeasonData } from "./types";
 
 let catalogCache: CatalogEntry[] | undefined;
 
@@ -78,4 +79,60 @@ export function loadCompare(query: {
   const lineRefs = parseLines(first(query.lines), (ref) => lineOf(ref) !== null);
   const rankLines = lineRefs.map((ref) => lineOf(ref)!);
   return { items, mode: first(query.view) === "rank" ? "rank" : "points", datasets, lineRefs, rankLines };
+}
+
+/** はじめての人向けの案内の例 1 つ（spec 4 章 画面 4） */
+export type CompareExample = { label: string; href: string };
+
+const PAST_EXAMPLE_SEASON = "2025";
+
+/**
+ * 比較ページを項目なしで開いたときの例。首位・優勝は消化済みの最大節の終了時点の 1 位。
+ * データの無い例と、今季の消化済みの試合が無いカテゴリの首位を使う例は外す
+ */
+export function buildExamples(): CompareExample[] {
+  /** そのシーズン・カテゴリの 1 位。消化済みの試合が無ければ undefined */
+  const leader = (season: string, category: Category) => {
+    const data = getAnySeason(season, category);
+    if (!data) return undefined;
+    const round = lastPlayedRound(data);
+    if (round === 0) return undefined;
+    const top = computeStandings(data, round)[0];
+    return data.clubs.find((c) => c.clubId === top?.clubId);
+  };
+  const clubOf = (season: string, category: Category, clubId: string) =>
+    getAnySeason(season, category)?.clubs.find((c) => c.clubId === clubId);
+  const href = (items: CompareItem[], lines: RankLineRef[] = []) =>
+    `/compare${serializeCompareState(items, "points", lines)}`;
+
+  const examples: CompareExample[] = [];
+  const kashimaNow = clubOf(SEASON, "j1", "kashima");
+  if (kashimaNow && clubOf(PAST_EXAMPLE_SEASON, "j1", "kashima")) {
+    examples.push({
+      label: `${kashimaNow.name}の今季と ${PAST_EXAMPLE_SEASON} 年`,
+      href: href([
+        { season: SEASON, category: "j1", clubId: "kashima" },
+        { season: PAST_EXAMPLE_SEASON, category: "j1", clubId: "kashima" },
+      ]),
+    });
+  }
+  const j2Top = leader(SEASON, "j2");
+  if (j2Top) {
+    examples.push({
+      label: `今季 J2 首位の${j2Top.name}と J2 自動昇格ライン`,
+      href: href([{ season: SEASON, category: "j2", clubId: j2Top.clubId }], [{ category: "j2", rank: 2 }]),
+    });
+  }
+  const j1Top = leader(SEASON, "j1");
+  const pastChampion = leader(PAST_EXAMPLE_SEASON, "j1");
+  if (j1Top && pastChampion) {
+    examples.push({
+      label: `今季 J1 首位の${j1Top.name}と ${PAST_EXAMPLE_SEASON} 年 J1 優勝の${pastChampion.name}`,
+      href: href([
+        { season: SEASON, category: "j1", clubId: j1Top.clubId },
+        { season: PAST_EXAMPLE_SEASON, category: "j1", clubId: pastChampion.clubId },
+      ]),
+    });
+  }
+  return examples;
 }
