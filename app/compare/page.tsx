@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { CompareView } from "@/components/CompareView";
 import { buildCatalog, loadCompare } from "@/lib/compareData";
 import { compareOgPath, ogMetadata } from "@/lib/og";
@@ -13,14 +14,17 @@ export default async function ComparePage({ searchParams }: PageProps<"/compare"
   return (
     <>
       <h1>比較</h1>
-      <CompareView
-        items={items}
-        mode={mode}
-        datasets={datasets}
-        lineRefs={lineRefs}
-        rankLines={rankLines}
-        catalog={buildCatalog()}
-      />
+      {/* 画面 1 と同じサイドバーを左に置く（spec 4 章 画面 4「サイドバー」） */}
+      <CompareSidebarLayout>
+        <CompareView
+          items={items}
+          mode={mode}
+          datasets={datasets}
+          lineRefs={lineRefs}
+          rankLines={rankLines}
+          catalog={buildCatalog()}
+        />
+      </CompareSidebarLayout>
     </>
   );
 }

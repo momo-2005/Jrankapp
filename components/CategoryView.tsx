@@ -19,6 +19,7 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
+import { writeLastCategory } from "@/lib/lastCategory";
 import { nextRound } from "@/lib/nextRound";
 import { useSidebarCollapsed } from "@/lib/sidebar";
 import {
@@ -118,6 +119,10 @@ export function CategoryView({ data }: { data: SeasonData }) {
       // 保存できなくても、戻ったときに省略時の状態になるだけ
     }
   }, [data.category, data.season, currentQuery]);
+  // 画面 4 のサイドバーから戻ってこられるよう、最後に開いた画面 1 と出せるセクションを覚える
+  useEffect(() => {
+    writeLastCategory({ season: data.season, category: data.category, sections: [...sections] });
+  }, [data.season, data.category, sections]);
 
   const setMode = (next: ProgressMode) => writeState({ mode: next });
   const setTable = (next: StandingsTableKind) => writeState({ table: next });
