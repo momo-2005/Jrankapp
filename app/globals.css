@@ -165,6 +165,23 @@ button {
   color: var(--ink);
 }
 
+/* 比較ページへの入口。初見の人にも押せる物と分かるようボタン風にする（spec 4 章 全画面共通） */
+.site-nav .site-nav-cta {
+  display: inline-block;
+  padding: 6px 16px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site-nav .site-nav-cta:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  text-decoration: none;
+}
+
 @media (max-width: 640px) {
   .site-header {
     gap: 16px;

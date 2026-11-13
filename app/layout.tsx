@@ -20,7 +20,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <span className="site-subtitle">Jリーグ 勝ち点・順位推移</span>
           <nav className="site-nav" aria-label="サイト">
-            <Link href="/compare">比較</Link>
+            <Link href="/compare" className="site-nav-cta">
+              データを比較
+            </Link>
           </nav>
         </header>
         <main className="site-main">{children}</main>
