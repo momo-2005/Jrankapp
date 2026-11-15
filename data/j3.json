@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-11-13T03:09:00.214Z",
+  "updatedAt": "2026-11-15T00:42:34.637Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -1792,9 +1792,9 @@
       "kickoff": "2026-11-14T05:00:00Z",
       "homeClubId": "gifu",
       "awayClubId": "matsumoto",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "matchId": "2492547",
@@ -1802,9 +1802,9 @@
       "kickoff": "2026-11-14T05:00:00Z",
       "homeClubId": "kitakyushu",
       "awayClubId": "gunma",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 3
     },
     {
       "matchId": "2492550",
@@ -1812,9 +1812,9 @@
       "kickoff": "2026-11-14T05:00:00Z",
       "homeClubId": "fukushima",
       "awayClubId": "sagamihara",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492549",
