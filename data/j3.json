@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-11-15T00:42:34.637Z",
+  "updatedAt": "2026-11-16T00:42:52.743Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -1822,9 +1822,9 @@
       "kickoff": "2026-11-15T04:00:00Z",
       "homeClubId": "kagoshima",
       "awayClubId": "tottori",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
     },
     {
       "matchId": "2492544",
@@ -1832,9 +1832,9 @@
       "kickoff": "2026-11-15T05:00:00Z",
       "homeClubId": "kanazawa",
       "awayClubId": "kumamoto",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
     },
     {
       "matchId": "2492545",
@@ -1842,9 +1842,9 @@
       "kickoff": "2026-11-15T05:00:00Z",
       "homeClubId": "tochigi-sc",
       "awayClubId": "nara",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492546",
@@ -1852,9 +1852,9 @@
       "kickoff": "2026-11-15T05:00:00Z",
       "homeClubId": "sanuki",
       "awayClubId": "yamaguchi",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2492551",
@@ -1862,9 +1862,9 @@
       "kickoff": "2026-11-15T05:00:00Z",
       "homeClubId": "nagano",
       "awayClubId": "ehime",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492548",
@@ -1872,9 +1872,9 @@
       "kickoff": "2026-11-15T07:00:00Z",
       "homeClubId": "ryukyu",
       "awayClubId": "kochi",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492552",
