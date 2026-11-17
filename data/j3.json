@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-11-16T00:42:52.743Z",
+  "updatedAt": "2026-11-17T03:23:54.496Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -1882,9 +1882,9 @@
       "kickoff": "2026-11-15T09:00:00Z",
       "homeClubId": "shiga",
       "awayClubId": "fc-osaka",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2492553",
