@@ -2,13 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { CATEGORY_LABELS } from "@/lib/config";
 import { useIsNarrow } from "@/lib/media";
 import { SECTION_LABELS } from "@/lib/sections";
-import { CATEGORIES, type Category } from "@/lib/types";
 import type { Section } from "@/lib/viewState";
 import { ClubSearch } from "./ClubSearch";
-import { CategoryIcon, CompareIcon, MenuIcon, SectionIcon } from "./NavIcons";
+import { CompareIcon, MenuIcon, SectionIcon } from "./NavIcons";
 
 // 全画面共通のサイドバーと本文の入れ物（spec 4 章「全画面共通：サイドバー」）。
 // 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる）
@@ -21,8 +19,6 @@ export type SidebarSections =
 
 type Props = {
   sections: SidebarSections;
-  /** 「J1」「J2」「J3」のうち aria-current="page" を付けるもの（現行シーズンの画面 1・3・5）。無ければ null */
-  currentCategory?: Category | null;
   /** 画面 4（「データを比較」が今いるページ） */
   compareCurrent?: boolean;
   children: ReactNode;
@@ -34,7 +30,7 @@ const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), in
 const NEXT_KEYS = new Set(["ArrowRight", "ArrowDown"]);
 const PREV_KEYS = new Set(["ArrowLeft", "ArrowUp"]);
 
-export function SiteLayout({ sections, currentCategory = null, compareCurrent = false, children }: Props) {
+export function SiteLayout({ sections, compareCurrent = false, children }: Props) {
   const narrow = useIsNarrow();
   const [drawerOpen, setDrawerOpen] = useState(false);
   // 広い画面へ切り替わったらドロワーは閉じておく（狭い画面に戻ったときに勝手に開かないように）
@@ -135,22 +131,6 @@ export function SiteLayout({ sections, currentCategory = null, compareCurrent = 
         {drawer ? <div className="site-sidebar-backdrop" aria-hidden onClick={() => closeDrawer(false)} /> : null}
         <div ref={menuRef} id="site-sidebar-menu" className="site-sidebar-menu" onKeyDown={onMenuKeyDown}>
           <ClubSearch ref={searchRef} onNavigate={onLinkClick} />
-
-          <ul className="nav-group" aria-label="カテゴリ">
-            {CATEGORIES.map((category) => (
-              <li key={category}>
-                <Link
-                  href={`/${category}`}
-                  className="nav-item"
-                  aria-current={currentCategory === category ? "page" : undefined}
-                  onClick={onLinkClick}
-                >
-                  <CategoryIcon category={category} />
-                  <span>{CATEGORY_LABELS[category]}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
 
           {tabs ? (
             <div

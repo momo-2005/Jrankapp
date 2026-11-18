@@ -181,7 +181,7 @@ describe("AC64 クラブ検索", () => {
     expect(catalog.map((c) => c.clubId)).toEqual(["a1"]);
   });
 
-  it("候補が出ていても、狭い画面のドロワーの Tab は検索窓の次（J1）へ進む（レビュー指摘の再発防止）", async () => {
+  it("候補が出ていても、狭い画面のドロワーの Tab は検索窓の次（セクションのリンク）へ進む（レビュー指摘の再発防止）", async () => {
     const { SiteLayout } = await import("@/components/SiteLayout");
     const { NARROW_QUERY } = await import("@/lib/media");
     vi.stubGlobal(
@@ -190,7 +190,7 @@ describe("AC64 クラブ検索", () => {
     );
     render(
       <SearchCatalogProvider catalog={real}>
-        <SiteLayout sections={{ kind: "links", links: [] }}>
+        <SiteLayout sections={{ kind: "links", links: [{ section: "chart", href: "/j1" }] }}>
           <p>本文</p>
         </SiteLayout>
       </SearchCatalogProvider>,
@@ -201,7 +201,7 @@ describe("AC64 クラブ検索", () => {
     fireEvent.change(box, { target: { value: "かしま" } });
     expect(options().length).toBeGreaterThan(0);
     fireEvent.keyDown(box, { key: "Tab" });
-    expect(screen.getByRole("link", { name: "J1" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "推移グラフ" })).toHaveFocus();
     vi.unstubAllGlobals();
   });
 

@@ -71,7 +71,7 @@ describe("AC47 狭い画面のドロワー", () => {
     );
     fireEvent.click(toggle());
     expect(screen.getByRole("combobox", { name: "クラブを検索" })).toHaveFocus();
-    fireEvent.click(screen.getByRole("link", { name: "J2" }));
+    fireEvent.click(screen.getByRole("link", { name: "推移グラフ" }));
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
   });
 

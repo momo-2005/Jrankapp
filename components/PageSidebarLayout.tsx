@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
-import { SEASON } from "@/lib/config";
 import { sectionHref } from "@/lib/lastCategory";
 import type { Category } from "@/lib/types";
 import { isStoredQuery, lastQueryKey, type Section } from "@/lib/viewState";
@@ -42,7 +41,7 @@ export function PageSidebarLayout({ season, category, sections, children }: Prop
     [season, category, sections, query],
   );
   return (
-    <SiteLayout sections={{ kind: "links", links }} currentCategory={season === SEASON ? category : null}>
+    <SiteLayout sections={{ kind: "links", links }}>
       {children}
     </SiteLayout>
   );

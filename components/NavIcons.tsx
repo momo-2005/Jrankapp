@@ -1,6 +1,5 @@
 // サイドバーのアイコン（spec 4 章「全画面共通：サイドバー」）。24px・currentColor の線画。飾りなので読み上げない
 import type { ReactNode } from "react";
-import type { Category } from "@/lib/types";
 import type { Section } from "@/lib/viewState";
 
 function Icon({ children }: { children: ReactNode }) {
@@ -38,26 +37,6 @@ export function MenuIcon() {
       <line x1="4" y1="7" x2="20" y2="7" />
       <line x1="4" y1="12" x2="20" y2="12" />
       <line x1="4" y1="17" x2="20" y2="17" />
-    </Icon>
-  );
-}
-
-/** J1・J2・J3：数字を入れた盾の形 */
-export function CategoryIcon({ category }: { category: Category }) {
-  return (
-    <Icon>
-      <path d="M12 3 L19.5 5.5 V11.5 C19.5 16 16.2 19.4 12 21 C7.8 19.4 4.5 16 4.5 11.5 V5.5 Z" />
-      <text
-        x="12"
-        y="15.5"
-        textAnchor="middle"
-        fontSize="9"
-        fontWeight="700"
-        fill="currentColor"
-        stroke="none"
-      >
-        {category.slice(1)}
-      </text>
     </Icon>
   );
 }
