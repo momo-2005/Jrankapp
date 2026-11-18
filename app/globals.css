@@ -1717,3 +1717,12 @@ a.section-tab {
   margin: 0 0 8px;
   font-weight: 600;
 }
+
+/* 条件別の成績（spec 4 章 画面 3）：間隔・曜日・時間帯のまとまりの間をあける */
+.situational-group + .situational-group {
+  margin-top: 16px;
+}
+
+.situational-group .summary-note {
+  margin: 6px 0 0;
+}
