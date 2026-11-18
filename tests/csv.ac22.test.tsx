@@ -38,9 +38,9 @@ describe("AC22 CSV", () => {
     expect(text).toBe(`${BOM}a,b\r\n"FC ""X"", Y","1\n2"\r\n,3\r\n`);
   });
 
-  it("順位表 CSV は 5.5 の列・順位順で、computeStandings(データ, N) と同じ値。ファイル名は jrank_{season}_{category}_r{N}.csv", () => {
+  it("順位表 CSV は 5.5 の列・順位順で、computeStandings(データ, N) と同じ値。ファイル名は tabletrace_{season}_{category}_r{N}.csv", () => {
     const { filename, text } = standingsCsv(data, progress, 2);
-    expect(filename).toBe("jrank_2026-2027_j2_r2.csv");
+    expect(filename).toBe("tabletrace_2026-2027_j2_r2.csv");
 
     const [header, ...rows] = parse(text);
     expect(header).toEqual(["順位", "前節比", "クラブ", "勝ち点", "試合数", "勝", "分", "負", "得点", "失点", "得失点差"]);
@@ -59,7 +59,7 @@ describe("AC22 CSV", () => {
   it("推移 CSV は選択中のクラブだけを、節の順・同じ節の中は順位順で出す", () => {
     const selected = new Set(["j2aa", "j2cc"]);
     const { filename, text } = progressCsv(data, progress, selected);
-    expect(filename).toBe("jrank_2026-2027_j2_progress.csv");
+    expect(filename).toBe("tabletrace_2026-2027_j2_progress.csv");
 
     const [header, ...rows] = parse(text);
     expect(header).toEqual(["節", "クラブ", "勝ち点", "順位"]);
@@ -74,7 +74,7 @@ describe("AC22 CSV", () => {
 
   it("試合一覧 CSV は画面 3 と同じ行。日時は日本時間、得点・失点は別の列、未実施の得点・失点などは空", () => {
     const { filename, text } = matchesCsv(data, "j2aa");
-    expect(filename).toBe("jrank_2026-2027_j2_j2aa.csv");
+    expect(filename).toBe("tabletrace_2026-2027_j2_j2aa.csv");
 
     const [header, ...rows] = parse(text);
     expect(header).toEqual(["節", "日時", "H/A", "対戦相手", "得点", "失点", "結果", "累積勝ち点", "節終了時の順位"]);
@@ -95,7 +95,7 @@ describe("AC22 CSV", () => {
       dash: assignDashes([])[0] ?? "",
     });
     const { filename, text } = compareCsv([make(data, "j2aa", 0), make(past, "j1bb", 1)]);
-    expect(filename).toBe("jrank_compare.csv");
+    expect(filename).toBe("tabletrace_compare.csv");
 
     const [header, ...rows] = parse(text);
     expect(header).toEqual(["節", "シーズン", "カテゴリ", "クラブ", "勝ち点", "順位"]);
@@ -129,13 +129,13 @@ describe("AC22 ダウンロードのボタン", () => {
   it("画面 1 の「順位表 CSV」はスライダーの節、「推移 CSV」は選択中のクラブで書き出す", async () => {
     render(<CategoryView data={data} />);
     fireEvent.click(screen.getByRole("button", { name: "順位表 CSV" }));
-    expect(downloads).toEqual(["jrank_2026-2027_j2_r3.csv"]);
+    expect(downloads).toEqual(["tabletrace_2026-2027_j2_r3.csv"]);
     expect(await bytes(blobs[0])).toEqual(encoded(standingsCsv(data, progress, 3).text));
     expect((await bytes(blobs[0])).slice(0, 3)).toEqual([0xef, 0xbb, 0xbf]);
 
     fireEvent.click(screen.getByRole("checkbox", { name: /J2AA/ }));
     fireEvent.click(screen.getByRole("button", { name: "推移 CSV" }));
-    expect(downloads[1]).toBe("jrank_2026-2027_j2_progress.csv");
+    expect(downloads[1]).toBe("tabletrace_2026-2027_j2_progress.csv");
     expect(await bytes(blobs[1])).toEqual(encoded(progressCsv(data, progress, new Set(["j2bb", "j2cc", "j2dd"])).text));
   });
 
@@ -148,7 +148,7 @@ describe("AC22 ダウンロードのボタン", () => {
   it("画面 3 の「試合一覧 CSV」", async () => {
     render(<ClubActions data={data} clubId="j2aa" />);
     fireEvent.click(screen.getByRole("button", { name: "試合一覧 CSV" }));
-    expect(downloads).toEqual(["jrank_2026-2027_j2_j2aa.csv"]);
+    expect(downloads).toEqual(["tabletrace_2026-2027_j2_j2aa.csv"]);
     expect(await bytes(blobs[0])).toEqual(encoded(matchesCsv(data, "j2aa").text));
   });
 });

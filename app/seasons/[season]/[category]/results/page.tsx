@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { season, category } = await params;
   const data = getPastSeason(season, category);
   if (!data) return {};
-  return { title: `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 対戦表｜Jrank` };
+  return { title: `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 対戦表｜TableTrace` };
 }
 
 export default async function PastResultsPage({ params }: Props) {

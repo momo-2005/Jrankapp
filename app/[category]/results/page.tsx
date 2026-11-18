@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[category]/results">): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
-  return { title: `${CATEGORY_LABELS[category]} 対戦表｜Jrank` };
+  return { title: `${CATEGORY_LABELS[category]} 対戦表｜TableTrace` };
 }
 
 export default async function ResultsPage({ params }: PageProps<"/[category]/results">) {

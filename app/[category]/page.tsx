@@ -17,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params, searchParams }: PageProps<"/[category]">): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
-  const title = `${CATEGORY_LABELS[category]} 勝ち点・順位推移｜Jrank`;
+  const title = `${CATEGORY_LABELS[category]} 勝ち点・順位推移｜TableTrace`;
   return ogMetadata(title, categoryOgPath(getSeason(category), await searchParams));
 }
 
