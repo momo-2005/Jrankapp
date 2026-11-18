@@ -97,7 +97,12 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
             <div className="summary-range">
               <dt>順位の見通し</dt>
               <dd>
-                <RankRangeText range={rankRange} settled={data.matches.every((m) => m.status === "finished")} />
+                <RankOutlook
+                  range={rankRange}
+                  settled={data.matches.every((m) => m.status === "finished")}
+                  current={current ? current.rank : null}
+                  clubCount={data.clubs.length}
+                />
               </dd>
             </div>
           ) : null}
@@ -306,17 +311,61 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
   );
 }
 
-/** 最終順位の範囲の表示（spec 4 章 画面 3）。「昇格」「降格」などの言葉は出さない */
-function RankRangeText({ range, settled }: { range: RankRange; settled: boolean }) {
-  if (settled) return <>最終順位 {range.best}位</>;
-  const span = range.best === range.worst ? `${range.best}位` : `${range.best}〜${range.worst}位`;
+/** 順位 r の、バーの左端からの割合（spec 4 章 画面 3「順位の見通し」）。「5.26%」の形 */
+const barPosition = (r: number, n: number) => `${(n <= 1 ? 0 : ((r - 1) / (n - 1)) * 100).toFixed(2)}%`;
+
+/** 順位の見通し：順位のバーと文章（spec 4 章 画面 3）。「昇格」「降格」などの言葉は出さない */
+function RankOutlook({
+  range,
+  settled,
+  current,
+  clubCount,
+}: {
+  range: RankRange;
+  settled: boolean;
+  /** 今の順位。消化済みの試合が無ければ null */
+  current: number | null;
+  clubCount: number;
+}) {
+  const fixed = range.best === range.worst;
+  const now = current === null ? "" : `（今は ${current}位）`;
   return (
     <>
-      <span>
-        最終順位の範囲{range.estimated ? "（目安）" : " "}
-        {span}
-      </span>
-      <span className="summary-note">勝ち点だけで数えた範囲です。同じ勝ち点のときの順位（得失点差など）は数えていません</span>
+      <div className="rank-bar" aria-hidden="true">
+        <div className="rank-bar-track">
+          {!settled && !fixed ? (
+            <span
+              className="rank-bar-fill"
+              style={{
+                left: barPosition(range.best, clubCount),
+                width: `${(clubCount <= 1 ? 0 : ((range.worst - range.best) / (clubCount - 1)) * 100).toFixed(2)}%`,
+              }}
+            />
+          ) : null}
+          {current !== null ? <span className="rank-bar-dot" style={{ left: barPosition(current, clubCount) }} /> : null}
+        </div>
+        <div className="rank-bar-ends">
+          <span>1位</span>
+          <span>{clubCount}位</span>
+        </div>
+      </div>
+      {settled ? (
+        <p className="rank-outlook-main">最終順位 {range.best}位</p>
+      ) : (
+        <>
+          <p className="rank-outlook-main">
+            {range.estimated ? "（目安）" : ""}
+            {fixed ? `最終順位は ${range.best}位で決まり${now}` : `最終順位は ${range.best}〜${range.worst}位のどこか${now}`}
+          </p>
+          {!fixed ? (
+            <>
+              <p className="summary-note">最高 {range.best}位：残りを全勝し、ほかの試合の結果も味方したとき</p>
+              <p className="summary-note">最低 {range.worst}位：残りを全敗し、ほかの試合の結果も向かい風だったとき</p>
+            </>
+          ) : null}
+          <p className="summary-note">勝ち点だけで数えた範囲です。同じ勝ち点のときの順位（得失点差など）は数えていません</p>
+        </>
+      )}
     </>
   );
 }

@@ -63,7 +63,9 @@ describe("AC7 クラブ詳細", () => {
   it("現在の順位と勝ち点を表示し、対戦相手は相手の詳細ページへリンクする", async () => {
     render(await ClubPage(params("j1", "j1aa")));
     const summary = screen.getByRole("region", { name: "現在の成績" });
-    expect(within(summary).getByText("1位")).toBeInTheDocument();
+    // 順位の見通しのバーの端にも「1位」があるので、「現在の順位」の項目の中で探す
+    const rankItem = within(summary).getByText("現在の順位").parentElement!;
+    expect(within(rankItem).getByText("1位")).toBeInTheDocument();
     expect(within(summary).getByText("7")).toBeInTheDocument();
     const links = within(screen.getByRole("region", { name: "節ごとの結果" })).getAllByRole("link", {
       name: "J1BB クラブ",
