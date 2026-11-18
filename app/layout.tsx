@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SiteIcon } from "@/components/SiteIcon";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <header className="site-header">
           <Link href="/j1" className="site-title">
+            <SiteIcon />
             TableTrace
           </Link>
           <span className="site-subtitle">Jリーグ 勝ち点・順位推移</span>
