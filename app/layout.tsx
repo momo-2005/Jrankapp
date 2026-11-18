@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SearchCatalogProvider } from "@/components/SearchCatalog";
 import { SiteIcon } from "@/components/SiteIcon";
+import clubs from "@/data/clubs.json";
+import { buildSearchCatalog } from "@/lib/clubSearch";
+import { getAllSeasons } from "@/lib/data";
+import type { ClubEntry } from "@/lib/types";
 import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -10,6 +15,9 @@ export const metadata: Metadata = {
   title: "TableTrace｜Jリーグ 勝ち点・順位推移",
   description: "J1・J2・J3 の今シーズンの勝ち点推移と順位推移を節ごとに見られるサイト",
 };
+
+// クラブ検索の候補（spec 4 章「全画面共通：クラブ検索」）。サーバー側で一度だけ作り、ブラウザで探す
+const searchCatalog = buildSearchCatalog(clubs as ClubEntry[], getAllSeasons());
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -22,7 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Link>
           <span className="site-subtitle">Jリーグ 勝ち点・順位推移</span>
         </header>
-        <main className="site-main">{children}</main>
+        <main className="site-main">
+          <SearchCatalogProvider catalog={searchCatalog}>{children}</SearchCatalogProvider>
+        </main>
         {/* TheSportsDB の利用規約：データ元の明記とリンク（spec 4 章 画面 1） */}
         <footer className="site-footer">
           データ提供：

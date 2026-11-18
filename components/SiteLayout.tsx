@@ -29,7 +29,7 @@ type Props = {
 };
 
 /** ドロワーの中で Tab キーが回る先（tabIndex が -1 のタブは矢印キーで動くので外す） */
-const FOCUSABLE = 'a[href], button:not([tabindex="-1"]), input';
+const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), input';
 
 const NEXT_KEYS = new Set(["ArrowRight", "ArrowDown"]);
 const PREV_KEYS = new Set(["ArrowLeft", "ArrowUp"]);

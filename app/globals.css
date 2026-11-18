@@ -1864,3 +1864,60 @@ button.result-badge:focus-visible {
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* クラブ検索の候補（spec 4 章「全画面共通：クラブ検索」） */
+.club-search-list,
+.club-search-empty {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 40;
+  margin: 0;
+  padding: 6px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px var(--shadow);
+  list-style: none;
+}
+
+.club-search-list[hidden] {
+  display: none;
+}
+
+.club-search-empty {
+  padding: 12px 16px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.club-search-option {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.club-search-option[aria-selected="true"],
+.club-search-option:hover {
+  background: var(--surface-muted);
+}
+
+.club-search-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.club-search-affiliation {
+  flex: none;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
