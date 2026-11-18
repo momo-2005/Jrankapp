@@ -58,7 +58,7 @@ export function opponentSplit(data: SeasonData, clubId: string): OpponentSplit |
 }
 
 /** 「4試合 2勝1分1敗 1試合平均 1.75点」。試合が無ければ「試合なし」 */
-export function splitLabel(record: SplitRecord): string {
+export function splitLabel(record: Pick<SplitRecord, "played" | "won" | "drawn" | "lost" | "points">): string {
   if (record.played === 0) return "試合なし";
   const average = (Math.round((record.points / record.played) * 100) / 100).toFixed(2);
   return `${record.played}試合 ${record.won}勝${record.drawn}分${record.lost}敗 1試合平均 ${average}点`;

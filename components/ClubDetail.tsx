@@ -19,8 +19,11 @@ import { computeProgress } from "@/lib/standings";
 import type { HistoryMatch } from "@/lib/headToHead";
 import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
 import type { RankRange } from "@/lib/rankRange";
+import type { SimilarPastView } from "@/lib/similarPast";
+import type { SituationalRecord } from "@/lib/situational";
 import type { Club, SeasonData } from "@/lib/types";
 import { HeadToHead } from "./HeadToHead";
+import { SimilarPastClubs } from "./SimilarPastClubs";
 import { ProgressChart } from "./ProgressChart";
 import { RecentForm } from "./RecentForm";
 import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
@@ -32,12 +35,16 @@ type Props = {
   history?: readonly HistoryMatch[];
   /** 最終順位の範囲（spec 5.7。サーバー側で計算して渡す）。省略時は出さない */
   rankRange?: RankRange;
+  /** 過去の似た勝ち点のクラブ（spec 5.8。サーバー側で計算して渡す）。null・省略時は出さない */
+  similar?: SimilarPastView | null;
+  /** 条件別の成績（spec 5.9。サーバー側で計算して渡す）。null・省略時は出さない */
+  situational?: SituationalRecord | null;
 };
 
 const NO_HISTORY: readonly HistoryMatch[] = [];
 
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
-export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Props) {
+export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, similar, situational }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
@@ -139,6 +146,9 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Prop
         </dl>
       </section>
 
+      {/* 最終順位の範囲（要約）の下 */}
+      {similar ? <SimilarPastClubs similar={similar} category={data.category} clubCount={data.clubs.length} /> : null}
+
       <section className="club-summary club-records" aria-labelledby="club-records-heading">
         <h2 id="club-records-heading">記録</h2>
         <dl>
@@ -182,6 +192,52 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Prop
               </div>
             ))}
           </dl>
+        </section>
+      ) : null}
+
+      {situational ? (
+        <section className="club-summary club-records club-situational" aria-labelledby="club-situational-heading">
+          <h2 id="club-situational-heading">条件別の成績</h2>
+          {/* 間隔・曜日・時間帯の 3 つのまとまり。間隔の下に小さく注記（spec 4 章 画面 3） */}
+          {(
+            [
+              {
+                name: "間隔",
+                rows: [
+                  ["中3日以下", situational.rest.short],
+                  ["中4〜6日", situational.rest.mid],
+                  ["中7日以上", situational.rest.long],
+                ],
+                note: "シーズン最初の試合は数えていません",
+              },
+              {
+                name: "曜日",
+                rows: [
+                  ["平日", situational.day.weekday],
+                  ["土日", situational.day.weekend],
+                ],
+              },
+              {
+                name: "時間帯",
+                rows: [
+                  ["デーゲーム（17時より前）", situational.time.day],
+                  ["ナイトゲーム（17時以降）", situational.time.night],
+                ],
+              },
+            ] as const
+          ).map((group) => (
+            <div key={group.name} className="situational-group">
+              <dl aria-label={group.name}>
+                {group.rows.map(([label, record]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{splitLabel(record)}</dd>
+                  </div>
+                ))}
+              </dl>
+              {"note" in group ? <p className="summary-note">{group.note}</p> : null}
+            </div>
+          ))}
         </section>
       ) : null}
 

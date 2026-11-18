@@ -5,6 +5,7 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { findClub, getAllSeasons, getSeason, isCategory } from "@/lib/data";
 import { clubHistory } from "@/lib/headToHead";
 import { clubSeasonTrends } from "@/lib/seasonTrends";
+import { similarPastView } from "@/lib/similarPast";
 import { clubOgPath, ogMetadata } from "@/lib/og";
 import { CATEGORIES } from "@/lib/types";
 
@@ -45,6 +46,7 @@ export default async function ClubPage({ params }: Props) {
       club={found.club}
       history={clubHistory(getAllSeasons(), found.club.clubId)}
       trends={clubSeasonTrends(getAllSeasons(), found.club.clubId)}
+      similar={similarPastView(found.data, found.club.clubId, getAllSeasons())}
     />
   );
 }
