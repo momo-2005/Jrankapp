@@ -1798,3 +1798,91 @@ a.section-tab {
   font-weight: 400;
   letter-spacing: 0;
 }
+
+/* 所属カテゴリと順位の推移（spec 4 章 画面 3） */
+.category-rank-heading {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+}
+
+.category-rank-chart {
+  position: relative;
+  margin: 0 0 16px;
+}
+
+.category-rank-chart svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.cr-band-line {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.cr-band-label {
+  fill: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  dominant-baseline: middle;
+}
+
+.cr-rank-tick,
+.cr-season {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+
+.cr-rank-tick {
+  dominant-baseline: middle;
+}
+
+.cr-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.cr-dot {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* 途中のシーズンは中を塗らない丸 */
+.cr-point-partial .cr-dot {
+  fill: var(--bg);
+}
+
+.cr-hit {
+  fill: transparent;
+}
+
+/* キーボードのフォーカスは、点の外側の輪で見せる */
+.cr-focus-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.cr-point:focus-visible .cr-focus-ring {
+  opacity: 1;
+}
+
+.cr-point {
+  cursor: pointer;
+  outline: none;
+}
+
+.cr-tooltip {
+  position: absolute;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+}

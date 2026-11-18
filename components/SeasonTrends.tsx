@@ -7,12 +7,16 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import { clubPath, seasonLabel } from "@/lib/seasons";
 import { IGNORE_TOUCH } from "@/lib/touch";
+import type { CategoryRankSeries } from "@/lib/categoryHistory";
+import { CategoryRankChart } from "./CategoryRankChart";
 
 type Props = {
   clubId: string;
   /** いま見ているシーズン */
   season: string;
   trends: readonly SeasonTrend[];
+  /** 所属カテゴリと順位の推移（lib/categoryHistory の categoryRankSeries。サーバー側で計算）。省略時は出さない */
+  categoryRanks?: CategoryRankSeries;
 };
 
 const value = (v: number | null) => (v === null ? "—" : twoDecimals(v));
@@ -23,7 +27,7 @@ function rankLabel(t: SeasonTrend): string {
 }
 
 /** 年ごとの特徴（spec 4 章 画面 3）。表と、平均得点・平均失点の折れ線 */
-export function SeasonTrends({ clubId, season, trends }: Props) {
+export function SeasonTrends({ clubId, season, trends, categoryRanks }: Props) {
   if (trends.length === 0) return null;
   // 試合数 0 のシーズンは点を打たない。点が 2 つ未満ならグラフは出さない
   const points = trends
@@ -34,6 +38,12 @@ export function SeasonTrends({ clubId, season, trends }: Props) {
   return (
     <section className="club-matches season-trends" aria-labelledby="season-trends-heading">
       <h2 id="season-trends-heading">年ごとの特徴</h2>
+      {categoryRanks && categoryRanks.points.some((p) => p !== null) ? (
+        <>
+          <h3 className="category-rank-heading">所属カテゴリと順位</h3>
+          <CategoryRankChart series={categoryRanks} />
+        </>
+      ) : null}
       {points.length >= 2 ? (
         <figure className="season-trends-chart" aria-label="年ごとの平均得点・平均失点" {...IGNORE_TOUCH}>
           <ResponsiveContainer width="100%" height={240} initialDimension={{ width: 720, height: 240 }}>
