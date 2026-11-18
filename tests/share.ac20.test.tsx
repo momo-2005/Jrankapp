@@ -13,7 +13,7 @@ const click = async () => {
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/j2?view=rank&clubs=j2aa,j2bb");
-  document.title = "J2 勝ち点・順位推移｜Jrank";
+  document.title = "J2 勝ち点・順位推移｜TableTrace";
 });
 afterEach(() => {
   setNavigator("share", undefined);
@@ -33,7 +33,7 @@ describe("AC20 共有ボタン", () => {
     await click();
 
     expect(share).toHaveBeenCalledWith({
-      title: "J2 勝ち点・順位推移｜Jrank",
+      title: "J2 勝ち点・順位推移｜TableTrace",
       url: "http://localhost:3000/j2?view=rank&clubs=j2aa,j2bb",
     });
     expect(writeText).not.toHaveBeenCalled();

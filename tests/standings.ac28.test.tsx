@@ -178,16 +178,16 @@ describe("AC28 順位表 CSV", () => {
     vi.restoreAllMocks();
   });
 
-  it("ファイル名は全体なら今までどおり、それ以外は jrank_{season}_{category}_{table}_r{N}.csv", () => {
-    expect(standingsCsv(data, computeProgress(data), 7).filename).toBe("jrank_2025_j2_r7.csv");
-    expect(standingsCsv(data, computeProgress(data, "home"), 10, "home").filename).toBe("jrank_2025_j2_home_r10.csv");
+  it("ファイル名は全体なら今までどおり、それ以外は tabletrace_{season}_{category}_{table}_r{N}.csv", () => {
+    expect(standingsCsv(data, computeProgress(data), 7).filename).toBe("tabletrace_2025_j2_r7.csv");
+    expect(standingsCsv(data, computeProgress(data, "home"), 10, "home").filename).toBe("tabletrace_2025_j2_home_r10.csv");
   });
 
   it("「順位表 CSV」は選んでいる種類の表を出す", async () => {
     openAt("?table=away");
     render(<CategoryView data={data} />);
     fireEvent.click(screen.getByRole("button", { name: "順位表 CSV" }));
-    expect(downloads).toEqual(["jrank_2025_j2_away_r7.csv"]);
+    expect(downloads).toEqual(["tabletrace_2025_j2_away_r7.csv"]);
     const text = await blobs[0].text();
     const firstRow = text.replace("﻿", "").split("\r\n")[1].split(",");
     const top = computeStandings(data, 7, "away")[0];

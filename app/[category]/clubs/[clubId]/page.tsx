@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await resolve(params);
   if (!found) return {};
   return ogMetadata(
-    `${found.club.name}（${CATEGORY_LABELS[found.category]}）｜Jrank`,
+    `${found.club.name}（${CATEGORY_LABELS[found.category]}）｜TableTrace`,
     clubOgPath(found.data, found.club.clubId),
   );
 }

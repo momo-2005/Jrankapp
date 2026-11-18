@@ -100,6 +100,6 @@ describe("AC49 サイドバーの比較への入口", () => {
     // jest-dom は今の document の要素しか受け付けないので、body に入れて読む
     document.body.innerHTML = html.slice(html.indexOf("<body>") + 6, html.indexOf("</body>"));
     const texts = [...document.body.querySelectorAll(".site-header a")].map((a) => a.textContent?.trim());
-    expect(texts).toEqual(["Jrank"]);
+    expect(texts).toEqual(["TableTrace"]);
   });
 });

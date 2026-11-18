@@ -138,6 +138,9 @@ button {
 }
 
 .site-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-weight: 700;
   font-size: 1.5rem;
   letter-spacing: -0.02em;
@@ -1574,6 +1577,25 @@ button.result-badge:focus-visible {
 .section-tablist {
   display: flex;
   flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 画面 4 のサイドバーでは、セクション名がタブではなく画面 1 へのリンクになる */
+.section-tablist li {
+  display: flex;
+  flex-direction: column;
+}
+
+a.section-tab {
+  text-decoration: none;
+}
+
+/* 画面 4 では「データを比較」が今いるページ */
+.section-link[aria-current="page"] {
+  font-weight: 700;
+  border-left-color: var(--accent);
 }
 
 /* タブの列の下の、比較ページへの入口（spec 4 章「画面 1：セクションタブ」） */

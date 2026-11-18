@@ -22,7 +22,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { season, category } = await params;
   const data = getPastSeason(season, category);
   if (!data) return {};
-  const title = `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 勝ち点・順位推移｜Jrank`;
+  const title = `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 勝ち点・順位推移｜TableTrace`;
   return ogMetadata(title, categoryOgPath(data, await searchParams));
 }
 

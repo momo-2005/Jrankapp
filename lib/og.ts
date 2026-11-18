@@ -12,7 +12,7 @@ import type { SeasonData } from "./types";
 import { parseViewState } from "./viewState";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
-export const OG_FOOTER = "Jrank｜データ提供：TheSportsDB";
+export const OG_FOOTER = "TableTrace｜データ提供：TheSportsDB";
 
 export type OgLine = { color: string; dash: string; values: number[] };
 

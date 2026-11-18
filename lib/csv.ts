@@ -66,7 +66,7 @@ export function standingsCsv(
     r.goalDiff,
   ]);
   return {
-    filename: `jrank_${data.season}_${data.category}_${table === "all" ? "" : `${table}_`}r${round}.csv`,
+    filename: `tabletrace_${data.season}_${data.category}_${table === "all" ? "" : `${table}_`}r${round}.csv`,
     text: toCsv([["順位", "前節比", "クラブ", "勝ち点", "試合数", "勝", "分", "負", "得点", "失点", "得失点差"], ...rows]),
   };
 }
@@ -78,7 +78,7 @@ export function progressCsv(data: SeasonData, progress: StandingRow[][], selecte
     standings.filter((r) => selected.has(r.clubId)).map((r) => [i + 1, name(r.clubId), r.points, r.rank]),
   );
   return {
-    filename: `jrank_${data.season}_${data.category}_progress.csv`,
+    filename: `tabletrace_${data.season}_${data.category}_progress.csv`,
     text: toCsv([["節", "クラブ", "勝ち点", "順位"], ...rows]),
   };
 }
@@ -97,7 +97,7 @@ export function matchesCsv(data: SeasonData, clubId: string) {
     row.rank,
   ]);
   return {
-    filename: `jrank_${data.season}_${data.category}_${clubId}.csv`,
+    filename: `tabletrace_${data.season}_${data.category}_${clubId}.csv`,
     text: toCsv([
       ["節", "日時", "H/A", "対戦相手", "得点", "失点", "結果", "累積勝ち点", "節終了時の順位"],
       ...rows,
@@ -120,7 +120,7 @@ export function compareCsv(series: readonly CompareSeries[]) {
       ];
     }),
   );
-  return { filename: "jrank_compare.csv", text: toCsv([["節", "シーズン", "カテゴリ", "クラブ", "勝ち点", "順位"], ...rows]) };
+  return { filename: "tabletrace_compare.csv", text: toCsv([["節", "シーズン", "カテゴリ", "クラブ", "勝ち点", "順位"], ...rows]) };
 }
 
 /** ブラウザで CSV をダウンロードさせる */
