@@ -1780,3 +1780,21 @@ a.section-tab {
 .summary-range .summary-note {
   margin: 2px 0 0;
 }
+
+/* リーグ平均との比較（spec 4 章 画面 3）：良い＝--win・悪い＝--loss。平均並みは色を変えない */
+.tone-better {
+  color: var(--win);
+}
+
+.tone-worse {
+  color: var(--loss);
+}
+
+/* 値の次の行に小さく「▲ リーグ平均 1.38点」。要約・記録の大きな dd の指定より後ろに置いて上書きする */
+.club-summary dd.vs-league {
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}

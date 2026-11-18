@@ -4,6 +4,7 @@ import { computeRankRange } from "@/lib/rankRange";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import type { SimilarPastView } from "@/lib/similarPast";
 import { computeSituationalRecord } from "@/lib/situational";
+import { computeLeagueAverages } from "@/lib/leagueAverage";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
@@ -46,6 +47,7 @@ export function ClubPageBody({ data, club, history, trends, similar }: Props) {
       <ClubDetail data={data} club={club} history={history} rankRange={computeRankRange(data, club.clubId)}
         similar={similar}
         situational={computeSituationalRecord(data, club.clubId)}
+        league={computeLeagueAverages(data)}
       />
       {trends ? <SeasonTrends clubId={club.clubId} season={data.season} trends={trends} /> : null}
     </>
