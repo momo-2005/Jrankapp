@@ -8,12 +8,9 @@ import {
   clubSummary,
   formatKickoff,
   pointsOutlook,
-  remainingSchedule,
-  remainingScheduleLabel,
   RESULT_LABELS,
   streakLabel,
 } from "@/lib/clubDetail";
-import { CATEGORY_LABELS } from "@/lib/config";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import type { HistoryMatch } from "@/lib/headToHead";
@@ -53,10 +50,6 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
   const outlook = pointsOutlook(data, club.clubId, current);
   const records = useMemo(() => clubRecords(rows), [rows]);
   const split = useMemo(() => opponentSplit(data, club.clubId), [data, club.clubId]);
-  const scheduleLabel = useMemo(
-    () => remainingScheduleLabel(remainingSchedule(data, club.clubId), CATEGORY_LABELS[data.category]),
-    [data, club.clubId],
-  );
 
   return (
     <>
@@ -106,12 +99,6 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
               <dd>
                 <RankRangeText range={rankRange} settled={data.matches.every((m) => m.status === "finished")} />
               </dd>
-            </div>
-          ) : null}
-          {scheduleLabel !== null ? (
-            <div className="summary-schedule">
-              <dt>残り日程の難しさ</dt>
-              <dd>{scheduleLabel}</dd>
             </div>
           ) : null}
           <div className="summary-recent">
