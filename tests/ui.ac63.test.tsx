@@ -46,7 +46,7 @@ afterEach(() => {
 });
 
 describe("AC63 全画面のサイドバー", () => {
-  it.each(pages)("%s：上から 検索窓・セクション・データを比較 が並び、J1〜J3 のリンクと開閉ボタンは無い", (_name, page) => {
+  it.each(pages)("%s：上から 検索窓・セクション・対戦表・データを比較 が並び、J1〜J3 のリンクと開閉ボタンは無い", (_name, page) => {
     // 畳んだ状態を覚えていても表示される
     window.localStorage.setItem("jrank:sidebar", "collapsed");
     render(page());
@@ -55,7 +55,8 @@ describe("AC63 全画面のサイドバー", () => {
     const sectionGroup = within(nav).queryByRole("tablist", { name: "表示する内容" }) ??
       within(nav).getByRole("list", { name: "表示する内容" });
     const compare = within(nav).getByRole("link", { name: "データを比較" });
-    const order = [search, sectionGroup, compare];
+    const results = within(nav).getByRole("link", { name: "対戦表" });
+    const order = [search, sectionGroup, results, compare];
     for (let i = 0; i + 1 < order.length; i++) {
       expect(order[i].compareDocumentPosition(order[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }

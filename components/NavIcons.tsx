@@ -89,6 +89,19 @@ export function SectionIcon({ section }: { section: Section }) {
   }
 }
 
+/** 対戦表：格子（3×3 のマス） */
+export function ResultsIcon() {
+  return (
+    <Icon>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+      <line x1="9.17" y1="3.5" x2="9.17" y2="20.5" />
+      <line x1="14.83" y1="3.5" x2="14.83" y2="20.5" />
+      <line x1="3.5" y1="9.17" x2="20.5" y2="9.17" />
+      <line x1="3.5" y1="14.83" x2="20.5" y2="14.83" />
+    </Icon>
+  );
+}
+
 /** データを比較：左右の矢印 */
 export function CompareIcon() {
   return (

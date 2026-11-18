@@ -1246,10 +1246,6 @@ button.result-badge:focus-visible {
 }
 
 /* 画面 5：対戦表（spec 4 章 画面 5）。行がホーム、列がアウェイ */
-.page-links {
-  margin: -4px 0 16px;
-}
-
 .results-grid {
   border-top: 1px solid var(--border);
   padding: 16px 0;

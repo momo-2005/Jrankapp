@@ -6,7 +6,7 @@ import { useIsNarrow } from "@/lib/media";
 import { SECTION_LABELS } from "@/lib/sections";
 import type { Section } from "@/lib/viewState";
 import { ClubSearch } from "./ClubSearch";
-import { CompareIcon, MenuIcon, SectionIcon } from "./NavIcons";
+import { CompareIcon, MenuIcon, ResultsIcon, SectionIcon } from "./NavIcons";
 
 // 全画面共通のサイドバーと本文の入れ物（spec 4 章「全画面共通：サイドバー」）。
 // 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる）
@@ -19,6 +19,8 @@ export type SidebarSections =
 
 type Props = {
   sections: SidebarSections;
+  /** 「対戦表」のリンク先（画面 5）。current は画面 5 にいるとき */
+  results: { href: string; current?: boolean };
   /** 画面 4（「データを比較」が今いるページ） */
   compareCurrent?: boolean;
   children: ReactNode;
@@ -30,7 +32,7 @@ const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), in
 const NEXT_KEYS = new Set(["ArrowRight", "ArrowDown"]);
 const PREV_KEYS = new Set(["ArrowLeft", "ArrowUp"]);
 
-export function SiteLayout({ sections, compareCurrent = false, children }: Props) {
+export function SiteLayout({ sections, results, compareCurrent = false, children }: Props) {
   const narrow = useIsNarrow();
   const [drawerOpen, setDrawerOpen] = useState(false);
   // 広い画面へ切り替わったらドロワーは閉じておく（狭い画面に戻ったときに勝手に開かないように）
@@ -174,8 +176,17 @@ export function SiteLayout({ sections, compareCurrent = false, children }: Props
             </ul>
           ) : null}
 
-          {/* セクションではなく比較ページへの入口なので、タブの列の外に置く */}
+          {/* セクションではなく対戦表・比較ページへの入口なので、タブの列の外に置く */}
           <div className="nav-group">
+            <Link
+              href={results.href}
+              className="nav-item"
+              aria-current={results.current ? "page" : undefined}
+              onClick={onLinkClick}
+            >
+              <ResultsIcon />
+              <span>対戦表</span>
+            </Link>
             <Link
               href="/compare"
               className="nav-item section-link"

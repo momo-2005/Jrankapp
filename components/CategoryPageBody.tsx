@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { CATEGORY_LABELS, SEASON } from "@/lib/config";
-import { resultsPath, seasonLabel } from "@/lib/seasons";
+import { seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
 import { CategoryTabs } from "./CategoryTabs";
 import { CategoryView } from "./CategoryView";
@@ -22,9 +21,7 @@ export function CategoryPageBody({ data }: { data: SeasonData }) {
             <SeasonSelect season={data.season} category={data.category} />
           </div>
           <CategoryTabs season={data.season} current={data.category} />
-          <p className="page-links">
-            <Link href={resultsPath(data.season, data.category)}>対戦表</Link>
-          </p>
+          {/* 対戦表（画面 5）への入口はサイドバー（spec 4 章「全画面共通：サイドバー」） */}
           {/* 振り返りは過去シーズンだけ（spec 4 章 画面 1） */}
           {data.season !== SEASON ? <SeasonReview data={data} /> : null}
         </>

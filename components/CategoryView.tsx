@@ -16,7 +16,7 @@ import { comparePath, MAX_COMPARE_ITEMS } from "@/lib/compare";
 import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
-import { categoryPath } from "@/lib/seasons";
+import { categoryPath, resultsPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { writeLastCategory } from "@/lib/lastCategory";
@@ -171,6 +171,7 @@ export function CategoryView({ data, intro }: Props) {
     // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）。画面 1 ではセクションがタブになる
     <SiteLayout
       sections={{ kind: "tabs", sections, current: section, onChange: setSection }}
+      results={{ href: resultsPath(data.season, data.category) }}
     >
       {intro}
       <FavoriteNextMatches data={data} basePath={basePath} />

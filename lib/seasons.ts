@@ -27,6 +27,14 @@ export function resultsPath(season: string, category: Category): string {
   return `${categoryPath(season, category)}/results`;
 }
 
+/** カテゴリタブ・シーズン選択の移り先の画面（画面 1 か画面 5） */
+export type CategoryPage = "category" | "results";
+
+/** 画面 1 か画面 5 の URL */
+export function pagePath(page: CategoryPage, season: string, category: Category): string {
+  return page === "results" ? resultsPath(season, category) : categoryPath(season, category);
+}
+
 /** 画面 3 の URL */
 export function clubPath(season: string, category: Category, clubId: string): string {
   return `${categoryPath(season, category)}/clubs/${clubId}`;

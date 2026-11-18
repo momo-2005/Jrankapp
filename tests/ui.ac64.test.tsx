@@ -190,7 +190,7 @@ describe("AC64 クラブ検索", () => {
     );
     render(
       <SearchCatalogProvider catalog={real}>
-        <SiteLayout sections={{ kind: "links", links: [{ section: "chart", href: "/j1" }] }}>
+        <SiteLayout sections={{ kind: "links", links: [{ section: "chart", href: "/j1" }] }} results={{ href: "/j1/results" }}>
           <p>本文</p>
         </SiteLayout>
       </SearchCatalogProvider>,

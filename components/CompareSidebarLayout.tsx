@@ -2,6 +2,7 @@
 
 import { useMemo, useSyncExternalStore, type ReactNode } from "react";
 import { DEFAULT_LAST_CATEGORY, readLastCategory, sectionHref } from "@/lib/lastCategory";
+import { resultsPath } from "@/lib/seasons";
 import { SiteLayout } from "./SiteLayout";
 
 const noSubscribe = () => () => {};
@@ -21,13 +22,16 @@ export function CompareSidebarLayout({ children }: { children: ReactNode }) {
     },
     () => JSON.stringify({ last: DEFAULT_LAST_CATEGORY, query: "" }),
   );
-  const links = useMemo(() => {
+  const { links, resultsHref } = useMemo(() => {
     const { last, query } = JSON.parse(stored) as ReturnType<typeof readLastCategory>;
-    return last.sections.map((section) => ({ section, href: sectionHref(last, query, section) }));
+    return {
+      links: last.sections.map((section) => ({ section, href: sectionHref(last, query, section) })),
+      resultsHref: resultsPath(last.season, last.category),
+    };
   }, [stored]);
 
   return (
-    <SiteLayout sections={{ kind: "links", links }} compareCurrent>
+    <SiteLayout sections={{ kind: "links", links }} results={{ href: resultsHref }} compareCurrent>
       {children}
     </SiteLayout>
   );
