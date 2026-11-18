@@ -3,13 +3,16 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { cellKey, cellLabel, homeResult, resultsGrid } from "@/lib/results";
 import { categoryPath, clubPath, seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
+import { availableSections } from "@/lib/sections";
+import { PageSidebarLayout } from "./PageSidebarLayout";
 
 /** 画面 5：対戦表（星取表）。現行シーズンと過去シーズンで共通 */
 export function ResultsPageBody({ data }: { data: SeasonData }) {
   const { clubs, cells } = resultsGrid(data);
 
   return (
-    <>
+    // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）
+    <PageSidebarLayout season={data.season} category={data.category} sections={availableSections(data)}>
       <Link href={categoryPath(data.season, data.category)} className="back-link">
         一覧へ戻る
       </Link>
@@ -75,6 +78,6 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
           </table>
         </div>
       </section>
-    </>
+    </PageSidebarLayout>
   );
 }

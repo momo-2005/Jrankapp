@@ -1,16 +1,13 @@
-import { readFileSync } from "node:fs";
-import path from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import RootLayout from "@/app/layout";
 import { CategoryView } from "@/components/CategoryView";
 import { NARROW_QUERY } from "@/lib/media";
-import { setSidebarCollapsed } from "@/lib/sidebar";
 import { seasonFor } from "./uiFixture";
 
 const data = seasonFor("j1");
-const nav = (container: HTMLElement) => container.querySelector(".section-nav")!;
+const nav = (container: HTMLElement) => container.querySelector(".site-sidebar")!;
 const compareLink = () => screen.getByRole("link", { name: "データを比較" });
 const toggle = () => screen.getByRole("button", { name: /^メニューを(表示|隠す)$/ });
 
@@ -35,7 +32,6 @@ beforeEach(() => {
 afterEach(() => {
   vi.unstubAllGlobals();
   vi.restoreAllMocks();
-  setSidebarCollapsed(false);
   window.localStorage.clear();
 });
 
@@ -56,35 +52,35 @@ describe("AC49 サイドバーの比較への入口", () => {
     expect(tablist.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("タブと同じ開閉の箱（.section-tabs）の中にあり、畳むとタブと一緒に隠れる CSS になっている", () => {
+  it("サイドバー（.site-sidebar-menu）の中で、タブの列の下にある", () => {
     screenWidth(false);
     const { container } = render(<CategoryView data={data} />);
-    const box = container.querySelector(".section-tabs")!;
+    const box = container.querySelector(".site-sidebar-menu")!;
     expect(box).toContainElement(compareLink());
-    expect(box).toContainElement(screen.getByRole("tablist", { name: "表示する内容" }));
-
-    fireEvent.click(toggle());
-    expect(nav(container)).toHaveAttribute("data-open", "false");
-    const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
-    expect(css).toMatch(/\.section-nav\[data-open="false"\] \.section-tabs\s*\{\s*display:\s*none;/);
+    const tablist = screen.getByRole("tablist", { name: "表示する内容" });
+    expect(box).toContainElement(tablist);
+    expect(tablist.compareDocumentPosition(compareLink()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("狭い画面のドロワーでは、Tab キーで選んでいるタブと「データを比較」を行き来し、背面に抜けない", () => {
+  it("狭い画面のドロワーでは、Tab キーがドロワーの中（検索窓・J1〜J3・選んでいるタブ・データを比較）だけを回り、背面に抜けない", () => {
     screenWidth(true);
     render(<CategoryView data={data} />);
     fireEvent.click(toggle());
     const tab = screen.getByRole("tab", { name: "推移グラフ" });
     expect(tab).toHaveFocus();
+    const search = screen.getByRole("combobox", { name: "クラブを検索" });
+    const order = [search, ...["J1", "J2", "J3"].map((n) => screen.getByRole("link", { name: n })), tab, compareLink()];
 
-    expect(fireEvent.keyDown(tab, { key: "Tab" })).toBe(false); // preventDefault された
-    expect(compareLink()).toHaveFocus();
-    expect(fireEvent.keyDown(compareLink(), { key: "Tab" })).toBe(false);
-    expect(tab).toHaveFocus();
-    // Shift+Tab でも同じく行き来する
-    expect(fireEvent.keyDown(tab, { key: "Tab", shiftKey: true })).toBe(false);
-    expect(compareLink()).toHaveFocus();
-    expect(fireEvent.keyDown(compareLink(), { key: "Tab", shiftKey: true })).toBe(false);
-    expect(tab).toHaveFocus();
+    // 選んでいるタブから Tab で順に進み、最後（データを比較）の次は先頭（検索窓）へ戻る
+    let at = order.indexOf(tab);
+    for (let i = 0; i < order.length; i++) {
+      expect(fireEvent.keyDown(order[at], { key: "Tab" })).toBe(false); // preventDefault された
+      at = (at + 1) % order.length;
+      expect(order[at]).toHaveFocus();
+    }
+    // Shift+Tab で逆に回る
+    expect(fireEvent.keyDown(order[at], { key: "Tab", shiftKey: true })).toBe(false);
+    expect(order[(at - 1 + order.length) % order.length]).toHaveFocus();
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
   });
 

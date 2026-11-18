@@ -3,7 +3,6 @@ import path from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CategoryView } from "@/components/CategoryView";
-import { setSidebarCollapsed, SIDEBAR_KEY } from "@/lib/sidebar";
 import type { SeasonData } from "@/lib/types";
 import { seasonFor } from "./uiFixture";
 
@@ -37,8 +36,6 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.restoreAllMocks();
-  // 保存できなかったときのメモリの値を、次のテストに持ち越さない
-  setSidebarCollapsed(false);
   window.localStorage.clear();
 });
 
@@ -159,42 +156,5 @@ describe("AC44 画面 1 のセクションタブ", () => {
     expect(screen.getByRole("heading", { name: "第2節の試合結果" })).toBeInTheDocument();
   });
 
-  it("「メニューを隠す」で畳み、localStorage に collapsed を覚える。もう一度押すと開く", () => {
-    openAt("");
-    const { container } = render(<CategoryView data={withNext} />);
-    const toggle = screen.getByRole("button", { name: "メニューを隠す" });
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-    expect(toggle).toHaveTextContent("メニューを表示");
-    expect(window.localStorage.getItem(SIDEBAR_KEY)).toBe("collapsed");
-    expect(container.querySelector(".section-layout")).toHaveAttribute("data-collapsed", "true");
-
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-    expect(window.localStorage.getItem(SIDEBAR_KEY)).toBe("expanded");
-  });
-
-  it("collapsed が保存されていれば畳んだ状態で開く", () => {
-    window.localStorage.setItem(SIDEBAR_KEY, "collapsed");
-    openAt("");
-    render(<CategoryView data={withNext} />);
-    expect(screen.getByRole("button", { name: "メニューを表示" })).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("localStorage が例外を投げても開いた状態で表示され、押しても畳める", () => {
-    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
-      throw new Error("blocked");
-    });
-    openAt("");
-    render(<CategoryView data={withNext} />);
-    const toggle = screen.getByRole("button", { name: "メニューを隠す" });
-    expect(toggle).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute("aria-expanded", "false");
-  });
+  // サイドバーの開閉（広い画面の開閉ボタン・jrank:sidebar）は仕様から外した（AC63）
 });

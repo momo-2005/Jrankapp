@@ -6,6 +6,7 @@ import type { SimilarPastView } from "@/lib/similarPast";
 import { computeSituationalRecord } from "@/lib/situational";
 import { computeLeagueAverages } from "@/lib/leagueAverage";
 import { categoryRankSeries } from "@/lib/categoryHistory";
+import { availableSections } from "@/lib/sections";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
@@ -14,6 +15,7 @@ import { ClubBadge } from "./ClubBadge";
 import { ClubActions } from "./ClubActions";
 import { ClubDetail } from "./ClubDetail";
 import { FavoriteButton } from "./FavoriteButton";
+import { PageSidebarLayout } from "./PageSidebarLayout";
 import { SeasonTrends } from "./SeasonTrends";
 
 type Props = {
@@ -30,7 +32,8 @@ type Props = {
 /** 画面 3 の中身。現行シーズンと過去シーズンで共通 */
 export function ClubPageBody({ data, club, history, trends, similar }: Props) {
   return (
-    <>
+    // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）
+    <PageSidebarLayout season={data.season} category={data.category} sections={availableSections(data)}>
       <BackToCategoryLink category={data.category} season={data.season} />
       {/* ☆ を h1 の中に置くと、ボタンの読み上げ名が見出しの名前に混ざるので外に並べる */}
       <div className="club-heading">
@@ -58,6 +61,6 @@ export function ClubPageBody({ data, club, history, trends, similar }: Props) {
           categoryRanks={categoryRankSeries(trends)}
         />
       ) : null}
-    </>
+    </PageSidebarLayout>
   );
 }

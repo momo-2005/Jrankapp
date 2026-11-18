@@ -1514,187 +1514,165 @@ button.result-badge:focus-visible {
   gap: 8px;
 }
 
-/* 画面 1 のセクションタブ（spec 4 章「画面 1：セクションタブ」）。
-   幅が広いときは左のサイドバー（畳める）、狭いときは画面の下端に固定したタブバー */
-.section-layout {
+/* 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）。PC の X の左のナビゲーションの形。
+   760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー */
+.site-layout {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
-  gap: 0 40px;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 0 32px;
   align-items: start;
 }
 
-.section-layout[data-collapsed="true"] {
-  grid-template-columns: minmax(0, 1fr);
+.site-content {
+  min-width: 0;
 }
 
 .section-panel[data-active="false"] {
   display: none;
 }
 
-.section-nav {
+.site-sidebar {
   position: sticky;
-  top: 88px;
-  padding-top: 24px;
+  top: 76px;
 }
 
-.section-layout[data-collapsed="true"] .section-nav {
-  position: static;
-  padding-top: 0;
-  margin-bottom: 16px;
+.site-sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 92px);
+  overflow-y: auto;
+  /* フォーカスの輪・ホバーの背景の端が切れないよう、左右に少し余白 */
+  padding: 2px 4px 16px;
 }
 
-/* タブの列の開閉ボタン（サイドバーの形のアイコン） */
-.section-nav-toggle {
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+
+.nav-group li {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-item:hover,
+.nav-item:focus-visible {
+  background: var(--surface-muted);
+}
+
+.nav-item[aria-current="page"],
+.nav-item[aria-selected="true"] {
+  font-weight: 700;
+}
+
+.nav-icon {
+  flex: none;
+}
+
+/* 比較ページへの入口 */
+.section-link {
+  color: var(--accent);
+}
+
+/* クラブ検索の入力欄（spec 4 章「全画面共通：クラブ検索」） */
+.club-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 16px;
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-muted);
+}
+
+.club-search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  outline: none;
+}
+
+.club-search:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+
+/* 開くボタン（狭い画面だけ。3 本線のアイコン） */
+.site-sidebar-toggle {
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  color: var(--ink-muted);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 2px 8px var(--shadow);
   cursor: pointer;
-}
-
-.section-nav-toggle[aria-expanded="true"] {
-  color: var(--ink);
-}
-
-.section-nav-toggle:hover {
-  background: var(--surface-muted);
-  color: var(--ink);
-}
-
-.section-tabs {
-  display: flex;
-  flex-direction: column;
-  margin-top: 16px;
-  border-left: 1px solid var(--border);
-}
-
-.section-tablist {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* 画面 4 のサイドバーでは、セクション名がタブではなく画面 1 へのリンクになる */
-.section-tablist li {
-  display: flex;
-  flex-direction: column;
-}
-
-a.section-tab {
-  text-decoration: none;
-}
-
-/* 画面 4 では「データを比較」が今いるページ */
-.section-link[aria-current="page"] {
-  font-weight: 700;
-  border-left-color: var(--accent);
-}
-
-/* タブの列の下の、比較ページへの入口（spec 4 章「画面 1：セクションタブ」） */
-.section-link {
-  margin-top: 8px;
-  padding: 9px 16px;
-  border-top: 1px solid var(--border);
-  /* 文字の始まりをタブ（.section-tab）とそろえる */
-  border-left: 2px solid transparent;
-  margin-left: -1px;
-  color: var(--accent);
-  font-size: 0.875rem;
-  text-decoration: none;
-}
-
-.section-link:hover {
-  text-decoration: underline;
-}
-
-.section-nav[data-open="false"] .section-tabs {
-  display: none;
-}
-
-.section-tab {
-  padding: 9px 16px;
-  border: 0;
-  border-left: 2px solid transparent;
-  margin-left: -1px;
-  background: transparent;
-  color: var(--ink-muted);
-  font: inherit;
-  font-size: 0.875rem;
-  text-align: left;
-  cursor: pointer;
-}
-
-.section-tab:hover {
-  color: var(--ink);
-}
-
-.section-tab[aria-selected="true"] {
-  color: var(--ink);
-  font-weight: 700;
-  border-left-color: var(--ink);
 }
 
 @media (max-width: 759px) {
   /* グリッドにすると sticky がグリッドの 1 行目の中でしか効かないので、ふつうの縦並びにする */
-  .section-layout,
-  .section-layout[data-collapsed="true"] {
+  .site-layout {
     display: block;
   }
 
-  /* ドロワーは data-drawer="true" のときだけ出す（広い画面の畳む／開くとは別） */
-  .section-nav .section-tabs {
-    display: none;
-  }
-
-  .section-nav[data-drawer="true"] .section-tabs {
-    display: flex;
-  }
-
-  /* 開閉ボタンは本文の左上。下へスクロールしてもヘッダーの下に残る */
-  .section-nav,
-  .section-layout[data-collapsed="true"] .section-nav {
-    position: sticky;
-    top: 76px;
+  /* 開くボタンは本文の左上。下へスクロールしてもヘッダーの下に残る */
+  .site-sidebar {
     z-index: 15;
     width: max-content;
     margin: 0 0 12px;
-    padding: 0;
   }
 
-  .section-nav-toggle {
-    box-shadow: 0 2px 8px var(--shadow);
+  /* ドロワーは data-drawer="true" のときだけ出す */
+  .site-sidebar-menu {
+    display: none;
   }
 
-  /* タブの列は、本文の幅を狭めないよう左端から重ねて出す（ドロワー） */
-  .section-tabs {
+  .site-sidebar[data-drawer="true"] .site-sidebar-menu {
     position: fixed;
     inset: 0 auto 0 0;
     z-index: 31;
-    width: min(240px, 75vw);
-    margin: 0;
-    padding: calc(20px + env(safe-area-inset-top)) 0 calc(20px + env(safe-area-inset-bottom));
-    overflow-y: auto;
-    border-left: 0;
+    display: flex;
+    width: min(280px, 80vw);
+    max-height: none;
+    padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
     border-right: 1px solid var(--border);
     background: var(--bg);
     box-shadow: 8px 0 24px var(--shadow);
   }
 
-  .section-tab,
-  .section-link {
-    padding: 14px 20px;
-    margin-left: 0;
-    font-size: 0.9375rem;
-  }
-
-  .section-backdrop {
+  .site-sidebar-backdrop {
     position: fixed;
     inset: 0;
     z-index: 30;
