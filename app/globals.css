@@ -1711,3 +1711,9 @@ a.section-tab {
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* 過去の似た勝ち点のクラブ（spec 4 章 画面 3） */
+.similar-past-summary {
+  margin: 0 0 8px;
+  font-weight: 600;
+}

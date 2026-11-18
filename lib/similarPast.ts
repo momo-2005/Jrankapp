@@ -78,3 +78,24 @@ export function similarPastStats(clubs: readonly SimilarPastClub[]) {
   const average = Math.round((ranks.reduce((a, b) => a + b, 0) / ranks.length) * 10) / 10;
   return { count: clubs.length, average, best: Math.min(...ranks), worst: Math.max(...ranks) };
 }
+
+/** 画面 3 に渡す形：計算結果に、一覧のクラブ名（`{season}:{clubId}` → 名前）を足したもの */
+export type SimilarPastView = SimilarPast & { names: Record<string, string> };
+
+export const similarPastKey = (season: string, clubId: string) => `${season}:${clubId}`;
+
+/** サーバー側（ページを作るとき）で呼ぶ。消化済みの試合が無ければ null */
+export function similarPastView(
+  data: SeasonData,
+  clubId: string,
+  allSeasons: readonly SeasonData[],
+): SimilarPastView | null {
+  const result = findSimilarPastClubs(data, clubId, allSeasons);
+  if (!result) return null;
+  const names: Record<string, string> = {};
+  for (const c of result.clubs) {
+    const s = allSeasons.find((d) => d.season === c.season && d.category === data.category);
+    names[similarPastKey(c.season, c.clubId)] = s?.clubs.find((k) => k.clubId === c.clubId)?.name ?? c.clubId;
+  }
+  return { ...result, names };
+}

@@ -2,6 +2,7 @@ import { badgeSrc } from "@/lib/badge";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { computeRankRange } from "@/lib/rankRange";
 import type { SeasonTrend } from "@/lib/seasonTrends";
+import type { SimilarPastView } from "@/lib/similarPast";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
@@ -19,10 +20,12 @@ type Props = {
   history?: readonly HistoryMatch[];
   /** 年ごとの特徴（lib/seasonTrends の clubSeasonTrends）。省略時は出さない */
   trends?: readonly SeasonTrend[];
+  /** 過去の似た勝ち点のクラブ（lib/similarPast の similarPastView）。null・省略時は出さない */
+  similar?: SimilarPastView | null;
 };
 
 /** 画面 3 の中身。現行シーズンと過去シーズンで共通 */
-export function ClubPageBody({ data, club, history, trends }: Props) {
+export function ClubPageBody({ data, club, history, trends, similar }: Props) {
   return (
     <>
       <BackToCategoryLink category={data.category} season={data.season} />
@@ -39,7 +42,9 @@ export function ClubPageBody({ data, club, history, trends }: Props) {
       </p>
       <ClubActions data={data} clubId={club.clubId} />
       {/* 最終順位の範囲はサーバー側（ページを作るとき）で計算する（spec 5.7） */}
-      <ClubDetail data={data} club={club} history={history} rankRange={computeRankRange(data, club.clubId)} />
+      <ClubDetail data={data} club={club} history={history} rankRange={computeRankRange(data, club.clubId)}
+        similar={similar}
+      />
       {trends ? <SeasonTrends clubId={club.clubId} season={data.season} trends={trends} /> : null}
     </>
   );

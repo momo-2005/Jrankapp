@@ -19,8 +19,10 @@ import { computeProgress } from "@/lib/standings";
 import type { HistoryMatch } from "@/lib/headToHead";
 import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
 import type { RankRange } from "@/lib/rankRange";
+import type { SimilarPastView } from "@/lib/similarPast";
 import type { Club, SeasonData } from "@/lib/types";
 import { HeadToHead } from "./HeadToHead";
+import { SimilarPastClubs } from "./SimilarPastClubs";
 import { ProgressChart } from "./ProgressChart";
 import { RecentForm } from "./RecentForm";
 import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
@@ -32,12 +34,14 @@ type Props = {
   history?: readonly HistoryMatch[];
   /** 最終順位の範囲（spec 5.7。サーバー側で計算して渡す）。省略時は出さない */
   rankRange?: RankRange;
+  /** 過去の似た勝ち点のクラブ（spec 5.8。サーバー側で計算して渡す）。null・省略時は出さない */
+  similar?: SimilarPastView | null;
 };
 
 const NO_HISTORY: readonly HistoryMatch[] = [];
 
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
-export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Props) {
+export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, similar }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
@@ -138,6 +142,9 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange }: Prop
           </div>
         </dl>
       </section>
+
+      {/* 最終順位の範囲（要約）の下 */}
+      {similar ? <SimilarPastClubs similar={similar} category={data.category} clubCount={data.clubs.length} /> : null}
 
       <section className="club-summary club-records" aria-labelledby="club-records-heading">
         <h2 id="club-records-heading">記録</h2>
