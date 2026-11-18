@@ -1551,6 +1551,12 @@ button.result-badge:focus-visible {
   border-top: 1px solid var(--border);
 }
 
+/* 区切り線は検索窓とセクションの間だけ。セクションと対戦表・データを比較の間には引かない */
+.nav-group + .nav-group {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .nav-group li {
   display: flex;
   flex-direction: column;

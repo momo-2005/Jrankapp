@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CategoryPageBody } from "@/components/CategoryPageBody";
@@ -83,6 +85,22 @@ describe("AC65 サイドバーの対戦表", () => {
     window.sessionStorage.clear();
     openCompare();
     expect(resultsLink()).toHaveAttribute("href", "/j1/results");
+  });
+
+  it("セクションの段と「対戦表」の段の間には区切り線が無い（線は検索窓とセクションの間だけ）", () => {
+    render(<CategoryPageBody data={past2025j2} />);
+    const tablist = within(sidebar()).getByRole("tablist", { name: "表示する内容" });
+    // 対戦表の段は、セクションの段のすぐ後ろの nav-group
+    expect(tablist.nextElementSibling).toBe(resultsLink().closest(".nav-group"));
+    // 画面 3（セクションがリンクの ul）でも同じ並び
+    const { unmount } = render(<ClubPageBody data={past2025j2} club={past2025j2.clubs[0]} />);
+    const navs = screen.getAllByRole("navigation", { name: "サイトのメニュー" });
+    const list = within(navs[1]).getByRole("list", { name: "表示する内容" });
+    expect(list.nextElementSibling).toBe(within(navs[1]).getByRole("link", { name: "対戦表" }).closest(".nav-group"));
+    unmount();
+    const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
+    expect(css).toMatch(/\.nav-group\s*\{[^}]*border-top:\s*1px solid var\(--border\);/);
+    expect(css).toMatch(/\.nav-group \+ \.nav-group\s*\{[^}]*border-top:\s*0;/);
   });
 
   it("画面 1 の本文には「対戦表」のリンクが無い（サイドバーの 1 つだけ）", () => {
