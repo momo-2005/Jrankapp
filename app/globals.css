@@ -83,8 +83,10 @@ a {
   text-underline-offset: 3px;
 }
 
-a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 td a,
@@ -96,9 +98,11 @@ td a,
   text-decoration: none;
 }
 
-td a:hover,
-.match-side a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  td a:hover,
+  .match-side a:hover {
+    text-decoration: underline;
+  }
 }
 
 :focus-visible {
@@ -196,8 +200,10 @@ button {
   cursor: pointer;
 }
 
-.action-button:hover:not(:disabled) {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .action-button:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
 }
 
 .action-button:disabled {
@@ -297,9 +303,11 @@ button {
   cursor: pointer;
 }
 
-.compare-items .remove:hover {
-  background: var(--surface-muted);
-  color: var(--ink);
+@media (hover: hover) {
+  .compare-items .remove:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
 }
 
 .line-sample {
@@ -387,8 +395,10 @@ button {
   cursor: pointer;
 }
 
-.tab:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--ink);
+  }
 }
 
 .tab[aria-current="page"],
@@ -560,8 +570,10 @@ button {
   cursor: pointer;
 }
 
-.favorite-button:hover {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .favorite-button:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .favorite-button[aria-pressed="false"] {
@@ -727,8 +739,10 @@ tr.favorite td:first-child {
   cursor: pointer;
 }
 
-.club-selector-actions button:hover {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .club-selector-actions button:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .club-selector ul {
@@ -786,11 +800,18 @@ tr.favorite td:first-child {
   margin: 0;
 }
 
-.club-detail-link:hover,
 .club-detail-link:focus-visible {
   background: var(--accent-soft);
   color: var(--accent);
   text-decoration: none;
+}
+
+@media (hover: hover) {
+  .club-detail-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
 }
 
 .round-slider {
@@ -820,8 +841,10 @@ tr.favorite td:first-child {
   cursor: pointer;
 }
 
-.round-slider button:hover:not(:disabled) {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .round-slider button:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
 }
 
 .round-slider button:disabled {
@@ -879,8 +902,10 @@ tbody tr + tr td {
   border-top: 1px solid var(--grid);
 }
 
-tbody tr:hover td {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  tbody tr:hover td {
+    background: var(--surface-muted);
+  }
 }
 
 /* 順位表：順位とクラブ名の 2 列は横スクロールしても左に固定する（spec 4 章 画面 2） */
@@ -902,9 +927,11 @@ tbody tr:hover td {
   box-shadow: inset -1px 0 0 var(--grid);
 }
 
-.standings tbody tr:hover td.sticky-rank,
-.standings tbody tr:hover td.sticky-club {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .standings tbody tr:hover td.sticky-rank,
+  .standings tbody tr:hover td.sticky-club {
+    background: var(--surface-muted);
+  }
 }
 
 /* お気に入りの行は、固定した 2 列もほかの列と同じ薄いクラブカラーにする */
@@ -956,8 +983,10 @@ td a {
   color: var(--ink);
 }
 
-td a:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  td a:hover {
+    color: var(--accent);
+  }
 }
 
 .num {
@@ -1137,9 +1166,11 @@ button.result-badge:focus-visible {
   color: var(--ink-muted);
 }
 
-.back-link:hover {
-  color: var(--ink);
-  text-decoration: none;
+@media (hover: hover) {
+  .back-link:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
 }
 
 /* 幅が狭いときは表の余白を詰める。列は隠さず、表だけを横スクロールさせる（spec 4 章 画面 2）。
@@ -1592,9 +1623,14 @@ button.result-badge:focus-visible {
   cursor: pointer;
 }
 
-.nav-item:hover,
 .nav-item:focus-visible {
   background: var(--surface-muted);
+}
+
+@media (hover: hover) {
+  .nav-item:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .nav-item[aria-current="page"],
@@ -1988,9 +2024,14 @@ body:has(.bottom-tabs) {
   cursor: pointer;
 }
 
-.club-search-option[aria-selected="true"],
-.club-search-option:hover {
+.club-search-option[aria-selected="true"] {
   background: var(--surface-muted);
+}
+
+@media (hover: hover) {
+  .club-search-option:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .club-search-name {
@@ -2022,8 +2063,10 @@ body:has(.bottom-tabs) {
   cursor: pointer;
 }
 
-.more-toggle:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .more-toggle:hover {
+    color: var(--ink);
+  }
 }
 
 .more-toggle:focus-visible {
@@ -2262,8 +2305,10 @@ body:has(.bottom-tabs) {
   background: color-mix(in srgb, var(--zone-relegation) 8%, var(--bg));
 }
 
-.standings tbody tr.zone-row:hover td {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .standings tbody tr.zone-row:hover td {
+    background: var(--surface-muted);
+  }
 }
 
 .zone-legend {
