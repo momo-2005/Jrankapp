@@ -14,10 +14,26 @@ afterEach(() => {
 
 // AC87：X・LINE で共有
 describe("AC87 X・LINE で共有", () => {
-  it("「共有」の右に「X でポスト」「LINE で送る」がこの順に並ぶ", () => {
+  it("「共有」の右に、読み上げ名「X でポスト」「LINE で送る」のボタンがこの順に並ぶ", () => {
     render(<ShareButton />);
-    const names = screen.getAllByRole("button").map((b) => b.textContent);
-    expect(names).toEqual(["共有", "X でポスト", "LINE で送る"]);
+    const buttons = screen.getAllByRole("button");
+    expect(buttons[0]).toHaveTextContent("共有");
+    expect(buttons.slice(1).map((b) => b.getAttribute("aria-label"))).toEqual(["X でポスト", "LINE で送る"]);
+    expect(screen.getByRole("button", { name: "X でポスト" })).toBe(buttons[1]);
+    expect(screen.getByRole("button", { name: "LINE で送る" })).toBe(buttons[2]);
+  });
+
+  it("X・LINE のボタンは文字が無く、aria-hidden の SVG のアイコンだけで、title は読み上げ名と同じ", () => {
+    render(<ShareButton />);
+    for (const name of ["X でポスト", "LINE で送る"]) {
+      const button = screen.getByRole("button", { name });
+      expect(button.textContent).toBe("");
+      expect(button).toHaveAttribute("title", name);
+      expect(button.children).toHaveLength(1);
+      const svg = button.children[0];
+      expect(svg.tagName.toLowerCase()).toBe("svg");
+      expect(svg).toHaveAttribute("aria-hidden", "true");
+    }
   });
 
   it("「X でポスト」はタイトルと今の URL を符号化した投稿画面を新しいタブで開く", () => {

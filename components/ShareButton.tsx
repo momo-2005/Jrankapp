@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LineLogo, XLogo } from "./SnsIcons";
 
 /** 「リンクをコピーしました」を出しておく時間 */
 export const SHARE_STATUS_MS = 3000;
@@ -61,11 +62,23 @@ export function ShareButton() {
       <button type="button" className="action-button" onClick={share}>
         共有
       </button>
-      <button type="button" className="action-button" onClick={() => openSnsShare("x")}>
-        X でポスト
+      <button
+        type="button"
+        className="action-button sns-button"
+        aria-label="X でポスト"
+        title="X でポスト"
+        onClick={() => openSnsShare("x")}
+      >
+        <XLogo />
       </button>
-      <button type="button" className="action-button" onClick={() => openSnsShare("line")}>
-        LINE で送る
+      <button
+        type="button"
+        className="action-button sns-button"
+        aria-label="LINE で送る"
+        title="LINE で送る"
+        onClick={() => openSnsShare("line")}
+      >
+        <LineLogo />
       </button>
       <span role="status" className="hint">
         {status}

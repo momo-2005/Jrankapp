@@ -232,6 +232,22 @@ button {
   }
 }
 
+/* X・LINE の共有ボタン：ロゴのアイコンだけ。高さは並んでいる「共有」ボタンに合わせて伸ばし、
+   折り返して単独の行になっても縦の余白は「共有」と同じにする */
+.sns-button {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+}
+
+.sns-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .action-button:disabled {
   opacity: 0.38;
   cursor: not-allowed;
