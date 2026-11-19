@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { viewport } from "@/app/layout";
 import { CategoryView } from "@/components/CategoryView";
+import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { PageSidebarLayout } from "@/components/PageSidebarLayout";
 import { NARROW_QUERY } from "@/lib/media";
 import type { SeasonData } from "@/lib/types";
@@ -14,8 +15,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: 
 
 /** uiFixture の j1（第 1〜3 節消化）。updatedAt を第 4 節より前にして、次節＝第 4 節がある形（AC44 と同じ） */
 const data: SeasonData = { ...seasonFor("j1"), updatedAt: "2026-08-22T00:00:00.000Z" };
-const ALL: Section[] = ["chart", "standings", "results", "next", "scatter"];
-const LABELS = ["推移グラフ", "順位表", "試合結果", "次節", "攻撃と守備"];
+const ALL: Section[] = ["chart", "standings", "results", "scatter"];
+const LABELS = ["推移グラフ", "順位表", "節ごとの試合", "攻撃と守備"];
 const bar = (container: HTMLElement) => container.querySelector<HTMLElement>(".bottom-tabs");
 
 /** matchMedia が、狭い画面（760px 未満）かどうかを narrow のとおりに答えるようにする */
@@ -44,7 +45,7 @@ afterEach(() => {
 
 // AC82：画面下のタブバー（spec 4 章「全画面共通：スマホでの使いやすさ」）
 describe("AC82 画面下のタブバー", () => {
-  it("画面 1：狭い画面では画面下に 5 つのタブが横に並び、推移グラフが選ばれている", () => {
+  it("画面 1：狭い画面では画面下の左端に「日程・結果」（tablist の外）、その右に 4 つのタブが並び、推移グラフが選ばれている", () => {
     screenWidth(true);
     const { container } = render(<CategoryView data={data} />);
     const tablist = within(bar(container)!).getByRole("tablist", { name: "表示する内容" });
@@ -54,9 +55,15 @@ describe("AC82 画面下のタブバー", () => {
     expect(within(tablist).getByRole("tab", { name: "推移グラフ" })).toHaveAttribute("aria-selected", "true");
     // タブは画面下の 1 か所だけ（ドロワーの中には無い）
     expect(screen.getAllByRole("tablist", { name: "表示する内容" })).toHaveLength(1);
+    // 「日程・結果」は左端にあり、タブの列の中には無い
+    const home = within(bar(container)!).getByRole("link", { name: "日程・結果" });
+    expect(home).toHaveAttribute("href", "/");
+    expect(tablist).not.toContainElement(home);
+    expect(bar(container)!.firstElementChild).toBe(home);
+    expect(home).not.toHaveAttribute("aria-current");
   });
 
-  it("画面 1：「順位表」を押すと順位表のセクションが出て URL が ?section=standings になり、右矢印キーで「試合結果」に移る", () => {
+  it("画面 1：「順位表」を押すと順位表のセクションが出て URL が ?section=standings になり、右矢印キーで「節ごとの試合」に移る", () => {
     screenWidth(true);
     const { container } = render(<CategoryView data={data} />);
     const tablist = within(bar(container)!).getByRole("tablist", { name: "表示する内容" });
@@ -67,8 +74,8 @@ describe("AC82 画面下のタブバー", () => {
 
     fireEvent.keyDown(tablist, { key: "ArrowRight" });
     expect(window.location.search).toBe("?section=results");
-    expect(within(tablist).getByRole("tab", { name: "試合結果" })).toHaveAttribute("aria-selected", "true");
-    expect(within(tablist).getByRole("tab", { name: "試合結果" })).toHaveFocus();
+    expect(within(tablist).getByRole("tab", { name: "節ごとの試合" })).toHaveAttribute("aria-selected", "true");
+    expect(within(tablist).getByRole("tab", { name: "節ごとの試合" })).toHaveFocus();
   });
 
   it("画面 1：押して切り替えたとき、セクションの先頭が画面より上に隠れていればヘッダーのすぐ下まで戻し、見えていれば動かさない", () => {
@@ -96,14 +103,14 @@ describe("AC82 画面下のタブバー", () => {
     expect(scrollTo).toHaveBeenCalledTimes(1);
     expect(scrollTo).toHaveBeenCalledWith({ top: 1000 - 300 - 50 });
 
-    fireEvent.click(within(tablist).getByRole("tab", { name: "試合結果" }));
+    fireEvent.click(within(tablist).getByRole("tab", { name: "節ごとの試合" }));
     expect(scrollTo).toHaveBeenCalledTimes(1); // 先頭が見えているので動かさない
 
     header.remove();
     Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
   });
 
-  it("画面 3：画面下に同じ 5 つがリンクとして並び、「順位表」は /j1?section=standings を指す", () => {
+  it("画面 3：画面下に「日程・結果」と同じ 4 つがリンクとして並び、「順位表」は /j1?section=standings を指す", () => {
     screenWidth(true);
     const { container } = render(
       <PageSidebarLayout season="2026-2027" category="j1" sections={ALL}>
@@ -115,6 +122,17 @@ describe("AC82 画面下のタブバー", () => {
     expect(links.map((a) => a.textContent)).toEqual(LABELS);
     expect(within(list).getByRole("link", { name: "順位表" })).toHaveAttribute("href", "/j1?section=standings");
     expect(within(bar(container)!).queryAllByRole("tab")).toEqual([]);
+    expect(within(bar(container)!).getByRole("link", { name: "日程・結果" })).toHaveAttribute("href", "/");
+  });
+
+  it("ホームページの画面下では「日程・結果」に aria-current=page が付く", () => {
+    screenWidth(true);
+    const { container } = render(
+      <CompareSidebarLayout compareCurrent={false} homeCurrent>
+        <p>本文</p>
+      </CompareSidebarLayout>,
+    );
+    expect(within(bar(container)!).getByRole("link", { name: "日程・結果" })).toHaveAttribute("aria-current", "page");
   });
 
   it("広い画面ではタブバーを出さない（セクションはサイドバーに出る）", () => {

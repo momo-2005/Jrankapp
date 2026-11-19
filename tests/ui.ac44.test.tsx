@@ -23,6 +23,8 @@ const panelActive = (container: HTMLElement) =>
 const withNext: SeasonData = { ...seasonFor("j1"), updatedAt: "2026-08-22T00:00:00.000Z" };
 /** uiFixture の j1 のまま（updatedAt 10/21 は第 4 節より後）＝次節が無い */
 const withoutNext = seasonFor("j1");
+/** 試合が 1 つも無い */
+const empty: SeasonData = { ...seasonFor("j1"), matches: [] };
 /** 消化済みの試合が無く、次節だけがある */
 const notStarted: SeasonData = {
   ...withNext,
@@ -41,20 +43,26 @@ afterEach(() => {
 
 // AC44：画面 1 のセクションタブ
 describe("AC44 画面 1 のセクションタブ", () => {
-  it("5 つのタブが並び、出す条件を満たさないタブは出ない", () => {
+  it("4 つのタブが並び（「試合結果」「次節」は無い）、次節が無いシーズンでも同じ", () => {
     openAt("");
     const { unmount } = render(<CategoryView data={withNext} />);
-    expect(sectionTabs()).toEqual(["推移グラフ", "順位表", "試合結果", "次節", "攻撃と守備"]);
+    expect(sectionTabs()).toEqual(["推移グラフ", "順位表", "節ごとの試合", "攻撃と守備"]);
     unmount();
 
     render(<CategoryView data={withoutNext} />);
-    expect(sectionTabs()).toEqual(["推移グラフ", "順位表", "試合結果", "攻撃と守備"]);
+    expect(sectionTabs()).toEqual(["推移グラフ", "順位表", "節ごとの試合", "攻撃と守備"]);
   });
 
-  it("消化済みの試合が無いシーズンは「推移グラフ」と「次節」だけ", () => {
+  it("消化済みの試合が無く、これからの試合だけがあるシーズンは「推移グラフ」と「節ごとの試合」だけ", () => {
     openAt("");
     render(<CategoryView data={notStarted} />);
-    expect(sectionTabs()).toEqual(["推移グラフ", "次節"]);
+    expect(sectionTabs()).toEqual(["推移グラフ", "節ごとの試合"]);
+  });
+
+  it("試合が 1 つも無いシーズンは「推移グラフ」だけ", () => {
+    openAt("");
+    render(<CategoryView data={empty} />);
+    expect(sectionTabs()).toEqual(["推移グラフ"]);
   });
 
   it("初期は推移グラフが選ばれ、そのセクションだけが表示される", () => {
@@ -65,7 +73,6 @@ describe("AC44 画面 1 のセクションタブ", () => {
       chart: "true",
       standings: "false",
       results: "false",
-      next: "false",
       scatter: "false",
     });
   });
@@ -86,8 +93,8 @@ describe("AC44 画面 1 のセクションタブ", () => {
     expect(panelActive(container).chart).toBe("false");
     expect(window.location.search).toBe("?section=standings");
 
-    fireEvent.click(screen.getByRole("tab", { name: "次節" }));
-    expect(window.location.search).toBe("?section=next");
+    fireEvent.click(screen.getByRole("tab", { name: "節ごとの試合" }));
+    expect(window.location.search).toBe("?section=results");
 
     fireEvent.click(screen.getByRole("tab", { name: "推移グラフ" }));
     expect(window.location.search).toBe("");
@@ -109,7 +116,7 @@ describe("AC44 画面 1 のセクションタブ", () => {
     expect(screen.getByRole("tab", { name: "順位表" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("tab", { name: "順位表" })).toHaveFocus();
     fireEvent.keyDown(list, { key: "ArrowDown" });
-    expect(screen.getByRole("tab", { name: "試合結果" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "節ごとの試合" })).toHaveAttribute("aria-selected", "true");
     fireEvent.keyDown(list, { key: "ArrowUp" });
     fireEvent.keyDown(list, { key: "ArrowLeft" });
     expect(screen.getByRole("tab", { name: "推移グラフ" })).toHaveAttribute("aria-selected", "true");
@@ -130,30 +137,35 @@ describe("AC44 画面 1 のセクションタブ", () => {
     expect(screen.getByRole("tab", { name: "推移グラフ" })).toHaveAttribute("aria-selected", "true");
     unmount();
 
-    // 次節が無いシーズンの ?section=next
-    openAt("?section=next");
-    render(<CategoryView data={withoutNext} />);
+    // 試合が 1 つも無いシーズンの ?section=results・?section=next（next は section を省いた URL に直る）
+    openAt("?section=results");
+    const second = render(<CategoryView data={empty} />);
     expect(screen.getByRole("tab", { name: "推移グラフ" })).toHaveAttribute("aria-selected", "true");
+    second.unmount();
+    openAt("?section=next");
+    render(<CategoryView data={empty} />);
+    expect(screen.getByRole("tab", { name: "推移グラフ" })).toHaveAttribute("aria-selected", "true");
+    expect(window.location.search).toBe("");
   });
 
-  it("試合結果の前後のボタンで節が 1 つずつ動き、順位表の節も同じになる。端では押せない", () => {
+  it("節ごとの試合の前後のボタンで、消化済みの最大節までは節が 1 つずつ動き、順位表の節も同じになる。第 1 節では前へ押せない", () => {
     openAt("?section=results");
     render(<CategoryView data={withNext} />);
-    const prev = screen.getByRole("button", { name: "前の節の試合結果" });
-    const next = screen.getByRole("button", { name: "次の節の試合結果" });
-    expect(screen.getByRole("heading", { name: "第3節の試合結果" })).toBeInTheDocument();
-    expect(next).toBeDisabled();
+    const prev = screen.getByRole("button", { name: "前の節の試合" });
+    const next = screen.getByRole("button", { name: "次の節の試合" });
+    expect(screen.getByRole("heading", { name: "第3節の試合" })).toBeInTheDocument();
 
     fireEvent.click(prev);
-    expect(screen.getByRole("heading", { name: "第2節の試合結果" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "第2節の試合" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "第2節終了時点" })).toBeInTheDocument();
 
     fireEvent.click(prev);
-    expect(screen.getByRole("heading", { name: "第1節の試合結果" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "第1節の試合" })).toBeInTheDocument();
     expect(prev).toBeDisabled();
 
     fireEvent.click(next);
-    expect(screen.getByRole("heading", { name: "第2節の試合結果" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "第2節の試合" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "第2節終了時点" })).toBeInTheDocument();
   });
 
   // サイドバーの開閉（広い画面の開閉ボタン・jrank:sidebar）は仕様から外した（AC63）

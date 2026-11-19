@@ -15,15 +15,15 @@ type Props = {
   matchDates: readonly string[];
 };
 
-/** ホームページ（spec 4 章「トップページ `/`（ホームページ）」） */
+/** ホームページ「日程・結果」（spec 4 章「トップページ `/`（ホームページ「日程・結果」）」） */
 export function HomeView({ today, selected, rows, matchDates }: Props) {
   const prev = addDays(selected, -1);
   const next = addDays(selected, 1);
 
   return (
-    <CompareSidebarLayout compareCurrent={false}>
+    <CompareSidebarLayout compareCurrent={false} homeCurrent>
       <div className="home">
-        <h1>ホーム</h1>
+        <h1>日程・結果</h1>
 
         <nav className="home-date-nav" aria-label="日付の切り替え">
           <Link href={homeHref(prev, today)} className="home-date-step" aria-label={`前の日 ${formatDayShort(prev)}`}>

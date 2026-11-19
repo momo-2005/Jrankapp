@@ -2,7 +2,7 @@
 import { SEASON } from "./config";
 import { categoriesOf, categoryPath, SEASONS } from "./seasons";
 import type { Category } from "./types";
-import { isStoredQuery, lastQueryKey, SECTIONS, type Section } from "./viewState";
+import { isStoredQuery, LEGACY_NEXT_SECTION, lastQueryKey, SECTIONS, type Section } from "./viewState";
 
 export const LAST_CATEGORY_KEY = "jrank:last-category";
 
@@ -26,8 +26,11 @@ export function parseLastCategory(raw: string | null): LastCategory | null {
   const category_ = categoriesOf(season).find((c) => c === category);
   if (category_ === undefined) return null;
   if (!Array.isArray(sections)) return null;
-  // 並びは SECTIONS の順にそろえ、知らない値は捨てる。chart はいつも出せる
-  const known = SECTIONS.filter((s) => s === "chart" || sections.includes(s));
+  // 並びは SECTIONS の順にそろえ、知らない値は捨てる。chart はいつも出せる。
+  // 以前の「次節」（next）は「節ごとの試合」（results）にまとめたので、results として読む
+  const known = SECTIONS.filter(
+    (s) => s === "chart" || sections.includes(s) || (s === "results" && sections.includes(LEGACY_NEXT_SECTION)),
+  );
   return { season, category: category_, sections: known };
 }
 

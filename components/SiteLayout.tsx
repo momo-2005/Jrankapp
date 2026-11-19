@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { useIsNarrow } from "@/lib/media";
 import { SECTION_LABELS } from "@/lib/sections";
 import type { Section } from "@/lib/viewState";
 import { ClubSearch } from "./ClubSearch";
-import { CompareIcon, MenuIcon, ResultsIcon, SectionIcon } from "./NavIcons";
+import { CalendarIcon, CompareIcon, MenuIcon, ResultsIcon, SectionIcon } from "./NavIcons";
 
 // 全画面共通のサイドバーと本文の入れ物（spec 4 章「全画面共通：サイドバー」）。
 // 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる）
@@ -23,8 +23,16 @@ type Props = {
   results: { href: string; current?: boolean };
   /** 画面 4（「データを比較」が今いるページ） */
   compareCurrent?: boolean;
+  /** ホームページ（「日程・結果」が今いるページ） */
+  homeCurrent?: boolean;
   children: ReactNode;
 };
+
+/** ホームページ「日程・結果」の名前（spec 4 章「全画面共通：サイドバー」） */
+export const HOME_LABEL = "日程・結果";
+
+/** 画面下のタブバーで、セクションの列を項目の数だけ伸ばす（「日程・結果」と同じ幅にそろえる） */
+const tabCountStyle = (count: number) => ({ "--bottom-tab-count": count }) as CSSProperties;
 
 /** ドロワーの中で Tab キーが回る先（tabIndex が -1 のタブは矢印キーで動くので外す） */
 const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), input';
@@ -32,7 +40,7 @@ const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), in
 const NEXT_KEYS = new Set(["ArrowRight", "ArrowDown"]);
 const PREV_KEYS = new Set(["ArrowLeft", "ArrowUp"]);
 
-export function SiteLayout({ sections, results, compareCurrent = false, children }: Props) {
+export function SiteLayout({ sections, results, compareCurrent = false, homeCurrent = false, children }: Props) {
   const narrow = useIsNarrow();
   const [drawerOpen, setDrawerOpen] = useState(false);
   // 広い画面へ切り替わったらドロワーは閉じておく（狭い画面に戻ったときに勝手に開かないように）
@@ -117,6 +125,7 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
   const renderTabs = (current: NonNullable<typeof tabs>, orientation: "vertical" | "horizontal") => (
     <div
       className={orientation === "vertical" ? "nav-group" : "bottom-tabs-list"}
+      style={orientation === "horizontal" ? tabCountStyle(current.sections.length) : undefined}
       role="tablist"
       aria-label="表示する内容"
       aria-orientation={orientation}
@@ -167,6 +176,16 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
         <div ref={menuRef} id="site-sidebar-menu" className="site-sidebar-menu" onKeyDown={onMenuKeyDown}>
           <ClubSearch ref={searchRef} onNavigate={onLinkClick} />
 
+          {/* カテゴリをまたいだページなので、セクションの段の上に置く（狭い画面では画面下のタブバーに出す） */}
+          {narrow ? null : (
+            <div className="nav-group nav-home">
+              <Link href="/" className="nav-item" aria-current={homeCurrent ? "page" : undefined}>
+                <CalendarIcon />
+                <span>{HOME_LABEL}</span>
+              </Link>
+            </div>
+          )}
+
           {narrow ? null : tabs ? (
             renderTabs(tabs, "vertical")
           ) : sections.kind === "links" ? (
@@ -210,10 +229,15 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
       {/* 狭い画面だけ：画面下のタブバー（spec 4 章「全画面共通：スマホでの使いやすさ」） */}
       {narrow ? (
         <nav className="bottom-tabs" aria-label="セクション">
+          {/* 画面 1 ではタブの列（tablist）の外に置く */}
+          <Link href="/" className="bottom-tab bottom-tab-home" aria-current={homeCurrent ? "page" : undefined}>
+            <CalendarIcon />
+            <span>{HOME_LABEL}</span>
+          </Link>
           {tabs ? (
             renderTabs(tabs, "horizontal")
           ) : sections.kind === "links" ? (
-            <ul className="bottom-tabs-list" aria-label="表示する内容">
+            <ul className="bottom-tabs-list" style={tabCountStyle(sections.links.length)} aria-label="表示する内容">
               {sections.links.map(({ section, href }) => (
                 <li key={section}>
                   <Link href={href} className="bottom-tab">

@@ -1910,10 +1910,20 @@ button.result-badge:focus-visible {
   border-top: 1px solid var(--border);
 }
 
-/* 区切り線は検索窓とセクションの間だけ。セクションと対戦表・データを比較の間には引かない */
+/* 区切り線は「日程・結果」とセクションの間だけ。検索窓と「日程・結果」、セクションと対戦表・データを比較の間には引かない */
 .nav-group + .nav-group {
   border-top: 0;
   padding-top: 0;
+}
+
+.nav-group.nav-home {
+  border-top: 0;
+  padding-bottom: 8px;
+}
+
+.nav-group.nav-home + .nav-group {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
 }
 
 .nav-group li {
@@ -2065,8 +2075,15 @@ button.result-badge:focus-visible {
   background: var(--bg);
 }
 
+/* 「日程・結果」とセクションの列を横に並べ、どの項目も同じ幅にする（列は項目の数だけ伸ばす） */
+.bottom-tabs {
+  display: flex;
+}
+
 .bottom-tabs-list {
   display: flex;
+  flex: var(--bottom-tab-count, 1) 1 0;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2105,7 +2122,8 @@ button.result-badge:focus-visible {
   text-overflow: ellipsis;
 }
 
-.bottom-tab[aria-selected="true"] {
+.bottom-tab[aria-selected="true"],
+.bottom-tab[aria-current="page"] {
   color: var(--ink);
   font-weight: 700;
 }

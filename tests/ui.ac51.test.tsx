@@ -67,12 +67,12 @@ describe("AC51 比較ページのサイドバー", () => {
 
     openCompare();
     const links = sectionLinks();
-    // 次節が無いシーズンなので「次節」は出ない
-    expect(links.map((a) => a.textContent)).toEqual(["推移グラフ", "順位表", "試合結果", "攻撃と守備"]);
+    // 「試合結果」「次節」は「節ごとの試合」にまとめた
+    expect(links.map((a) => a.textContent)).toEqual(["推移グラフ", "順位表", "節ごとの試合", "攻撃と守備"]);
     const href = (name: string) => links.find((a) => a.textContent === name)!.getAttribute("href");
     expect(href("順位表")).toBe("/seasons/2025/j2?view=rank&section=standings");
     expect(href("推移グラフ")).toBe("/seasons/2025/j2?view=rank");
-    expect(href("試合結果")).toBe("/seasons/2025/j2?view=rank&section=results");
+    expect(href("節ごとの試合")).toBe("/seasons/2025/j2?view=rank&section=results");
     expect(href("攻撃と守備")).toBe("/seasons/2025/j2?view=rank&section=scatter");
   });
 
@@ -87,13 +87,12 @@ describe("AC51 比較ページのサイドバー", () => {
     expect(layout).toContainElement(sidebar());
   });
 
-  it("画面 1 を覚えていない・壊れているときは /j1 を土台に 5 つすべてが出る", () => {
+  it("画面 1 を覚えていない・壊れているときは /j1 を土台に 4 つすべてが出る", () => {
     openCompare();
     expect(sectionLinks().map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
       ["推移グラフ", "/j1"],
       ["順位表", "/j1?section=standings"],
-      ["試合結果", "/j1?section=results"],
-      ["次節", "/j1?section=next"],
+      ["節ごとの試合", "/j1?section=results"],
       ["攻撃と守備", "/j1?section=scatter"],
     ]);
     cleanup();
@@ -101,7 +100,7 @@ describe("AC51 比較ページのサイドバー", () => {
     window.sessionStorage.setItem(LAST_CATEGORY_KEY, "{壊れた");
     openCompare();
     expect(sectionLinks()[1]).toHaveAttribute("href", "/j1?section=standings");
-    expect(sectionLinks()).toHaveLength(5);
+    expect(sectionLinks()).toHaveLength(4);
   });
 
   it("広い画面では開閉ボタンが無く、jrank:sidebar が collapsed でも表示される", () => {

@@ -28,13 +28,21 @@ export function parseViewState(search: string, clubIds: readonly string[]): View
 }
 
 /** 画面 1 のセクション（spec 4 章「画面 1：セクションタブ」）。先頭が省略時の値 */
-export const SECTIONS = ["chart", "standings", "results", "next", "scatter"] as const;
+export const SECTIONS = ["chart", "standings", "results", "scatter"] as const;
 export type Section = (typeof SECTIONS)[number];
+
+/** 以前の「次節」のタブ（`section=next`）。今は「節ごとの試合」（results）にまとめた */
+export const LEGACY_NEXT_SECTION = "next";
+
+/** クエリの section の値 → セクション（`next` は `results` として読む）。知らない値は undefined */
+function sectionOf(value: string | null): Section | undefined {
+  if (value === LEGACY_NEXT_SECTION) return "results";
+  return SECTIONS.find((s) => s === value);
+}
 
 /** クエリ `section` → セクション。知らない値・出せないセクションは chart */
 export function parseSection(search: string, available: ReadonlySet<Section>): Section {
-  const value = new URLSearchParams(search).get("section");
-  const section = SECTIONS.find((s) => s === value);
+  const section = sectionOf(new URLSearchParams(search).get("section"));
   return section !== undefined && available.has(section) ? section : "chart";
 }
 
@@ -75,7 +83,7 @@ export function carriedQuery(search: string): string {
   if (view === "rank" || view === "gap") parts.push(`view=${view}`);
   const table = STANDINGS_TABLES.find((t) => t === params.get("table"));
   if (table !== undefined && table !== "all") parts.push(`table=${table}`);
-  const section = SECTIONS.find((s) => s === params.get("section"));
+  const section = sectionOf(params.get("section"));
   if (section !== undefined && section !== "chart") parts.push(`section=${section}`);
   return parts.length > 0 ? `?${parts.join("&")}` : "";
 }

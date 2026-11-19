@@ -33,7 +33,7 @@ describe("AC4 カテゴリ切り替え", () => {
     window.localStorage.clear();
     render(await Home({ searchParams: Promise.resolve({}) } as never));
     expect(replace).not.toHaveBeenCalled();
-    expect(screen.getByRole("heading", { level: 1, name: "ホーム" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "日程・結果" })).toBeInTheDocument();
   });
 
   it("/j2 ではクラブ選択パネルと順位表に J2 のクラブだけが出る", async () => {

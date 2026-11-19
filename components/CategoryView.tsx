@@ -20,9 +20,11 @@ import { categoryPath, resultsPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { writeLastCategory } from "@/lib/lastCategory";
+import { finalRound, nextRound } from "@/lib/nextRound";
 import { availableSections } from "@/lib/sections";
 import { getSearch, getServerSearch, subscribeSearch, URL_CHANGE } from "@/lib/urlSearch";
 import {
+  LEGACY_NEXT_SECTION,
   lastQueryKey,
   parseSection,
   parseViewState,
@@ -33,7 +35,6 @@ import {
 import { AttackDefenseChart } from "./AttackDefenseChart";
 import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
-import { NextRound } from "./NextRound";
 import { ProgressChart } from "./ProgressChart";
 import { RoundResults } from "./RoundResults";
 import { SiteLayout } from "./SiteLayout";
@@ -74,6 +75,23 @@ export function CategoryView({ data, intro }: Props) {
   const { favorites } = useFavorites();
   // 初期値は消化済みの最大節（spec 4 章 画面 2）
   const [round, setRound] = useState(progress.length);
+  // 節ごとの試合で、消化済みの最大節より先の節を見ているときだけその節（spec 4 章「画面 1：節ごとの試合」）。
+  // その間も順位表のスライダーとグラフの補助線は消化済みの最大節のまま。消化済みの試合が無ければ次節（無ければ第 1 節）から
+  const [futureRound, setFutureRound] = useState<number | null>(() =>
+    progress.length === 0 ? (nextRound(data)?.round ?? 1) : null,
+  );
+  const matchRound = futureRound ?? round;
+  const lastMatchRound = useMemo(() => finalRound(data), [data]);
+  /** 順位表のスライダー：節ごとの試合もその節に戻す */
+  const changeStandingsRound = (next: number) => {
+    setRound(next);
+    setFutureRound(null);
+  };
+  /** 節ごとの試合の前後ボタン：消化済みの最大節までは順位表と共有し、その先はこの欄だけで進む */
+  const changeMatchRound = (next: number) => {
+    if (next >= 1 && next <= progress.length) changeStandingsRound(next);
+    else setFutureRound(next);
+  };
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   // ホバー中のクラブを固定より優先する。非表示のクラブは強調しない
@@ -103,6 +121,23 @@ export function CategoryView({ data, intro }: Props) {
       // 保存できなくても、戻ったときに省略時の状態になるだけ
     }
   }, [data.category, data.season, currentQuery]);
+  // 以前の「次節」のタブ（?section=next）で開いたら、節ごとの試合を次節で開き、URL を section=results に直す
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("section") !== LEGACY_NEXT_SECTION) return;
+    // 節ごとの試合が出せない（試合が 1 つも無い）ときは推移グラフとして扱い、section を省く
+    if (!available.has("results")) {
+      writeState({}, "chart");
+      return;
+    }
+    const next = nextRound(data);
+    // URL はサーバーでは分からないので、ブラウザで開いたあとに 1 回だけ次節へ合わせる（以前の URL の移し替え）
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (next) changeMatchRound(next.round);
+    writeState({}, "results");
+    // 開いたときに 1 回だけ
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   // 画面 4 のサイドバーから戻ってこられるよう、最後に開いた画面 1 と出せるセクションを覚える
   useEffect(() => {
     writeLastCategory({ season: data.season, category: data.category, sections: [...sections] });
@@ -259,7 +294,7 @@ export function CategoryView({ data, intro }: Props) {
             clubs={data.clubs}
             progress={tableProgress}
             round={round}
-            onRoundChange={setRound}
+            onRoundChange={changeStandingsRound}
             table={table}
             onTableChange={setTable}
           />,
@@ -269,12 +304,12 @@ export function CategoryView({ data, intro }: Props) {
           <RoundResults
             data={data}
             basePath={basePath}
-            round={round}
-            onRoundChange={setRound}
-            lastRound={progress.length}
+            round={matchRound}
+            onRoundChange={changeMatchRound}
+            finalRound={lastMatchRound}
+            latest={progress.at(-1) ?? []}
           />,
         )}
-        {panel("next", <NextRound data={data} basePath={basePath} latest={progress.at(-1) ?? []} />)}
         {panel("scatter", <AttackDefenseChart data={data} basePath={basePath} />)}
       </div>
     </SiteLayout>
