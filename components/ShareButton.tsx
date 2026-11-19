@@ -5,6 +5,19 @@ import { useEffect, useRef, useState } from "react";
 /** 「リンクをコピーしました」を出しておく時間 */
 export const SHARE_STATUS_MS = 3000;
 
+/** X・LINE の投稿画面の URL（spec 4 章「全画面共通：共有」の X・LINE のボタン） */
+export function snsShareUrl(sns: "x" | "line", url: string, title: string): string {
+  const u = encodeURIComponent(url);
+  return sns === "x"
+    ? `https://x.com/intent/post?text=${encodeURIComponent(title)}&url=${u}`
+    : `https://social-plugins.line.me/lineit/share?url=${u}`;
+}
+
+/** 押したときの URL（クエリ込み）で、投稿画面を新しいタブで開く */
+function openSnsShare(sns: "x" | "line") {
+  window.open(snsShareUrl(sns, window.location.href, document.title), "_blank", "noopener,noreferrer");
+}
+
 /**
  * 共有ボタン（spec 4 章「全画面共通：共有」）。OS の共有メニューがあればそれを開き、
  * 無ければ今の URL（クエリ込み）をコピーする
@@ -47,6 +60,12 @@ export function ShareButton() {
     <span className="share">
       <button type="button" className="action-button" onClick={share}>
         共有
+      </button>
+      <button type="button" className="action-button" onClick={() => openSnsShare("x")}>
+        X でポスト
+      </button>
+      <button type="button" className="action-button" onClick={() => openSnsShare("line")}>
+        LINE で送る
       </button>
       <span role="status" className="hint">
         {status}
