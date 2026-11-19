@@ -62,17 +62,16 @@ describe("AC49 サイドバーの比較への入口", () => {
     expect(tablist.compareDocumentPosition(compareLink()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("狭い画面のドロワーでは、Tab キーがドロワーの中（検索窓・選んでいるタブ・対戦表・データを比較）だけを回り、背面に抜けない", () => {
+  it("狭い画面のドロワーでは、Tab キーがドロワーの中（検索窓・対戦表・データを比較）だけを回り、背面に抜けない", () => {
     screenWidth(true);
     render(<CategoryView data={data} />);
     fireEvent.click(toggle());
-    const tab = screen.getByRole("tab", { name: "推移グラフ" });
-    expect(tab).toHaveFocus();
     const search = screen.getByRole("combobox", { name: "クラブを検索" });
-    const order = [search, tab, screen.getByRole("link", { name: "対戦表" }), compareLink()];
+    expect(search).toHaveFocus();
+    const order = [search, screen.getByRole("link", { name: "対戦表" }), compareLink()];
 
-    // 選んでいるタブから Tab で順に進み、最後（データを比較）の次は先頭（検索窓）へ戻る
-    let at = order.indexOf(tab);
+    // 検索窓から Tab で順に進み、最後（データを比較）の次は先頭（検索窓）へ戻る
+    let at = 0;
     for (let i = 0; i < order.length; i++) {
       expect(fireEvent.keyDown(order[at], { key: "Tab" })).toBe(false); // preventDefault された
       at = (at + 1) % order.length;

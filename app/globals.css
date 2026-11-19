@@ -1669,6 +1669,11 @@ button.result-badge:focus-visible {
     margin: 0 0 12px;
   }
 
+  /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごと画面下のタブバー（20）より手前に出す */
+  .site-sidebar[data-drawer="true"] {
+    z-index: 40;
+  }
+
   /* ドロワーは data-drawer="true" のときだけ出す */
   .site-sidebar-menu {
     display: none;
@@ -1693,6 +1698,75 @@ button.result-badge:focus-visible {
     z-index: 30;
     background: rgb(0 0 0 / 0.32);
   }
+}
+
+/* 画面下のタブバー（狭い画面だけ。spec 4 章「全画面共通：スマホでの使いやすさ」）。
+   SiteLayout が狭い画面のときだけ描くので、広い画面の指定は要らない */
+.bottom-tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* ヘッダー（10）・閉じたサイドバー（15）・本文より手前。開いたドロワーの層（40）より奥 */
+  z-index: 20;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.bottom-tabs-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottom-tabs-list > li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bottom-tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bottom-tab > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bottom-tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.bottom-tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* タブバーで本文の最後（フッター）が隠れないよう、タブバーの高さぶん下を空ける */
+body:has(.bottom-tabs) {
+  padding-bottom: calc(56px + 1px + env(safe-area-inset-bottom));
 }
 
 /* グラフは長押しで文字選択・画像メニューを出さない（spec 4 章「グラフのタッチ操作」） */
