@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -29,7 +31,7 @@ describe("AC79 ホームページと日付の切り替え", () => {
     window.localStorage.clear();
   });
 
-  it("/ を開いてもリダイレクトされず、見出し・日付の切り替え・カレンダー・試合の一覧・順位推移を見る がこの順に出る", async () => {
+  it("/ を開いてもリダイレクトされず、見出し・日付の切り替え（中にカレンダー）・試合の一覧 がこの順に出る", async () => {
     const { container } = await open();
     expect(replace).not.toHaveBeenCalled();
     expect(screen.getByRole("heading", { level: 1, name: "ホーム" })).toBeInTheDocument();
@@ -38,13 +40,12 @@ describe("AC79 ホームページと日付の切り替え", () => {
     const order = [
       home.querySelector("h1"),
       dateNav(),
-      screen.getByRole("button", { name: "カレンダー" }),
       screen.getByRole("heading", { level: 2, name: "11/20(金)の試合" }),
-      screen.getByRole("heading", { level: 2, name: "順位推移を見る" }),
     ];
     for (let i = 1; i < order.length; i++) {
       expect(order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
+    expect(within(dateNav()).getByRole("button", { name: "カレンダー" })).toBeInTheDocument();
   });
 
   it("今日：真ん中に「2026/11/20(金)」と「今日」、左右に前の日・次の日へのリンクがあり、「今日に戻る」は無い", async () => {
@@ -76,12 +77,31 @@ describe("AC79 ホームページと日付の切り替え", () => {
     expect(within(dateNav()).getByRole("link", { name: "次の日 1/1(金)" })).toHaveAttribute("href", "/?date=2027-01-01");
   });
 
-  it("「順位推移を見る」に J1・J2・J3 の画面 1 へのリンクがある", async () => {
-    await open();
-    const section = screen.getByRole("region", { name: "順位推移を見る" });
+  it("「順位推移を見る」の見出しと J1・J2・J3 へのリンクの欄は無い", async () => {
+    const { container } = await open();
+    expect(screen.queryByRole("heading", { name: "順位推移を見る" })).toBeNull();
+    const home = container.querySelector<HTMLElement>(".home")!;
     for (const c of ["j1", "j2", "j3"]) {
-      expect(within(section).getByRole("link", { name: c.toUpperCase() })).toHaveAttribute("href", `/${c}`);
+      expect(within(home).queryByRole("link", { name: c.toUpperCase() })).toBeNull();
     }
+  });
+
+  it("左右の日付は文字 1.125rem・矢印 1.75rem（639px 以下では 1rem・1.5rem）で、矢印は aria-hidden の別の要素", async () => {
+    await open();
+    const prev = within(dateNav()).getByRole("link", { name: "前の日 11/19(木)" });
+    const arrow = prev.querySelector(".home-date-arrow")!;
+    expect(arrow).toHaveTextContent("‹");
+    expect(arrow).toHaveAttribute("aria-hidden", "true");
+
+    const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rule = (body: string, selector: string) =>
+      [...body.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter((m) => m[1].trim() === selector).map((m) => m[2]).join("\n");
+    const top = css.replace(/@media[^{]*\{(?:[^{}]*\{[^}]*\})*[^{}]*\}/g, "");
+    expect(rule(top, ".home-date-step")).toMatch(/font-size:\s*1\.125rem;/);
+    expect(rule(top, ".home-date-arrow")).toMatch(/font-size:\s*1\.75rem;/);
+    const narrow = [...css.matchAll(/@media \(max-width: 639px\) \{((?:[^{}]*\{[^}]*\})*[^{}]*)\}/g)].map((m) => m[1]).join("\n");
+    expect(rule(narrow, ".home-date-step")).toMatch(/font-size:\s*1rem;/);
+    expect(rule(narrow, ".home-date-arrow")).toMatch(/font-size:\s*1\.5rem;/);
   });
 
   it("お気に入りのカードと見出し「お気に入りクラブ」は無い", async () => {

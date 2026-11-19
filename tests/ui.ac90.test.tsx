@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HomeView } from "@/components/HomeView";
@@ -138,5 +140,16 @@ describe("AC90 選んだ日の試合とお気に入りの試合", () => {
     const section = renderDay(data);
     expect(rowsUnder(section, "J1").map((li) => li.dataset.matchId)).toEqual(["edge-in"]);
     expect(rowsUnder(section, "J1")[0].querySelector(".next-round-time")).toHaveTextContent(/^00:00$/);
+  });
+
+  it("小見出し（.home-day-group h3）は 1.125rem・太字（700）・--ink", () => {
+    const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rule = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter((m) => m[1].trim() === ".home-day-group h3")
+      .map((m) => m[2])
+      .join("\n");
+    expect(rule).toMatch(/font-size:\s*1\.125rem;/);
+    expect(rule).toMatch(/font-weight:\s*700;/);
+    expect(rule).toMatch(/color:\s*var\(--ink\);/);
   });
 });

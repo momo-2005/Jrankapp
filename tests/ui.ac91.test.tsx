@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { HomeCalendar } from "@/components/HomeCalendar";
@@ -17,13 +19,26 @@ const heading = () => screen.getByRole("heading", { level: 3 });
 
 // AC91：ホームページのカレンダー
 describe("AC91 ホームページのカレンダー", () => {
-  it("初めは閉じていて、押すと開いて 2026年11月 の 1〜30 日と曜日の見出しが出る", () => {
+  it("ボタンは文字が無く aria-hidden の SVG のアイコンだけで、title は「カレンダー」", () => {
+    render(<HomeCalendar selected={TODAY} today={TODAY} matchDates={DATES} />);
+    const button = toggle();
+    expect(button.textContent).toBe("");
+    expect(button).toHaveAttribute("title", "カレンダー");
+    expect(button.children).toHaveLength(1);
+    expect(button.children[0].tagName.toLowerCase()).toBe("svg");
+    expect(button.children[0]).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("初めは閉じていて、押すと幕と dialog が出て 2026年11月 の 1〜30 日と曜日の見出しが出る", () => {
     render(<HomeCalendar selected={TODAY} today={TODAY} matchDates={DATES} />);
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
     expect(document.querySelector(".home-calendar-grid")).toBeNull();
+    expect(document.querySelector(".home-calendar-backdrop")).toBeNull();
 
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("dialog", { name: "カレンダー" })).toHaveAttribute("aria-modal", "true");
+    expect(document.querySelector(".home-calendar-backdrop")).not.toBeNull();
     expect(heading()).toHaveTextContent("2026年11月");
     const grid = document.querySelector<HTMLElement>(".home-calendar-grid")!;
     expect(Array.from(grid.querySelectorAll(".home-calendar-weekday")).map((w) => w.textContent)).toEqual([
@@ -36,6 +51,65 @@ describe("AC91 ホームページのカレンダー", () => {
       "土",
     ]);
     expect(within(grid).getAllByRole("link")).toHaveLength(30);
+  });
+
+  it("幕を押すと閉じ、ボタンにフォーカスが戻る", () => {
+    openCalendar();
+    fireEvent.click(document.querySelector(".home-calendar-backdrop")!);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+    expect(toggle()).toHaveFocus();
+  });
+
+  it("Esc キーで閉じると、ボタンにフォーカスが戻る", () => {
+    openCalendar();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(toggle()).toHaveFocus();
+  });
+
+  it("もう一度ボタンを押すと閉じ、ボタンにフォーカスが戻る", () => {
+    openCalendar();
+    fireEvent.click(toggle());
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(toggle()).toHaveFocus();
+  });
+
+  it("開いている間、最後のリンクで Tab を押すと最初の要素へ、最初の要素で Shift+Tab を押すと最後のリンクへ移る", () => {
+    openCalendar();
+    const dialog = screen.getByRole("dialog");
+    const prevMonth = screen.getByRole("button", { name: "前の月" });
+    const last = day("2026-11-30");
+
+    last.focus();
+    fireEvent.keyDown(last, { key: "Tab" });
+    expect(prevMonth).toHaveFocus();
+
+    fireEvent.keyDown(prevMonth, { key: "Tab", shiftKey: true });
+    expect(last).toHaveFocus();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+  });
+
+  it("「前の月」が押せないときは、Tab の先頭はその次の要素（次の月）になる", () => {
+    openCalendar("2020-02-10");
+    const last = day("2020-02-29");
+    last.focus();
+    fireEvent.keyDown(last, { key: "Tab" });
+    expect(screen.getByRole("button", { name: "次の月" })).toHaveFocus();
+  });
+
+  it("パネルは position: absolute、幕は position: fixed（下の試合の一覧を動かさない）", () => {
+    const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rule = (selector: string) =>
+      [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+        .filter((m) => m[1].trim() === selector)
+        .map((m) => m[2])
+        .join("\n");
+    expect(rule(".home-calendar-panel")).toMatch(/position:\s*absolute;/);
+    // 画面の外にはみ出さない：幅は 340px と行の幅の小さい方
+    expect(rule(".home-calendar-panel")).toMatch(/width:\s*min\(340px,\s*100%\);/);
+    expect(rule(".home-date-nav")).toMatch(/position:\s*relative;/);
+    expect(rule(".home-calendar-backdrop")).toMatch(/position:\s*fixed;/);
   });
 
   it("今日（11/20）は / で aria-current=date、11/19 は /?date=2026-11-19", () => {

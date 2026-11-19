@@ -113,3 +113,20 @@ export function CompareIcon() {
     </Icon>
   );
 }
+
+/** ホームページのカレンダーのボタン：カレンダーの枠と日付の点 */
+export function CalendarIcon() {
+  return (
+    <Icon>
+      <rect x="3.5" y="5.5" width="17" height="15" rx="1.5" />
+      <line x1="3.5" y1="10" x2="20.5" y2="10" />
+      <line x1="8" y1="3.5" x2="8" y2="7" />
+      <line x1="16" y1="3.5" x2="16" y2="7" />
+      <circle cx="8.5" cy="14" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="14" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="15.5" cy="14" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="8.5" cy="17.2" r="0.9" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="17.2" r="0.9" fill="currentColor" stroke="none" />
+    </Icon>
+  );
+}
