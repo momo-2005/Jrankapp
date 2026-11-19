@@ -114,8 +114,9 @@ describe("AC37 対戦表", () => {
     expect(resultsGrid(data).clubs.map((c) => c.club.clubId)).toEqual(["j1aa", "j1bb", "j1cc", "j1dd"]);
   });
 
-  it("画面 1 の「対戦表」はこの画面へのリンク", () => {
+  it("画面 1 の本文には「対戦表」のリンクが無い（入口はサイドバー。AC65）", () => {
     render(<CategoryPageBody data={PAST["2025"].j2!} />);
-    expect(screen.getByRole("link", { name: "対戦表" })).toHaveAttribute("href", "/seasons/2025/j2/results");
+    const content = document.querySelector(".site-content") as HTMLElement;
+    expect(within(content).queryByRole("link", { name: "対戦表" })).toBeNull();
   });
 });

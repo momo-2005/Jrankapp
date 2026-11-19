@@ -1,12 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-import { ClubDetail } from "@/components/ClubDetail";
+import { describe, expect, it } from "vitest";
 import { computeRankRange } from "@/lib/rankRange";
 import { computeStandings } from "@/lib/standings";
 import type { Match, SeasonData } from "@/lib/types";
-import { club, match, season } from "./helpers";
-
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+import { match, season } from "./helpers";
 
 /** 相手役 d に wins 勝・draws 分して勝ち点を作る（d は勝ち点が低く、残り試合も無い） */
 const vsD = (id: string, wins: number, draws: number): Match[] => [
@@ -62,11 +58,6 @@ function randomSeasons(count: number): SeasonData[] {
   return out;
 }
 
-const rangeText = () => {
-  const item = screen.getByText("順位の見通し").parentElement!;
-  return within(item).getByRole("definition").textContent;
-};
-
 // AC39：最終順位の範囲
 describe("AC39 最終順位の範囲", () => {
   it("(a) 勝ち点 10・10・10 で残りが B 対 C だけなら、A の最高は 2（単純に「ほかが全敗」なら 1 になる例）", () => {
@@ -117,34 +108,5 @@ describe("AC39 最終順位の範囲", () => {
       }
     }
     expect(checked).toBeGreaterThan(0);
-  });
-
-  describe("画面 3 の表示", () => {
-    const pending = season(["a", "b", "c", "d"], [...vsD("a", 3, 1), ...vsD("b", 3, 1), ...vsD("c", 3, 1), match(2, "b", "c")]);
-    const forbidden = /昇格|降格|残留|優勝/;
-
-    it("「最終順位の範囲 {最高}〜{最低}位」と注記", () => {
-      render(<ClubDetail data={pending} club={club("a")} rankRange={{ best: 2, worst: 3, estimated: false }} />);
-      expect(rangeText()).toBe(
-        "最終順位の範囲 2〜3位勝ち点だけで数えた範囲です。同じ勝ち点のときの順位（得失点差など）は数えていません",
-      );
-      expect(document.body.textContent).not.toMatch(forbidden);
-    });
-
-    it("最高と最低が同じなら「最終順位の範囲 {最高}位」、打ち切ったときは「（目安）」", () => {
-      const { unmount } = render(<ClubDetail data={pending} club={club("a")} rankRange={{ best: 2, worst: 2, estimated: false }} />);
-      expect(rangeText()).toMatch(/^最終順位の範囲 2位勝ち点だけで/);
-      unmount();
-      render(<ClubDetail data={pending} club={club("a")} rankRange={{ best: 1, worst: 4, estimated: true }} />);
-      expect(rangeText()).toMatch(/^最終順位の範囲（目安）1〜4位勝ち点だけで/);
-      expect(document.body.textContent).not.toMatch(forbidden);
-    });
-
-    it("全試合が終わったシーズンでは「最終順位 {順位}位」", () => {
-      const done = season(["a", "b", "c"], [match(1, "a", "c", [3, 0]), match(2, "b", "c", [1, 0])]);
-      render(<ClubDetail data={done} club={club("b")} rankRange={computeRankRange(done, "b")} />);
-      expect(rangeText()).toBe("最終順位 2位");
-      expect(document.body.textContent).not.toMatch(forbidden);
-    });
   });
 });

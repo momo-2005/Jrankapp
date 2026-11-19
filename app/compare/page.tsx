@@ -12,19 +12,17 @@ export async function generateMetadata({ searchParams }: PageProps<"/compare">):
 export default async function ComparePage({ searchParams }: PageProps<"/compare">) {
   const { items, mode, datasets, lineRefs, rankLines } = loadCompare(await searchParams);
   return (
-    <>
+    // 全画面共通のサイドバーを左に置き、見出しから下を右に出す（spec 4 章「全画面共通：サイドバー」）
+    <CompareSidebarLayout>
       <h1>比較</h1>
-      {/* 画面 1 と同じサイドバーを左に置く（spec 4 章 画面 4「サイドバー」） */}
-      <CompareSidebarLayout>
-        <CompareView
-          items={items}
-          mode={mode}
-          datasets={datasets}
-          lineRefs={lineRefs}
-          rankLines={rankLines}
-          catalog={buildCatalog()}
-        />
-      </CompareSidebarLayout>
-    </>
+      <CompareView
+        items={items}
+        mode={mode}
+        datasets={datasets}
+        lineRefs={lineRefs}
+        rankLines={rankLines}
+        catalog={buildCatalog()}
+      />
+    </CompareSidebarLayout>
   );
 }

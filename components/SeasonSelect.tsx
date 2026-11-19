@@ -1,20 +1,28 @@
 "use client";
 
 import { SEASON } from "@/lib/config";
-import { categoriesOf, categoryPath, SEASONS, seasonLabel } from "@/lib/seasons";
+import { categoriesOf, pagePath, SEASONS, seasonLabel, type CategoryPage } from "@/lib/seasons";
 import type { Category } from "@/lib/types";
 
-/** 選んだシーズンの画面 1 の URL。そのシーズンに今のカテゴリが無ければ J1（spec 4 章 画面 1） */
-export function seasonSwitchPath(season: string, category: Category): string {
-  return categoryPath(season, categoriesOf(season).includes(category) ? category : "j1");
+/** 選んだシーズンの画面 1（または画面 5）の URL。そのシーズンに今のカテゴリが無ければ J1（spec 4 章 画面 1・画面 5） */
+export function seasonSwitchPath(season: string, category: Category, page: CategoryPage = "category"): string {
+  return pagePath(page, season, categoriesOf(season).includes(category) ? category : "j1");
 }
 
 /** シーズン選択。クエリは引き継がない（クラブがシーズンごとに違うため） */
-export function SeasonSelect({ season, category }: { season: string; category: Category }) {
+export function SeasonSelect({
+  season,
+  category,
+  page = "category",
+}: {
+  season: string;
+  category: Category;
+  page?: CategoryPage;
+}) {
   return (
     <label className="season-select">
       シーズン
-      <select value={season} onChange={(e) => window.location.assign(seasonSwitchPath(e.target.value, category))}>
+      <select value={season} onChange={(e) => window.location.assign(seasonSwitchPath(e.target.value, category, page))}>
         {SEASONS.map((s) => (
           <option key={s} value={s}>
             {s === SEASON ? `${seasonLabel(s)}（今季）` : seasonLabel(s)}

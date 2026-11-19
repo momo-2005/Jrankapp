@@ -3,19 +3,29 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { cellKey, cellLabel, homeResult, resultsGrid } from "@/lib/results";
 import { categoryPath, clubPath, seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
+import { availableSections } from "@/lib/sections";
+import { CategoryTabs } from "./CategoryTabs";
+import { PageSidebarLayout } from "./PageSidebarLayout";
+import { SeasonSelect } from "./SeasonSelect";
 
 /** 画面 5：対戦表（星取表）。現行シーズンと過去シーズンで共通 */
 export function ResultsPageBody({ data }: { data: SeasonData }) {
   const { clubs, cells } = resultsGrid(data);
 
   return (
-    <>
+    // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）
+    <PageSidebarLayout season={data.season} category={data.category} sections={availableSections(data)} resultsCurrent>
       <Link href={categoryPath(data.season, data.category)} className="back-link">
         一覧へ戻る
       </Link>
-      <h1>
-        {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} 対戦表
-      </h1>
+      {/* 画面 1 と同じく、見出しの右にシーズン選択、その下にカテゴリタブ（spec 4 章 画面 5） */}
+      <div className="page-head">
+        <h1>
+          {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} 対戦表
+        </h1>
+        <SeasonSelect season={data.season} category={data.category} page="results" />
+      </div>
+      <CategoryTabs season={data.season} current={data.category} page="results" />
       <section className="results-grid" aria-labelledby="results-caption">
         <p id="results-caption" className="results-note">
           行がホーム、列がアウェイ。色はホームから見た結果です
@@ -75,6 +85,6 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
           </table>
         </div>
       </section>
-    </>
+    </PageSidebarLayout>
   );
 }
