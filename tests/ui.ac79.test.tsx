@@ -45,10 +45,25 @@ describe("AC79 ホームページとお気に入りクラブ", () => {
     }
   });
 
-  it("サイドバー（検索窓）は出ない", async () => {
+  it("サイドバーが出て、検索窓・J1 の 5 つのセクション・対戦表・データを比較へのリンクがあり、どれも aria-current が無い", async () => {
+    window.sessionStorage.clear();
     render(await Home());
-    expect(screen.queryByRole("searchbox")).toBeNull();
-    expect(screen.queryByRole("combobox")).toBeNull();
+    const nav = screen.getByRole("navigation", { name: "サイトのメニュー" });
+    expect(within(nav).getByRole("combobox", { name: "クラブを検索" })).toBeInTheDocument();
+    const expected: [string, string][] = [
+      ["推移グラフ", "/j1"],
+      ["順位表", "/j1?section=standings"],
+      ["試合結果", "/j1?section=results"],
+      ["次節", "/j1?section=next"],
+      ["攻撃と守備", "/j1?section=scatter"],
+      ["対戦表", "/j1/results"],
+      ["データを比較", "/compare"],
+    ];
+    for (const [name, href] of expected) {
+      const link = within(nav).getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).not.toHaveAttribute("aria-current");
+    }
   });
 
   it("過去シーズンにだけいるクラブは出さず、現行シーズンのクラブを登録順にカードで出す", async () => {

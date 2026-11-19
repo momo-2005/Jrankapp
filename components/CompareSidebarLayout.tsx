@@ -8,10 +8,17 @@ import { SiteLayout } from "./SiteLayout";
 const noSubscribe = () => () => {};
 
 /**
- * 画面 4 のサイドバーと本文の入れ物（spec 4 章 画面 4「サイドバー」・「全画面共通：サイドバー」）。
- * セクション名は最後に開いた画面 1 の各セクションへのリンクにし、「データを比較」を今いるページにする
+ * 画面 4・ホームページのサイドバーと本文の入れ物（spec 4 章 画面 4「サイドバー」・「全画面共通：サイドバー」）。
+ * セクション名は最後に開いた画面 1 の各セクションへのリンクにする。画面 4 では「データを比較」を今いるページにする
  */
-export function CompareSidebarLayout({ children }: { children: ReactNode }) {
+export function CompareSidebarLayout({
+  children,
+  compareCurrent = true,
+}: {
+  children: ReactNode;
+  /** 「データを比較」を今いるページにするか（ホームページでは false） */
+  compareCurrent?: boolean;
+}) {
   // useSyncExternalStore は同じ値なら描き直さないので、比べやすい文字列で受け取る。
   // サーバーでは sessionStorage が読めないので、覚えていないときの土台（現行シーズンの J1）で描く
   const stored = useSyncExternalStore(
@@ -31,7 +38,7 @@ export function CompareSidebarLayout({ children }: { children: ReactNode }) {
   }, [stored]);
 
   return (
-    <SiteLayout sections={{ kind: "links", links }} results={{ href: resultsHref }} compareCurrent>
+    <SiteLayout sections={{ kind: "links", links }} results={{ href: resultsHref }} compareCurrent={compareCurrent}>
       {children}
     </SiteLayout>
   );
