@@ -836,16 +836,14 @@ tr.favorite td:first-child {
   font-variant-numeric: tabular-nums;
 }
 
-.rank-up {
+/* 順位表の前節比（spec AC81）。後ろの td.num（--ink-muted）に負けないよう td.num を付ける。
+   変わらない（rank-same）は td.num のまま --ink-muted */
+td.num.rank-up {
   color: var(--win);
 }
 
-.rank-down {
+td.num.rank-down {
   color: var(--loss);
-}
-
-.rank-same {
-  color: var(--axis);
 }
 
 .table-scroll {
