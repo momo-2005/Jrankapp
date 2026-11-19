@@ -44,3 +44,50 @@ export const RANK_LINES: Record<Category, readonly { label: string; rank: number
     { label: "プレーオフライン", rank: 6 },
   ],
 };
+
+/**
+ * 画面 2 の順位表の境目の線（spec 4 章 画面 2「境目の線」）。シーズンごとの規定の区切り。
+ * promotion＝自動昇格圏の最後の順位 a、playoff＝昇格プレーオフ圏の最後の順位 b、
+ * playoffRelegation＝入れ替え戦圏の最初の順位 c、relegation＝降格圏の最初の順位 d。
+ * 2020〜2025 は各年の規定と、データの翌シーズンの所属で確かめた値。
+ * J3 の下位（JFL との入れ替え）は順位だけでは決まらないため入れない（決定事項）
+ */
+export type StandingsZoneConfig = {
+  promotion?: number;
+  playoff?: number;
+  playoffRelegation?: number;
+  relegation?: number;
+};
+
+export const STANDINGS_ZONES: Readonly<
+  Record<string, Partial<Record<Category, StandingsZoneConfig>>>
+> = {
+  "2020": { j1: {}, j2: { promotion: 2 } },
+  "2021": { j1: { relegation: 17 }, j2: { promotion: 2, relegation: 19 }, j3: { promotion: 2 } },
+  "2022": {
+    j1: { playoffRelegation: 16, relegation: 17 },
+    j2: { promotion: 2, playoff: 6, relegation: 21 },
+    j3: { promotion: 2 },
+  },
+  "2023": {
+    j1: { relegation: 18 },
+    j2: { promotion: 2, playoff: 6, relegation: 21 },
+    j3: { promotion: 2 },
+  },
+  "2024": {
+    j1: { relegation: 18 },
+    j2: { promotion: 2, playoff: 6, relegation: 18 },
+    j3: { promotion: 2, playoff: 6 },
+  },
+  "2025": {
+    j1: { relegation: 18 },
+    j2: { promotion: 2, playoff: 6, relegation: 18 },
+    j3: { promotion: 2, playoff: 6 },
+  },
+  // ※要確認：2026/27 試合実施要項で降格の枠を確かめる（spec 4 章 画面 2）
+  "2026-2027": {
+    j1: { relegation: 18 },
+    j2: { promotion: 2, playoff: 6, relegation: 18 },
+    j3: { promotion: 2, playoff: 6 },
+  },
+};

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { SeasonTrends } from "@/components/SeasonTrends";
+import { attackTrail } from "@/lib/attackTrail";
 import { categoryRankSeries } from "@/lib/categoryHistory";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import type { Category } from "@/lib/types";
@@ -11,8 +12,11 @@ const trend = (season: string, category: Category, rank: number | null, opts: Pa
   played: rank === null ? 0 : 30,
   scored: 1.2,
   conceded: 1.1,
-  homePoints: 1.5,
-  awayPoints: 1.2,
+  won: 0,
+  drawn: 0,
+  lost: 0,
+  goalDiff: 0,
+  points: 0,
   rank,
   round: 38,
   settled: true,
@@ -32,14 +36,25 @@ function show(ts: SeasonTrend[] = trends) {
 }
 
 describe("AC61 所属カテゴリと順位の推移（表示）", () => {
-  it("年ごとの特徴の、平均得点・平均失点のグラフの上に見出しとグラフが出る", () => {
-    show();
-    const region = screen.getByRole("region", { name: "年ごとの特徴" });
+  it("過去の順位表の、表の下に見出しとグラフが出る（攻撃と守備の推移より前）", () => {
+    render(
+      <SeasonTrends
+        clubId="x"
+        season="2026-2027"
+        trends={trends}
+        categoryRanks={categoryRankSeries(trends)}
+        trail={attackTrail(trends, "2026-2027")}
+      />,
+    );
+    const region = screen.getByRole("region", { name: "過去の順位表" });
     const heading = within(region).getByRole("heading", { level: 3, name: "所属カテゴリと順位" });
     const chart = within(region).getByRole("figure", { name: "所属カテゴリと順位の推移" });
-    const trendsChart = within(region).getByRole("figure", { name: "年ごとの平均得点・平均失点" });
+    const trendsChart = within(region).getByRole("figure", { name: "攻撃と守備の推移" });
     expect(heading.nextElementSibling).toBe(chart);
-    // DOM の順で、推移のグラフが平均得点・平均失点のグラフより前
+    // 表がグラフより前（AC61 の改訂：表の下）
+    const table = within(region).getByRole("table");
+    expect(table.compareDocumentPosition(chart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // DOM の順で、所属カテゴリと順位のグラフが攻撃と守備の推移より前
     expect(chart.compareDocumentPosition(trendsChart) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

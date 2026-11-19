@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FIXTURES } from "./uiFixture";
 
@@ -22,8 +22,10 @@ const { default: ClubPage } = clubPageModule;
 const params = (category: string, clubId: string) =>
   ({ params: Promise.resolve({ category, clubId }) }) as never;
 
-/** 節ごとの結果の表：[節, 対戦相手, スコア, 結果, 勝ち点, 順位] */
+/** 節ごとの結果の表：[節, 対戦相手, スコア, 結果, 勝ち点, 順位]。未実施の行は「未実施の試合を表示」を押して出す（AC69） */
 function matchRows() {
+  const toggle = screen.queryByRole("button", { name: /^未実施の試合を表示/ });
+  if (toggle) fireEvent.click(toggle);
   const table = within(screen.getByRole("region", { name: "節ごとの結果" })).getByRole("table");
   return within(table)
     .getAllByRole("row")
@@ -63,7 +65,7 @@ describe("AC7 クラブ詳細", () => {
   it("現在の順位と勝ち点を表示し、対戦相手は相手の詳細ページへリンクする", async () => {
     render(await ClubPage(params("j1", "j1aa")));
     const summary = screen.getByRole("region", { name: "現在の成績" });
-    // 順位の見通しのバーの端にも「1位」があるので、「現在の順位」の項目の中で探す
+    // 「現在の順位」の項目の中で探す
     const rankItem = within(summary).getByText("現在の順位").parentElement!;
     expect(within(rankItem).getByText("1位")).toBeInTheDocument();
     expect(within(summary).getByText("7")).toBeInTheDocument();

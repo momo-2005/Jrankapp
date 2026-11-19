@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { badgeSrc } from "@/lib/badge";
 import { clubColorVars } from "@/lib/color";
 import type { Club } from "@/lib/types";
-import { ClubBadge } from "./ClubBadge";
 
 type Props = {
   /** 画面 1 の URL（例 `/j1`、`/seasons/2025/j2`）。詳細ページへのリンクの土台 */
@@ -56,9 +54,8 @@ export function ClubSelector({
                 aria-label={`${club.name}を表示`}
               />
               <span className="swatch" style={clubColorVars(club.color)} aria-hidden />
-              {/* 色見本は線との対応を示す凡例なので残し、その右にエンブレムを足す（spec 4 章 画面 2） */}
-              <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" fallback="none" />
-              {club.shortName}
+              {/* 色見本は線との対応を示す凡例なので残す（エンブレムは出さない。spec AC80） */}
+              <span className="club-toggle-name">{club.shortName}</span>
             </label>
             <Link
               href={`${basePath}/clubs/${club.clubId}`}

@@ -2,8 +2,11 @@ name: Update match data
 
 on:
   schedule:
-    # JST 6:00（cron は UTC）
-    - cron: "0 21 * * *"
+    # cron は UTC。毎時 0 分は混んで遅れやすいので 17 分に起動する（spec 5.1）
+    # JST 15:17〜24:17 の毎時（試合の多い夕方〜夜）
+    - cron: "17 6-15 * * *"
+    # JST 6:17（試合の無い深夜〜昼の分を朝に 1 回）
+    - cron: "17 21 * * *"
   workflow_dispatch:
     inputs:
       full:
@@ -34,6 +37,9 @@ jobs:
       - run: npm ci
 
       - name: Fetch results
+        # 429 の待ちが続いても毎時の実行が長引かないよう、取り込みだけに制限時間を付ける。
+        # 時間切れでも、それまでに成功したカテゴリのファイルは書き込み済みなので、次のコミットで反映する（spec 5.1）
+        timeout-minutes: ${{ inputs.full && 50 || 20 }}
         env:
           THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
         run: npm run update-data -- ${{ inputs.full && '--full' || '' }}
@@ -51,4 +57,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add 'data/*.json'
           git commit -m "chore(data): 試合結果を更新"
-          git push
+          # 取り込み中に main が進んでいたら、取り込み直して push し直す（最大 3 回。spec 5.1）
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+          done
+          exit 1

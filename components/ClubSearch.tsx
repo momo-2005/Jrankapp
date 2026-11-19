@@ -2,9 +2,7 @@
 
 import Link from "next/link";
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type Ref } from "react";
-import { badgeSrc } from "@/lib/badge";
 import { searchAffiliation, searchClubs, searchHref } from "@/lib/clubSearch";
-import { ClubBadge } from "./ClubBadge";
 import { SearchIcon } from "./NavIcons";
 import { useSearchCatalog } from "./SearchCatalog";
 
@@ -107,7 +105,6 @@ export function ClubSearch({ ref, onNavigate }: Props) {
                   onMouseEnter={() => setActive(i)}
                   onClick={reset}
                 >
-                  <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" />
                   <span className="club-search-name">{club.name}</span>
                   <span className="club-search-affiliation">{searchAffiliation(club)}</span>
                 </Link>

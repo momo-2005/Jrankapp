@@ -18,7 +18,17 @@ type Props = {
 };
 
 const resultOf = (m: HistoryMatch) =>
-  m.goalsFor > m.goalsAgainst ? RESULT_LABELS.win : m.goalsFor === m.goalsAgainst ? RESULT_LABELS.draw : RESULT_LABELS.loss;
+  m.goalsFor > m.goalsAgainst ? "win" : m.goalsFor === m.goalsAgainst ? "draw" : "loss";
+
+/** 試合の行の片側：略称だけ（エンブレムは出さない。spec AC80） */
+function Side({ club, side }: { club: Club | undefined; side: "home" | "away" }) {
+  if (!club) return <span className={`h2h-side h2h-${side}`}>—</span>;
+  return (
+    <span className={`h2h-side h2h-${side}`}>
+      <span className="h2h-name">{club.shortName}</span>
+    </span>
+  );
+}
 
 /** 対戦成績（spec 4 章 画面 3「対戦成績」） */
 export function HeadToHead({ data, club, history, initialOpponentId }: Props) {
@@ -37,6 +47,7 @@ export function HeadToHead({ data, club, history, initialOpponentId }: Props) {
     [history, opponentId],
   );
   const selectId = useId();
+  const opponent = opponents.find((c) => c.clubId === opponentId);
 
   if (opponentId === null || result === null) return null;
 
@@ -69,23 +80,36 @@ export function HeadToHead({ data, club, history, initialOpponentId }: Props) {
                   <th scope="col">カテゴリ</th>
                   <th scope="col" className="num">節</th>
                   <th scope="col">H/A</th>
-                  <th scope="col" className="num">スコア</th>
+                  <th scope="col" className="h2h-match-head">試合</th>
                   <th scope="col">結果</th>
                 </tr>
               </thead>
               <tbody>
-                {result.matches.map((m) => (
-                  <tr key={`${m.season}:${m.matchId}`} data-match-id={m.matchId}>
-                    <td>{seasonLabel(m.season)}</td>
-                    <td>{CATEGORY_LABELS[m.category]}</td>
-                    <td className="num">{m.round}</td>
-                    <td>{m.isHome ? "H" : "A"}</td>
-                    <td className="num">
-                      {m.goalsFor}–{m.goalsAgainst}
-                    </td>
-                    <td>{resultOf(m)}</td>
-                  </tr>
-                ))}
+                {result.matches.map((m) => {
+                  const r = resultOf(m);
+                  // スコアはホーム–アウェイの順（spec 4 章 画面 3「対戦成績」）
+                  const [homeGoals, awayGoals] = m.isHome ? [m.goalsFor, m.goalsAgainst] : [m.goalsAgainst, m.goalsFor];
+                  return (
+                    <tr key={`${m.season}:${m.matchId}`} data-match-id={m.matchId}>
+                      <td>{seasonLabel(m.season)}</td>
+                      <td>{CATEGORY_LABELS[m.category]}</td>
+                      <td className="num">{m.round}</td>
+                      <td>
+                        <span className={m.isHome ? "ha-tag ha-home" : "ha-tag ha-away"}>{m.isHome ? "H" : "A"}</span>
+                      </td>
+                      <td>
+                        <span className="h2h-match">
+                          <Side club={m.isHome ? club : opponent} side="home" />
+                          <span className={`h2h-score score-${r}`}>
+                            {homeGoals}–{awayGoals}
+                          </span>
+                          <Side club={m.isHome ? opponent : club} side="away" />
+                        </span>
+                      </td>
+                      <td className={`result-${r}`}>{RESULT_LABELS[r]}</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

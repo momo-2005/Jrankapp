@@ -1,8 +1,14 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { clubPath, seasonLabel } from "@/lib/seasons";
 import { similarPastKey, similarPastStats, SIMILAR_POINTS_RANGE, type SimilarPastView } from "@/lib/similarPast";
 import type { Category } from "@/lib/types";
+
+/** 初めに出す行の数（spec 4 章 画面 3「一覧の折りたたみ」） */
+export const SIMILAR_VISIBLE_ROWS = 3;
 
 type Props = {
   similar: SimilarPastView;
@@ -16,6 +22,9 @@ export function SimilarPastClubs({ similar, category, clubCount }: Props) {
   const from = Math.max(0, points - SIMILAR_POINTS_RANGE);
   const to = points + SIMILAR_POINTS_RANGE;
   const stats = similarPastStats(clubs);
+  const [expanded, setExpanded] = useState(false);
+  const hidden = clubs.length - SIMILAR_VISIBLE_ROWS;
+  const shown = expanded || hidden <= 0 ? clubs : clubs.slice(0, SIMILAR_VISIBLE_ROWS);
 
   return (
     <section className="club-matches similar-past" aria-labelledby="similar-past-heading">
@@ -42,7 +51,7 @@ export function SimilarPastClubs({ similar, category, clubCount }: Props) {
                 </tr>
               </thead>
               <tbody>
-                {clubs.map((c) => (
+                {shown.map((c) => (
                   <tr key={similarPastKey(c.season, c.clubId)}>
                     <td>{seasonLabel(c.season)}</td>
                     <td className="club-name">
@@ -57,6 +66,16 @@ export function SimilarPastClubs({ similar, category, clubCount }: Props) {
               </tbody>
             </table>
           </div>
+          {hidden > 0 ? (
+            <button
+              type="button"
+              className="more-toggle"
+              aria-expanded={expanded}
+              onClick={() => setExpanded((v) => !v)}
+            >
+              {expanded ? "折りたたむ" : `さらに表示（残り ${hidden}クラブ）`}
+            </button>
+          ) : null}
         </>
       )}
       {seasons.length > 0 ? (

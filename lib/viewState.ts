@@ -63,3 +63,19 @@ export const lastQueryKey = (category: string, season: string = SEASON) => `jran
 
 /** 覚えておいたクエリとして使ってよい形か（自分で書いた値だけを通す） */
 export const isStoredQuery = (value: string) => /^(\?[a-z0-9=,&-]*)?$/.test(value);
+
+/**
+ * カテゴリタブで引き継ぐクエリ（spec 4 章 画面 1「カテゴリタブを押す」）。
+ * section・view・table だけを、知っている値で省略時と違うときに限って残す。clubs・focus は引き継がない
+ */
+export function carriedQuery(search: string): string {
+  const params = new URLSearchParams(search);
+  const parts: string[] = [];
+  const view = params.get("view");
+  if (view === "rank" || view === "gap") parts.push(`view=${view}`);
+  const table = STANDINGS_TABLES.find((t) => t === params.get("table"));
+  if (table !== undefined && table !== "all") parts.push(`table=${table}`);
+  const section = SECTIONS.find((s) => s === params.get("section"));
+  if (section !== undefined && section !== "chart") parts.push(`section=${section}`);
+  return parts.length > 0 ? `?${parts.join("&")}` : "";
+}

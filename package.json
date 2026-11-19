@@ -10,7 +10,6 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "update-data": "tsx scripts/update-data.ts",
-    "update-badges": "tsx scripts/update-badges.ts",
     "fetch-season": "tsx scripts/fetch-season.ts"
   },
   "dependencies": {

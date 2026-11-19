@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   clubMatchRows,
   clubRecords,
@@ -13,13 +13,14 @@ import {
 } from "@/lib/clubDetail";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
+import { clubFormSeries } from "@/lib/form";
 import type { HistoryMatch } from "@/lib/headToHead";
 import { compareToLeague, type LeagueAverages } from "@/lib/leagueAverage";
 import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
-import type { RankRange } from "@/lib/rankRange";
 import type { SimilarPastView } from "@/lib/similarPast";
 import type { SituationalRecord } from "@/lib/situational";
 import type { Club, SeasonData } from "@/lib/types";
+import { FormChart } from "./FormChart";
 import { HeadToHead } from "./HeadToHead";
 import { SimilarPastClubs } from "./SimilarPastClubs";
 import { ProgressChart } from "./ProgressChart";
@@ -32,8 +33,6 @@ type Props = {
   club: Club;
   /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合。省略時は対戦記録なし */
   history?: readonly HistoryMatch[];
-  /** 最終順位の範囲（spec 5.7。サーバー側で計算して渡す）。省略時は出さない */
-  rankRange?: RankRange;
   /** 過去の似た勝ち点のクラブ（spec 5.8。サーバー側で計算して渡す）。null・省略時は出さない */
   similar?: SimilarPastView | null;
   /** 条件別の成績（spec 5.9。サーバー側で計算して渡す）。null・省略時は出さない */
@@ -45,8 +44,9 @@ type Props = {
 const NO_HISTORY: readonly HistoryMatch[] = [];
 
 /** クラブ詳細ページの本体（spec 4 章 画面 3） */
-export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, similar, situational, league }: Props) {
+export function ClubDetail({ data, club, history = NO_HISTORY, similar, situational, league }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
+  const form = useMemo(() => clubFormSeries(data, club.clubId), [data, club.clubId]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
   const current = summary.standing;
@@ -54,6 +54,11 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
   const outlook = pointsOutlook(data, club.clubId, current);
   const records = useMemo(() => clubRecords(rows), [rows]);
   const split = useMemo(() => opponentSplit(data, club.clubId), [data, club.clubId]);
+  /** 未実施の行の折りたたみ（spec 4 章 画面 3）。終わった試合が無ければ初めから全試合を出す */
+  const [showPending, setShowPending] = useState(false);
+  const pendingCount = rows.filter((row) => row.result === "none").length;
+  const canFold = pendingCount > 0 && pendingCount < rows.length;
+  const shownRows = canFold && !showPending ? rows.filter((row) => row.result !== "none") : rows;
 
   /** リーグ平均との比較（spec 5.10）。league が無い・自クラブの消化済みの試合が 0 なら比較なし */
   const compares = league !== undefined && current !== null && current.played > 0;
@@ -128,19 +133,6 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
               <span className="summary-sub">最大 {outlook.max} 点</span>
             </dd>
           </div>
-          {rankRange ? (
-            <div className="summary-range">
-              <dt>順位の見通し</dt>
-              <dd>
-                <RankOutlook
-                  range={rankRange}
-                  settled={data.matches.every((m) => m.status === "finished")}
-                  current={current ? current.rank : null}
-                  clubCount={data.clubs.length}
-                />
-              </dd>
-            </div>
-          ) : null}
           <div className="summary-recent">
             <dt>直近5試合</dt>
             <dd
@@ -181,91 +173,94 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
         </dl>
       </section>
 
-      {/* 最終順位の範囲（要約）の下 */}
+      {/* 要約の下 */}
       {similar ? <SimilarPastClubs similar={similar} category={data.category} clubCount={data.clubs.length} /> : null}
 
-      <section className="club-summary club-records" aria-labelledby="club-records-heading">
-        <h2 id="club-records-heading">記録</h2>
-        <dl>
-          {recordItems.map(([label, text, v]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd className={toneClass(v.cmp)}>{text}</dd>
-              <VsLeague {...v} />
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {split ? (
-        <section className="club-summary club-records club-split" aria-labelledby="club-split-heading">
-          <h2 id="club-split-heading">上位・下位との相性</h2>
+      {/* 記録・上位・下位との相性・条件別の成績を横に並べる（spec 4 章 画面 3「欄の並べ方」） */}
+      <div className="club-panels">
+        <section className="club-summary club-records" aria-labelledby="club-records-heading">
+          <h2 id="club-records-heading">記録</h2>
           <dl>
-            {[split.upper, split.lower].map((side, i) => {
-              const v = vs(perGame(side), i === 0 ? league?.split.upper : league?.split.lower, 2);
-              return (
-                <div key={i}>
-                  <dt>
-                    {i === 0 ? "上位" : "下位"}（{side.fromRank}〜{side.toRank}位）との試合
-                  </dt>
-                  <dd className={toneClass(v.cmp)}>{splitLabel(side)}</dd>
-                  <VsLeague {...v} unit="点" />
-                </div>
-              );
-            })}
+            {recordItems.map(([label, text, v]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd className={toneClass(v.cmp)}>{text}</dd>
+                <VsLeague {...v} />
+              </div>
+            ))}
           </dl>
         </section>
-      ) : null}
 
-      {situational ? (
-        <section className="club-summary club-records club-situational" aria-labelledby="club-situational-heading">
-          <h2 id="club-situational-heading">条件別の成績</h2>
-          {/* 間隔・曜日・時間帯の 3 つのまとまり。間隔の下に小さく注記（spec 4 章 画面 3） */}
-          {(
-            [
-              {
-                name: "間隔",
-                rows: [
-                  ["中3日以下", situational.rest.short, league?.situational.rest.short],
-                  ["中4〜6日", situational.rest.mid, league?.situational.rest.mid],
-                  ["中7日以上", situational.rest.long, league?.situational.rest.long],
-                ],
-                note: "シーズン最初の試合は数えていません",
-              },
-              {
-                name: "曜日",
-                rows: [
-                  ["平日", situational.day.weekday, league?.situational.day.weekday],
-                  ["土日", situational.day.weekend, league?.situational.day.weekend],
-                ],
-              },
-              {
-                name: "時間帯",
-                rows: [
-                  ["デーゲーム（17時より前）", situational.time.day, league?.situational.time.day],
-                  ["ナイトゲーム（17時以降）", situational.time.night, league?.situational.time.night],
-                ],
-              },
-            ] as const
-          ).map((group) => (
-            <div key={group.name} className="situational-group">
-              <dl aria-label={group.name}>
-                {group.rows.map(([label, record, average]) => {
-                  const v = vs(perGame(record), average, 2);
-                  return (
-                    <div key={label}>
-                      <dt>{label}</dt>
-                      <dd className={toneClass(v.cmp)}>{splitLabel(record)}</dd>
-                      <VsLeague {...v} unit="点" />
-                    </div>
-                  );
-                })}
-              </dl>
-              {"note" in group ? <p className="summary-note">{group.note}</p> : null}
-            </div>
-          ))}
-        </section>
-      ) : null}
+        {split ? (
+          <section className="club-summary club-records club-split" aria-labelledby="club-split-heading">
+            <h2 id="club-split-heading">上位・下位との相性</h2>
+            <dl>
+              {[split.upper, split.lower].map((side, i) => {
+                const v = vs(perGame(side), i === 0 ? league?.split.upper : league?.split.lower, 2);
+                return (
+                  <div key={i}>
+                    <dt>
+                      {i === 0 ? "上位" : "下位"}（{side.fromRank}〜{side.toRank}位）との試合
+                    </dt>
+                    <dd className={toneClass(v.cmp)}>{splitLabel(side)}</dd>
+                    <VsLeague {...v} unit="点" />
+                  </div>
+                );
+              })}
+            </dl>
+          </section>
+        ) : null}
+
+        {situational ? (
+          <section className="club-summary club-records club-situational" aria-labelledby="club-situational-heading">
+            <h2 id="club-situational-heading">条件別の成績</h2>
+            {/* 間隔・曜日・時間帯の 3 つのまとまり。間隔の下に小さく注記（spec 4 章 画面 3） */}
+            {(
+              [
+                {
+                  name: "間隔",
+                  rows: [
+                    ["中3日以下", situational.rest.short, league?.situational.rest.short],
+                    ["中4〜6日", situational.rest.mid, league?.situational.rest.mid],
+                    ["中7日以上", situational.rest.long, league?.situational.rest.long],
+                  ],
+                  note: "シーズン最初の試合は数えていません",
+                },
+                {
+                  name: "曜日",
+                  rows: [
+                    ["平日", situational.day.weekday, league?.situational.day.weekday],
+                    ["土日", situational.day.weekend, league?.situational.day.weekend],
+                  ],
+                },
+                {
+                  name: "時間帯",
+                  rows: [
+                    ["デーゲーム（17時より前）", situational.time.day, league?.situational.time.day],
+                    ["ナイトゲーム（17時以降）", situational.time.night, league?.situational.time.night],
+                  ],
+                },
+              ] as const
+            ).map((group) => (
+              <div key={group.name} className="situational-group">
+                <dl aria-label={group.name}>
+                  {group.rows.map(([label, record, average]) => {
+                    const v = vs(perGame(record), average, 2);
+                    return (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd className={toneClass(v.cmp)}>{splitLabel(record)}</dd>
+                        <VsLeague {...v} unit="点" />
+                      </div>
+                    );
+                  })}
+                </dl>
+                {"note" in group ? <p className="summary-note">{group.note}</p> : null}
+              </div>
+            ))}
+          </section>
+        ) : null}
+      </div>
 
       {progress.length > 0 ? (
         <section className="club-charts progress">
@@ -276,7 +271,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
               clubs={[club]}
               mode="points"
               clubCount={data.clubs.length}
-              height={260}
+              height={200}
             />
           </div>
           <div>
@@ -286,8 +281,13 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
               clubs={[club]}
               mode="rank"
               clubCount={data.clubs.length}
-              height={260}
+              height={200}
             />
+          </div>
+          <div>
+            <h2>調子の推移</h2>
+            <p className="summary-note">各節の終了時点の、直近5試合の1試合平均勝ち点</p>
+            <FormChart series={form} club={club} height={200} />
           </div>
         </section>
       ) : (
@@ -311,7 +311,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
               </tr>
             </thead>
             <tbody>
-              {rows.map((row) => (
+              {shownRows.map((row) => (
                 <tr
                   key={row.match.matchId}
                   data-match-id={row.match.matchId}
@@ -338,68 +338,19 @@ export function ClubDetail({ data, club, history = NO_HISTORY, rankRange, simila
             </tbody>
           </table>
         </div>
+        {canFold ? (
+          <button
+            type="button"
+            className="more-toggle"
+            aria-expanded={showPending}
+            onClick={() => setShowPending((v) => !v)}
+          >
+            {showPending ? "未実施の試合を隠す" : `未実施の試合を表示（${pendingCount}試合）`}
+          </button>
+        ) : null}
       </section>
 
       <HeadToHead data={data} club={club} history={history} initialOpponentId={next?.opponent?.clubId ?? null} />
-    </>
-  );
-}
-
-/** 順位 r の、バーの左端からの割合（spec 4 章 画面 3「順位の見通し」）。「5.26%」の形 */
-const barPosition = (r: number, n: number) => `${(n <= 1 ? 0 : ((r - 1) / (n - 1)) * 100).toFixed(2)}%`;
-
-/** 順位の見通し：順位のバーと文章（spec 4 章 画面 3）。「昇格」「降格」などの言葉は出さない */
-function RankOutlook({
-  range,
-  settled,
-  current,
-  clubCount,
-}: {
-  range: RankRange;
-  settled: boolean;
-  /** 今の順位。消化済みの試合が無ければ null */
-  current: number | null;
-  clubCount: number;
-}) {
-  const fixed = range.best === range.worst;
-  const now = current === null ? "" : `（今は ${current}位）`;
-  return (
-    <>
-      <div className="rank-bar" aria-hidden="true">
-        <div className="rank-bar-track">
-          {!settled && !fixed ? (
-            <span
-              className="rank-bar-fill"
-              style={{
-                left: barPosition(range.best, clubCount),
-                width: `${(clubCount <= 1 ? 0 : ((range.worst - range.best) / (clubCount - 1)) * 100).toFixed(2)}%`,
-              }}
-            />
-          ) : null}
-          {current !== null ? <span className="rank-bar-dot" style={{ left: barPosition(current, clubCount) }} /> : null}
-        </div>
-        <div className="rank-bar-ends">
-          <span>1位</span>
-          <span>{clubCount}位</span>
-        </div>
-      </div>
-      {settled ? (
-        <p className="rank-outlook-main">最終順位 {range.best}位</p>
-      ) : (
-        <>
-          <p className="rank-outlook-main">
-            {range.estimated ? "（目安）" : ""}
-            {fixed ? `最終順位は ${range.best}位で決まり${now}` : `最終順位は ${range.best}〜${range.worst}位のどこか${now}`}
-          </p>
-          {!fixed ? (
-            <>
-              <p className="summary-note">最高 {range.best}位：残りを全勝し、ほかの試合の結果も味方したとき</p>
-              <p className="summary-note">最低 {range.worst}位：残りを全敗し、ほかの試合の結果も向かい風だったとき</p>
-            </>
-          ) : null}
-          <p className="summary-note">勝ち点だけで数えた範囲です。同じ勝ち点のときの順位（得失点差など）は数えていません</p>
-        </>
-      )}
     </>
   );
 }

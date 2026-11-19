@@ -42,11 +42,6 @@ export function roundUrl(key: string, leagueId: string, round: number, season: s
   return `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(key)}/eventsround.php?${params}`;
 }
 
-export function teamUrl(key: string, sourceTeamId: string): string {
-  const params = new URLSearchParams({ id: sourceTeamId });
-  return `https://www.thesportsdb.com/api/v1/json/${encodeURIComponent(key)}/lookupteam.php?${params}`;
-}
-
 /** 取得して JSON として読む。label はエラーメッセージ用（例「第3節」） */
 async function fetchJson(fetchImpl: FetchLike, url: string, label: string): Promise<unknown> {
   const res = await fetchImpl(url);
@@ -82,22 +77,6 @@ export async function fetchRound(
     throw new IngestError(`第${round}節の応答の events が配列ではありません`);
   }
   return events as TsdbEvent[];
-}
-
-/**
- * 1 クラブの strBadge を取得する（spec 5.3-2）。エンブレムが無ければ null。
- * teams が無い・別のクラブが返ったときは取得の失敗にする
- */
-export async function fetchTeamBadge(fetchImpl: FetchLike, key: string, sourceTeamId: string): Promise<string | null> {
-  const label = `クラブ ${sourceTeamId} `;
-  const json = await fetchJson(fetchImpl, teamUrl(key, sourceTeamId), label);
-  const teams = (json as { teams?: unknown } | null)?.teams;
-  const team = Array.isArray(teams) ? (teams[0] as { idTeam?: unknown; strBadge?: unknown } | undefined) : undefined;
-  if (!team) throw new IngestError(`${label}の応答に teams がありません`);
-  if (team.idTeam !== sourceTeamId) {
-    throw new IngestError(`${label}の応答が別のクラブです (idTeam=${String(team.idTeam)})`);
-  }
-  return typeof team.strBadge === "string" && team.strBadge !== "" ? team.strBadge : null;
 }
 
 // spec 5.1-2-3 の状態の対応表
