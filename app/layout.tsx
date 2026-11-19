@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="ja">
       <body>
         <header className="site-header">
-          <Link href="/j1" className="site-title">
+          <Link href="/" className="site-title">
             <SiteIcon />
             TableTrace
           </Link>

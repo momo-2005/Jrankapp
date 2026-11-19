@@ -13,6 +13,8 @@ vi.mock("next/navigation", () => ({
   }),
 }));
 
+vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
+
 vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: "j1" | "j2" | "j3") => FIXTURES[c],
@@ -24,12 +26,13 @@ const { default: CategoryPage } = await import("@/app/[category]/page");
 
 const params = (category: string) => ({ params: Promise.resolve({ category }) }) as never;
 
-// AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る。/ はお気に入りが無ければ /j1 へ移る
+// AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る。/ はリダイレクトせずホームページを出す（AC79）
 describe("AC4 カテゴリ切り替え", () => {
-  it("/ はお気に入りが無ければ /j1 へ移る", () => {
+  it("/ はリダイレクトせず、ホームページを出す", async () => {
     window.localStorage.clear();
-    render(<Home />);
-    expect(replace).toHaveBeenCalledWith("/j1");
+    render(await Home());
+    expect(replace).not.toHaveBeenCalled();
+    expect(screen.getByRole("heading", { level: 1, name: "ホーム" })).toBeInTheDocument();
   });
 
   it("/j2 ではクラブ選択パネルと順位表に J2 のクラブだけが出る", async () => {

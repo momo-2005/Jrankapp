@@ -19,10 +19,10 @@ const header = () => {
 
 // AC52：サイト名 TableTrace
 describe("AC52 サイト名 TableTrace", () => {
-  it("ヘッダーのリンクの文字が TableTrace で、リンク先は /j1", () => {
+  it("ヘッダーのリンクの文字が TableTrace で、リンク先は /（ホームページ）", () => {
     const link = header().querySelector("a.site-title")!;
     expect(link.textContent?.trim()).toBe("TableTrace");
-    expect(link.getAttribute("href")).toBe("/j1");
+    expect(link.getAttribute("href")).toBe("/");
   });
 
   it("トップの title は「TableTrace｜Jリーグ 勝ち点・順位推移」", () => {

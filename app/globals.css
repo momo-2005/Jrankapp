@@ -464,6 +464,91 @@ button {
 }
 
 /* 画面 1 の見出しの下：お気に入りクラブの次の試合 */
+/* ホームページ（spec 4 章「トップページ `/`（ホームページ）」） */
+.home-section {
+  margin: 0 0 40px;
+}
+
+.home-section h2 {
+  margin: 0 0 12px;
+}
+
+.home .empty {
+  padding: 24px 16px;
+}
+
+.home-today-group + .home-today-group {
+  margin-top: 20px;
+}
+
+.home-today-group h3 {
+  margin: 0 0 8px;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+.home-favorites {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-favorite-card {
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.home-favorite-card p {
+  margin: 0;
+}
+
+.home-favorite-card p + p {
+  margin-top: 4px;
+}
+
+.home-favorite-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.home-favorite-category,
+.home-favorite-record {
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.home-favorite-rank {
+  font-family: var(--font-num);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.home-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-categories .action-button {
+  display: inline-block;
+  min-width: 64px;
+  text-align: center;
+  text-decoration: none;
+}
+
 .favorite-next {
   list-style: none;
   margin: 0 0 12px;
