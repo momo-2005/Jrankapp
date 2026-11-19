@@ -1,14 +1,14 @@
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HomeView } from "@/components/HomeView";
-import { homeClubSummaries } from "@/lib/home";
+import { FAVORITES_KEY } from "@/lib/favorites";
+import { dayMatches, matchDates } from "@/lib/home";
 import type { Match, SeasonData } from "@/lib/types";
 import { seasonFor } from "./uiFixture";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }), usePathname: () => "/" }));
 
-/** 2026-11-20 19:30（JST） */
-const NOW = new Date("2026-11-20T10:30:00Z");
+const DAY = "2026-11-20";
 
 const match = (
   matchId: string,
@@ -44,28 +44,35 @@ function seasons(): SeasonData[] {
   ];
 }
 
-function renderHome(data: SeasonData[], now = NOW) {
-  render(<HomeView now={now} seasons={data} summaries={homeClubSummaries(data)} />);
-  return screen.getByRole("region", { name: /^今日の試合/ });
+function renderDay(data: SeasonData[], day = DAY) {
+  render(<HomeView today={DAY} selected={day} rows={dayMatches(data, day)} matchDates={matchDates(data)} />);
+  return screen.getByRole("region", { name: /の試合$/ });
 }
 
 const rowsUnder = (section: HTMLElement, label: string) => {
   const h3 = within(section).getByRole("heading", { level: 3, name: label });
   return Array.from(h3.parentElement!.querySelectorAll<HTMLElement>("li"));
 };
+const h3Names = (section: HTMLElement) =>
+  within(section)
+    .queryAllByRole("heading", { level: 3 })
+    .map((h) => h.textContent);
 
-// AC90：ホームページの今日の試合
-describe("AC90 ホームページの今日の試合", () => {
-  it("見出しが「今日の試合（11/20(金)）」で、J1 に 2 行・J3 に 1 行、J2 の小見出しは無い", () => {
-    const section = renderHome(seasons());
-    expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent("今日の試合（11/20(金)）");
-    expect(within(section).getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(["J1", "J3"]);
+beforeEach(() => window.localStorage.clear());
+afterEach(() => window.localStorage.clear());
+
+// AC90：選んだ日の試合とお気に入りの試合
+describe("AC90 選んだ日の試合とお気に入りの試合", () => {
+  it("お気に入りが無ければ J1 に 2 行・J3 に 1 行で、J2 と「★ お気に入りクラブ」の小見出しは無い", () => {
+    const section = renderDay(seasons());
+    expect(within(section).getByRole("heading", { level: 2 })).toHaveTextContent("11/20(金)の試合");
+    expect(h3Names(section)).toEqual(["J1", "J3"]);
     expect(rowsUnder(section, "J1").map((li) => li.dataset.matchId)).toEqual(["t-a", "t-b"]);
     expect(rowsUnder(section, "J3").map((li) => li.dataset.matchId)).toEqual(["t-j3"]);
   });
 
   it("finished の行は「2–1」、scheduled の行は「vs」、日時の列は「19:00」", () => {
-    const section = renderHome(seasons());
+    const section = renderDay(seasons());
     const [a, b] = rowsUnder(section, "J1");
     expect(a.querySelector(".next-round-time")).toHaveTextContent(/^19:00$/);
     expect(a.querySelector(".round-score")).toHaveTextContent(/^vs$/);
@@ -73,14 +80,14 @@ describe("AC90 ホームページの今日の試合", () => {
   });
 
   it("延期・翌日の試合は出ない", () => {
-    const section = renderHome(seasons());
+    const section = renderDay(seasons());
     const ids = Array.from(section.querySelectorAll<HTMLElement>("li")).map((li) => li.dataset.matchId);
     expect(ids).not.toContain("t-post");
     expect(ids).not.toContain("t-tomorrow");
   });
 
   it("クラブ名は /{category}/clubs/{clubId} へのリンク", () => {
-    const section = renderHome(seasons());
+    const section = renderDay(seasons());
     const [a] = rowsUnder(section, "J1");
     expect(within(a).getByRole("link", { name: "J1AA クラブ" })).toHaveAttribute("href", "/j1/clubs/j1aa");
     expect(within(a).getByRole("link", { name: "J1DD クラブ" })).toHaveAttribute("href", "/j1/clubs/j1dd");
@@ -88,14 +95,37 @@ describe("AC90 ホームページの今日の試合", () => {
     expect(within(j3).getByRole("link", { name: "J3AA クラブ" })).toHaveAttribute("href", "/j3/clubs/j3aa");
   });
 
-  it("どのカテゴリにも今日の試合が無いときは「今日の試合はありません。」だけが出る", () => {
-    const section = renderHome(["j1", "j2", "j3"].map((c) => seasonFor(c as "j1")));
-    expect(within(section).getByText("今日の試合はありません。")).toBeInTheDocument();
-    expect(within(section).queryAllByRole("heading", { level: 3 })).toHaveLength(0);
+  it("お気に入りが j1bb・j3bb のとき、一番上にその 2 試合が J3 → J1 の順に出て、下には重ねて出ない", () => {
+    window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1bb", "j3bb"]));
+    const section = renderDay(seasons());
+    expect(h3Names(section)).toEqual(["★ お気に入りクラブ", "J1"]);
+    const favorites = rowsUnder(section, "★ お気に入りクラブ");
+    expect(favorites.map((li) => li.dataset.matchId)).toEqual(["t-j3", "t-b"]);
+    expect(favorites[0].querySelector(".next-round-time")).toHaveTextContent(/^J3 14:00$/);
+    expect(favorites[1].querySelector(".next-round-time")).toHaveTextContent(/^J1 19:00$/);
+    expect(rowsUnder(section, "J1").map((li) => li.dataset.matchId)).toEqual(["t-a"]);
+  });
+
+  it("過去シーズン（2025 年の J2）の試合のクラブ名は /seasons/2025/j2/clubs/{clubId} へのリンク", () => {
+    const past: SeasonData = {
+      ...seasonFor("j2"),
+      season: "2025",
+      matches: [match("p-1", "2025-05-03T05:00:00Z", "j2aa", "j2bb", "finished", [1, 0])],
+    };
+    const section = renderDay([...seasons(), past], "2025-05-03");
+    const [row] = rowsUnder(section, "J2");
+    expect(within(row).getByRole("link", { name: "J2AA クラブ" })).toHaveAttribute("href", "/seasons/2025/j2/clubs/j2aa");
+    expect(row.querySelector(".round-score")).toHaveTextContent("1–0");
+  });
+
+  it("その日の試合が無いときは「この日の試合はありません。」だけが出る", () => {
+    const section = renderDay(seasons(), "2026-11-22");
+    expect(within(section).getByText("この日の試合はありません。")).toBeInTheDocument();
+    expect(h3Names(section)).toHaveLength(0);
     expect(section.querySelectorAll("li")).toHaveLength(0);
   });
 
-  it("JST の日付で判定する（11/19 15:00Z〜は今日に入り、11/20 15:00Z〜は入らない）", () => {
+  it("JST の日付で判定する（11/19 15:00Z〜はその日に入り、11/20 15:00Z〜は入らない）", () => {
     const data = [
       withMatches(seasonFor("j1"), [
         match("edge-in", "2026-11-19T15:00:00Z", "j1aa", "j1bb", "scheduled"),
@@ -105,7 +135,7 @@ describe("AC90 ホームページの今日の試合", () => {
       seasonFor("j2"),
       seasonFor("j3"),
     ];
-    const section = renderHome(data);
+    const section = renderDay(data);
     expect(rowsUnder(section, "J1").map((li) => li.dataset.matchId)).toEqual(["edge-in"]);
     expect(rowsUnder(section, "J1")[0].querySelector(".next-round-time")).toHaveTextContent(/^00:00$/);
   });

@@ -1,70 +1,54 @@
 import Link from "next/link";
 import { CATEGORY_LABELS } from "@/lib/config";
-import { formatKickoffTime, formatTodayLabel, todayMatches, todayScoreLabel, type HomeClubSummary } from "@/lib/home";
-import { CATEGORIES, type SeasonData } from "@/lib/types";
+import { addDays, formatDayLong, formatDayShort, homeHref, type DayMatchRow } from "@/lib/home";
+import { CATEGORIES } from "@/lib/types";
 import { CompareSidebarLayout } from "./CompareSidebarLayout";
-import { HomeFavorites } from "./HomeFavorites";
-import { MatchSide } from "./MatchSide";
+import { HomeCalendar } from "./HomeCalendar";
+import { HomeDayMatches } from "./HomeDayMatches";
 
 type Props = {
-  /** ページを開いた時刻（「今日」を JST で決める） */
-  now: Date;
-  /** 現行シーズンの J1・J2・J3 */
-  seasons: readonly SeasonData[];
-  /** お気に入りのカードに使う、現行シーズンのクラブごとの要約 */
-  summaries: readonly HomeClubSummary[];
+  /** 今日（JST） */
+  today: string;
+  /** 選んでいる日（JST） */
+  selected: string;
+  /** 選んでいる日の試合（全シーズン・全カテゴリ。並べ替え済み） */
+  rows: readonly DayMatchRow[];
+  /** 試合のある日（カレンダーの印） */
+  matchDates: readonly string[];
 };
 
 /** ホームページ（spec 4 章「トップページ `/`（ホームページ）」） */
-export function HomeView({ now, seasons, summaries }: Props) {
-  const groups = todayMatches(seasons, now);
-  const clubsByCategory = new Map(seasons.map((d) => [d.category, new Map(d.clubs.map((c) => [c.clubId, c]))]));
+export function HomeView({ today, selected, rows, matchDates }: Props) {
+  const prev = addDays(selected, -1);
+  const next = addDays(selected, 1);
 
   return (
     <CompareSidebarLayout compareCurrent={false}>
       <div className="home">
         <h1>ホーム</h1>
 
-        <section className="home-section next-round" aria-labelledby="home-today-heading">
-          <h2 id="home-today-heading">今日の試合（{formatTodayLabel(now)}）</h2>
-          {groups.length === 0 ? (
-            <p className="empty">今日の試合はありません。</p>
-          ) : (
-            groups.map(({ category, matches }) => {
-              const clubs = clubsByCategory.get(category);
-              const basePath = `/${category}`;
-              return (
-                <div key={category} className="home-today-group">
-                  <h3>{CATEGORY_LABELS[category]}</h3>
-                  <ul className="next-round-list">
-                    {matches.map((match) => (
-                      <li key={match.matchId} data-match-id={match.matchId} data-status={match.status}>
-                        <span className="next-round-time">{formatKickoffTime(match.kickoff)}</span>
-                        <MatchSide
-                          clubId={match.homeClubId}
-                          club={clubs?.get(match.homeClubId)}
-                          side="home"
-                          basePath={basePath}
-                        />
-                        <span className={match.status === "finished" ? "round-score" : "round-score pending"}>
-                          {todayScoreLabel(match)}
-                        </span>
-                        <MatchSide
-                          clubId={match.awayClubId}
-                          club={clubs?.get(match.awayClubId)}
-                          side="away"
-                          basePath={basePath}
-                        />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })
-          )}
-        </section>
+        <nav className="home-date-nav" aria-label="日付の切り替え">
+          <Link href={homeHref(prev, today)} className="home-date-step" aria-label={`前の日 ${formatDayShort(prev)}`}>
+            ‹ {formatDayShort(prev)}
+          </Link>
+          <p className="home-date-current">
+            <span>{formatDayLong(selected)}</span>
+            {selected === today ? <span className="home-date-today">今日</span> : null}
+          </p>
+          <Link href={homeHref(next, today)} className="home-date-step" aria-label={`次の日 ${formatDayShort(next)}`}>
+            {formatDayShort(next)} ›
+          </Link>
+        </nav>
+        {selected !== today ? (
+          <p className="home-date-back">
+            <Link href="/">今日に戻る</Link>
+          </p>
+        ) : null}
 
-        <HomeFavorites summaries={summaries} />
+        {/* 選んでいる日が変わったら、カレンダーの月をその日の月に戻す */}
+        <HomeCalendar key={selected} selected={selected} today={today} matchDates={matchDates} />
+
+        <HomeDayMatches dayLabel={formatDayShort(selected)} rows={rows} />
 
         <section className="home-section" aria-labelledby="home-categories-heading">
           <h2 id="home-categories-heading">順位推移を見る</h2>

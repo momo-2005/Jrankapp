@@ -18,6 +18,7 @@ vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
 vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: "j1" | "j2" | "j3") => FIXTURES[c],
+  getAllSeasons: () => [FIXTURES.j1, FIXTURES.j2, FIXTURES.j3],
   findClub: (d: { clubs: { clubId: string }[] }, id: string) => d.clubs.find((c) => c.clubId === id),
 }));
 
@@ -30,7 +31,7 @@ const params = (category: string) => ({ params: Promise.resolve({ category }) })
 describe("AC4 カテゴリ切り替え", () => {
   it("/ はリダイレクトせず、ホームページを出す", async () => {
     window.localStorage.clear();
-    render(await Home());
+    render(await Home({ searchParams: Promise.resolve({}) } as never));
     expect(replace).not.toHaveBeenCalled();
     expect(screen.getByRole("heading", { level: 1, name: "ホーム" })).toBeInTheDocument();
   });
