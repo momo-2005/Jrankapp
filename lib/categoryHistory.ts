@@ -31,7 +31,7 @@ export type CategoryRankSeries = {
   segments: [number, number][];
 };
 
-/** 年ごとの特徴の行から作る。サイトの全シーズンは SEASONS（新しい順）を古い順にしたもの */
+/** 過去の順位表の行から作る。サイトの全シーズンは SEASONS（新しい順）を古い順にしたもの */
 export function categoryRankSeries(
   trends: readonly SeasonTrend[],
   allSeasons: readonly string[] = [...SEASONS].reverse(),

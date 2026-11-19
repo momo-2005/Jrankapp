@@ -1,11 +1,11 @@
 import { badgeSrc } from "@/lib/badge";
 import { CATEGORY_LABELS } from "@/lib/config";
-import { computeRankRange } from "@/lib/rankRange";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import type { SimilarPastView } from "@/lib/similarPast";
 import { computeSituationalRecord } from "@/lib/situational";
 import { computeLeagueAverages } from "@/lib/leagueAverage";
 import { categoryRankSeries } from "@/lib/categoryHistory";
+import { attackTrail } from "@/lib/attackTrail";
 import { availableSections } from "@/lib/sections";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
@@ -23,7 +23,7 @@ type Props = {
   club: Club;
   /** 対戦成績用の、そのクラブの全シーズン・全カテゴリの試合（lib/headToHead の clubHistory）。省略時は対戦記録なし */
   history?: readonly HistoryMatch[];
-  /** 年ごとの特徴（lib/seasonTrends の clubSeasonTrends）。省略時は出さない */
+  /** 過去の順位表（lib/seasonTrends の clubSeasonTrends）。省略時は出さない */
   trends?: readonly SeasonTrend[];
   /** 過去の似た勝ち点のクラブ（lib/similarPast の similarPastView）。null・省略時は出さない */
   similar?: SimilarPastView | null;
@@ -47,8 +47,7 @@ export function ClubPageBody({ data, club, history, trends, similar }: Props) {
         {seasonLabel(data.season)} {CATEGORY_LABELS[data.category]}
       </p>
       <ClubActions data={data} clubId={club.clubId} />
-      {/* 最終順位の範囲はサーバー側（ページを作るとき）で計算する（spec 5.7） */}
-      <ClubDetail data={data} club={club} history={history} rankRange={computeRankRange(data, club.clubId)}
+      <ClubDetail data={data} club={club} history={history}
         similar={similar}
         situational={computeSituationalRecord(data, club.clubId)}
         league={computeLeagueAverages(data)}
@@ -59,6 +58,8 @@ export function ClubPageBody({ data, club, history, trends, similar }: Props) {
           season={data.season}
           trends={trends}
           categoryRanks={categoryRankSeries(trends)}
+          trail={attackTrail(trends, data.season)}
+          color={club.color}
         />
       ) : null}
     </PageSidebarLayout>

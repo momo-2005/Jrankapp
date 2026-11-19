@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ClubDetail } from "@/components/ClubDetail";
 import { clubMatchRows, clubSummary } from "@/lib/clubDetail";
@@ -67,6 +67,8 @@ describe("AC13 クラブ詳細の要約", () => {
 
   it("一覧の見出し・H/A 表記・未実施の行の薄い表示", () => {
     render(<ClubDetail data={data} club={club("j1aa")} />);
+    // 未実施の行は「未実施の試合を表示」を押したあとに出る（AC69）
+    fireEvent.click(screen.getByRole("button", { name: /^未実施の試合を表示/ }));
     const table = within(screen.getByRole("region", { name: "節ごとの結果" })).getByRole("table");
     const headers = within(table).getAllByRole("columnheader").map((th) => th.textContent);
     expect(headers).toEqual(["節", "日時", "H/A", "対戦相手", "スコア", "結果", "累積勝ち点", "節終了時の順位"]);

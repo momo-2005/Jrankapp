@@ -91,16 +91,9 @@ describe("AC59 リーグ平均との比較（表示）", () => {
     for (const line of lines) expect(line).toMatch(/^(▲|▼|＝) リーグ平均 \d\.\d\d点（リーグ平均(より良い|より悪い|並み)）$/);
   });
 
-  it("最終勝ち点の見込み・順位の見通し・現在の順位・試合・成績・次の試合には比較が出ない", () => {
-    render(
-      <ClubDetail
-        data={data}
-        club={club("a")}
-        league={computeLeagueAverages(data)}
-        rankRange={{ best: 1, worst: 1, estimated: false }}
-      />,
-    );
-    for (const label of ["最終勝ち点の見込み", "順位の見通し", "現在の順位", "試合", "成績", "次の試合"]) {
+  it("最終勝ち点の見込み・現在の順位・試合・成績・次の試合には比較が出ない", () => {
+    render(<ClubDetail data={data} club={club("a")} league={computeLeagueAverages(data)} />);
+    for (const label of ["最終勝ち点の見込み", "現在の順位", "試合", "成績", "次の試合"]) {
       const box = screen.getByText(label, { selector: "dt" }).parentElement!;
       expect(box.querySelector(".vs-league")).toBeNull();
     }

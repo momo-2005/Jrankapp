@@ -2,7 +2,9 @@ import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FIXTURES } from "./uiFixture";
 
+const replace = vi.fn();
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ replace }),
   redirect: vi.fn((url: string) => {
     throw new Error(`REDIRECT:${url}`);
   }),
@@ -22,10 +24,12 @@ const { default: CategoryPage } = await import("@/app/[category]/page");
 
 const params = (category: string) => ({ params: Promise.resolve({ category }) }) as never;
 
-// AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る。/ は /j1 にリダイレクト
+// AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る。/ はお気に入りが無ければ /j1 へ移る
 describe("AC4 カテゴリ切り替え", () => {
-  it("/ は /j1 にリダイレクトされる", () => {
-    expect(() => Home()).toThrow("REDIRECT:/j1");
+  it("/ はお気に入りが無ければ /j1 へ移る", () => {
+    window.localStorage.clear();
+    render(<Home />);
+    expect(replace).toHaveBeenCalledWith("/j1");
   });
 
   it("/j2 ではクラブ選択パネルと順位表に J2 のクラブだけが出る", async () => {

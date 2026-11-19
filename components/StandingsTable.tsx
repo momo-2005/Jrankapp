@@ -12,6 +12,7 @@ import {
   type FormResult,
   type StandingsTableKind,
 } from "@/lib/standings";
+import { standingsZones, zoneOfRank } from "@/lib/standingsZones";
 import type { Club, SeasonData, StandingRow } from "@/lib/types";
 import { ClubBadge } from "./ClubBadge";
 
@@ -59,6 +60,9 @@ export function StandingsTable({
   const { favorites } = useFavorites();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const forms = useMemo(() => recentFormByClub(data, round, table), [data, round, table]);
+  // 境目の線は「全体」の表だけ（spec 4 章 画面 2「境目の線」）
+  const zones = table === "all" ? standingsZones(data.season, data.category, rows.length) : [];
+  const zoneAfterRank = new Map(zones.map((z) => [z.lineAfterRank, z]));
 
   if (lastRound === 0) return null;
 
@@ -149,11 +153,24 @@ export function StandingsTable({
             {rows.map((row) => {
               const club = clubsById.get(row.clubId);
               const favorite = favorites.has(row.clubId);
+              const line = zoneAfterRank.get(row.rank);
+              // お気に入りの行は、お気に入りの背景を優先して圏の背景を付けない（線は付ける）
+              const inZone = favorite ? undefined : zoneOfRank(zones, row.rank);
+              const className =
+                [
+                  favorite ? "favorite" : "",
+                  line ? `zone-line zone-line-${line.kind}` : "",
+                  inZone ? `zone-row zone-row-${inZone.kind}` : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ") || undefined;
               return (
                 <tr
                   key={row.clubId}
                   data-club-id={row.clubId}
-                  className={favorite ? "favorite" : undefined}
+                  data-zone-boundary={line?.kind}
+                  data-zone={inZone?.kind}
+                  className={className}
                   style={favorite && club ? clubColorVars(club.color) : undefined}
                 >
                   <td className="num sticky-rank">{row.rank}</td>
@@ -183,6 +200,17 @@ export function StandingsTable({
           </tbody>
         </table>
       </div>
+      {zones.length > 0 ? (
+        <p className="zone-legend">
+          {zones.map((zone, i) => (
+            <span key={zone.kind} className="zone-legend-item" data-zone={zone.kind}>
+              {i > 0 ? <span className="zone-legend-sep"> ／ </span> : null}
+              <span className={`zone-legend-mark zone-legend-mark-${zone.kind}`} aria-hidden />
+              {zone.label}
+            </span>
+          ))}
+        </p>
+      ) : null}
     </section>
   );
 }

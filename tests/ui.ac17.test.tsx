@@ -95,7 +95,8 @@ describe("AC17 過去シーズンの閲覧", () => {
     window.sessionStorage.setItem(lastQueryKey("j2", "2025"), "?view=rank");
     render(await clubModule.default(clubParams("2025", "j2", "j2aa")));
 
-    expect(screen.getByText("2025 J2")).toBeInTheDocument();
+    // 見出しの下のシーズン表記（攻撃と守備の推移のラベルにも「2025 J2」があるので場所を絞る）
+    expect(screen.getByText("2025 J2", { selector: ".club-season" })).toBeInTheDocument();
     const region = screen.getByRole("region", { name: "節ごとの結果" });
     const opponents = within(region).getAllByRole("link");
     expect(opponents.length).toBeGreaterThan(0);

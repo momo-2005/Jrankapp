@@ -21,6 +21,11 @@
   --win-badge: #176442;
   --draw-badge: #735517;
   --loss-badge: #ae313a;
+  /* 順位表の圏の色（spec 4 章 画面 2「境目の線」）。線は地に対して 3:1 以上 */
+  --zone-promotion: var(--win);
+  --zone-playoff: #1f5fa8;
+  --zone-playoff-relegation: var(--draw);
+  --zone-relegation: var(--loss);
   --radius: 0;
   --radius-sm: 3px;
   --content-width: 1184px;
@@ -51,6 +56,7 @@
     --win: #5fbf8a;
     --draw: #c9a24f;
     --loss: #f0767f;
+    --zone-playoff: #6ea8e6;
     --header-bg: rgb(20 22 22 / 0.85);
     --tooltip-bg: rgb(24 24 27 / 0.97);
     --shadow: rgb(0 0 0 / 0.5);
@@ -438,7 +444,7 @@ button {
 
 .progress-body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-columns: minmax(0, 1fr) 264px;
   gap: 24px;
 }
 
@@ -792,9 +798,27 @@ tr.favorite td:first-child {
 }
 
 .club-detail-link {
-  padding: 2px 6px;
+  flex-shrink: 0;
+  width: 20px;
+  padding: 2px 0;
   border-radius: 6px;
   color: var(--ink-muted);
+  text-align: center;
+}
+
+/* 略称と「→」が重ならないよう、入りきらない略称は「…」で切る（spec 4 章 画面 1「クラブ選択パネル」） */
+.club-toggle-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 間隔は gap だけでとる（色見本・エンブレムの既定の右の余白は付けない） */
+.club-toggle .swatch,
+.club-toggle .club-badge-small {
+  flex-shrink: 0;
+  margin: 0;
 }
 
 .club-detail-link:hover,
@@ -1036,7 +1060,6 @@ td.num.strong {
 
 .club-summary .summary-next dd,
 .club-summary .summary-outlook dd,
-.club-summary .summary-range dd,
 .club-records dd {
   font-size: 1rem;
   font-weight: 600;
@@ -1391,7 +1414,7 @@ button.result-badge:focus-visible {
   font-variant-numeric: tabular-nums;
 }
 
-/* 最終順位の範囲の注記（spec 4 章 画面 3） */
+/* 要約などの欄の小さな注記（spec 4 章 画面 3） */
 .summary-note {
   display: block;
   margin-top: 2px;
@@ -1418,7 +1441,26 @@ button.result-badge:focus-visible {
 }
 
 .attack-defense-chart {
+  position: relative;
   margin: 0;
+}
+
+/* 点の横に出すツールチップ。点の縦の中心にそろえ、左半分の点では右に、右半分の点では左に出す */
+.scatter-tooltip {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  white-space: nowrap;
+  transform: translateY(-50%);
+}
+
+.scatter-tooltip-left {
+  transform: translate(-100%, -50%);
+}
+
+.scatter-tooltip-row {
+  margin: 0;
+  line-height: 1.6;
 }
 
 .scatter-point:focus-visible circle {
@@ -1432,9 +1474,13 @@ button.result-badge:focus-visible {
   .scatter-point text {
     fill: var(--club-dark);
   }
+
+  .scatter-point .scatter-leader {
+    stroke: var(--club-dark);
+  }
 }
 
-/* 年ごとの特徴（spec 4 章 画面 3） */
+/* 過去の順位表（spec 4 章 画面 3。旧名「年ごとの特徴」） */
 .season-trends-chart {
   margin: 0 0 12px;
 }
@@ -1443,33 +1489,37 @@ button.result-badge:focus-visible {
   width: 100%;
 }
 
-.trend-legend {
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-  list-style: none;
-  margin: 4px 0 0;
-  padding: 0;
-  font-size: 0.8125rem;
+/* 攻撃と守備の推移（spec 4 章 画面 3「過去の順位表」） */
+.attack-trail-note {
+  margin: 0 0 4px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
 }
 
-.trend-legend li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+/* ツールチップの基準（spec「ツールチップ」）。点の横に absolute で出す */
+.attack-trail-figure {
+  position: relative;
 }
 
-.trend-sample {
-  width: 20px;
-  border-top: 2px solid;
+.attack-trail-point {
+  cursor: pointer;
+  outline: none;
 }
 
-.trend-sample-scored {
-  border-color: var(--win);
+.attack-trail-hit {
+  fill: transparent;
 }
 
-.trend-sample-conceded {
-  border-color: var(--loss);
+/* キーボードのフォーカスは、点の外側の輪で見せる */
+.attack-trail-ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  opacity: 0;
+}
+
+.attack-trail-point:focus-visible .attack-trail-ring {
+  opacity: 1;
 }
 
 /* 画面 1 の見出しの行：見出しの右にシーズン選択（Figma 01 カテゴリトップ / Overview） */
@@ -1706,61 +1756,6 @@ button.result-badge:focus-visible {
   margin: 6px 0 0;
 }
 
-/* 順位の見通し（spec 4 章 画面 3）：1 位〜最下位のバーに、ありうる範囲の塗りと今の順位の丸 */
-.club-summary .summary-range {
-  flex: 1 1 100%;
-  max-width: 480px;
-}
-
-.rank-bar {
-  margin: 8px 0 6px;
-  /* 1 位・最下位の丸（14px）がバーの端からはみ出さないように */
-  padding: 0 8px;
-}
-
-.rank-bar-track {
-  position: relative;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--border);
-}
-
-.rank-bar-fill {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--accent) 35%, transparent);
-}
-
-.rank-bar-dot {
-  position: absolute;
-  top: 50%;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--bg);
-  border-radius: 999px;
-  background: var(--ink);
-  transform: translate(-50%, -50%);
-}
-
-.rank-bar-ends {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
-  color: var(--ink-muted);
-  font-size: 0.75rem;
-  font-weight: 400;
-}
-
-.rank-outlook-main {
-  margin: 0;
-}
-
-.summary-range .summary-note {
-  margin: 2px 0 0;
-}
-
 /* リーグ平均との比較（spec 4 章 画面 3）：良い＝--win・悪い＝--loss。平均並みは色を変えない */
 .tone-better {
   color: var(--win);
@@ -1922,4 +1917,313 @@ button.result-badge:focus-visible {
   flex: none;
   color: var(--ink-muted);
   font-size: 0.75rem;
+}
+
+/* 一覧の折りたたみのボタン（spec 4 章 画面 3「一覧の折りたたみ」「未実施の行の折りたたみ」） */
+.more-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: none;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.more-toggle:hover {
+  color: var(--ink);
+}
+
+.more-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 節ごとの一覧の対戦相手：エンブレム（無ければ色見本）とクラブ名（spec 4 章 画面 3） */
+.opponent-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.opponent-cell .club-badge-small,
+.opponent-cell .swatch {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* 対戦成績の行（spec 4 章 画面 3「対戦成績」）。H/A の札・ホームが左の試合の行・結果の色のスコア */
+.ha-tag {
+  display: inline-block;
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.ha-home {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.ha-away {
+  border-color: var(--border);
+  background: none;
+  color: var(--ink);
+}
+
+.h2h-match-head {
+  text-align: center;
+}
+
+.h2h-match {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.h2h-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.h2h-home {
+  justify-content: flex-end;
+}
+
+.h2h-side .club-badge-small,
+.h2h-side .swatch {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.h2h-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.h2h-score {
+  min-width: 48px;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  color: #fff;
+  font-family: var(--font-num);
+  font-weight: 700;
+  text-align: center;
+}
+
+.score-win {
+  background: var(--win-badge);
+}
+
+.score-draw {
+  background: var(--draw-badge);
+}
+
+.score-loss {
+  background: var(--loss-badge);
+}
+
+/* 節ごとの結果の「分」は色を付けない（今までどおり）ので、対戦成績の中だけに絞る */
+.head-to-head .result-draw {
+  color: var(--draw);
+  font-weight: 600;
+}
+
+/* 過去の順位表（spec 4 章 画面 3「過去の順位表」） */
+.category-tag {
+  display: inline-block;
+  min-width: 28px;
+  padding: 1px 6px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.category-tag-j1 {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.category-tag-j2 {
+  background: var(--ink-muted);
+  color: var(--bg);
+}
+
+.category-tag-j3 {
+  border-color: var(--border);
+  color: var(--ink);
+}
+
+.past-rank {
+  display: inline-block;
+  min-width: 40px;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-weight: 700;
+  text-align: center;
+}
+
+.past-rank-note {
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.season-trends-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px 32px;
+  margin-top: 20px;
+}
+
+@media (max-width: 759px) {
+  .season-trends-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 画面 3 の欄の並べ方（spec 4 章 画面 3「欄の並べ方」）。記録・相性・条件別を横に並べ（1 列 240px 以上）、各欄の項目は縦に積む */
+.club-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0 32px;
+  border-top: 1px solid var(--border);
+}
+
+.club-panels > .club-summary {
+  border-top: 0;
+  padding: 20px 0 24px;
+}
+
+.club-panels .club-summary dl {
+  flex-direction: column;
+  gap: 12px;
+}
+
+.club-panels .situational-group + .situational-group {
+  margin-top: 12px;
+}
+
+/* 勝ち点推移・順位推移・調子の推移の 3 枚（spec 4 章 画面 3）。1 枚 260px 以上で横に並べる */
+.club-charts {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.club-charts h2 {
+  margin-bottom: 4px;
+}
+
+.club-charts .summary-note {
+  margin: 0 0 4px;
+}
+
+.form-tooltip {
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+@media (max-width: 759px) {
+  .club-panels,
+  .club-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 縦 1 列のときは、各欄を今までどおり上の罫線で区切る */
+@media (max-width: 759px) {
+  .club-panels > .club-summary + .club-summary {
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* 順位表の境目の線と圏内の背景（spec 4 章 画面 2「境目の線」）。圏の色は種類ごと（--zone-*） */
+.standings tr.zone-line-promotion td {
+  border-bottom: 2px solid var(--zone-promotion);
+}
+
+.standings tr.zone-line-playoff td {
+  border-bottom: 2px solid var(--zone-playoff);
+}
+
+.standings tr.zone-line-playoffRelegation td {
+  border-bottom: 2px solid var(--zone-playoff-relegation);
+}
+
+.standings tr.zone-line-relegation td {
+  border-bottom: 2px solid var(--zone-relegation);
+}
+
+/* 圏内の行は、圏の色を 8% だけ地の色に混ぜる（左に固定した列も同じ色にして、下の列が透けないように） */
+.standings tr.zone-row-promotion td {
+  background: color-mix(in srgb, var(--zone-promotion) 8%, var(--bg));
+}
+
+.standings tr.zone-row-playoff td {
+  background: color-mix(in srgb, var(--zone-playoff) 8%, var(--bg));
+}
+
+.standings tr.zone-row-playoffRelegation td {
+  background: color-mix(in srgb, var(--zone-playoff-relegation) 8%, var(--bg));
+}
+
+.standings tr.zone-row-relegation td {
+  background: color-mix(in srgb, var(--zone-relegation) 8%, var(--bg));
+}
+
+.standings tbody tr.zone-row:hover td {
+  background: var(--surface-muted);
+}
+
+.zone-legend {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.zone-legend-mark {
+  display: inline-block;
+  width: 14px;
+  height: 0;
+  margin-right: 4px;
+  vertical-align: middle;
+  border-top: 2px solid;
+}
+
+.zone-legend-mark-promotion {
+  border-top-color: var(--zone-promotion);
+}
+
+.zone-legend-mark-playoff {
+  border-top-color: var(--zone-playoff);
+}
+
+.zone-legend-mark-playoffRelegation {
+  border-top-color: var(--zone-playoff-relegation);
+}
+
+.zone-legend-mark-relegation {
+  border-top-color: var(--zone-relegation);
 }

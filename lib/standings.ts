@@ -92,19 +92,55 @@ export function computeStandings(
     if (countsFor(match, match.awayClubId, "away")) addResult(away, match.awayScore, match.homeScore);
   }
 
-  return [...tallies.values()]
-    .sort(compareTallies)
-    .map((tally, index) => ({ rank: index + 1, ...tally }));
+  const sorted = [...tallies.values()].sort(compareTallies);
+  const ordered = table === "all" ? applyHeadToHead(sorted, counted) : sorted;
+  return ordered.map((tally, index) => ({ rank: index + 1, ...tally }));
 }
 
-/** 勝ち点 → 得失点差 → 総得点（いずれも多い順）→ clubId の昇順（spec 5.2-2-3） */
+/** 勝ち点 → 得失点差 → 総得点（いずれも多い順）→ clubId の昇順（spec 5.2-2-3 の ①〜③・⑤） */
 function compareTallies(a: Tally, b: Tally): number {
-  return (
-    b.points - a.points ||
-    b.goalDiff - a.goalDiff ||
-    b.goalsFor - a.goalsFor ||
-    (a.clubId < b.clubId ? -1 : a.clubId > b.clubId ? 1 : 0)
-  );
+  return compareRecord(a, b) || compareClubId(a, b);
+}
+
+function compareRecord(a: Tally, b: Tally): number {
+  return b.points - a.points || b.goalDiff - a.goalDiff || b.goalsFor - a.goalsFor;
+}
+
+function compareClubId(a: { clubId: string }, b: { clubId: string }): number {
+  return a.clubId < b.clubId ? -1 : a.clubId > b.clubId ? 1 : 0;
+}
+
+/**
+ * ④ 当該クラブ間の対戦成績（spec 5.2-2-3）。①〜③が同じクラブの組ごとに、その組どうしの
+ * 試合だけで勝ち点 → 得失点差 → 総得点を数えて並べ直す。組の全クラブで 1 回だけ数え、
+ * それでも同じなら ⑤ clubId の昇順
+ */
+function applyHeadToHead(sorted: Tally[], counted: CountedMatch[]): Tally[] {
+  const result: Tally[] = [];
+  let start = 0;
+  while (start < sorted.length) {
+    let end = start + 1;
+    while (end < sorted.length && compareRecord(sorted[start], sorted[end]) === 0) end += 1;
+    const group = sorted.slice(start, end);
+    if (group.length < 2) {
+      result.push(...group);
+    } else {
+      const ids = new Set(group.map((t) => t.clubId));
+      const mini = new Map(group.map((t) => [t.clubId, emptyTally(t.clubId)]));
+      for (const match of counted) {
+        if (!ids.has(match.homeClubId) || !ids.has(match.awayClubId)) continue;
+        addResult(mini.get(match.homeClubId)!, match.homeScore, match.awayScore);
+        addResult(mini.get(match.awayClubId)!, match.awayScore, match.homeScore);
+      }
+      result.push(
+        ...[...group].sort(
+          (a, b) => compareRecord(mini.get(a.clubId)!, mini.get(b.clubId)!) || compareClubId(a, b),
+        ),
+      );
+    }
+    start = end;
+  }
+  return result;
 }
 
 /** finished の試合がある最大の round。1 試合も無ければ 0 */

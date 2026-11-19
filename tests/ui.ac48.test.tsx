@@ -7,6 +7,9 @@ import { AttackDefenseChart } from "@/components/AttackDefenseChart";
 import { CompareChart } from "@/components/CompareChart";
 import { ProgressChart } from "@/components/ProgressChart";
 import { SeasonTrends } from "@/components/SeasonTrends";
+import { FormChart } from "@/components/FormChart";
+import { clubFormSeries } from "@/lib/form";
+import { attackTrail } from "@/lib/attackTrail";
 import type { CompareSeries } from "@/lib/compare";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import { computeProgress } from "@/lib/standings";
@@ -32,8 +35,11 @@ const trend = (season: string, rank: number): SeasonTrend => ({
   played: 10,
   scored: 1.5,
   conceded: 1,
-  homePoints: 2,
-  awayPoints: 1,
+  won: 0,
+  drawn: 0,
+  lost: 0,
+  goalDiff: 0,
+  points: 0,
   rank,
   round: 10,
   settled: true,
@@ -47,9 +53,20 @@ const CHARTS: [string, string, ReactElement][] = [
   ],
   ["画面 1 の散布図", ".attack-defense-chart", <AttackDefenseChart key="a" data={data} basePath="/j1" />],
   [
-    "画面 3 の年ごとの特徴",
+    "画面 3 の調子の推移",
+    ".chart",
+    <FormChart key="f" series={clubFormSeries(data, data.clubs[0].clubId)} club={data.clubs[0]} />,
+  ],
+  [
+    "画面 3 の過去の順位表",
     ".season-trends-chart",
-    <SeasonTrends key="t" clubId="j1aa" season="2025" trends={[trend("2024", 3), trend("2025", 1)]} />,
+    <SeasonTrends
+      key="t"
+      clubId="j1aa"
+      season="2025"
+      trends={[trend("2024", 3), trend("2025", 1)]}
+      trail={attackTrail([trend("2024", 3), trend("2025", 1)], "2025")}
+    />,
   ],
   ["画面 4 の比較グラフ", ".chart", <CompareChart key="c" series={series} mode="points" />],
 ];

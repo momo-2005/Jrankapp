@@ -51,7 +51,10 @@ describe("AC55 過去の似た勝ち点のクラブ（表示）", () => {
     render(<ClubDetail data={data} club={club("x")} similar={view()} />);
     const summary = screen.getByRole("region", { name: "現在の成績" });
     expect(summary.nextElementSibling).toBe(region());
-    expect(region().nextElementSibling).toBe(screen.getByRole("region", { name: "記録" }));
+    // 記録は、記録・相性・条件別を横に並べるまとまり（.club-panels）の先頭（AC72）
+    const panels = region().nextElementSibling!;
+    expect(panels).toHaveClass("club-panels");
+    expect(panels.firstElementChild).toBe(screen.getByRole("region", { name: "記録" }));
   });
 
   it("P が 1 なら見出しの範囲は 0〜3", () => {

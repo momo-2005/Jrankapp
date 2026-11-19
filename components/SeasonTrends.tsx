@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { axisEnd, axisTicks, twoDecimals } from "@/lib/attackDefense";
+import type { AttackTrail } from "@/lib/attackTrail";
 import { CATEGORY_LABELS } from "@/lib/config";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import { clubPath, seasonLabel } from "@/lib/seasons";
-import { IGNORE_TOUCH } from "@/lib/touch";
 import type { CategoryRankSeries } from "@/lib/categoryHistory";
+import { AttackDefenseTrail } from "./AttackDefenseTrail";
 import { CategoryRankChart } from "./CategoryRankChart";
 
 type Props = {
@@ -17,90 +16,46 @@ type Props = {
   trends: readonly SeasonTrend[];
   /** 所属カテゴリと順位の推移（lib/categoryHistory の categoryRankSeries。サーバー側で計算）。省略時は出さない */
   categoryRanks?: CategoryRankSeries;
+  /** 攻撃と守備の推移（lib/attackTrail。サーバー側で計算）。null・省略時は出さない */
+  trail?: AttackTrail | null;
+  /** 自クラブのクラブカラー（攻撃と守備の推移の、いま見ているシーズンの点） */
+  color?: string;
 };
 
-const value = (v: number | null) => (v === null ? "—" : twoDecimals(v));
+const goalDiffLabel = (d: number) => (d > 0 ? `+${d}` : String(d));
 
-function rankLabel(t: SeasonTrend): string {
-  if (t.rank === null) return "—";
-  return t.settled ? `${t.rank}位` : `${t.rank}位（第${t.round}節時点）`;
+/** 順位のセル：四角に「{順位}位」、途中のシーズンは後ろに小さく「（第{L}節時点）」 */
+function RankCell({ t }: { t: SeasonTrend }) {
+  if (t.rank === null) return <>—</>;
+  return (
+    <>
+      <span className="past-rank">{t.rank}位</span>
+      {t.settled ? null : <span className="past-rank-note">（第{t.round}節時点）</span>}
+    </>
+  );
 }
 
-/** 年ごとの特徴（spec 4 章 画面 3）。表と、平均得点・平均失点の折れ線 */
-export function SeasonTrends({ clubId, season, trends, categoryRanks }: Props) {
+/** 過去の順位表（spec 4 章 画面 3「過去の順位表」。旧名「年ごとの特徴」）。表と、その下に 2 枚のグラフ */
+export function SeasonTrends({ clubId, season, trends, categoryRanks, trail, color = "var(--ink)" }: Props) {
   if (trends.length === 0) return null;
-  // 試合数 0 のシーズンは点を打たない。点が 2 つ未満ならグラフは出さない
-  const points = trends
-    .filter((t) => t.played > 0)
-    .map((t) => ({ label: seasonLabel(t.season), scored: t.scored!, conceded: t.conceded! }));
-  const yEnd = axisEnd(Math.max(0, ...points.flatMap((p) => [p.scored, p.conceded])));
+  const showCategoryRanks = categoryRanks !== undefined && categoryRanks.points.some((p) => p !== null);
 
   return (
     <section className="club-matches season-trends" aria-labelledby="season-trends-heading">
-      <h2 id="season-trends-heading">年ごとの特徴</h2>
-      {categoryRanks && categoryRanks.points.some((p) => p !== null) ? (
-        <>
-          <h3 className="category-rank-heading">所属カテゴリと順位</h3>
-          <CategoryRankChart series={categoryRanks} />
-        </>
-      ) : null}
-      {points.length >= 2 ? (
-        <figure className="season-trends-chart" aria-label="年ごとの平均得点・平均失点" {...IGNORE_TOUCH}>
-          <ResponsiveContainer width="100%" height={240} initialDimension={{ width: 720, height: 240 }}>
-            <LineChart data={points} margin={{ top: 8, right: 24, bottom: 8, left: 0 }}>
-              <CartesianGrid stroke="var(--grid)" vertical={false} />
-              <XAxis dataKey="label" stroke="var(--axis)" tick={{ fill: "var(--ink-muted)", fontSize: 12 }} />
-              <YAxis
-                domain={[0, yEnd]}
-                ticks={axisTicks(yEnd)}
-                width={40}
-                stroke="var(--axis)"
-                tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
-              />
-              <Tooltip formatter={(v) => twoDecimals(Number(v))} />
-              <Line
-                className="trend-line trend-line-scored"
-                dataKey="scored"
-                name="平均得点"
-                stroke="var(--win)"
-                strokeWidth={2}
-                isAnimationActive={false}
-              />
-              <Line
-                className="trend-line trend-line-conceded"
-                dataKey="conceded"
-                name="平均失点"
-                stroke="var(--loss)"
-                strokeWidth={2}
-                isAnimationActive={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
-          {/* 凡例はグラフの外に HTML で置く（比較ページの線見本と同じ作り） */}
-          <ul className="trend-legend">
-            <li>
-              <span className="trend-sample trend-sample-scored" aria-hidden />
-              平均得点
-            </li>
-            <li>
-              <span className="trend-sample trend-sample-conceded" aria-hidden />
-              平均失点
-            </li>
-          </ul>
-        </figure>
-      ) : null}
+      <h2 id="season-trends-heading">過去の順位表</h2>
       <div className="table-scroll">
         <table>
           <thead>
             <tr>
               <th scope="col">シーズン</th>
               <th scope="col">カテゴリ</th>
-              <th scope="col" className="num">試合数</th>
-              <th scope="col" className="num">平均得点</th>
-              <th scope="col" className="num">平均失点</th>
-              <th scope="col" className="num">ホーム平均勝ち点</th>
-              <th scope="col" className="num">アウェイ平均勝ち点</th>
-              <th scope="col" className="num">順位</th>
+              <th scope="col">順位</th>
+              <th scope="col" className="num">試合</th>
+              <th scope="col" className="num">勝</th>
+              <th scope="col" className="num">分</th>
+              <th scope="col" className="num">負</th>
+              <th scope="col" className="num">得失点差</th>
+              <th scope="col" className="num">勝ち点</th>
             </tr>
           </thead>
           <tbody>
@@ -120,19 +75,35 @@ export function SeasonTrends({ clubId, season, trends, categoryRanks }: Props) {
                       <Link href={clubPath(t.season, t.category, clubId)}>{seasonLabel(t.season)}</Link>
                     )}
                   </td>
-                  <td>{CATEGORY_LABELS[t.category]}</td>
+                  <td>
+                    <span className={`category-tag category-tag-${t.category}`}>{CATEGORY_LABELS[t.category]}</span>
+                  </td>
+                  <td>
+                    <RankCell t={t} />
+                  </td>
                   <td className="num">{t.played}</td>
-                  <td className="num">{value(t.scored)}</td>
-                  <td className="num">{value(t.conceded)}</td>
-                  <td className="num">{value(t.homePoints)}</td>
-                  <td className="num">{value(t.awayPoints)}</td>
-                  <td className="num">{rankLabel(t)}</td>
+                  <td className="num">{t.won}</td>
+                  <td className="num">{t.drawn}</td>
+                  <td className="num">{t.lost}</td>
+                  <td className="num">{goalDiffLabel(t.goalDiff)}</td>
+                  <td className="num strong">{t.points}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
+      {showCategoryRanks || trail ? (
+        <div className="season-trends-charts">
+          {showCategoryRanks && categoryRanks ? (
+            <div>
+              <h3 className="category-rank-heading">所属カテゴリと順位</h3>
+              <CategoryRankChart series={categoryRanks} />
+            </div>
+          ) : null}
+          {trail ? <AttackDefenseTrail trail={trail} color={color} /> : null}
+        </div>
+      ) : null}
     </section>
   );
 }

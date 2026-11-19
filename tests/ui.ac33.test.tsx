@@ -49,12 +49,14 @@ const s2025 = past("2025", [
 
 const section = () => screen.getByRole("region", { name: "対戦成績" });
 const picker = () => within(section()).getByRole("combobox", { name: "相手" });
-/** 試合一覧：[シーズン, カテゴリ, 節, H/A, スコア, 結果] */
+/** 試合一覧：[シーズン, カテゴリ, 節, H/A, スコア（試合の列の、ホーム–アウェイの順。AC70）, 結果] */
 const rows = () =>
   within(section())
     .getAllByRole("row")
     .slice(1)
-    .map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent));
+    .map((tr) =>
+      [...tr.querySelectorAll("td")].map((td, i) => (i === 4 ? td.querySelector(".h2h-score")!.textContent : td.textContent)),
+    );
 
 // AC33：対戦成績
 describe("AC33 対戦成績", () => {
@@ -100,9 +102,9 @@ describe("AC33 対戦成績", () => {
     const data = current();
     render(<ClubDetail data={data} club={data.clubs[0]} history={clubHistory([data, s2024, s2025], "j1aa")} />);
     fireEvent.change(picker(), { target: { value: "j1dd" } });
-    // 今季の第 2 節 A dd 0–1 aa（勝）だけ
+    // 今季の第 2 節 A dd 0–1 aa（勝）だけ。スコアはホーム–アウェイの順（AC70）なので 0–1
     expect(within(section()).getByText("通算 1試合 1勝0分0敗 1得点 0失点")).toBeInTheDocument();
-    expect(rows()).toEqual([["2026–27", "J1", "2", "A", "1–0", "勝"]]);
+    expect(rows()).toEqual([["2026–27", "J1", "2", "A", "0–1", "勝"]]);
     expect(window.location.pathname + window.location.search).toBe("/j1/clubs/j1aa");
   });
 

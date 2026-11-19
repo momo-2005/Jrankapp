@@ -58,7 +58,7 @@ export function ClubSelector({
               <span className="swatch" style={clubColorVars(club.color)} aria-hidden />
               {/* 色見本は線との対応を示す凡例なので残し、その右にエンブレムを足す（spec 4 章 画面 2） */}
               <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" fallback="none" />
-              {club.shortName}
+              <span className="club-toggle-name">{club.shortName}</span>
             </label>
             <Link
               href={`${basePath}/clubs/${club.clubId}`}

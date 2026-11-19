@@ -21,6 +21,7 @@ import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { writeLastCategory } from "@/lib/lastCategory";
 import { availableSections } from "@/lib/sections";
+import { getSearch, getServerSearch, subscribeSearch, URL_CHANGE } from "@/lib/urlSearch";
 import {
   lastQueryKey,
   parseSection,
@@ -45,18 +46,6 @@ const MODES: { mode: ProgressMode; label: string }[] = [
   { mode: "gap", label: "首位との差" },
 ];
 
-/** replaceState は popstate を出さないので、自前のイベントで購読者に知らせる */
-const URL_CHANGE = "jrank:urlchange";
-
-function subscribeSearch(onChange: () => void) {
-  window.addEventListener("popstate", onChange);
-  window.addEventListener(URL_CHANGE, onChange);
-  return () => {
-    window.removeEventListener("popstate", onChange);
-    window.removeEventListener(URL_CHANGE, onChange);
-  };
-}
-
 /** カテゴリ推移ページの本体（spec 4 章 画面 1・2） */
 type Props = {
   data: SeasonData;
@@ -70,11 +59,7 @@ export function CategoryView({ data, intro }: Props) {
   const basePath = categoryPath(data.season, data.category);
   // グラフの種類・クラブ選択・強調の固定は URL のクエリが正（spec 4 章 画面 1）。
   // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
-  const search = useSyncExternalStore(
-    subscribeSearch,
-    () => window.location.search,
-    () => "",
-  );
+  const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
   const { mode, selected, pinned, table } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
   // 出せるセクション（spec 4 章「画面 1：セクションタブ」）。次節・消化済みの試合の有無で決まる
   const sections = useMemo(() => availableSections(data), [data]);
