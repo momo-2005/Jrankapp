@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CategoryView } from "@/components/CategoryView";
 import { PageSidebarLayout } from "@/components/PageSidebarLayout";
@@ -49,18 +49,22 @@ describe("AC47 狭い画面のドロワー", () => {
     expect(nav(container)).toHaveAttribute("data-drawer", "false");
   });
 
-  it("画面 1：ボタンで開くと選んでいるタブにフォーカスが移り、タブを選ぶと閉じてボタンへ戻る", () => {
+  it("画面 1：ボタンで開くと検索窓にフォーカスが移り、ドロワーの中にセクションのタブは無い（検索窓・対戦表・データを比較だけ）。リンクを押すと閉じる", () => {
     const { container } = render(<CategoryView data={data} />);
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
     expect(toggle()).toHaveAccessibleName("メニューを隠す");
     expect(nav(container)).toHaveAttribute("data-drawer", "true");
-    expect(screen.getByRole("tab", { name: "推移グラフ" })).toHaveFocus();
+    expect(screen.getByRole("combobox", { name: "クラブを検索" })).toHaveFocus();
 
-    fireEvent.click(screen.getByRole("tab", { name: "順位表" }));
-    expect(window.location.search).toBe("?section=standings");
+    const menu = within(container.querySelector<HTMLElement>(".site-sidebar-menu")!);
+    expect(menu.queryAllByRole("tab")).toEqual([]);
+    expect(menu.queryByText("推移グラフ")).toBeNull();
+    expect(menu.getByRole("link", { name: "対戦表" })).toBeInTheDocument();
+    expect(menu.getByRole("link", { name: "データを比較" })).toBeInTheDocument();
+
+    fireEvent.click(menu.getByRole("link", { name: "対戦表" }));
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
-    expect(toggle()).toHaveFocus();
   });
 
   it("画面 3：ボタンで開くと検索窓にフォーカスが移り、リンクを押すと閉じる", () => {
@@ -71,15 +75,17 @@ describe("AC47 狭い画面のドロワー", () => {
     );
     fireEvent.click(toggle());
     expect(screen.getByRole("combobox", { name: "クラブを検索" })).toHaveFocus();
-    fireEvent.click(screen.getByRole("link", { name: "推移グラフ" }));
+    const menu = within(document.querySelector<HTMLElement>(".site-sidebar-menu")!);
+    expect(menu.queryByRole("link", { name: "推移グラフ" })).toBeNull();
+    fireEvent.click(menu.getByRole("link", { name: "データを比較" }));
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
   });
 
   it("開いている間は Tab キーで背面の本文へ抜けない", () => {
     render(<CategoryView data={data} />);
     fireEvent.click(toggle());
-    const tab = screen.getByRole("tab", { name: "推移グラフ" });
-    expect(fireEvent.keyDown(tab, { key: "Tab" })).toBe(false); // preventDefault された
+    const search = screen.getByRole("combobox", { name: "クラブを検索" });
+    expect(fireEvent.keyDown(search, { key: "Tab" })).toBe(false); // preventDefault された
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
   });
 
@@ -103,15 +109,6 @@ describe("AC47 狭い画面のドロワー", () => {
     expect(narrow).toMatch(/\.site-sidebar\[data-drawer="true"\] \.site-sidebar-menu\s*\{[^}]*display:\s*flex;/);
     // sticky がページ全体で効くよう、狭い画面ではグリッドにしない
     expect(narrow).toMatch(/\.site-layout\s*\{\s*display:\s*block;/);
-  });
-
-  it("矢印キーでは閉じずに切り替わる", () => {
-    render(<CategoryView data={data} />);
-    fireEvent.click(toggle());
-    fireEvent.keyDown(screen.getByRole("tablist", { name: "表示する内容" }), { key: "ArrowDown" });
-    expect(screen.getByRole("tab", { name: "順位表" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tab", { name: "順位表" })).toHaveFocus();
-    expect(toggle()).toHaveAttribute("aria-expanded", "true");
   });
 
   it("ドロワーの外を押すと閉じる", () => {

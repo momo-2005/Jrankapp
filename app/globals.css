@@ -83,8 +83,10 @@ a {
   text-underline-offset: 3px;
 }
 
-a:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  a:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 td a,
@@ -96,9 +98,11 @@ td a,
   text-decoration: none;
 }
 
-td a:hover,
-.match-side a:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  td a:hover,
+  .match-side a:hover {
+    text-decoration: underline;
+  }
 }
 
 :focus-visible {
@@ -159,9 +163,17 @@ button {
   font-size: 0.8125rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
+  /* 縦の場所を本文に回すため薄くする（spec 4 章「全画面共通：スマホでの使いやすさ」のヘッダー）。
+     横の余白は広い画面と同じ指定のまま、上下だけを変える */
   .site-header {
     gap: 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .site-title {
+    font-size: 1.125rem;
   }
 
   .site-subtitle {
@@ -179,8 +191,26 @@ button {
   font-size: 0.875rem;
 }
 
+/* 404・エラーのページ（spec 4 章「全画面共通：エラーページ」） */
+.error-page {
+  max-width: 640px;
+  padding: 48px 0;
+}
+.error-page p {
+  color: var(--ink-muted);
+}
+.error-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .share {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 }
@@ -196,8 +226,10 @@ button {
   cursor: pointer;
 }
 
-.action-button:hover:not(:disabled) {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .action-button:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
 }
 
 .action-button:disabled {
@@ -297,9 +329,11 @@ button {
   cursor: pointer;
 }
 
-.compare-items .remove:hover {
-  background: var(--surface-muted);
-  color: var(--ink);
+@media (hover: hover) {
+  .compare-items .remove:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
 }
 
 .line-sample {
@@ -387,8 +421,10 @@ button {
   cursor: pointer;
 }
 
-.tab:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--ink);
+  }
 }
 
 .tab[aria-current="page"],
@@ -398,7 +434,7 @@ button {
   border-bottom-color: var(--ink);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tab {
     min-width: 0;
     padding: 9px 12px;
@@ -448,7 +484,7 @@ button {
   gap: 24px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 759px) {
   .progress-body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -560,8 +596,10 @@ button {
   cursor: pointer;
 }
 
-.favorite-button:hover {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .favorite-button:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .favorite-button[aria-pressed="false"] {
@@ -681,7 +719,7 @@ tr.favorite td:first-child {
 }
 
 /* 狭い画面では日時を行の上に出し、その下にホーム / スコア / アウェイの 3 列 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .next-round-list li {
     grid-template-columns: minmax(0, 1fr) 3.5em minmax(0, 1fr);
     column-gap: 6px;
@@ -727,8 +765,10 @@ tr.favorite td:first-child {
   cursor: pointer;
 }
 
-.club-selector-actions button:hover {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .club-selector-actions button:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .club-selector ul {
@@ -786,11 +826,18 @@ tr.favorite td:first-child {
   margin: 0;
 }
 
-.club-detail-link:hover,
 .club-detail-link:focus-visible {
   background: var(--accent-soft);
   color: var(--accent);
   text-decoration: none;
+}
+
+@media (hover: hover) {
+  .club-detail-link:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
 }
 
 .round-slider {
@@ -820,8 +867,10 @@ tr.favorite td:first-child {
   cursor: pointer;
 }
 
-.round-slider button:hover:not(:disabled) {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .round-slider button:hover:not(:disabled) {
+    background: var(--surface-muted);
+  }
 }
 
 .round-slider button:disabled {
@@ -879,8 +928,10 @@ tbody tr + tr td {
   border-top: 1px solid var(--grid);
 }
 
-tbody tr:hover td {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  tbody tr:hover td {
+    background: var(--surface-muted);
+  }
 }
 
 /* 順位表：順位とクラブ名の 2 列は横スクロールしても左に固定する（spec 4 章 画面 2） */
@@ -902,9 +953,11 @@ tbody tr:hover td {
   box-shadow: inset -1px 0 0 var(--grid);
 }
 
-.standings tbody tr:hover td.sticky-rank,
-.standings tbody tr:hover td.sticky-club {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .standings tbody tr:hover td.sticky-rank,
+  .standings tbody tr:hover td.sticky-club {
+    background: var(--surface-muted);
+  }
 }
 
 /* お気に入りの行は、固定した 2 列もほかの列と同じ薄いクラブカラーにする */
@@ -956,8 +1009,10 @@ td a {
   color: var(--ink);
 }
 
-td a:hover {
-  color: var(--accent);
+@media (hover: hover) {
+  td a:hover {
+    color: var(--accent);
+  }
 }
 
 .num {
@@ -1114,7 +1169,7 @@ button.result-badge:focus-visible {
   gap: 24px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 759px) {
   .club-charts {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1137,9 +1192,11 @@ button.result-badge:focus-visible {
   color: var(--ink-muted);
 }
 
-.back-link:hover {
-  color: var(--ink);
-  text-decoration: none;
+@media (hover: hover) {
+  .back-link:hover {
+    color: var(--ink);
+    text-decoration: none;
+  }
 }
 
 /* 幅が狭いときは表の余白を詰める。列は隠さず、表だけを横スクロールさせる（spec 4 章 画面 2）。
@@ -1198,7 +1255,7 @@ button.result-badge:focus-visible {
 }
 
 /* 狭い画面では直近 5 試合を行頭から 1 行で出し、吹き出しは丸ではなく列の左端に揃えて画面内に収める */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .club-summary .summary-recent {
     flex-basis: 100%;
   }
@@ -1545,6 +1602,14 @@ button.result-badge:focus-visible {
   top: 76px;
 }
 
+/* 640px 未満はヘッダーが薄い（10＋アイコン 24＋10＋線 1＝45px）ので、45px＋10px のすぐ下に残す。
+   上の top: 76px より後ろに置いて上書きする */
+@media (max-width: 639px) {
+  .site-sidebar {
+    top: 55px;
+  }
+}
+
 .site-sidebar-menu {
   display: flex;
   flex-direction: column;
@@ -1592,9 +1657,14 @@ button.result-badge:focus-visible {
   cursor: pointer;
 }
 
-.nav-item:hover,
 .nav-item:focus-visible {
   background: var(--surface-muted);
+}
+
+@media (hover: hover) {
+  .nav-item:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .nav-item[aria-current="page"],
@@ -1669,6 +1739,11 @@ button.result-badge:focus-visible {
     margin: 0 0 12px;
   }
 
+  /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごと画面下のタブバー（20）より手前に出す */
+  .site-sidebar[data-drawer="true"] {
+    z-index: 40;
+  }
+
   /* ドロワーは data-drawer="true" のときだけ出す */
   .site-sidebar-menu {
     display: none;
@@ -1692,6 +1767,126 @@ button.result-badge:focus-visible {
     inset: 0;
     z-index: 30;
     background: rgb(0 0 0 / 0.32);
+  }
+}
+
+/* 画面下のタブバー（狭い画面だけ。spec 4 章「全画面共通：スマホでの使いやすさ」）。
+   SiteLayout が狭い画面のときだけ描くので、広い画面の指定は要らない */
+.bottom-tabs {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  /* ヘッダー（10）・閉じたサイドバー（15）・本文より手前。開いたドロワーの層（40）より奥 */
+  z-index: 20;
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.bottom-tabs-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bottom-tabs-list > li {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.bottom-tab {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  height: 56px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bottom-tab > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bottom-tab[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.bottom-tab:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+
+/* タブバーで本文の最後（フッター）が隠れないよう、タブバーの高さぶん下を空ける */
+body:has(.bottom-tabs) {
+  padding-bottom: calc(56px + 1px + env(safe-area-inset-bottom));
+}
+
+/* iPhone は 16px 未満の入力欄にフォーカスすると画面を拡大するので、狭い画面では 1rem にする
+   （spec 4 章「全画面共通：スマホでの使いやすさ」の入力欄の文字の大きさ） */
+@media (max-width: 759px) {
+  .club-search-input,
+  .season-select select,
+  .compare-add select,
+  .head-to-head-pick select {
+    font-size: 1rem;
+  }
+}
+
+/* 指で触る端末では押す場所を 44px 以上にする。文字の大きさは変えない
+   （spec 4 章「全画面共通：スマホでの使いやすさ」の押す場所の大きさ）。
+   表の中の小さな丸（.result-badge）は表の行が崩れるので対象にしない */
+@media (pointer: coarse) {
+  /* 高さを増やしても文字が縦の真ん中に来るように（タブは左寄せのまま） */
+  .tab,
+  .action-button {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .action-button {
+    justify-content: center;
+  }
+
+  .tab,
+  .action-button,
+  .club-selector-actions button,
+  .round-slider button,
+  .season-select select,
+  .head-to-head-pick select,
+  .compare-add select,
+  .compare-add button,
+  .compare-items .remove,
+  .more-toggle,
+  .favorite-button,
+  .club-toggle,
+  .site-sidebar-toggle {
+    min-height: 44px;
+  }
+
+  /* 丸いボタンと ☆ は、形が崩れないよう幅もそろえる */
+  .round-slider button,
+  .compare-items .remove,
+  .favorite-button,
+  .site-sidebar-toggle {
+    min-width: 44px;
   }
 }
 
@@ -1863,9 +2058,14 @@ button.result-badge:focus-visible {
   cursor: pointer;
 }
 
-.club-search-option[aria-selected="true"],
-.club-search-option:hover {
+.club-search-option[aria-selected="true"] {
   background: var(--surface-muted);
+}
+
+@media (hover: hover) {
+  .club-search-option:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .club-search-name {
@@ -1897,8 +2097,10 @@ button.result-badge:focus-visible {
   cursor: pointer;
 }
 
-.more-toggle:hover {
-  color: var(--ink);
+@media (hover: hover) {
+  .more-toggle:hover {
+    color: var(--ink);
+  }
 }
 
 .more-toggle:focus-visible {
@@ -2137,8 +2339,10 @@ button.result-badge:focus-visible {
   background: color-mix(in srgb, var(--zone-relegation) 8%, var(--bg));
 }
 
-.standings tbody tr.zone-row:hover td {
-  background: var(--surface-muted);
+@media (hover: hover) {
+  .standings tbody tr.zone-row:hover td {
+    background: var(--surface-muted);
+  }
 }
 
 .zone-legend {

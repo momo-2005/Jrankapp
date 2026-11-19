@@ -128,12 +128,12 @@ describe("AC51 比較ページのサイドバー", () => {
     // 先頭から Shift+Tab でデータを比較へ
     expect(fireEvent.keyDown(search, { key: "Tab", shiftKey: true })).toBe(false);
     expect(compareLink()).toHaveFocus();
-    // 対戦表・セクションのリンクも回る先に入っている
+    // 対戦表も回る先に入っていて、その前は検索窓（セクションのリンクは画面下のタブバーにあり、ドロワーには無い）
     fireEvent.keyDown(compareLink(), { key: "Tab", shiftKey: true });
     const results = screen.getByRole("link", { name: "対戦表" });
     expect(results).toHaveFocus();
     fireEvent.keyDown(results, { key: "Tab", shiftKey: true });
-    expect(sectionLinks().at(-1)).toHaveFocus();
+    expect(search).toHaveFocus();
 
     // Esc で閉じる
     fireEvent.keyDown(document, { key: "Escape" });

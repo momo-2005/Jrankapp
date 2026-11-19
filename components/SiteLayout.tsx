@@ -49,13 +49,9 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
   const tabs = sections.kind === "tabs" ? sections : null;
   const currentIndex = tabs ? tabs.sections.indexOf(tabs.current) : -1;
 
-  // ドロワーを開いたら、画面 1 は選んでいるタブ、ほかの画面は検索窓へフォーカスを移す
+  // ドロワーを開いたら検索窓へフォーカスを移す（狭い画面のセクションは画面下のタブバーにあり、ドロワーには無い）
   useEffect(() => {
-    if (!drawer) return;
-    if (tabs) tabRefs.current[currentIndex]?.focus();
-    else searchRef.current?.focus();
-    // 開いた瞬間だけ。開いたままタブを切り替えたときは、キー操作の側でフォーカスを動かす
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (drawer) searchRef.current?.focus();
   }, [drawer]);
 
   // 開いている間は、フォーカスがどこにあっても Esc で閉じてボタンへ戻す
@@ -76,10 +72,16 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
     if (focusToggle) toggleRef.current?.focus();
   };
 
-  const select = (section: Section) => {
+  // 画面下のタブバーで切り替えたとき、セクションの先頭が画面より上に隠れていればヘッダーのすぐ下まで戻す
+  const selectFromBottom = (section: Section) => {
     tabs?.onChange(section);
-    // 選んだタブは隠れるので、フォーカスを開閉ボタンへ戻す
-    if (narrow) closeDrawer(true);
+    requestAnimationFrame(() => {
+      const panel = document.getElementById(`section-panel-${section}`);
+      if (!panel) return;
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      const top = panel.getBoundingClientRect().top;
+      if (top < headerBottom) window.scrollTo({ top: window.scrollY + top - headerBottom });
+    });
   };
 
   // ドロワーは本文に重ねて出すので、Tab キーで背面の本文へ抜けさせない
@@ -111,6 +113,37 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
 
   const label = drawerOpen ? "メニューを隠す" : "メニューを表示";
 
+  // 画面 1 のセクションのタブ。広い画面はサイドバー（縦）、狭い画面は画面下のタブバー（横）のどちらか 1 か所にだけ出す
+  const renderTabs = (current: NonNullable<typeof tabs>, orientation: "vertical" | "horizontal") => (
+    <div
+      className={orientation === "vertical" ? "nav-group" : "bottom-tabs-list"}
+      role="tablist"
+      aria-label="表示する内容"
+      aria-orientation={orientation}
+      onKeyDown={onTabsKeyDown}
+    >
+      {current.sections.map((section, i) => (
+        <button
+          key={section}
+          ref={(el) => {
+            tabRefs.current[i] = el;
+          }}
+          id={`section-tab-${section}`}
+          type="button"
+          role="tab"
+          className={orientation === "vertical" ? "nav-item section-tab" : "bottom-tab"}
+          aria-selected={current.current === section}
+          aria-controls={`section-panel-${section}`}
+          tabIndex={current.current === section ? 0 : -1}
+          onClick={() => (orientation === "vertical" ? current.onChange(section) : selectFromBottom(section))}
+        >
+          <SectionIcon section={section} />
+          <span>{SECTION_LABELS[section]}</span>
+        </button>
+      ))}
+    </div>
+  );
+
   return (
     <div className="site-layout">
       {/* data-drawer は狭い画面のドロワー用。サーバーの描画（広い画面として描く）でも false なので、
@@ -134,34 +167,8 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
         <div ref={menuRef} id="site-sidebar-menu" className="site-sidebar-menu" onKeyDown={onMenuKeyDown}>
           <ClubSearch ref={searchRef} onNavigate={onLinkClick} />
 
-          {tabs ? (
-            <div
-              className="nav-group"
-              role="tablist"
-              aria-label="表示する内容"
-              aria-orientation="vertical"
-              onKeyDown={onTabsKeyDown}
-            >
-              {tabs.sections.map((section, i) => (
-                <button
-                  key={section}
-                  ref={(el) => {
-                    tabRefs.current[i] = el;
-                  }}
-                  id={`section-tab-${section}`}
-                  type="button"
-                  role="tab"
-                  className="nav-item section-tab"
-                  aria-selected={tabs.current === section}
-                  aria-controls={`section-panel-${section}`}
-                  tabIndex={tabs.current === section ? 0 : -1}
-                  onClick={() => select(section)}
-                >
-                  <SectionIcon section={section} />
-                  <span>{SECTION_LABELS[section]}</span>
-                </button>
-              ))}
-            </div>
+          {narrow ? null : tabs ? (
+            renderTabs(tabs, "vertical")
           ) : sections.kind === "links" ? (
             // 画面 3・4・5：画面 1 の各セクションへ移るリンク。ここではセクションを切り替えないのでタブにはしない
             <ul className="nav-group" aria-label="表示する内容">
@@ -200,6 +207,25 @@ export function SiteLayout({ sections, results, compareCurrent = false, children
         </div>
       </nav>
       <div className="site-content">{children}</div>
+      {/* 狭い画面だけ：画面下のタブバー（spec 4 章「全画面共通：スマホでの使いやすさ」） */}
+      {narrow ? (
+        <nav className="bottom-tabs" aria-label="セクション">
+          {tabs ? (
+            renderTabs(tabs, "horizontal")
+          ) : sections.kind === "links" ? (
+            <ul className="bottom-tabs-list" aria-label="表示する内容">
+              {sections.links.map(({ section, href }) => (
+                <li key={section}>
+                  <Link href={href} className="bottom-tab">
+                    <SectionIcon section={section} />
+                    <span>{SECTION_LABELS[section]}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </nav>
+      ) : null}
     </div>
   );
 }
