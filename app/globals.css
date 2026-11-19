@@ -1769,6 +1769,17 @@ body:has(.bottom-tabs) {
   padding-bottom: calc(56px + 1px + env(safe-area-inset-bottom));
 }
 
+/* iPhone は 16px 未満の入力欄にフォーカスすると画面を拡大するので、狭い画面では 1rem にする
+   （spec 4 章「全画面共通：スマホでの使いやすさ」の入力欄の文字の大きさ） */
+@media (max-width: 759px) {
+  .club-search-input,
+  .season-select select,
+  .compare-add select,
+  .head-to-head-pick select {
+    font-size: 1rem;
+  }
+}
+
 /* グラフは長押しで文字選択・画像メニューを出さない（spec 4 章「グラフのタッチ操作」） */
 .chart,
 .attack-defense-chart,
