@@ -163,9 +163,17 @@ button {
   font-size: 0.8125rem;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
+  /* 縦の場所を本文に回すため薄くする（spec 4 章「全画面共通：スマホでの使いやすさ」のヘッダー）。
+     横の余白は広い画面と同じ指定のまま、上下だけを変える */
   .site-header {
     gap: 16px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .site-title {
+    font-size: 1.125rem;
   }
 
   .site-subtitle {
@@ -408,7 +416,7 @@ button {
   border-bottom-color: var(--ink);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .tab {
     min-width: 0;
     padding: 9px 12px;
@@ -458,7 +466,7 @@ button {
   gap: 24px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 759px) {
   .progress-body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -693,7 +701,7 @@ tr.favorite td:first-child {
 }
 
 /* 狭い画面では日時を行の上に出し、その下にホーム / スコア / アウェイの 3 列 */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .next-round-list li {
     grid-template-columns: minmax(0, 1fr) 3.5em minmax(0, 1fr);
     column-gap: 6px;
@@ -1143,7 +1151,7 @@ button.result-badge:focus-visible {
   gap: 24px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 759px) {
   .club-charts {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1229,7 +1237,7 @@ button.result-badge:focus-visible {
 }
 
 /* 狭い画面では直近 5 試合を行頭から 1 行で出し、吹き出しは丸ではなく列の左端に揃えて画面内に収める */
-@media (max-width: 640px) {
+@media (max-width: 639px) {
   .club-summary .summary-recent {
     flex-basis: 100%;
   }
@@ -1574,6 +1582,14 @@ button.result-badge:focus-visible {
 .site-sidebar {
   position: sticky;
   top: 76px;
+}
+
+/* 640px 未満はヘッダーが薄い（10＋アイコン 24＋10＋線 1＝45px）ので、45px＋10px のすぐ下に残す。
+   上の top: 76px より後ろに置いて上書きする */
+@media (max-width: 639px) {
+  .site-sidebar {
+    top: 55px;
+  }
 }
 
 .site-sidebar-menu {
