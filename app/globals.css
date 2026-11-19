@@ -191,6 +191,23 @@ button {
   font-size: 0.875rem;
 }
 
+/* 404・エラーのページ（spec 4 章「全画面共通：エラーページ」） */
+.error-page {
+  max-width: 640px;
+  padding: 48px 0;
+}
+.error-page p {
+  color: var(--ink-muted);
+}
+.error-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
 .share {
   display: inline-flex;
   flex-wrap: wrap;
