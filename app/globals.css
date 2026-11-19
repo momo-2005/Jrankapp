@@ -1780,6 +1780,46 @@ body:has(.bottom-tabs) {
   }
 }
 
+/* 指で触る端末では押す場所を 44px 以上にする。文字の大きさは変えない
+   （spec 4 章「全画面共通：スマホでの使いやすさ」の押す場所の大きさ）。
+   表の中の小さな丸（.result-badge）は表の行が崩れるので対象にしない */
+@media (pointer: coarse) {
+  /* 高さを増やしても文字が縦の真ん中に来るように（タブは左寄せのまま） */
+  .tab,
+  .action-button {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .action-button {
+    justify-content: center;
+  }
+
+  .tab,
+  .action-button,
+  .club-selector-actions button,
+  .round-slider button,
+  .season-select select,
+  .head-to-head-pick select,
+  .compare-add select,
+  .compare-add button,
+  .compare-items .remove,
+  .more-toggle,
+  .favorite-button,
+  .club-toggle,
+  .site-sidebar-toggle {
+    min-height: 44px;
+  }
+
+  /* 丸いボタンと ☆ は、形が崩れないよう幅もそろえる */
+  .round-slider button,
+  .compare-items .remove,
+  .favorite-button,
+  .site-sidebar-toggle {
+    min-width: 44px;
+  }
+}
+
 /* グラフは長押しで文字選択・画像メニューを出さない（spec 4 章「グラフのタッチ操作」） */
 .chart,
 .attack-defense-chart,
