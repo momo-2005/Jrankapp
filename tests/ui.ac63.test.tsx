@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -46,7 +48,7 @@ afterEach(() => {
 });
 
 describe("AC63 全画面のサイドバー", () => {
-  it.each(pages)("%s：上から 検索窓・セクション・対戦表・データを比較 が並び、J1〜J3 のリンクと開閉ボタンは無い", (_name, page) => {
+  it.each(pages)("%s：上から 検索窓・日程・結果・セクション・対戦表・データを比較 が並び、J1〜J3 のリンクと開閉ボタンは無い", (_name, page) => {
     // 畳んだ状態を覚えていても表示される
     window.localStorage.setItem("jrank:sidebar", "collapsed");
     render(page());
@@ -56,7 +58,12 @@ describe("AC63 全画面のサイドバー", () => {
       within(nav).getByRole("list", { name: "表示する内容" });
     const compare = within(nav).getByRole("link", { name: "データを比較" });
     const results = within(nav).getByRole("link", { name: "対戦表" });
-    const order = [search, sectionGroup, results, compare];
+    const home = within(nav).getByRole("link", { name: "日程・結果" });
+    expect(home).toHaveAttribute("href", "/");
+    expect(home).not.toHaveAttribute("aria-current");
+    // 「日程・結果」はセクションの段の外（その上）
+    expect(sectionGroup).not.toContainElement(home);
+    const order = [search, home, sectionGroup, results, compare];
     for (let i = 0; i + 1 < order.length; i++) {
       expect(order[i].compareDocumentPosition(order[i + 1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
@@ -67,6 +74,17 @@ describe("AC63 全画面のサイドバー", () => {
     // 本文はサイドバーの右（同じ入れ物の中の、サイドバーの後ろ）
     const layout = nav.closest(".site-layout")!;
     expect(layout.querySelector(".site-content")).not.toBeNull();
+  });
+
+  it("区切り線は「日程・結果」とセクションの間だけに引く（globals.css）", () => {
+    const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const rule = (selector: string) =>
+      [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+        .filter((m) => m[1].trim() === selector)
+        .map((m) => m[2])
+        .join("\n");
+    expect(rule(".nav-group.nav-home")).toMatch(/border-top:\s*0;/);
+    expect(rule(".nav-group.nav-home + .nav-group")).toMatch(/border-top:\s*1px solid var\(--border\);/);
   });
 
   it("各項目にアイコン（aria-hidden）と文字がある", () => {

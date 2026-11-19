@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CategoryView } from "@/components/CategoryView";
 import { computeStandings } from "@/lib/standings";
@@ -35,8 +35,9 @@ function season(): SeasonData {
   };
 }
 
-const resultsSection = () => screen.getByRole("region", { name: /節の試合結果$/ });
-const nextSection = () => screen.getByRole("region", { name: /^次節/ });
+const roundSection = () => screen.getByRole("region", { name: /^第\d+節の試合$/ });
+/** 節ごとの試合を「次の節」で第 4 節（これからの節）へ進める */
+const goFuture = () => fireEvent.click(within(roundSection()).getByRole("button", { name: "次の節の試合" }));
 const row = (section: HTMLElement, matchId: string) => section.querySelector<HTMLElement>(`[data-match-id="${matchId}"]`)!;
 const side = (li: HTMLElement, clubId: string) => li.querySelector<HTMLElement>(`[data-club-id="${clubId}"]`)!;
 
@@ -46,14 +47,15 @@ beforeEach(() => {
 
 // AC43：試合の行の揃え
 describe("AC43 試合の行の揃え", () => {
-  const sections = [
-    ["節の試合結果", resultsSection],
-    ["次節の対戦カード", nextSection],
+  const cases = [
+    ["終わった節（第 3 節）", () => {}],
+    ["これからの節（第 4 節）", goFuture],
   ] as const;
 
-  it.each(sections)("%s：各行は 日時 / ホーム / スコア・vs / アウェイ の 4 つの子要素がこの順に並ぶ", (_, section) => {
+  it.each(cases)("節ごとの試合の%s：各行は 日時 / ホーム / スコア・vs / アウェイ の 4 つの子要素がこの順に並ぶ", (_, move) => {
     render(<CategoryView data={season()} />);
-    const items = within(section()).getAllByRole("listitem");
+    move();
+    const items = within(roundSection()).getAllByRole("listitem");
     expect(items.length).toBeGreaterThan(0);
     for (const li of items) {
       const children = [...li.children];
@@ -65,11 +67,12 @@ describe("AC43 試合の行の揃え", () => {
     }
   });
 
-  it("次節の対戦カード：「{順位}位・{勝ち点}点」はクラブ名と同じ欄の中に出る", () => {
+  it("scheduled の行の「{順位}位・{勝ち点}点」はクラブ名と同じ欄の中に出る", () => {
     const data = season();
     render(<CategoryView data={data} />);
+    goFuture();
     const latest = new Map(computeStandings(data, 3).map((r) => [r.clubId, r]));
-    const li = row(nextSection(), "r4-ab");
+    const li = row(roundSection(), "r4-ab");
 
     const home = side(li, "j1aa");
     const away = side(li, "j1bb");

@@ -70,14 +70,13 @@ beforeEach(() => window.localStorage.clear());
 
 // AC80：エンブレムを出さない
 describe("AC80 エンブレムを出さない", () => {
-  it("画面 1・2：クラブ選択パネル・お気に入りの次の試合・順位表・節の試合結果・次節の対戦カードに画像が出ない", () => {
+  it("画面 1・2：クラブ選択パネル・お気に入りの次の試合・順位表・節ごとの試合に画像が出ない", () => {
     window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1aa"]));
     const { container } = render(<CategoryView data={categoryData()} />);
 
     // 確かめる欄がちゃんと描画されていること
     expect(screen.getByRole("list", { name: "お気に入りクラブの次の試合" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /節の試合結果$/ })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /^次節/ })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: /^第\d+節の試合$/ })).toBeInTheDocument();
     expect(screen.getAllByRole("checkbox", { name: /クラブを表示$/ }).length).toBe(4);
 
     expect(container.querySelectorAll("img")).toHaveLength(0);

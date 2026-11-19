@@ -232,6 +232,22 @@ button {
   }
 }
 
+/* X・LINE の共有ボタン：ロゴのアイコンだけ。高さは並んでいる「共有」ボタンに合わせて伸ばし、
+   折り返して単独の行になっても縦の余白は「共有」と同じにする */
+.sns-button {
+  display: inline-flex;
+  align-self: stretch;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 10px;
+}
+
+.sns-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
 .action-button:disabled {
   opacity: 0.38;
   cursor: not-allowed;
@@ -445,6 +461,271 @@ button {
   color: var(--ink-muted);
   font-size: 0.75rem;
   margin: 0 0 16px;
+}
+
+/* ホームページ（spec 4 章「トップページ `/`（ホームページ）」） */
+.home-section {
+  margin: 0 0 40px;
+}
+
+.home-section h2 {
+  margin: 0 0 12px;
+}
+
+.home .empty {
+  padding: 24px 16px;
+}
+
+/* 日付の切り替え：前の日 / 選んでいる日（＋カレンダー） / 次の日 */
+/* カレンダーのパネルの位置の基準。開いている間はこの層ごとヘッダー（10）・サイドバー（15）・タブバー（20）より手前に出す */
+.home-date-nav {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.home-date-nav:has(.home-calendar[data-open="true"]) {
+  z-index: 50;
+}
+
+.home-date-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.home-date-step:last-child {
+  justify-self: end;
+}
+
+.home-date-arrow {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.home-date-center {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-date-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: var(--font-num);
+  font-size: 1.375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.home-date-today {
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--win);
+}
+
+.home-date-back {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* カレンダー：ボタンは幕の上に出したままにする */
+.home-calendar-toggle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.home-calendar[data-open="true"] .home-calendar-toggle {
+  background: var(--surface-muted);
+}
+
+@media (hover: hover) {
+  .home-date-step:hover {
+    background: var(--surface-muted);
+    color: var(--ink);
+  }
+
+  .home-calendar-toggle:hover {
+    background: var(--surface-muted);
+  }
+
+  .home-calendar-day:hover {
+    background: var(--surface-muted);
+  }
+}
+
+@media (pointer: coarse) {
+  .home-calendar-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .home-date-step {
+    min-height: 44px;
+  }
+}
+
+/* 試合の一覧などの上にかける暗い幕（パネルはこの上） */
+.home-calendar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 0.4);
+}
+
+/* 日付の切り替えの行のすぐ下に、行の真ん中に揃えて重ねる（画面の外に出さない。下の試合の一覧は動かさない） */
+.home-calendar-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 1;
+  width: min(340px, 100%);
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+  transform: translateX(-50%);
+}
+
+.home-calendar-panel:focus {
+  outline: none;
+}
+
+.home-calendar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+
+.home-calendar-head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.home-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  text-align: center;
+}
+
+.home-calendar-weekday {
+  padding: 4px 0;
+  color: var(--ink-muted);
+  font-size: 0.75rem;
+}
+
+.home-calendar-day {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+/* 試合のある日：日付の下に点 */
+.home-calendar-day.has-match::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--win);
+}
+
+.home-calendar-day.is-today {
+  border-color: var(--ink);
+}
+
+.home-calendar-day[aria-current="date"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.home-calendar-day[aria-current="date"].has-match::after {
+  background: var(--bg);
+}
+
+/* 狭い画面：左右は矢印の下に日付を出して、3 つが 1 行に収まるようにする */
+@media (max-width: 639px) {
+  .home-date-nav {
+    gap: 4px;
+  }
+
+  .home-date-step {
+    flex-direction: column;
+    gap: 0;
+    padding: 4px 2px;
+    font-size: 1rem;
+  }
+
+  .home-date-step:last-child {
+    flex-direction: column-reverse;
+  }
+
+  .home-date-arrow {
+    font-size: 1.5rem;
+  }
+
+  /* カレンダーのボタンは選んでいる日の下に置く */
+  .home-date-center {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .home-date-current {
+    font-size: 0.9375rem;
+  }
+}
+
+/* 試合の一覧 */
+.home-day-group + .home-day-group {
+  margin-top: 24px;
+}
+
+.home-day-group h3 {
+  margin: 0 0 8px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 /* 画面 1 の見出しの下：お気に入りクラブの次の試合 */
@@ -1629,10 +1910,20 @@ button.result-badge:focus-visible {
   border-top: 1px solid var(--border);
 }
 
-/* 区切り線は検索窓とセクションの間だけ。セクションと対戦表・データを比較の間には引かない */
+/* 区切り線は「日程・結果」とセクションの間だけ。検索窓と「日程・結果」、セクションと対戦表・データを比較の間には引かない */
 .nav-group + .nav-group {
   border-top: 0;
   padding-top: 0;
+}
+
+.nav-group.nav-home {
+  border-top: 0;
+  padding-bottom: 8px;
+}
+
+.nav-group.nav-home + .nav-group {
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
 }
 
 .nav-group li {
@@ -1784,8 +2075,15 @@ button.result-badge:focus-visible {
   background: var(--bg);
 }
 
+/* 「日程・結果」とセクションの列を横に並べ、どの項目も同じ幅にする（列は項目の数だけ伸ばす） */
+.bottom-tabs {
+  display: flex;
+}
+
 .bottom-tabs-list {
   display: flex;
+  flex: var(--bottom-tab-count, 1) 1 0;
+  min-width: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -1824,7 +2122,8 @@ button.result-badge:focus-visible {
   text-overflow: ellipsis;
 }
 
-.bottom-tab[aria-selected="true"] {
+.bottom-tab[aria-selected="true"],
+.bottom-tab[aria-current="page"] {
   color: var(--ink);
   font-weight: 700;
 }

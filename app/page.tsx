@@ -1,14 +1,22 @@
-import { HomeRedirect } from "@/components/HomeRedirect";
-import { getSeason } from "@/lib/data";
-import type { Category } from "@/lib/types";
+import { connection } from "next/server";
+import { HomeView } from "@/components/HomeView";
+import { getAllSeasons } from "@/lib/data";
+import { dayMatches, jstDateKey, matchDates, selectedDateKey } from "@/lib/home";
 
-const CATEGORIES: Category[] = ["j1", "j2", "j3"];
+// 試合のある日の一覧は、データがビルド時に固まるので一度だけ作る
+let cachedMatchDates: string[] | undefined;
 
-/** トップページ（spec 4 章「トップページ」）。行き先はお気に入りを読めるブラウザで決める */
-export default function Home() {
-  const currentCategories: Record<string, Category> = {};
-  for (const category of CATEGORIES) {
-    for (const club of getSeason(category).clubs) currentCategories[club.clubId] = category;
-  }
-  return <HomeRedirect currentCategories={currentCategories} />;
+/**
+ * トップページ（spec 4 章「トップページ `/`（ホームページ）」）。
+ * 「今日」が日ごとに変わるのでリクエストごとに描く。選んでいる日は `?date=YYYY-MM-DD`
+ */
+export default async function Home({ searchParams }: PageProps<"/">) {
+  await connection();
+  const today = jstDateKey(new Date());
+  const selected = selectedDateKey((await searchParams).date, today);
+  const seasons = getAllSeasons();
+  cachedMatchDates ??= matchDates(seasons);
+  return (
+    <HomeView today={today} selected={selected} rows={dayMatches(seasons, selected)} matchDates={cachedMatchDates} />
+  );
 }

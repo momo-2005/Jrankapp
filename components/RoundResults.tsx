@@ -1,76 +1,91 @@
+"use client";
+
 import { formatKickoff } from "@/lib/clubDetail";
+import { useFavorites } from "@/lib/favorites";
 import { roundMatches, scoreLabel } from "@/lib/nextRound";
-import type { SeasonData } from "@/lib/types";
+import type { SeasonData, StandingRow } from "@/lib/types";
 import { MatchSide } from "./MatchSide";
 
 type Props = {
   data: SeasonData;
   /** 画面 1 の URL。詳細ページへのリンクの土台 */
   basePath: string;
-  /** スライダーで選んでいる節 */
+  /** 表示中の節 */
   round: number;
-  /** 渡すと見出しの横に前後の節へのボタンを出す（spec 4 章「画面 1：セクションタブ」）。節は順位表と共有 */
-  onRoundChange?: (round: number) => void;
-  /** 消化済みの最大節（「次の節」を押せる上限） */
-  lastRound?: number;
+  /** 前後の節へのボタンで呼ぶ */
+  onRoundChange: (round: number) => void;
+  /** 最終節（「次の節」を押せる上限） */
+  finalRound: number;
+  /** 消化済みの最大節の終了時点の全体の順位表（scheduled の行に添える）。消化済みの試合が無ければ空 */
+  latest: readonly StandingRow[];
 };
 
-/** 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
-export function RoundResults({ data, basePath, round, onRoundChange, lastRound = round }: Props) {
+/**
+ * 節ごとの試合（spec 4 章「画面 1：節ごとの試合」）。以前の「試合結果」と「次節」を 1 つにまとめたもの。
+ * 終わった試合はスコア、これからの試合は「vs」と今の順位・勝ち点を出す
+ */
+export function RoundResults({ data, basePath, round, onRoundChange, finalRound, latest }: Props) {
+  const { favorites } = useFavorites();
   const matches = roundMatches(data, round);
   const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
+  const standings = new Map(latest.map((r) => [r.clubId, r]));
+
+  const side = (clubId: string, which: "home" | "away", withStanding: boolean) => {
+    const standing = withStanding ? standings.get(clubId) : undefined;
+    return (
+      <MatchSide
+        clubId={clubId}
+        club={clubsById.get(clubId)}
+        side={which}
+        basePath={basePath}
+        favorite={favorites.has(clubId)}
+        note={standing ? `${standing.rank}位・${standing.points}点` : undefined}
+      />
+    );
+  };
 
   return (
     <section className="next-round round-results" aria-labelledby="round-results-heading">
       <div className="section-heading">
-        <h2 id="round-results-heading">第{round}節の試合結果</h2>
-        {onRoundChange ? (
-          <div className="round-step">
-            <button
-              type="button"
-              className="action-button"
-              onClick={() => onRoundChange(round - 1)}
-              disabled={round <= 1}
-              aria-label="前の節の試合結果"
-            >
-              ‹ 前の節
-            </button>
-            <button
-              type="button"
-              className="action-button"
-              onClick={() => onRoundChange(round + 1)}
-              disabled={round >= lastRound}
-              aria-label="次の節の試合結果"
-            >
-              次の節 ›
-            </button>
-          </div>
-        ) : null}
+        <h2 id="round-results-heading">第{round}節の試合</h2>
+        <div className="round-step">
+          <button
+            type="button"
+            className="action-button"
+            onClick={() => onRoundChange(round - 1)}
+            disabled={round <= 1}
+            aria-label="前の節の試合"
+          >
+            ‹ 前の節
+          </button>
+          <button
+            type="button"
+            className="action-button"
+            onClick={() => onRoundChange(round + 1)}
+            disabled={round >= finalRound}
+            aria-label="次の節の試合"
+          >
+            次の節 ›
+          </button>
+        </div>
       </div>
       {matches.length === 0 ? (
         <p className="empty">この節の試合はありません</p>
       ) : (
         <ul className="next-round-list">
-          {matches.map((match) => (
-            <li key={match.matchId} data-match-id={match.matchId} data-status={match.status}>
-              <span className="next-round-time">{formatKickoff(match.kickoff)}</span>
-              <MatchSide
-                clubId={match.homeClubId}
-                club={clubsById.get(match.homeClubId)}
-                side="home"
-                basePath={basePath}
-              />
-              <span className={match.status === "finished" ? "round-score" : "round-score pending"}>
-                {scoreLabel(match)}
-              </span>
-              <MatchSide
-                clubId={match.awayClubId}
-                club={clubsById.get(match.awayClubId)}
-                side="away"
-                basePath={basePath}
-              />
-            </li>
-          ))}
+          {matches.map((match) => {
+            const scheduled = match.status === "scheduled";
+            return (
+              <li key={match.matchId} data-match-id={match.matchId} data-status={match.status}>
+                <span className="next-round-time">{formatKickoff(match.kickoff)}</span>
+                {side(match.homeClubId, "home", scheduled)}
+                <span className={match.status === "finished" ? "round-score" : "round-score pending"}>
+                  {scoreLabel(match)}
+                </span>
+                {side(match.awayClubId, "away", scheduled)}
+              </li>
+            );
+          })}
         </ul>
       )}
     </section>
