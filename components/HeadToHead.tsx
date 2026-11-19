@@ -1,14 +1,12 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import { badgeSrc } from "@/lib/badge";
 import { RESULT_LABELS } from "@/lib/clubDetail";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { headToHead, type HistoryMatch } from "@/lib/headToHead";
 import { seasonLabel } from "@/lib/seasons";
 import { computeStandings, lastPlayedRound } from "@/lib/standings";
 import type { Club, SeasonData } from "@/lib/types";
-import { ClubBadge } from "./ClubBadge";
 
 type Props = {
   data: SeasonData;
@@ -22,15 +20,12 @@ type Props = {
 const resultOf = (m: HistoryMatch) =>
   m.goalsFor > m.goalsAgainst ? "win" : m.goalsFor === m.goalsAgainst ? "draw" : "loss";
 
-/** 試合の行の片側：略称とエンブレム。home は「略称 → エンブレム」、away は「エンブレム → 略称」 */
+/** 試合の行の片側：略称だけ（エンブレムは出さない。spec AC80） */
 function Side({ club, side }: { club: Club | undefined; side: "home" | "away" }) {
   if (!club) return <span className={`h2h-side h2h-${side}`}>—</span>;
-  const badge = <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" />;
   return (
     <span className={`h2h-side h2h-${side}`}>
-      {side === "away" ? badge : null}
       <span className="h2h-name">{club.shortName}</span>
-      {side === "home" ? badge : null}
     </span>
   );
 }

@@ -7,13 +7,9 @@ import { match, season } from "./helpers";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 
-const BADGE = "https://r2.thesportsdb.com/images/media/team/badge/p.png";
-
-/** x の試合：第 1〜3 節 finished・第 4・5 節 scheduled。p にはエンブレムがあり、q には無い */
+/** x の試合：第 1〜3 節 finished・第 4・5 節 scheduled */
 function data(matches: Match[]): SeasonData {
-  const d = season(["x", "p", "q"], matches);
-  d.clubs = d.clubs.map((c) => (c.clubId === "p" ? { ...c, badgeUrl: BADGE } : c));
-  return d;
+  return season(["x", "p", "q"], matches);
 }
 
 const fiveRounds = () =>
@@ -31,8 +27,8 @@ const rounds = () => rowsOf().map((tr) => Number(tr.querySelector("td")!.textCon
 
 const render5 = (d: SeasonData) => render(<ClubDetail data={d} club={d.clubs[0]} />);
 
-// AC69：節ごとの結果の未実施の折りたたみと相手のエンブレム
-describe("AC69 節ごとの結果の未実施の折りたたみと相手のエンブレム", () => {
+// AC69：節ごとの結果の未実施の折りたたみ
+describe("AC69 節ごとの結果の未実施の折りたたみ", () => {
   it("初めは終わった第 1〜3 節だけが出て、「未実施の試合を表示（2試合）」がある", () => {
     render5(fiveRounds());
     expect(rounds()).toEqual([1, 2, 3]);
@@ -75,19 +71,12 @@ describe("AC69 節ごとの結果の未実施の折りたたみと相手のエ�
     expect(within(region()).queryByRole("button")).toBeNull();
   });
 
-  it("対戦相手名の左に、エンブレムのある相手は {badgeUrl}/tiny の 20px の画像、無い相手は色見本が出る", () => {
+  it("各行の対戦相手は名前だけで、画像も色見本も出ない", () => {
     render5(fiveRounds());
-    const [r1, r2] = rowsOf();
-    const cell1 = r1.querySelectorAll("td")[3];
-    const img = cell1.querySelector("img")!;
-    expect(img).toHaveAttribute("src", `${BADGE}/tiny`);
-    expect(img).toHaveAttribute("alt", "");
-    expect(img).toHaveAttribute("width", "20");
-    // 画像はクラブ名（リンク）より前
-    expect(img.compareDocumentPosition(within(cell1).getByRole("link"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
-
-    const cell2 = r2.querySelectorAll("td")[3];
-    expect(cell2.querySelector("img")).toBeNull();
-    expect(cell2.querySelector(".swatch")).not.toBeNull();
+    for (const tr of rowsOf()) {
+      const cell = tr.querySelectorAll("td")[3];
+      expect(cell.querySelector("img, .swatch")).toBeNull();
+      expect(within(cell).getByRole("link")).toBeInTheDocument();
+    }
   });
 });

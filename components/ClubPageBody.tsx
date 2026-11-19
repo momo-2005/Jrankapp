@@ -1,4 +1,3 @@
-import { badgeSrc } from "@/lib/badge";
 import { CATEGORY_LABELS } from "@/lib/config";
 import type { SeasonTrend } from "@/lib/seasonTrends";
 import type { SimilarPastView } from "@/lib/similarPast";
@@ -11,7 +10,6 @@ import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
 import { BackToCategoryLink } from "./BackToCategoryLink";
-import { ClubBadge } from "./ClubBadge";
 import { ClubActions } from "./ClubActions";
 import { ClubDetail } from "./ClubDetail";
 import { FavoriteButton } from "./FavoriteButton";
@@ -37,10 +35,7 @@ export function ClubPageBody({ data, club, history, trends, similar }: Props) {
       <BackToCategoryLink category={data.category} season={data.season} />
       {/* ☆ を h1 の中に置くと、ボタンの読み上げ名が見出しの名前に混ざるので外に並べる */}
       <div className="club-heading">
-        <h1>
-          <ClubBadge src={badgeSrc(club)} color={club.color} />
-          {club.name}
-        </h1>
+        <h1>{club.name}</h1>
         <FavoriteButton clubId={club.clubId} clubName={club.name} />
       </div>
       <p className="club-season">

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { badgeSrc } from "@/lib/badge";
 import {
   clubMatchRows,
   clubRecords,
@@ -21,7 +20,6 @@ import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
 import type { SimilarPastView } from "@/lib/similarPast";
 import type { SituationalRecord } from "@/lib/situational";
 import type { Club, SeasonData } from "@/lib/types";
-import { ClubBadge } from "./ClubBadge";
 import { FormChart } from "./FormChart";
 import { HeadToHead } from "./HeadToHead";
 import { SimilarPastClubs } from "./SimilarPastClubs";
@@ -324,10 +322,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
                   <td>{row.isHome ? "H" : "A"}</td>
                   <td className="club-name">
                     {row.opponent ? (
-                      <span className="opponent-cell">
-                        <ClubBadge src={badgeSrc(row.opponent, "small")} color={row.opponent.color} variant="small" />
-                        <Link href={clubPath(data.season, data.category, row.opponent.clubId)}>{row.opponent.name}</Link>
-                      </span>
+                      <Link href={clubPath(data.season, data.category, row.opponent.clubId)}>{row.opponent.name}</Link>
                     ) : (
                       "—"
                     )}

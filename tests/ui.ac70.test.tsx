@@ -7,8 +7,6 @@ import { club } from "./helpers";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 
-const BADGE = "https://r2.thesportsdb.com/images/media/team/badge/bb.png";
-
 const match = (id: string, round: number, home: string, away: string, kickoff: string, score: [number, number]): Match => ({
   matchId: id,
   round,
@@ -20,13 +18,13 @@ const match = (id: string, round: number, home: string, away: string, kickoff: s
   awayScore: score[1],
 });
 
-/** aa（エンブレムなし）と bb（エンブレムあり）。shortName は "aa" / "bb" */
+/** aa と bb。shortName は "aa" / "bb" */
 const at = (s: string, matches: Match[]): SeasonData => ({
   season: s,
   category: "j1",
   totalRounds: 38,
   updatedAt: `${s === "2026-2027" ? "2027" : s}-12-31T00:00:00.000Z`,
-  clubs: [club("aa"), { ...club("bb"), badgeUrl: BADGE }],
+  clubs: [club("aa"), club("bb")],
   matches,
 });
 
@@ -77,17 +75,12 @@ describe("AC70 対戦成績の行の見た目", () => {
     expect([result(r2025), result(r2024), result(r2023)]).toEqual(["分", "勝", "負"]);
   });
 
-  it("エンブレムは badgeUrl のある bb が {badgeUrl}/tiny（alt=\"\"）、無い aa は色見本", () => {
+  it("試合の列のクラブは略称だけで、画像も色見本も出ない", () => {
     const [r2025] = renderAa();
-    const home = r2025.querySelector(".h2h-home")!; // bb
-    const away = r2025.querySelector(".h2h-away")!; // aa
-    const img = home.querySelector("img")!;
-    expect(img).toHaveAttribute("src", `${BADGE}/tiny`);
-    expect(img).toHaveAttribute("alt", "");
-    // ホームは「略称 → エンブレム」、アウェイは「エンブレム（色見本） → 略称」
-    expect(home.lastElementChild).toBe(img);
-    expect(away.querySelector("img")).toBeNull();
-    expect(away.firstElementChild).toHaveClass("swatch");
+    for (const el of [r2025.querySelector(".h2h-home")!, r2025.querySelector(".h2h-away")!]) {
+      expect(el.querySelector("img, .swatch")).toBeNull();
+      expect(el.children).toHaveLength(1);
+    }
   });
 
   it("見出しは シーズン / カテゴリ / 節 / H/A / 試合 / 結果", () => {

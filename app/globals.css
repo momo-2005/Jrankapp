@@ -520,21 +520,6 @@ button {
   flex-shrink: 0;
 }
 
-h1 .swatch {
-  width: 12px;
-  height: 12px;
-  margin-right: 10px;
-  vertical-align: 0.1em;
-}
-
-.club-badge {
-  width: 48px;
-  height: 48px;
-  object-fit: contain;
-  margin-right: 12px;
-  vertical-align: middle;
-}
-
 /* 読み上げだけに使う文字 */
 .visually-hidden {
   position: absolute;
@@ -662,18 +647,6 @@ tr.favorite td:first-child {
   line-height: 1.35;
 }
 
-/* エンブレムと色見本を同じ 20px の枠に収め、どちらでも名前の位置が揃うようにする */
-.match-side .club-badge-small {
-  margin: 0;
-  flex-shrink: 0;
-}
-
-.match-side .swatch {
-  width: 10px;
-  height: 10px;
-  margin: 0 5px;
-}
-
 .next-round-club.favorite-club {
   box-shadow: inset 3px 0 0 var(--club);
 }
@@ -721,13 +694,6 @@ tr.favorite td:first-child {
   .match-side {
     gap: 6px;
   }
-}
-
-/* 順位表のクラブ名の左（spec 4 章 画面 2） */
-.club-badge-small {
-  width: 20px;
-  height: 20px;
-  margin-right: 8px;
 }
 
 .club-selector {
@@ -814,9 +780,8 @@ tr.favorite td:first-child {
   white-space: nowrap;
 }
 
-/* 間隔は gap だけでとる（色見本・エンブレムの既定の右の余白は付けない） */
-.club-toggle .swatch,
-.club-toggle .club-badge-small {
+/* 間隔は gap だけでとる（色見本の既定の右の余白は付けない） */
+.club-toggle .swatch {
   flex-shrink: 0;
   margin: 0;
 }
@@ -1943,19 +1908,6 @@ button.result-badge:focus-visible {
   outline-offset: 2px;
 }
 
-/* 節ごとの一覧の対戦相手：エンブレム（無ければ色見本）とクラブ名（spec 4 章 画面 3） */
-.opponent-cell {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.opponent-cell .club-badge-small,
-.opponent-cell .swatch {
-  margin: 0;
-  flex-shrink: 0;
-}
-
 /* 対戦成績の行（spec 4 章 画面 3「対戦成績」）。H/A の札・ホームが左の試合の行・結果の色のスコア */
 .ha-tag {
   display: inline-block;
@@ -2002,12 +1954,6 @@ button.result-badge:focus-visible {
 
 .h2h-home {
   justify-content: flex-end;
-}
-
-.h2h-side .club-badge-small,
-.h2h-side .swatch {
-  margin: 0;
-  flex-shrink: 0;
 }
 
 .h2h-name {

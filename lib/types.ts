@@ -10,8 +10,6 @@ export type Club = {
   name: string;
   shortName: string;
   color: string;
-  /** エンブレム画像の URL。無いクラブは省略（spec 5.3 のスクリプトが書き込む） */
-  badgeUrl?: string;
 };
 
 /** data/clubs.json の 1 行。category は現行シーズンの所属で、現行シーズンにいないクラブは省略（spec 6 章） */

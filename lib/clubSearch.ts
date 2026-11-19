@@ -10,7 +10,6 @@ export type SearchClub = {
   name: string;
   shortName: string;
   color: string;
-  badgeUrl?: string;
   /** 現行シーズンの所属。現行シーズンにいなければ undefined */
   category?: Category;
   /** 現行シーズンにいないクラブの、いた最後のシーズン・カテゴリ */
@@ -32,7 +31,6 @@ export function buildSearchCatalog(entries: readonly ClubEntry[], seasons: reado
   const order = (season: string) => SEASONS.indexOf(season); // 小さいほど新しい
   const catalog = entries.map((e) => {
     const club: SearchClub = { clubId: e.clubId, name: e.name, shortName: e.shortName, color: e.color };
-    if (e.badgeUrl) club.badgeUrl = e.badgeUrl;
     if (e.category) {
       club.category = e.category;
       return club;

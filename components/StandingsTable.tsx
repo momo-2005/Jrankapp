@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useMemo, useRef, type KeyboardEvent } from "react";
-import { badgeSrc } from "@/lib/badge";
 import { clubColorVars } from "@/lib/color";
 import { useFavorites } from "@/lib/favorites";
 import {
@@ -14,7 +13,6 @@ import {
 } from "@/lib/standings";
 import { standingsZones, zoneOfRank } from "@/lib/standingsZones";
 import type { Club, SeasonData, StandingRow } from "@/lib/types";
-import { ClubBadge } from "./ClubBadge";
 
 // CSV（lib/csv.ts）と同じ表記にするため lib/standings に置き、ここからも使えるようにしておく
 export { rankChangeLabel };
@@ -176,11 +174,6 @@ export function StandingsTable({
                   <td className="num sticky-rank">{row.rank}</td>
                   <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
                   <td className="club-name sticky-club">
-                    {club ? (
-                      <ClubBadge src={badgeSrc(club, "small")} color={club.color} variant="small" />
-                    ) : (
-                      <span className="swatch" aria-hidden />
-                    )}
                     <Link href={`${basePath}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
                     {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
                   </td>
