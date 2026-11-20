@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  CartesianGrid,
   ReferenceArea,
   ReferenceLine,
   ResponsiveContainer,
@@ -37,6 +38,9 @@ const QUADRANTS = [
 ] as const;
 
 const EMPTY_SHAPE = () => <g />;
+
+/** 目盛りの数字（軸の線・目盛りの線は出さない） */
+const TICK = { fill: "var(--ink-muted)", fontSize: 11 };
 
 /** ツールチップと点の縁の間（spec「ツールチップ」） */
 const TOOLTIP_GAP = 8;
@@ -77,9 +81,10 @@ export function AttackDefenseChart({ data, basePath, height = 420 }: Props) {
               dataKey="scored"
               domain={[0, chart.xMax]}
               ticks={axisTicks(chart.xMax)}
-              stroke="var(--axis)"
-              tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
-              label={{ value: "1試合平均得点", position: "insideBottomRight", offset: -12, fill: "var(--ink-muted)", fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+              tick={TICK}
+              label={{ value: "1試合平均得点 →", position: "insideBottomRight", offset: -12, className: "axis-title" }}
             />
             {/* 失点は少ない方が上（spec） */}
             <YAxis
@@ -89,10 +94,13 @@ export function AttackDefenseChart({ data, basePath, height = 420 }: Props) {
               ticks={axisTicks(chart.yMax)}
               reversed
               width={40}
-              stroke="var(--axis)"
-              tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
-              label={{ value: "1試合平均失点", angle: -90, position: "insideLeft", fill: "var(--ink-muted)", fontSize: 12 }}
+              axisLine={false}
+              tickLine={false}
+              tick={TICK}
+              label={{ value: "1試合平均失点（少ない ↑）", angle: -90, position: "insideLeft", className: "axis-title" }}
             />
+            {/* 軸の線は出さず、目盛りの位置にごく薄い格子だけ引く */}
+            <CartesianGrid className="scatter-grid" stroke="var(--grid)" />
             {/* 平均線で分けた 4 つの区画。名前はそれぞれの区画の外側の隅に出す（縦軸は反転しているので y が小さい方が上） */}
             {QUADRANTS.map((q) => (
               <ReferenceArea
@@ -102,25 +110,29 @@ export function AttackDefenseChart({ data, basePath, height = 420 }: Props) {
                 x2={q.right ? chart.xMax : chart.average}
                 y1={q.top ? 0 : chart.average}
                 y2={q.top ? chart.average : chart.yMax}
-                fill="none"
+                // 「攻守とも上位」の区画だけ、ごく薄く色を敷いて目が行く場所を作る
+                fill={q.right && q.top ? "var(--win)" : "none"}
+                fillOpacity={q.right && q.top ? 0.06 : 0}
                 stroke="none"
                 ifOverflow="hidden"
-                label={{ value: q.name, position: q.position, fill: "var(--ink-muted)", fontSize: 11 }}
+                label={{ value: q.name, position: q.position, offset: 10, className: "quadrant-label" }}
               />
             ))}
             <ReferenceLine
               className="average-line average-line-x"
               x={chart.average}
-              stroke="var(--axis)"
-              strokeDasharray="4 3"
-              label={{ value: `平均 ${average}`, position: "insideTopLeft", fill: "var(--ink-muted)", fontSize: 11 }}
+              stroke="var(--ink-muted)"
+              strokeOpacity={0.6}
+              strokeDasharray="2 4"
+              label={{ value: `平均 ${average}`, position: "insideTopLeft", className: "average-label" }}
             />
             <ReferenceLine
               className="average-line average-line-y"
               y={chart.average}
-              stroke="var(--axis)"
-              strokeDasharray="4 3"
-              label={{ value: `平均 ${average}`, position: "insideBottomRight", fill: "var(--ink-muted)", fontSize: 11 }}
+              stroke="var(--ink-muted)"
+              strokeOpacity={0.6}
+              strokeDasharray="2 4"
+              label={{ value: `平均 ${average}`, position: "insideBottomRight", className: "average-label" }}
             />
             {/* 軸のスケールを作らせるための登録だけ。点と略称は ScatterPoints がまとめて描く */}
             <Scatter data={chart.points} shape={EMPTY_SHAPE} isAnimationActive={false} />
@@ -194,7 +206,7 @@ function ScatterPoints({
   };
 
   return (
-    <g className="scatter-points">
+    <g className={hoveredId ? "scatter-points is-hovering" : "scatter-points"}>
       {tooltipAt && tooltipContainer && createPortal(<ScatterTooltip at={tooltipAt} />, tooltipContainer)}
       {located.map(({ point, x, y, r }) => {
         const { club } = point;
@@ -208,7 +220,7 @@ function ScatterPoints({
           <Link
             key={club.clubId}
             href={`${basePath}/clubs/${club.clubId}`}
-            className={`scatter-point scatter-point-${club.clubId}`}
+            className={`scatter-point scatter-point-${club.clubId}${club.clubId === hoveredId ? " is-hovered" : ""}`}
             aria-label={label}
             style={clubColorVars(club.color)}
             onMouseEnter={show}

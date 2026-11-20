@@ -1793,9 +1793,55 @@ button.result-badge:focus-visible {
   line-height: 1.6;
 }
 
+/* 文字の階層：区画名はいちばん控えめ、平均の値は数字として少しだけ目立たせる */
+.attack-defense-chart .quadrant-label {
+  fill: var(--ink-muted);
+  opacity: 0.7;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.attack-defense-chart .average-label {
+  fill: var(--ink-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.attack-defense-chart .axis-title {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+
+.attack-defense-chart .recharts-cartesian-axis-tick-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 点は背景色の縁で重なりを切り分ける。ホバー中はほかのクラブを薄くして、選んだ 1 点を浮かせる */
+.scatter-point {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s ease;
+}
+
+.scatter-point circle {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.scatter-points.is-hovering .scatter-point:not(.is-hovered) {
+  opacity: 0.25;
+}
+
 .scatter-point:focus-visible circle {
   stroke: var(--ink);
   stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scatter-point {
+    transition: none;
+  }
 }
 
 /* ダークでは、点と略称をダーク用のクラブカラーにする（ほかのグラフの線・ラベルと同じ） */
