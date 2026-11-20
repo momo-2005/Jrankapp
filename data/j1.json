@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j1",
   "totalRounds": 38,
-  "updatedAt": "2026-11-13T03:06:01.894Z",
+  "updatedAt": "2026-11-20T15:32:34.478Z",
   "clubs": [
     {
       "clubId": "kashima",
@@ -1572,9 +1572,9 @@
       "kickoff": "2026-11-20T10:00:00Z",
       "homeClubId": "kashima",
       "awayClubId": "shimizu",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2492923",
@@ -1582,9 +1582,9 @@
       "kickoff": "2026-11-20T10:00:00Z",
       "homeClubId": "kashiwa",
       "awayClubId": "chiba",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
     },
     {
       "matchId": "2492929",
@@ -1592,9 +1592,9 @@
       "kickoff": "2026-11-20T10:00:00Z",
       "homeClubId": "kobe",
       "awayClubId": "mito",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
     },
     {
       "matchId": "2492925",
