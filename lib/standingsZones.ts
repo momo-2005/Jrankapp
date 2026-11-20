@@ -1,7 +1,14 @@
 import { STANDINGS_ZONES } from "./config";
 import type { Category } from "./types";
 
-export type ZoneKind = "promotion" | "playoff" | "playoffRelegation" | "relegation";
+export type ZoneKind =
+  | "acl"
+  | "acle"
+  | "acl2"
+  | "promotion"
+  | "playoff"
+  | "playoffRelegation"
+  | "relegation";
 export type StandingsZone = {
   /** 種類。線・背景・凡例の色は種類ごと（CSS の --zone-*） */
   kind: ZoneKind;
@@ -32,8 +39,19 @@ export function standingsZones(
 ): StandingsZone[] {
   const config = STANDINGS_ZONES[season]?.[category];
   if (!config || clubCount === 0) return [];
-  const { promotion: a, playoff: b, playoffRelegation: c, relegation: d } = config;
+  const { acl, acle: e, acl2: f, promotion: a, playoff: b, playoffRelegation: c, relegation: d } = config;
   const zones: StandingsZone[] = [];
+  // ACL の圏（J1 だけ）。上の区切りから順に並べるので先に入れる
+  if (acl !== undefined) {
+    zones.push({ kind: "acl", label: `ACL圏：${rangeLabel(1, acl)}`, lineAfterRank: acl, from: 1, to: acl });
+  }
+  if (e !== undefined) {
+    zones.push({ kind: "acle", label: `ACLE圏：${rangeLabel(1, e)}`, lineAfterRank: e, from: 1, to: e });
+  }
+  if (f !== undefined) {
+    const from = (e ?? 0) + 1;
+    zones.push({ kind: "acl2", label: `ACL2圏：${rangeLabel(from, f)}`, lineAfterRank: f, from, to: f });
+  }
   if (a !== undefined) {
     zones.push({ kind: "promotion", label: `自動昇格圏：${rangeLabel(1, a)}`, lineAfterRank: a, from: 1, to: a });
   }

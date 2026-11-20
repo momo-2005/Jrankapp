@@ -24,6 +24,8 @@
   --draw-badge: #735517;
   --loss-badge: #ae313a;
   /* 順位表の圏の色（spec 4 章 画面 2「境目の線」）。線は地に対して 3:1 以上 */
+  --zone-acl: #5b3fb0;
+  --zone-acl2: #0e7477;
   --zone-promotion: var(--win);
   --zone-playoff: #1f5fa8;
   --zone-playoff-relegation: var(--draw);
@@ -60,6 +62,8 @@
     --draw: #c9a24f;
     --loss: #f0767f;
     --zone-playoff: #6ea8e6;
+    --zone-acl: #a48ef0;
+    --zone-acl2: #4cc0c4;
     --header-bg: rgb(20 22 22 / 0.85);
     --tooltip-bg: rgb(24 24 27 / 0.97);
     --shadow: rgb(0 0 0 / 0.5);
@@ -2611,6 +2615,15 @@ body:has(.bottom-tabs) {
 }
 
 /* 順位表の境目の線と圏内の背景（spec 4 章 画面 2「境目の線」）。圏の色は種類ごと（--zone-*） */
+.standings tr.zone-line-acl td,
+.standings tr.zone-line-acle td {
+  border-bottom: 2px solid var(--zone-acl);
+}
+
+.standings tr.zone-line-acl2 td {
+  border-bottom: 2px solid var(--zone-acl2);
+}
+
 .standings tr.zone-line-promotion td {
   border-bottom: 2px solid var(--zone-promotion);
 }
@@ -2628,6 +2641,15 @@ body:has(.bottom-tabs) {
 }
 
 /* 圏内の行は、圏の色を 8% だけ地の色に混ぜる（左に固定した列も同じ色にして、下の列が透けないように） */
+.standings tr.zone-row-acl td,
+.standings tr.zone-row-acle td {
+  background: color-mix(in srgb, var(--zone-acl) 8%, var(--bg));
+}
+
+.standings tr.zone-row-acl2 td {
+  background: color-mix(in srgb, var(--zone-acl2) 8%, var(--bg));
+}
+
 .standings tr.zone-row-promotion td {
   background: color-mix(in srgb, var(--zone-promotion) 8%, var(--bg));
 }
@@ -2663,6 +2685,15 @@ body:has(.bottom-tabs) {
   margin-right: 4px;
   vertical-align: middle;
   border-top: 2px solid;
+}
+
+.zone-legend-mark-acl,
+.zone-legend-mark-acle {
+  border-top-color: var(--zone-acl);
+}
+
+.zone-legend-mark-acl2 {
+  border-top-color: var(--zone-acl2);
 }
 
 .zone-legend-mark-promotion {

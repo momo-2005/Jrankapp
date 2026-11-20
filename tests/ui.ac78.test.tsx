@@ -13,7 +13,7 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
 const ids = (n: number) => Array.from({ length: n }, (_, i) => `c${String(i + 1).padStart(2, "0")}`);
 
 /** n クラブ。第 1 節は c01 vs c02 … の組で上のクラブが勝ち、第 2 節は下のクラブが勝つ（並びが入れ替わる） */
-function data(seasonId: string, category: "j1" | "j2", n: number): SeasonData {
+function data(seasonId: string, category: "j1" | "j2" | "j3", n: number): SeasonData {
   const clubIds = ids(n);
   const matches: Match[] = [];
   for (let i = 0; i < n; i += 2) {
@@ -131,23 +131,25 @@ describe("AC78 順位表の境目の線と圏内の背景", () => {
     expect(legend(container)).toBeNull();
   });
 
-  it("2022 の J1（18 クラブ）：15 位の下に入れ替え戦圏・16 位の下に降格圏の線、凡例は入れ替え戦圏と降格圏", () => {
+  it("2022 の J1（18 クラブ）：3 位の下に ACL圏・15 位の下に入れ替え戦圏・16 位の下に降格圏の線、凡例は ACL圏・入れ替え戦圏・降格圏", () => {
     const { container } = renderTable(data("2022", "j1", 18), 2);
     expect(lines(container)).toEqual([
+      [3, "acl"],
       [15, "playoffRelegation"],
       [16, "relegation"],
     ]);
     expect(backgrounds(container)).toEqual([
-      ...Array(15).fill("-"),
+      ...Array(3).fill("acl"),
+      ...Array(12).fill("-"),
       "playoffRelegation",
       "relegation",
       "relegation",
     ]);
-    expect(legend(container)).toBe("入れ替え戦圏：16位 ／ 降格圏：17〜18位");
+    expect(legend(container)).toBe("ACL圏：1〜3位 ／ 入れ替え戦圏：16位 ／ 降格圏：17〜18位");
   });
 
-  it("2020 の J1 では線も背景も凡例も出ない", () => {
-    const { container } = renderTable(data("2020", "j1", 18), 2);
+  it("区切りの無いシーズン・カテゴリ（2020 の J3）では線も背景も凡例も出ない", () => {
+    const { container } = renderTable(data("2020", "j3", 18), 2);
     expect(lines(container)).toEqual([]);
     expect(backgrounds(container).every((b) => b === "-")).toBe(true);
     expect(legend(container)).toBeNull();
