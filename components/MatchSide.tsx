@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { clubColorVars } from "@/lib/color";
 import type { Club } from "@/lib/types";
+import { ClubBar } from "./ClubBar";
 
 type Props = {
   clubId: string;
@@ -35,7 +36,10 @@ export function MatchSide({ clubId, club, side, basePath, favorite = false, note
       data-club-id={clubId}
       style={favorite && club ? clubColorVars(club.color) : undefined}
     >
+      {/* 縦棒はスコア側（ホームは名前の右、アウェイは名前の左）。AC94 */}
+      {side === "away" ? <ClubBar club={club} /> : null}
       {text}
+      {side === "home" ? <ClubBar club={club} /> : null}
     </span>
   );
 }

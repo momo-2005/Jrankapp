@@ -901,10 +901,6 @@ tr.favorite td {
   background: color-mix(in srgb, var(--club) 12%, var(--bg));
 }
 
-tr.favorite td:first-child {
-  box-shadow: inset 3px 0 0 var(--club);
-}
-
 /* 対戦成績（spec 4 章 画面 3） */
 .head-to-head-pick {
   display: flex;
@@ -975,8 +971,32 @@ tr.favorite td:first-child {
   line-height: 1.35;
 }
 
+/* お気に入りの欄は背景だけで示す（縦棒は全クラブに付くので、左端の線は付けない。AC94） */
 .next-round-club.favorite-club {
-  box-shadow: inset 3px 0 0 var(--club);
+  background: color-mix(in srgb, var(--club) 12%, var(--bg));
+  border-radius: 4px;
+}
+
+/* クラブ名の横のクラブカラーの縦棒（spec 4 章「クラブカラーの縦棒」。AC94） */
+.club-bar {
+  display: inline-block;
+  flex: none;
+  width: 4px;
+  height: 1em;
+  border-radius: 2px;
+  background: var(--club);
+  vertical-align: middle;
+}
+
+/* 順位表：名前の左に置き、間を 8px あける */
+.standings .club-name .club-bar {
+  margin-right: 8px;
+}
+
+/* 試合の行：名前の 1 行目（line-height 1.35）の中心に揃える（下に順位・勝ち点が出る行でも） */
+.match-side .club-bar {
+  align-self: flex-start;
+  margin-top: 0.175em;
 }
 
 /* 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
@@ -1531,12 +1551,12 @@ button.result-badge:focus-visible {
     background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
-  tr.favorite td:first-child {
-    box-shadow: inset 3px 0 0 var(--club-dark);
+  .next-round-club.favorite-club {
+    background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
-  .next-round-club.favorite-club {
-    box-shadow: inset 3px 0 0 var(--club-dark);
+  .club-bar {
+    background: var(--club-dark);
   }
 
   .end-label {

@@ -13,6 +13,7 @@ import {
 } from "@/lib/standings";
 import { standingsZones, zoneOfRank } from "@/lib/standingsZones";
 import type { Club, SeasonData, StandingRow } from "@/lib/types";
+import { ClubBar } from "./ClubBar";
 
 // CSV（lib/csv.ts）と同じ表記にするため lib/standings に置き、ここからも使えるようにしておく
 export { rankChangeLabel };
@@ -174,6 +175,7 @@ export function StandingsTable({
                   <td className="num sticky-rank">{row.rank}</td>
                   <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
                   <td className="club-name sticky-club">
+                    <ClubBar club={club} />
                     <Link href={`${basePath}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
                     {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
                   </td>
