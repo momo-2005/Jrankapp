@@ -61,12 +61,12 @@ function backgrounds(container: HTMLElement) {
 }
 
 const legend = (container: HTMLElement) => container.querySelector(".zone-legend")?.textContent ?? null;
-const ACL_KINDS = ["acl", "acle", "acl2"];
+const ACL_KINDS = ["acl", "aclPlayoff", "acle", "aclePlayoff", "acl2"];
 const css = () => readFileSync(path.join(__dirname, "../app/globals.css"), "utf8");
 
 // AC93：J1 の順位表の ACL 圏
 describe("AC93 J1 の順位表の ACL 圏", () => {
-  it("2023 の J1（18 クラブ）：2 位の下に ACLE圏・3 位の下に ACL2圏の線、1〜2 位は ACLE圏・3 位は ACL2圏の背景", () => {
+  it("2023 の J1（18 クラブ）：2 位の下に ACLE本大会圏・3 位の下に ACL2圏の線、1〜2 位は ACLE本大会圏・3 位は ACL2圏の背景", () => {
     const { container } = renderTable(data("2023", "j1", 18));
     expect(lines(container)).toEqual([
       [2, "acle"],
@@ -74,30 +74,47 @@ describe("AC93 J1 の順位表の ACL 圏", () => {
       [17, "relegation"],
     ]);
     expect(backgrounds(container)).toEqual(["acle", "acle", "acl2", ...Array(14).fill("-"), "relegation"]);
-    expect(legend(container)).toBe("ACLE圏：1〜2位 ／ ACL2圏：3位 ／ 降格圏：18位");
+    expect(legend(container)).toBe("ACLE本大会圏：1〜2位 ／ ACL2圏：3位 ／ 降格圏：18位");
   });
 
-  it("2021 の J1（20 クラブ）：3 位の下に ACL圏の線、1〜3 位が ACL圏の背景、凡例の先頭が「ACL圏：1〜3位」", () => {
+  it("2021 の J1（20 クラブ）：2 位の下に ACL本大会圏・3 位の下に ACLプレーオフ圏の線と背景、凡例の先頭も同じ順", () => {
     const { container } = renderTable(data("2021", "j1", 20));
-    expect(lines(container)[0]).toEqual([3, "acl"]);
-    expect(backgrounds(container).slice(0, 4)).toEqual(["acl", "acl", "acl", "-"]);
-    expect(legend(container)?.startsWith("ACL圏：1〜3位 ／ ")).toBe(true);
+    expect(lines(container).slice(0, 2)).toEqual([
+      [2, "acl"],
+      [3, "aclPlayoff"],
+    ]);
+    expect(backgrounds(container).slice(0, 4)).toEqual(["acl", "acl", "aclPlayoff", "-"]);
+    expect(legend(container)?.startsWith("ACL本大会圏：1〜2位 ／ ACLプレーオフ圏：3位 ／ ")).toBe(true);
   });
 
-  it("現行シーズン（2026–27）の J1：5 位の下に ACLE圏の線、1〜5 位が ACLE圏の背景", () => {
-    const { container } = renderTable(data("2026-2027", "j1", 20));
+  it("2025 の J1（20 クラブ）：凡例は ACLE本大会圏 1〜2 位・ACLEプレーオフ圏 3 位・降格圏", () => {
+    const { container } = renderTable(data("2025", "j1", 20));
     expect(lines(container)).toEqual([
-      [5, "acle"],
+      [2, "acle"],
+      [3, "aclePlayoff"],
       [17, "relegation"],
     ]);
-    expect(backgrounds(container)).toEqual([...Array(5).fill("acle"), ...Array(12).fill("-"), ...Array(3).fill("relegation")]);
-    expect(legend(container)).toBe("ACLE圏：1〜5位 ／ 降格圏：18〜20位");
+    expect(legend(container)).toBe("ACLE本大会圏：1〜2位 ／ ACLEプレーオフ圏：3位 ／ 降格圏：18〜20位");
   });
 
-  it("2020 の J1：3 位の下の線と凡例「ACL圏：1〜3位」だけが出る", () => {
+  it("現行シーズン（2026–27）の J1：3 位の下に ACLE本大会圏・5 位の下に ACLEプレーオフ圏の線、1〜3 位と 4〜5 位で背景が分かれる", () => {
+    const { container } = renderTable(data("2026-2027", "j1", 20));
+    expect(lines(container)).toEqual([
+      [3, "acle"],
+      [5, "aclePlayoff"],
+      [17, "relegation"],
+    ]);
+    expect(backgrounds(container)).toEqual([...Array(3).fill("acle"), ...Array(2).fill("aclePlayoff"), ...Array(12).fill("-"), ...Array(3).fill("relegation")]);
+    expect(legend(container)).toBe("ACLE本大会圏：1〜3位 ／ ACLEプレーオフ圏：4〜5位 ／ 降格圏：18〜20位");
+  });
+
+  it("2020 の J1：2 位・3 位の下の線と凡例「ACL本大会圏：1〜2位 ／ ACLプレーオフ圏：3位」だけが出る", () => {
     const { container } = renderTable(data("2020", "j1", 18));
-    expect(lines(container)).toEqual([[3, "acl"]]);
-    expect(legend(container)).toBe("ACL圏：1〜3位");
+    expect(lines(container)).toEqual([
+      [2, "acl"],
+      [3, "aclPlayoff"],
+    ]);
+    expect(legend(container)).toBe("ACL本大会圏：1〜2位 ／ ACLプレーオフ圏：3位");
   });
 
   it.each([
@@ -118,20 +135,24 @@ describe("AC93 J1 の順位表の ACL 圏", () => {
     expect(legend(container)).toBeNull();
   });
 
-  it("圏の色：ライトは --zone-acl #5b3fb0・--zone-acl2 #0e7477、ダークは #a48ef0・#4cc0c4", () => {
+  it("圏の色：ライトは --zone-acl #5b3fb0・--zone-acl-playoff #a3307f・--zone-acl2 #0e7477、ダークは #a48ef0・#e88bcf・#4cc0c4", () => {
     const text = css();
     const root = text.slice(text.indexOf(":root {"), text.indexOf("}", text.indexOf(":root {")));
     expect(root).toMatch(/--zone-acl:\s*#5b3fb0;/);
+    expect(root).toMatch(/--zone-acl-playoff:\s*#a3307f;/);
     expect(root).toMatch(/--zone-acl2:\s*#0e7477;/);
     const darkStart = text.indexOf("@media (prefers-color-scheme: dark)");
     const dark = text.slice(darkStart, text.indexOf("\n}\n", darkStart));
     expect(dark).toMatch(/--zone-acl:\s*#a48ef0;/);
+    expect(dark).toMatch(/--zone-acl-playoff:\s*#e88bcf;/);
     expect(dark).toMatch(/--zone-acl2:\s*#4cc0c4;/);
   });
 
   it.each([
     ["acl", "--zone-acl"],
     ["acle", "--zone-acl"],
+    ["aclPlayoff", "--zone-acl-playoff"],
+    ["aclePlayoff", "--zone-acl-playoff"],
     ["acl2", "--zone-acl2"],
   ])("「%s」の線は %s の 2px、背景はその色の 8%、凡例の横線もその色", (kind, token) => {
     const t = token.replace(/-/g, "\\-");

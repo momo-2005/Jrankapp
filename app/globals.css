@@ -25,6 +25,7 @@
   --loss-badge: #ae313a;
   /* 順位表の圏の色（spec 4 章 画面 2「境目の線」）。線は地に対して 3:1 以上 */
   --zone-acl: #5b3fb0;
+  --zone-acl-playoff: #a3307f;
   --zone-acl2: #0e7477;
   --zone-promotion: var(--win);
   --zone-playoff: #1f5fa8;
@@ -63,6 +64,7 @@
     --loss: #f0767f;
     --zone-playoff: #6ea8e6;
     --zone-acl: #a48ef0;
+    --zone-acl-playoff: #e88bcf;
     --zone-acl2: #4cc0c4;
     --header-bg: rgb(20 22 22 / 0.85);
     --tooltip-bg: rgb(24 24 27 / 0.97);
@@ -2620,6 +2622,11 @@ body:has(.bottom-tabs) {
   border-bottom: 2px solid var(--zone-acl);
 }
 
+.standings tr.zone-line-aclPlayoff td,
+.standings tr.zone-line-aclePlayoff td {
+  border-bottom: 2px solid var(--zone-acl-playoff);
+}
+
 .standings tr.zone-line-acl2 td {
   border-bottom: 2px solid var(--zone-acl2);
 }
@@ -2644,6 +2651,11 @@ body:has(.bottom-tabs) {
 .standings tr.zone-row-acl td,
 .standings tr.zone-row-acle td {
   background: color-mix(in srgb, var(--zone-acl) 8%, var(--bg));
+}
+
+.standings tr.zone-row-aclPlayoff td,
+.standings tr.zone-row-aclePlayoff td {
+  background: color-mix(in srgb, var(--zone-acl-playoff) 8%, var(--bg));
 }
 
 .standings tr.zone-row-acl2 td {
@@ -2690,6 +2702,11 @@ body:has(.bottom-tabs) {
 .zone-legend-mark-acl,
 .zone-legend-mark-acle {
   border-top-color: var(--zone-acl);
+}
+
+.zone-legend-mark-aclPlayoff,
+.zone-legend-mark-aclePlayoff {
+  border-top-color: var(--zone-acl-playoff);
 }
 
 .zone-legend-mark-acl2 {
