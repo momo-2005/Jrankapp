@@ -97,15 +97,15 @@ describe("AC93 J1 の順位表の ACL 圏", () => {
     expect(legend(container)).toBe("ACLE本大会圏：1〜2位 ／ ACLEプレーオフ圏：3位 ／ 降格圏：18〜20位");
   });
 
-  it("現行シーズン（2026–27）の J1：3 位の下に ACLE本大会圏・5 位の下に ACLEプレーオフ圏の線、1〜3 位と 4〜5 位で背景が分かれる", () => {
+  it("現行シーズン（2026–27）の J1：2 位の下に ACLE本大会圏・4 位の下に ACLEプレーオフ圏の線、1〜2 位と 3〜4 位で背景が分かれる", () => {
     const { container } = renderTable(data("2026-2027", "j1", 20));
     expect(lines(container)).toEqual([
-      [3, "acle"],
-      [5, "aclePlayoff"],
+      [2, "acle"],
+      [4, "aclePlayoff"],
       [17, "relegation"],
     ]);
-    expect(backgrounds(container)).toEqual([...Array(3).fill("acle"), ...Array(2).fill("aclePlayoff"), ...Array(12).fill("-"), ...Array(3).fill("relegation")]);
-    expect(legend(container)).toBe("ACLE本大会圏：1〜3位 ／ ACLEプレーオフ圏：4〜5位 ／ 降格圏：18〜20位");
+    expect(backgrounds(container)).toEqual([...Array(2).fill("acle"), ...Array(2).fill("aclePlayoff"), ...Array(13).fill("-"), ...Array(3).fill("relegation")]);
+    expect(legend(container)).toBe("ACLE本大会圏：1〜2位 ／ ACLEプレーオフ圏：3〜4位 ／ 降格圏：18〜20位");
   });
 
   it("2020 の J1：2 位・3 位の下の線と凡例「ACL本大会圏：1〜2位 ／ ACLプレーオフ圏：3位」だけが出る", () => {

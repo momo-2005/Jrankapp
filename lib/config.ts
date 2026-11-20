@@ -96,7 +96,7 @@ export const STANDINGS_ZONES: Readonly<
   },
   // ※要確認：2026/27 試合実施要項で降格の枠を確かめる（spec 4 章 画面 2）
   "2026-2027": {
-    j1: { acle: 3, aclePlayoff: 5, relegation: 18 },
+    j1: { acle: 2, aclePlayoff: 4, relegation: 18 },
     j2: { promotion: 2, playoff: 6, relegation: 18 },
     j3: { promotion: 2, playoff: 6 },
   },
