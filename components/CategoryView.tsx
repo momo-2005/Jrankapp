@@ -33,6 +33,7 @@ import {
   type ViewState,
 } from "@/lib/viewState";
 import { AttackDefenseChart } from "./AttackDefenseChart";
+import type { PreviousAttackDefense } from "@/lib/attackDefense";
 import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { ProgressChart } from "./ProgressChart";
@@ -52,9 +53,11 @@ type Props = {
   data: SeasonData;
   /** 本文の上の部分（見出し・シーズン選択・カテゴリタブなど）。サイドバーの右に、本文と一緒に出す */
   intro?: ReactNode;
+  /** 散布図の「前季と比べる」に使う前季の点（サーバー側で計算。spec AC96）。null・省略時はボタンを出さない */
+  previousScatter?: PreviousAttackDefense | null;
 };
 
-export function CategoryView({ data, intro }: Props) {
+export function CategoryView({ data, intro, previousScatter = null }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const clubIds = useMemo(() => data.clubs.map((c) => c.clubId), [data]);
   const basePath = categoryPath(data.season, data.category);
@@ -310,7 +313,7 @@ export function CategoryView({ data, intro }: Props) {
             latest={progress.at(-1) ?? []}
           />,
         )}
-        {panel("scatter", <AttackDefenseChart data={data} basePath={basePath} />)}
+        {panel("scatter", <AttackDefenseChart key={`${data.season}/${data.category}`} data={data} basePath={basePath} previous={previousScatter} />)}
       </div>
     </SiteLayout>
   );

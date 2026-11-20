@@ -18,6 +18,8 @@ vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
 vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: "j1" | "j2" | "j3") => FIXTURES[c],
+  // 散布図の「前季と比べる」（AC96）の前季のデータ。このテストでは前季なし
+  getAnySeason: () => undefined,
   getAllSeasons: () => [FIXTURES.j1, FIXTURES.j2, FIXTURES.j3],
   findClub: (d: { clubs: { clubId: string }[] }, id: string) => d.clubs.find((c) => c.clubId === id),
 }));

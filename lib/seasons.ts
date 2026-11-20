@@ -39,3 +39,9 @@ export function pagePath(page: CategoryPage, season: string, category: Category)
 export function clubPath(season: string, category: Category, clubId: string): string {
   return `${categoryPath(season, category)}/clubs/${clubId}`;
 }
+
+/** 前季：シーズン一覧（新しい順）で 1 つ後ろのシーズン。いちばん古いシーズン・知らないシーズンは undefined */
+export function previousSeasonOf(season: string): string | undefined {
+  const i = SEASONS.indexOf(season);
+  return i === -1 ? undefined : SEASONS[i + 1];
+}

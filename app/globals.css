@@ -1829,11 +1829,73 @@ button.result-badge:focus-visible {
   stroke-width: 2;
 }
 
+/* 前季と比べる（spec AC96）：切り替えボタンと凡例 */
+.attack-defense-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 8px;
+}
+
+.compare-toggle {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.compare-toggle[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.compare-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.compare-legend {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* 前季の点（中は背景色・縁はクラブカラー）と矢印。どちらも不透明度 60% */
+.scatter-previous {
+  opacity: 0.6;
+}
+
+.scatter-point .scatter-prev {
+  fill: var(--bg);
+  stroke: var(--club);
+  stroke-width: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .scatter-point .scatter-prev {
+    fill: var(--bg);
+    stroke: var(--club-dark);
+  }
+
+  .scatter-point .scatter-arrow line {
+    stroke: var(--club-dark);
+  }
+
+  .scatter-point .scatter-arrow polygon {
+    fill: var(--club-dark);
+  }
+}
+
 .scatter-points.is-hovering .scatter-point:not(.is-hovered) {
   opacity: 0.25;
 }
 
-.scatter-point:focus-visible circle {
+.scatter-point:focus-visible circle:not(.scatter-prev) {
   stroke: var(--ink);
   stroke-width: 2;
 }

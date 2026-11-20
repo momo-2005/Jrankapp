@@ -1,5 +1,7 @@
 import { CATEGORY_LABELS, SEASON } from "@/lib/config";
-import { seasonLabel } from "@/lib/seasons";
+import { previousAttackDefense } from "@/lib/attackDefense";
+import { getAnySeason } from "@/lib/data";
+import { previousSeasonOf, seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
 import { CategoryTabs } from "./CategoryTabs";
 import { CategoryView } from "./CategoryView";
@@ -8,9 +10,13 @@ import { SeasonSelect } from "./SeasonSelect";
 
 /** 画面 1 の中身。現行シーズン（/[category]）と過去シーズン（/seasons/...）で共通 */
 export function CategoryPageBody({ data }: { data: SeasonData }) {
+  // 散布図の「前季と比べる」（spec AC96）。前季の試合データはブラウザに送らず、点だけを渡す
+  const previousSeason = previousSeasonOf(data.season);
+  const previousScatter = previousAttackDefense(data, previousSeason ? getAnySeason(previousSeason, data.category) : undefined);
   return (
     <CategoryView
       data={data}
+      previousScatter={previousScatter}
       intro={
         <>
           {/* 見出しの右にシーズン選択、その下にカテゴリタブ（Figma 01 カテゴリトップ / Overview） */}
