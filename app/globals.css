@@ -7,6 +7,8 @@
   /* 入力欄・ツールチップ・固定列の面。欄はカードで囲まないので、ライトでは地と同じ色 */
   --surface: #fafaf8;
   --surface-muted: #f0f1ed;
+  /* サイドバーの選んでいる項目の背景。ホバー（--surface-muted）より一段濃い */
+  --nav-current: #e2e5de;
   --ink: #181c1a;
   --ink-muted: #626a64;
   --border: #dcdfd9;
@@ -45,6 +47,7 @@
     --bg: #141616;
     --surface: #18181b;
     --surface-muted: #29302a;
+    --nav-current: #363e38;
     --ink: #f2f3ee;
     --ink-muted: #a4ada5;
     --border: #363d37;
@@ -1953,13 +1956,16 @@ button.result-badge:focus-visible {
 }
 
 @media (hover: hover) {
-  .nav-item:hover {
+  /* 選んでいる項目はホバーしても背景を変えない */
+  .nav-item:not([aria-current="page"]):not([aria-selected="true"]):hover {
     background: var(--surface-muted);
   }
 }
 
+/* 選んでいる項目：太字と、一段濃い背景で今どこを見ているかを示す */
 .nav-item[aria-current="page"],
 .nav-item[aria-selected="true"] {
+  background: var(--nav-current);
   font-weight: 700;
 }
 
