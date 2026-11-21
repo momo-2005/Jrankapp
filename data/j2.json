@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-11-19T03:32:29.014Z",
+  "updatedAt": "2026-11-21T14:45:11.759Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -1872,9 +1872,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "iwata",
       "awayClubId": "omiya",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0
     },
     {
       "matchId": "2551878",
@@ -1882,9 +1882,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "tosu",
       "awayClubId": "sendai",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2551879",
@@ -1892,9 +1892,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "yokohama-fc",
       "awayClubId": "sapporo",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "matchId": "2551880",
@@ -1902,9 +1902,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "kofu",
       "awayClubId": "hachinohe",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "matchId": "2551881",
@@ -1912,9 +1912,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "akita",
       "awayClubId": "yamagata",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
     },
     {
       "matchId": "2551882",
@@ -1922,9 +1922,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "fujieda",
       "awayClubId": "imabari",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
     },
     {
       "matchId": "2551883",
@@ -1932,9 +1932,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "toyama",
       "awayClubId": "oita",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2551884",
@@ -1942,9 +1942,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "tochigi-city",
       "awayClubId": "niigata",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 3
     },
     {
       "matchId": "2551885",
@@ -1952,9 +1952,9 @@
       "kickoff": "2026-11-21T05:00:00Z",
       "homeClubId": "miyazaki",
       "awayClubId": "iwaki",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2551886",
