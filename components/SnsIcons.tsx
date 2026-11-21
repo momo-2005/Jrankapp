@@ -1,4 +1,5 @@
 // X・LINE の共有ボタンのロゴ（spec 4 章「全画面共通：共有」）。20px。ボタンの読み上げ名があるので、アイコンは読み上げない
+import type React from "react";
 
 /** X のマーク。色は文字色（ライトは黒、ダークは白） */
 export function XLogo() {
@@ -28,5 +29,47 @@ export function LineLogo() {
         <path d="M14.4 8.97c0-.23.19-.42.42-.42h1.6c.23 0 .42.19.42.42 0 .24-.19.43-.42.43h-1.18v.75h1.18c.23 0 .42.19.42.42 0 .24-.19.43-.42.43h-1.18v.75h1.18c.23 0 .42.19.42.42 0 .24-.19.43-.42.43h-1.6a.42.42 0 0 1-.42-.43v-3.2Z" />
       </g>
     </svg>
+  );
+}
+
+/** 線画のアイコン（20px・currentColor）。共有のボタンと一覧の「リンクをコピー」「その他の方法で共有」に使う */
+function LineIcon({ children }: { children: React.ReactNode }) {
+  return (
+    <svg
+      className="sns-icon"
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** 共有アイコン：箱から上向きの矢印が出る形（SNS でよく見る形） */
+export function ShareIcon() {
+  return (
+    <LineIcon>
+      <path d="M12 3v12" />
+      <path d="M7.5 7.5 12 3l4.5 4.5" />
+      <path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v7A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-7a1.5 1.5 0 0 0-1.5-1.5H16" />
+    </LineIcon>
+  );
+}
+
+/** リンク（鎖）のアイコン */
+export function LinkIcon() {
+  return (
+    <LineIcon>
+      <path d="M10 14a4.5 4.5 0 0 0 6.36 0l3-3a4.5 4.5 0 0 0-6.36-6.36l-1.25 1.25" />
+      <path d="M14 10a4.5 4.5 0 0 0-6.36 0l-3 3a4.5 4.5 0 0 0 6.36 6.36l1.25-1.25" />
+    </LineIcon>
   );
 }

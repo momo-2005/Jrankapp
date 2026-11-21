@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   description: "J1・J2・J3 の今シーズンの勝ち点推移と順位推移を節ごとに見られるサイト",
 };
 
-// 画面下のタブバーを iPhone のホームバーから離すため、セーフエリアの値を使えるようにする。
+// ドロワーの中身を iPhone のノッチ・ホームバーから離すため、セーフエリアの値を使えるようにする。
 // 拡大・縮小は禁止しない（spec 4 章「全画面共通：スマホでの使いやすさ」）
 export const viewport: Viewport = {
   width: "device-width",

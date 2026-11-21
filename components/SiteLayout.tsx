@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useIsNarrow } from "@/lib/media";
 import { SECTION_LABELS } from "@/lib/sections";
 import type { Section } from "@/lib/viewState";
@@ -9,7 +9,8 @@ import { ClubSearch } from "./ClubSearch";
 import { CalendarIcon, CompareIcon, MenuIcon, ResultsIcon, SectionIcon } from "./NavIcons";
 
 // 全画面共通のサイドバーと本文の入れ物（spec 4 章「全画面共通：サイドバー」）。
-// 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる）
+// 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる。中身は同じ）。
+// 狭い画面のナビゲーションはドロワー 1 つだけで、右へのスワイプでも開く（AC98）
 
 export type SidebarSections =
   /** 画面 1：セクションを切り替えるタブ */
@@ -31,8 +32,27 @@ type Props = {
 /** ホームページ「日程・結果」の名前（spec 4 章「全画面共通：サイドバー」） */
 export const HOME_LABEL = "日程・結果";
 
-/** 画面下のタブバーで、セクションの列を項目の数だけ伸ばす（「日程・結果」と同じ幅にそろえる） */
-const tabCountStyle = (count: number) => ({ "--bottom-tab-count": count }) as CSSProperties;
+/** スワイプとみなす横の移動の最小（px）。横の移動が縦の移動の 2 倍以上のときだけ */
+export const SWIPE_MIN_PX = 64;
+
+/** ここで触れ始めた動きは、その場所の操作を優先してスワイプとして扱わない */
+const SWIPE_IGNORE = "input, select, textarea, .chart, .attack-defense-chart, .season-trends-chart";
+
+/** 横にスクロールできる要素（順位表・対戦表など）の中か */
+function inHorizontalScroller(el: Element | null): boolean {
+  // ドロワーの中身は横にはスクロールしないので、ドロワーより外側は見ない（左スワイプで閉じられるように）
+  for (let node = el; node && node !== document.body && !node.matches(".site-sidebar-menu"); node = node.parentElement) {
+    const overflowX = window.getComputedStyle(node).overflowX;
+    if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth) return true;
+  }
+  return false;
+}
+
+function swipeIgnored(target: EventTarget | null): boolean {
+  if (document.querySelector('.home-calendar[data-open="true"]')) return true;
+  if (!(target instanceof Element)) return false;
+  return target.closest(SWIPE_IGNORE) !== null || inHorizontalScroller(target);
+}
 
 /** ドロワーの中で Tab キーが回る先（tabIndex が -1 のタブは矢印キーで動くので外す） */
 const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), input';
@@ -52,15 +72,53 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
   const drawer = narrow && drawerOpen;
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const searchRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const tabs = sections.kind === "tabs" ? sections : null;
   const currentIndex = tabs ? tabs.sections.indexOf(tabs.current) : -1;
 
-  // ドロワーを開いたら検索窓へフォーカスを移す（狭い画面のセクションは画面下のタブバーにあり、ドロワーには無い）
+  // ドロワーを開いたらドロワーそのものへフォーカスを移す（検索窓へ移すと、スマホではキーボードが出てドロワーが隠れる）
   useEffect(() => {
-    if (drawer) searchRef.current?.focus();
+    if (drawer) menuRef.current?.focus();
   }, [drawer]);
+
+  // 狭い画面だけ：右へのスワイプで開き、左へのスワイプで閉じる（モバイル版の X と同じ操作）
+  useEffect(() => {
+    if (!narrow) return;
+    let start: { x: number; y: number } | null = null;
+    const onStart = (event: TouchEvent) => {
+      start =
+        event.touches.length === 1 && !swipeIgnored(event.target)
+          ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+          : null;
+    };
+    const onMove = (event: TouchEvent) => {
+      if (event.touches.length > 1) start = null;
+    };
+    const onEnd = (event: TouchEvent) => {
+      const touch = event.changedTouches[0];
+      if (!start || !touch) return;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) < SWIPE_MIN_PX || Math.abs(dx) < 2 * Math.abs(dy)) return;
+      setDrawerOpen(dx > 0);
+      // ドロワーの中にフォーカスがあるまま閉じたら、開くボタンへ戻す（フォーカスを見失わないように）
+      if (dx < 0 && menuRef.current?.contains(document.activeElement)) toggleRef.current?.focus();
+    };
+    const onCancel = () => {
+      start = null;
+    };
+    document.addEventListener("touchstart", onStart, { passive: true });
+    document.addEventListener("touchmove", onMove, { passive: true });
+    document.addEventListener("touchend", onEnd);
+    document.addEventListener("touchcancel", onCancel);
+    return () => {
+      document.removeEventListener("touchstart", onStart);
+      document.removeEventListener("touchmove", onMove);
+      document.removeEventListener("touchend", onEnd);
+      document.removeEventListener("touchcancel", onCancel);
+    };
+  }, [narrow]);
 
   // 開いている間は、フォーカスがどこにあっても Esc で閉じてボタンへ戻す
   useEffect(() => {
@@ -80,9 +138,11 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
     if (focusToggle) toggleRef.current?.focus();
   };
 
-  // 画面下のタブバーで切り替えたとき、セクションの先頭が画面より上に隠れていればヘッダーのすぐ下まで戻す
-  const selectFromBottom = (section: Section) => {
+  // タブを押して選んだとき：狭い画面ではドロワーを閉じ、セクションの先頭が画面より上に隠れていればヘッダーのすぐ下まで戻す
+  const selectTab = (section: Section) => {
     tabs?.onChange(section);
+    if (!narrow) return;
+    closeDrawer(true);
     requestAnimationFrame(() => {
       const panel = document.getElementById(`section-panel-${section}`);
       if (!panel) return;
@@ -121,37 +181,6 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
 
   const label = drawerOpen ? "メニューを隠す" : "メニューを表示";
 
-  // 画面 1 のセクションのタブ。広い画面はサイドバー（縦）、狭い画面は画面下のタブバー（横）のどちらか 1 か所にだけ出す
-  const renderTabs = (current: NonNullable<typeof tabs>, orientation: "vertical" | "horizontal") => (
-    <div
-      className={orientation === "vertical" ? "nav-group" : "bottom-tabs-list"}
-      style={orientation === "horizontal" ? tabCountStyle(current.sections.length) : undefined}
-      role="tablist"
-      aria-label="表示する内容"
-      aria-orientation={orientation}
-      onKeyDown={onTabsKeyDown}
-    >
-      {current.sections.map((section, i) => (
-        <button
-          key={section}
-          ref={(el) => {
-            tabRefs.current[i] = el;
-          }}
-          id={`section-tab-${section}`}
-          type="button"
-          role="tab"
-          className={orientation === "vertical" ? "nav-item section-tab" : "bottom-tab"}
-          aria-selected={current.current === section}
-          aria-controls={`section-panel-${section}`}
-          tabIndex={current.current === section ? 0 : -1}
-          onClick={() => (orientation === "vertical" ? current.onChange(section) : selectFromBottom(section))}
-        >
-          <SectionIcon section={section} />
-          <span>{SECTION_LABELS[section]}</span>
-        </button>
-      ))}
-    </div>
-  );
 
   return (
     <div className="site-layout">
@@ -173,21 +202,46 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
           </button>
         ) : null}
         {drawer ? <div className="site-sidebar-backdrop" aria-hidden onClick={() => closeDrawer(false)} /> : null}
-        <div ref={menuRef} id="site-sidebar-menu" className="site-sidebar-menu" onKeyDown={onMenuKeyDown}>
-          <ClubSearch ref={searchRef} onNavigate={onLinkClick} />
+        <div
+          ref={menuRef}
+          id="site-sidebar-menu"
+          className="site-sidebar-menu"
+          tabIndex={drawer ? -1 : undefined}
+          onKeyDown={onMenuKeyDown}
+        >
+          <ClubSearch onNavigate={onLinkClick} />
 
-          {/* カテゴリをまたいだページなので、セクションの段の上に置く（狭い画面では画面下のタブバーに出す） */}
-          {narrow ? null : (
-            <div className="nav-group nav-home">
-              <Link href="/" className="nav-item" aria-current={homeCurrent ? "page" : undefined}>
-                <CalendarIcon />
-                <span>{HOME_LABEL}</span>
-              </Link>
+          {/* カテゴリをまたいだページなので、セクションの段の上に置く */}
+          <div className="nav-group nav-home">
+            <Link href="/" className="nav-item" aria-current={homeCurrent ? "page" : undefined} onClick={onLinkClick}>
+              <CalendarIcon />
+              <span>{HOME_LABEL}</span>
+            </Link>
+          </div>
+
+          {/* 画面 1 のセクションのタブ（広い画面はサイドバー、狭い画面はドロワーの中。同じもの） */}
+          {tabs ? (
+            <div className="nav-group" role="tablist" aria-label="表示する内容" aria-orientation="vertical" onKeyDown={onTabsKeyDown}>
+              {tabs.sections.map((section, i) => (
+                <button
+                  key={section}
+                  ref={(el) => {
+                    tabRefs.current[i] = el;
+                  }}
+                  id={`section-tab-${section}`}
+                  type="button"
+                  role="tab"
+                  className="nav-item section-tab"
+                  aria-selected={tabs.current === section}
+                  aria-controls={`section-panel-${section}`}
+                  tabIndex={tabs.current === section ? 0 : -1}
+                  onClick={() => selectTab(section)}
+                >
+                  <SectionIcon section={section} />
+                  <span>{SECTION_LABELS[section]}</span>
+                </button>
+              ))}
             </div>
-          )}
-
-          {narrow ? null : tabs ? (
-            renderTabs(tabs, "vertical")
           ) : sections.kind === "links" ? (
             // 画面 3・4・5：画面 1 の各セクションへ移るリンク。ここではセクションを切り替えないのでタブにはしない
             <ul className="nav-group" aria-label="表示する内容">
@@ -226,30 +280,6 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
         </div>
       </nav>
       <div className="site-content">{children}</div>
-      {/* 狭い画面だけ：画面下のタブバー（spec 4 章「全画面共通：スマホでの使いやすさ」） */}
-      {narrow ? (
-        <nav className="bottom-tabs" aria-label="セクション">
-          {/* 画面 1 ではタブの列（tablist）の外に置く */}
-          <Link href="/" className="bottom-tab bottom-tab-home" aria-current={homeCurrent ? "page" : undefined}>
-            <CalendarIcon />
-            <span>{HOME_LABEL}</span>
-          </Link>
-          {tabs ? (
-            renderTabs(tabs, "horizontal")
-          ) : sections.kind === "links" ? (
-            <ul className="bottom-tabs-list" style={tabCountStyle(sections.links.length)} aria-label="表示する内容">
-              {sections.links.map(({ section, href }) => (
-                <li key={section}>
-                  <Link href={href} className="bottom-tab">
-                    <SectionIcon section={section} />
-                    <span>{SECTION_LABELS[section]}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-        </nav>
-      ) : null}
     </div>
   );
 }

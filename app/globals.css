@@ -217,7 +217,9 @@ button {
   list-style: none;
 }
 
+/* 共有の一覧の位置の基準 */
 .share {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -241,14 +243,60 @@ button {
   }
 }
 
-/* X・LINE の共有ボタン：ロゴのアイコンだけ。高さは並んでいる「共有」ボタンに合わせて伸ばし、
-   折り返して単独の行になっても縦の余白は「共有」と同じにする */
-.sns-button {
+/* 共有のボタン：共有アイコンだけ（spec 4 章「全画面共通：共有」） */
+.share-toggle {
   display: inline-flex;
-  align-self: stretch;
   align-items: center;
   justify-content: center;
-  padding: 7px 10px;
+  padding: 5px 10px;
+}
+
+.share-toggle[aria-expanded="true"] {
+  background: var(--surface-muted);
+}
+
+/* 共有の方法の一覧：ボタンのすぐ下に、左端をそろえて本文に重ねる（下の本文は動かさない） */
+.share-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  box-shadow: 0 8px 24px var(--shadow);
+}
+
+.share-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.share-menu-item:focus-visible {
+  background: var(--surface-muted);
+}
+
+@media (hover: hover) {
+  .share-menu-item:hover {
+    background: var(--surface-muted);
+  }
 }
 
 .sns-icon {
@@ -486,7 +534,7 @@ button {
 }
 
 /* 日付の切り替え：前の日 / 選んでいる日（＋カレンダー） / 次の日 */
-/* カレンダーのパネルの位置の基準。開いている間はこの層ごとヘッダー（10）・サイドバー（15）・タブバー（20）より手前に出す */
+/* カレンダーのパネルの位置の基準。開いている間はこの層ごとヘッダー（10）・サイドバー（15）より手前に出す */
 .home-date-nav {
   position: relative;
   display: grid;
@@ -714,10 +762,9 @@ button {
     font-size: 1.5rem;
   }
 
-  /* カレンダーのボタンは選んでいる日の下に置く */
+  /* カレンダーのボタンは狭い画面でも選んでいる日の右に置く（AC97） */
   .home-date-center {
-    flex-direction: column;
-    gap: 4px;
+    gap: 6px;
   }
 
   .home-date-current {
@@ -2170,7 +2217,7 @@ button.result-badge:focus-visible {
     margin: 0 0 12px;
   }
 
-  /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごと画面下のタブバー（20）より手前に出す */
+  /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごとヘッダー（10）より手前に出す */
   .site-sidebar[data-drawer="true"] {
     z-index: 40;
   }
@@ -2191,6 +2238,12 @@ button.result-badge:focus-visible {
     border-right: 1px solid var(--border);
     background: var(--bg);
     box-shadow: 8px 0 24px var(--shadow);
+    animation: site-drawer-in 200ms ease-out;
+  }
+
+  /* ドロワーの中にフォーカスを移しても、入れ物そのものに輪は出さない（中の項目には出す） */
+  .site-sidebar-menu:focus {
+    outline: none;
   }
 
   .site-sidebar-backdrop {
@@ -2201,81 +2254,17 @@ button.result-badge:focus-visible {
   }
 }
 
-/* 画面下のタブバー（狭い画面だけ。spec 4 章「全画面共通：スマホでの使いやすさ」）。
-   SiteLayout が狭い画面のときだけ描くので、広い画面の指定は要らない */
-.bottom-tabs {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  /* ヘッダー（10）・閉じたサイドバー（15）・本文より手前。開いたドロワーの層（40）より奥 */
-  z-index: 20;
-  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-  border-top: 1px solid var(--border);
-  background: var(--bg);
+/* ドロワーは左から滑り出る（spec 4 章「全画面共通：サイドバー」の動き） */
+@keyframes site-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
 }
 
-/* 「日程・結果」とセクションの列を横に並べ、どの項目も同じ幅にする（列は項目の数だけ伸ばす） */
-.bottom-tabs {
-  display: flex;
-}
-
-.bottom-tabs-list {
-  display: flex;
-  flex: var(--bottom-tab-count, 1) 1 0;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.bottom-tabs-list > li {
-  display: flex;
-  flex: 1 1 0;
-  min-width: 0;
-}
-
-.bottom-tab {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  min-width: 0;
-  height: 56px;
-  padding: 0 2px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-muted);
-  font: inherit;
-  font-size: 0.75rem;
-  line-height: 1.2;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.bottom-tab > span {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.bottom-tab[aria-selected="true"],
-.bottom-tab[aria-current="page"] {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.bottom-tab:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
-}
-
-/* タブバーで本文の最後（フッター）が隠れないよう、タブバーの高さぶん下を空ける */
-body:has(.bottom-tabs) {
-  padding-bottom: calc(56px + 1px + env(safe-area-inset-bottom));
+@media (prefers-reduced-motion: reduce) {
+  .site-sidebar[data-drawer="true"] .site-sidebar-menu {
+    animation: none;
+  }
 }
 
 /* iPhone は 16px 未満の入力欄にフォーカスすると画面を拡大するので、狭い画面では 1rem にする
@@ -2306,6 +2295,7 @@ body:has(.bottom-tabs) {
 
   .tab,
   .action-button,
+  .share-menu-item,
   .club-selector-actions button,
   .round-slider button,
   .season-select select,

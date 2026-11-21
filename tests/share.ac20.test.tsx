@@ -5,9 +5,13 @@ import { SHARE_STATUS_MS, ShareButton } from "@/components/ShareButton";
 const setNavigator = (key: "share" | "clipboard", value: unknown) =>
   Object.defineProperty(window.navigator, key, { value, configurable: true, writable: true });
 
-const click = async () => {
+const URL_NOW = "http://localhost:3000/j2?view=rank&clubs=j2aa,j2bb";
+
+/** 共有のボタンで一覧を開き、項目を押す */
+const choose = async (name: string) => {
+  fireEvent.click(screen.getByRole("button", { name: "共有" }));
   await act(async () => {
-    fireEvent.click(screen.getByRole("button", { name: "共有" }));
+    fireEvent.click(screen.getByRole("button", { name }));
   });
 };
 
@@ -21,35 +25,19 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-// AC20：共有ボタン
-describe("AC20 共有ボタン", () => {
-  it("navigator.share があれば、今の URL（クエリ込み）とページのタイトルで呼ぶ", async () => {
-    const share = vi.fn().mockResolvedValue(undefined);
-    const writeText = vi.fn();
-    setNavigator("share", share);
-    setNavigator("clipboard", { writeText });
-    render(<ShareButton />);
-
-    await click();
-
-    expect(share).toHaveBeenCalledWith({
-      title: "J2 勝ち点・順位推移｜TableTrace",
-      url: "http://localhost:3000/j2?view=rank&clubs=j2aa,j2bb",
-    });
-    expect(writeText).not.toHaveBeenCalled();
-    expect(screen.getByRole("status")).toHaveTextContent("");
-  });
-
-  it("navigator.share が無ければ URL をコピーし、「リンクをコピーしました」を 3 秒出す", async () => {
+// AC20：共有の一覧のリンクのコピーと OS の共有メニュー
+describe("AC20 共有の一覧のリンクのコピーと OS の共有メニュー", () => {
+  it("「リンクをコピー」で今の URL をコピーし、「リンクをコピーしました」を 3 秒出して、一覧を閉じる", async () => {
     vi.useFakeTimers();
     const writeText = vi.fn().mockResolvedValue(undefined);
     setNavigator("clipboard", { writeText });
     render(<ShareButton />);
 
-    await click();
+    await choose("リンクをコピー");
 
-    expect(writeText).toHaveBeenCalledWith("http://localhost:3000/j2?view=rank&clubs=j2aa,j2bb");
+    expect(writeText).toHaveBeenCalledWith(URL_NOW);
     expect(screen.getByRole("status")).toHaveTextContent("リンクをコピーしました");
+    expect(screen.queryByRole("list", { name: "共有の方法" })).not.toBeInTheDocument();
     act(() => {
       vi.advanceTimersByTime(SHARE_STATUS_MS);
     });
@@ -60,9 +48,30 @@ describe("AC20 共有ボタン", () => {
     setNavigator("clipboard", { writeText: vi.fn().mockRejectedValue(new Error("denied")) });
     render(<ShareButton />);
 
-    await click();
+    await choose("リンクをコピー");
 
     expect(screen.getByRole("status")).toHaveTextContent("コピーできませんでした");
+  });
+
+  it("navigator.share があれば「その他の方法で共有」があり、今の URL（クエリ込み）とページのタイトルで呼ぶ", async () => {
+    const share = vi.fn().mockResolvedValue(undefined);
+    const writeText = vi.fn();
+    setNavigator("share", share);
+    setNavigator("clipboard", { writeText });
+    render(<ShareButton />);
+
+    await choose("その他の方法で共有");
+
+    expect(share).toHaveBeenCalledWith({ title: "J2 勝ち点・順位推移｜TableTrace", url: URL_NOW });
+    expect(writeText).not.toHaveBeenCalled();
+    expect(screen.getByRole("status")).toHaveTextContent("");
+  });
+
+  it("navigator.share が無ければ「その他の方法で共有」は無い", () => {
+    render(<ShareButton />);
+    fireEvent.click(screen.getByRole("button", { name: "共有" }));
+    expect(screen.getByRole("list", { name: "共有の方法" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "その他の方法で共有" })).not.toBeInTheDocument();
   });
 
   it("navigator.share が AbortError で終わったら何も出さず、コピーもしない", async () => {
@@ -71,7 +80,7 @@ describe("AC20 共有ボタン", () => {
     setNavigator("clipboard", { writeText });
     render(<ShareButton />);
 
-    await click();
+    await choose("その他の方法で共有");
 
     expect(writeText).not.toHaveBeenCalled();
     expect(screen.getByRole("status")).toHaveTextContent("");
@@ -83,9 +92,9 @@ describe("AC20 共有ボタン", () => {
     setNavigator("clipboard", { writeText });
     render(<ShareButton />);
 
-    await click();
+    await choose("その他の方法で共有");
 
-    expect(writeText).toHaveBeenCalledWith("http://localhost:3000/j2?view=rank&clubs=j2aa,j2bb");
+    expect(writeText).toHaveBeenCalledWith(URL_NOW);
     expect(screen.getByRole("status")).toHaveTextContent("リンクをコピーしました");
   });
 });

@@ -49,17 +49,20 @@ describe("AC47 狭い画面のドロワー", () => {
     expect(nav(container)).toHaveAttribute("data-drawer", "false");
   });
 
-  it("画面 1：ボタンで開くと検索窓にフォーカスが移り、ドロワーの中にセクションのタブは無い（検索窓・対戦表・データを比較だけ）。リンクを押すと閉じる", () => {
+  it("画面 1：ボタンで開くとドロワーにフォーカスが移り、中に検索窓・日程・結果・セクションのタブ・対戦表・データを比較がある。リンクを押すと閉じる", () => {
     const { container } = render(<CategoryView data={data} />);
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
     expect(toggle()).toHaveAccessibleName("メニューを隠す");
     expect(nav(container)).toHaveAttribute("data-drawer", "true");
-    expect(screen.getByRole("combobox", { name: "クラブを検索" })).toHaveFocus();
+    const menuEl = container.querySelector<HTMLElement>("#site-sidebar-menu")!;
+    expect(menuEl).toHaveFocus();
+    expect(screen.getByRole("combobox", { name: "クラブを検索" })).not.toHaveFocus();
 
-    const menu = within(container.querySelector<HTMLElement>(".site-sidebar-menu")!);
-    expect(menu.queryAllByRole("tab")).toEqual([]);
-    expect(menu.queryByText("推移グラフ")).toBeNull();
+    const menu = within(menuEl);
+    expect(menu.getByRole("combobox", { name: "クラブを検索" })).toBeInTheDocument();
+    expect(menu.getByRole("link", { name: "日程・結果" })).toHaveAttribute("href", "/");
+    expect(menu.getAllByRole("tab").map((t) => t.textContent)).toEqual(["推移グラフ", "順位表", "節ごとの試合", "攻撃と守備"]);
     expect(menu.getByRole("link", { name: "対戦表" })).toBeInTheDocument();
     expect(menu.getByRole("link", { name: "データを比較" })).toBeInTheDocument();
 
@@ -67,16 +70,19 @@ describe("AC47 狭い画面のドロワー", () => {
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("画面 3：ボタンで開くと検索窓にフォーカスが移り、リンクを押すと閉じる", () => {
+  it("画面 3：ボタンで開くとドロワーにフォーカスが移り、中にセクションのリンクがあり、リンクを押すと閉じる", () => {
     render(
       <PageSidebarLayout season="2026-2027" category="j1" sections={["chart", "standings"]}>
         <p>本文</p>
       </PageSidebarLayout>,
     );
     fireEvent.click(toggle());
-    expect(screen.getByRole("combobox", { name: "クラブを検索" })).toHaveFocus();
-    const menu = within(document.querySelector<HTMLElement>(".site-sidebar-menu")!);
-    expect(menu.queryByRole("link", { name: "推移グラフ" })).toBeNull();
+    const menuEl = document.querySelector<HTMLElement>("#site-sidebar-menu")!;
+    expect(menuEl).toHaveFocus();
+    const menu = within(menuEl);
+    expect(menu.getByRole("link", { name: "日程・結果" })).toBeInTheDocument();
+    expect(menu.getByRole("link", { name: "推移グラフ" })).toBeInTheDocument();
+    expect(menu.getByRole("link", { name: "順位表" })).toBeInTheDocument();
     fireEvent.click(menu.getByRole("link", { name: "データを比較" }));
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
   });
