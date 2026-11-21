@@ -120,12 +120,15 @@ describe("AC51 比較ページのサイドバー", () => {
     expect(document.querySelector("#site-sidebar-menu")).toHaveFocus();
     const search = screen.getByRole("combobox", { name: "クラブを検索" });
 
-    // データを比較（最後）→ 先頭（検索窓）へ戻る
-    compareLink().focus();
-    expect(fireEvent.keyDown(compareLink(), { key: "Tab" })).toBe(false);
+    // 設定（最後）→ 先頭（検索窓）へ戻る
+    const settings = screen.getByRole("link", { name: "設定" });
+    settings.focus();
+    expect(fireEvent.keyDown(settings, { key: "Tab" })).toBe(false);
     expect(search).toHaveFocus();
-    // 先頭から Shift+Tab でデータを比較へ
+    // 先頭から Shift+Tab で設定へ、その前はデータを比較
     expect(fireEvent.keyDown(search, { key: "Tab", shiftKey: true })).toBe(false);
+    expect(settings).toHaveFocus();
+    fireEvent.keyDown(settings, { key: "Tab", shiftKey: true });
     expect(compareLink()).toHaveFocus();
     // 対戦表も回る先に入っていて、その前はセクションのリンク（ドロワーにもセクションがある）
     fireEvent.keyDown(compareLink(), { key: "Tab", shiftKey: true });

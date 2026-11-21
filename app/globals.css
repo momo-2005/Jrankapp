@@ -44,9 +44,17 @@
   --shadow: rgb(24 28 26 / 0.08);
 }
 
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 /* --surface は lib/color.ts の DARK_SURFACE と同じ値にする（クラブカラーのダーク用の色の基準） */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #141616;
     --surface: #18181b;
     --surface-muted: #29302a;
@@ -70,6 +78,32 @@
     --tooltip-bg: rgb(24 24 27 / 0.97);
     --shadow: rgb(0 0 0 / 0.5);
   }
+}
+
+/* 設定でダークを選んだとき（上と同じ中身。spec「全画面共通：ライト / ダーク」） */
+:root[data-theme="dark"] {
+  --bg: #141616;
+  --surface: #18181b;
+  --surface-muted: #29302a;
+  --nav-current: #363e38;
+  --ink: #f2f3ee;
+  --ink-muted: #a4ada5;
+  --border: #363d37;
+  --grid: #262b27;
+  --axis: #4b534c;
+  --accent: #f2f3ee;
+  --accent-soft: #29302a;
+  /* ダークの地（#141616）に対して 4.5:1 以上 */
+  --win: #5fbf8a;
+  --draw: #c9a24f;
+  --loss: #f0767f;
+  --zone-playoff: #6ea8e6;
+  --zone-acl: #a48ef0;
+  --zone-acl-playoff: #e88bcf;
+  --zone-acl2: #4cc0c4;
+  --header-bg: rgb(20 22 22 / 0.85);
+  --tooltip-bg: rgb(24 24 27 / 0.97);
+  --shadow: rgb(0 0 0 / 0.5);
 }
 
 * {
@@ -534,18 +568,30 @@ button {
 }
 
 /* 日付の切り替え：前の日 / 選んでいる日（＋カレンダー） / 次の日 */
-/* カレンダーのパネルの位置の基準。開いている間はこの層ごとヘッダー（10）・サイドバー（15）より手前に出す */
-.home-date-nav {
+/* 見出し「日程・結果」とカレンダーのボタン（AC100）。カレンダーのパネルの位置の基準で、
+   開いている間はこの層ごとヘッダー（10）・サイドバー（15）より手前に出す */
+.home-head {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0 24px;
+}
+
+.home-head h1 {
+  margin: 0;
+}
+
+.home-head:has(.home-calendar[data-open="true"]) {
+  z-index: 50;
+}
+
+.home-date-nav {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   margin: 0 0 8px;
-}
-
-.home-date-nav:has(.home-calendar[data-open="true"]) {
-  z-index: 50;
 }
 
 .home-date-step {
@@ -655,11 +701,11 @@ button {
   background: rgb(0 0 0 / 0.4);
 }
 
-/* 日付の切り替えの行のすぐ下に、行の真ん中に揃えて重ねる（画面の外に出さない。下の試合の一覧は動かさない） */
+/* 見出しの行のすぐ下に、左端を見出しに揃えて重ねる（画面の外に出さない。下の試合の一覧は動かさない） */
 .home-calendar-panel {
   position: absolute;
   top: calc(100% + 8px);
-  left: 50%;
+  left: 0;
   z-index: 1;
   width: min(340px, 100%);
   box-sizing: border-box;
@@ -668,7 +714,6 @@ button {
   border-radius: var(--radius-sm);
   background: var(--bg);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
-  transform: translateX(-50%);
 }
 
 .home-calendar-panel:focus {
@@ -760,11 +805,6 @@ button {
 
   .home-date-arrow {
     font-size: 1.5rem;
-  }
-
-  /* カレンダーのボタンは狭い画面でも選んでいる日の右に置く（AC97） */
-  .home-date-center {
-    gap: 6px;
   }
 
   .home-date-current {
@@ -1324,10 +1364,16 @@ tbody tr + tr td {
 }
 
 @media (prefers-color-scheme: dark) {
-  .standings tr.favorite td.sticky-rank,
-  .standings tr.favorite td.sticky-club {
+  :where(:root:not([data-theme="light"])) .standings tr.favorite td.sticky-rank,
+  :where(:root:not([data-theme="light"])) .standings tr.favorite td.sticky-club {
     background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
+}
+
+/* 設定でダークを選んだとき（上と同じ中身。spec「全画面共通：ライト / ダーク」） */
+:where(:root[data-theme="dark"]) .standings tr.favorite td.sticky-rank,
+:where(:root[data-theme="dark"]) .standings tr.favorite td.sticky-club {
+  background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
 }
 
 /* 直近 5 試合の丸：勝敗の色の枠と文字（Figma の Result） */
@@ -1581,34 +1627,63 @@ button.result-badge:focus-visible {
 /* ダーク表示ではクラブカラーをダーク用の色に差し替える（spec 4 章）。属性の stroke / fill より CSS が優先される。
    基本の .swatch を同じ詳細度で上書きするため、ファイルの末尾に置く */
 @media (prefers-color-scheme: dark) {
-  .swatch {
+  :where(:root:not([data-theme="light"])) .swatch {
     background: var(--club-dark);
   }
 
   /* Recharts は className を線の <g> に、style（CSS 変数）を中の <path> に付ける */
-  .club-line .recharts-line-curve {
+  :where(:root:not([data-theme="light"])) .club-line .recharts-line-curve {
     stroke: var(--club-dark);
   }
 
-  .line-sample line {
+  :where(:root:not([data-theme="light"])) .line-sample line {
     stroke: var(--club-dark);
   }
 
-  tr.favorite td {
+  :where(:root:not([data-theme="light"])) tr.favorite td {
     background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
-  .next-round-club.favorite-club {
+  :where(:root:not([data-theme="light"])) .next-round-club.favorite-club {
     background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
-  .club-bar {
+  :where(:root:not([data-theme="light"])) .club-bar {
     background: var(--club-dark);
   }
 
-  .end-label {
+  :where(:root:not([data-theme="light"])) .end-label {
     fill: var(--club-dark);
   }
+}
+
+/* 設定でダークを選んだとき（上と同じ中身。spec「全画面共通：ライト / ダーク」） */
+:where(:root[data-theme="dark"]) .swatch {
+  background: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) .club-line .recharts-line-curve {
+  stroke: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) .line-sample line {
+  stroke: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) tr.favorite td {
+  background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
+}
+
+:where(:root[data-theme="dark"]) .next-round-club.favorite-club {
+  background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
+}
+
+:where(:root[data-theme="dark"]) .club-bar {
+  background: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) .end-label {
+  fill: var(--club-dark);
 }
 
 /* 狭い画面では直近 5 試合を行頭から 1 行で出し、吹き出しは丸ではなく列の左端に揃えて画面内に収める */
@@ -1924,18 +1999,32 @@ button.result-badge:focus-visible {
 }
 
 @media (prefers-color-scheme: dark) {
-  .scatter-point .scatter-prev {
+  :where(:root:not([data-theme="light"])) .scatter-point .scatter-prev {
     fill: var(--bg);
     stroke: var(--club-dark);
   }
 
-  .scatter-point .scatter-arrow line {
+  :where(:root:not([data-theme="light"])) .scatter-point .scatter-arrow line {
     stroke: var(--club-dark);
   }
 
-  .scatter-point .scatter-arrow polygon {
+  :where(:root:not([data-theme="light"])) .scatter-point .scatter-arrow polygon {
     fill: var(--club-dark);
   }
+}
+
+/* 設定でダークを選んだとき（上と同じ中身。spec「全画面共通：ライト / ダーク」） */
+:where(:root[data-theme="dark"]) .scatter-point .scatter-prev {
+  fill: var(--bg);
+  stroke: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) .scatter-point .scatter-arrow line {
+  stroke: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) .scatter-point .scatter-arrow polygon {
+  fill: var(--club-dark);
 }
 
 .scatter-points.is-hovering .scatter-point:not(.is-hovered) {
@@ -1955,14 +2044,24 @@ button.result-badge:focus-visible {
 
 /* ダークでは、点と略称をダーク用のクラブカラーにする（ほかのグラフの線・ラベルと同じ） */
 @media (prefers-color-scheme: dark) {
-  .scatter-point circle,
-  .scatter-point text {
+  :where(:root:not([data-theme="light"])) .scatter-point circle,
+  :where(:root:not([data-theme="light"])) .scatter-point text {
     fill: var(--club-dark);
   }
 
-  .scatter-point .scatter-leader {
+  :where(:root:not([data-theme="light"])) .scatter-point .scatter-leader {
     stroke: var(--club-dark);
   }
+}
+
+/* 設定でダークを選んだとき（上と同じ中身。spec「全画面共通：ライト / ダーク」） */
+:where(:root[data-theme="dark"]) .scatter-point circle,
+:where(:root[data-theme="dark"]) .scatter-point text {
+  fill: var(--club-dark);
+}
+
+:where(:root[data-theme="dark"]) .scatter-point .scatter-leader {
+  stroke: var(--club-dark);
 }
 
 /* 過去の順位表（spec 4 章 画面 3。旧名「年ごとの特徴」） */
@@ -2019,6 +2118,112 @@ button.result-badge:focus-visible {
 
 .page-head h1 {
   margin: 0;
+}
+
+/* 見出しの右：シーズン選択と共有のボタン（画面 1。AC103） */
+.page-head-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 画面 1 のスマホの並び（AC103）：見出し・カテゴリタブのすぐ下にセクションを出し、
+   お気に入りの次の試合・最終更新・ダウンロード・シーズンの振り返りはその下へ回す */
+@media (max-width: 759px) {
+  .category-page {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .category-page > .section-panels {
+    order: 1;
+    margin-bottom: 24px;
+  }
+
+  .category-page > .favorite-next {
+    order: 2;
+  }
+
+  .category-page > .updated-at {
+    order: 3;
+  }
+
+  .category-page > .page-actions {
+    order: 4;
+  }
+
+  .category-page > .season-review {
+    order: 5;
+  }
+
+  .category-page .page-head {
+    margin-bottom: 12px;
+  }
+
+  .page-head h1 {
+    font-size: 1.25rem;
+  }
+
+  .category-page .season-select .season-select-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .category-page .page-head + .tabs {
+    margin-bottom: 4px;
+  }
+
+  /* カテゴリタブの下線のすぐ下なので、セクションの上の罫線は重ねない */
+  .category-page > .section-panels .section-panel > :first-child {
+    border-top: 0;
+    padding-top: 8px;
+  }
+}
+
+/* 設定ページ（spec 4 章「設定ページ `/settings`」） */
+.settings h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+.settings-group h3 {
+  margin: 0 0 8px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.settings-options {
+  display: flex;
+  flex-direction: column;
+  max-width: 360px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.settings-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 16px;
+  cursor: pointer;
+}
+
+.settings-option + .settings-option {
+  border-top: 1px solid var(--border);
+}
+
+.settings-option input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--win);
 }
 
 .page-head + .tabs {
@@ -2210,11 +2415,33 @@ button.result-badge:focus-visible {
     display: block;
   }
 
-  /* 開くボタンは本文の左上。下へスクロールしてもヘッダーの下に残る */
+  /* 開くボタンは画面に出さない（右へのスワイプで開く。AC101）ので、サイドバーは場所を取らない */
   .site-sidebar {
     z-index: 15;
     width: max-content;
-    margin: 0 0 12px;
+    margin: 0;
+  }
+
+  /* キーボード・読み上げのためにボタンは残し、キーボードでフォーカスしたときだけ左上に出す */
+  .site-sidebar-toggle:not(:focus-visible) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-width: 0;
+    min-height: 0;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* ヘッダー（10）より手前の層なので、ヘッダーの高さによらず画面の左上に重ねて出す */
+  .site-sidebar-toggle:focus-visible {
+    position: fixed;
+    top: calc(8px + env(safe-area-inset-top));
+    left: 12px;
   }
 
   /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごとヘッダー（10）より手前に出す */

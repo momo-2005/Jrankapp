@@ -7,6 +7,7 @@ import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
 import type { ClubEntry } from "@/lib/types";
 import { siteUrl } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -29,7 +30,11 @@ const searchCatalog = buildSearchCatalog(clubs as ClubEntry[], getAllSeasons());
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja">
+    // data-theme は <head> のスクリプトが React より先に付けるので、食い違いの警告は出さない（spec「全画面共通：ライト / ダーク」）
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <header className="site-header">
           <Link href="/" className="site-title">

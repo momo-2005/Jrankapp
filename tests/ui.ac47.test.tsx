@@ -65,6 +65,7 @@ describe("AC47 狭い画面のドロワー", () => {
     expect(menu.getAllByRole("tab").map((t) => t.textContent)).toEqual(["推移グラフ", "順位表", "節ごとの試合", "攻撃と守備"]);
     expect(menu.getByRole("link", { name: "対戦表" })).toBeInTheDocument();
     expect(menu.getByRole("link", { name: "データを比較" })).toBeInTheDocument();
+    expect(menu.getByRole("link", { name: "設定" })).toHaveAttribute("href", "/settings");
 
     fireEvent.click(menu.getByRole("link", { name: "対戦表" }));
     expect(toggle()).toHaveAttribute("aria-expanded", "false");

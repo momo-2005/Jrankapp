@@ -6,7 +6,7 @@ import { useIsNarrow } from "@/lib/media";
 import { SECTION_LABELS } from "@/lib/sections";
 import type { Section } from "@/lib/viewState";
 import { ClubSearch } from "./ClubSearch";
-import { CalendarIcon, CompareIcon, MenuIcon, ResultsIcon, SectionIcon } from "./NavIcons";
+import { CalendarIcon, CompareIcon, MenuIcon, ResultsIcon, SectionIcon, SettingsIcon } from "./NavIcons";
 
 // 全画面共通のサイドバーと本文の入れ物（spec 4 章「全画面共通：サイドバー」）。
 // 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる。中身は同じ）。
@@ -26,6 +26,8 @@ type Props = {
   compareCurrent?: boolean;
   /** ホームページ（「日程・結果」が今いるページ） */
   homeCurrent?: boolean;
+  /** 設定ページ（「設定」が今いるページ） */
+  settingsCurrent?: boolean;
   children: ReactNode;
 };
 
@@ -34,6 +36,9 @@ export const HOME_LABEL = "日程・結果";
 
 /** スワイプとみなす横の移動の最小（px）。横の移動が縦の移動の 2 倍以上のときだけ */
 export const SWIPE_MIN_PX = 64;
+
+/** 画面の左端からこの幅（px）以内で触れ始めた動きは、ブラウザの「戻る」に任せて扱わない（AC101） */
+export const SWIPE_EDGE_PX = 24;
 
 /** ここで触れ始めた動きは、その場所の操作を優先してスワイプとして扱わない */
 const SWIPE_IGNORE = "input, select, textarea, .chart, .attack-defense-chart, .season-trends-chart";
@@ -60,7 +65,14 @@ const FOCUSABLE = 'a[href]:not([tabindex="-1"]), button:not([tabindex="-1"]), in
 const NEXT_KEYS = new Set(["ArrowRight", "ArrowDown"]);
 const PREV_KEYS = new Set(["ArrowLeft", "ArrowUp"]);
 
-export function SiteLayout({ sections, results, compareCurrent = false, homeCurrent = false, children }: Props) {
+export function SiteLayout({
+  sections,
+  results,
+  compareCurrent = false,
+  homeCurrent = false,
+  settingsCurrent = false,
+  children,
+}: Props) {
   const narrow = useIsNarrow();
   const [drawerOpen, setDrawerOpen] = useState(false);
   // 広い画面へ切り替わったらドロワーは閉じておく（狭い画面に戻ったときに勝手に開かないように）
@@ -87,7 +99,7 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
     let start: { x: number; y: number } | null = null;
     const onStart = (event: TouchEvent) => {
       start =
-        event.touches.length === 1 && !swipeIgnored(event.target)
+        event.touches.length === 1 && event.touches[0].clientX > SWIPE_EDGE_PX && !swipeIgnored(event.target)
           ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
           : null;
     };
@@ -275,6 +287,15 @@ export function SiteLayout({ sections, results, compareCurrent = false, homeCurr
             >
               <CompareIcon />
               <span>データを比較</span>
+            </Link>
+            <Link
+              href="/settings"
+              className="nav-item"
+              aria-current={settingsCurrent ? "page" : undefined}
+              onClick={onLinkClick}
+            >
+              <SettingsIcon />
+              <span>設定</span>
             </Link>
           </div>
         </div>

@@ -31,7 +31,7 @@ describe("AC79 ホームページと日付の切り替え", () => {
     window.localStorage.clear();
   });
 
-  it("/ を開いてもリダイレクトされず、見出し・日付の切り替え（中にカレンダー）・試合の一覧 がこの順に出る", async () => {
+  it("/ を開いてもリダイレクトされず、見出し（すぐ右にカレンダー）・日付の切り替え・試合の一覧 がこの順に出る", async () => {
     const { container } = await open();
     expect(replace).not.toHaveBeenCalled();
     expect(screen.getByRole("heading", { level: 1, name: "日程・結果" })).toBeInTheDocument();
@@ -45,7 +45,9 @@ describe("AC79 ホームページと日付の切り替え", () => {
     for (let i = 1; i < order.length; i++) {
       expect(order[i - 1]!.compareDocumentPosition(order[i]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
-    expect(within(dateNav()).getByRole("button", { name: "カレンダー" })).toBeInTheDocument();
+    // カレンダーは見出しの横（AC100）。日付の切り替えの中には無い
+    expect(home.querySelector(".home-head")).toContainElement(screen.getByRole("button", { name: "カレンダー" }));
+    expect(within(dateNav()).queryByRole("button", { name: "カレンダー" })).toBeNull();
   });
 
   it("今日：真ん中に「2026/11/20(金)」と「今日」、左右に前の日・次の日へのリンクがあり、「今日に戻る」は無い", async () => {

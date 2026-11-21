@@ -15,12 +15,15 @@ export function CompareSidebarLayout({
   children,
   compareCurrent = true,
   homeCurrent = false,
+  settingsCurrent = false,
 }: {
   children: ReactNode;
   /** 「データを比較」を今いるページにするか（ホームページでは false） */
   compareCurrent?: boolean;
   /** 「日程・結果」を今いるページにするか（ホームページでは true） */
   homeCurrent?: boolean;
+  /** 「設定」を今いるページにするか（設定ページでは true） */
+  settingsCurrent?: boolean;
 }) {
   // useSyncExternalStore は同じ値なら描き直さないので、比べやすい文字列で受け取る。
   // サーバーでは sessionStorage が読めないので、覚えていないときの土台（現行シーズンの J1）で描く
@@ -41,7 +44,7 @@ export function CompareSidebarLayout({
   }, [stored]);
 
   return (
-    <SiteLayout sections={{ kind: "links", links }} results={{ href: resultsHref }} compareCurrent={compareCurrent} homeCurrent={homeCurrent}>
+    <SiteLayout sections={{ kind: "links", links }} results={{ href: resultsHref }} compareCurrent={compareCurrent} homeCurrent={homeCurrent} settingsCurrent={settingsCurrent}>
       {children}
     </SiteLayout>
   );
