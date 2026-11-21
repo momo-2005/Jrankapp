@@ -146,15 +146,12 @@ describe("AC98 狭い画面のナビはドロワー 1 つとスワイプ", () =>
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("短い・縦に大きい・指 2 本・input・.chart・横にスクロールできる要素の中で始めた動きでは開かない", () => {
+  it("短い・縦に大きい・指 2 本・input・まだ左へ戻せる横スクロールの要素の中で始めた動きでは開かない", () => {
     screenWidth(true);
     render(
       <CompareSidebarLayout compareCurrent={false} homeCurrent>
         <p>本文</p>
         <input aria-label="入力" />
-        <figure className="chart">
-          <span>グラフ</span>
-        </figure>
         <div data-testid="scroller" style={{ overflowX: "auto" }}>
           <span>表</span>
         </div>
@@ -163,13 +160,13 @@ describe("AC98 狭い画面のナビはドロワー 1 つとスワイプ", () =>
     const scroller = screen.getByTestId("scroller");
     Object.defineProperty(scroller, "scrollWidth", { configurable: true, value: 800 });
     Object.defineProperty(scroller, "clientWidth", { configurable: true, value: 300 });
+    scroller.scrollLeft = 120;
     const body = screen.getByText("本文");
 
     swipe(body, 40, 0);
     swipe(body, 80, 60);
     swipe(body, 80, 0, 2);
     swipe(screen.getByRole("textbox", { name: "入力" }), 80, 0);
-    swipe(screen.getByText("グラフ"), 80, 0);
     swipe(screen.getByText("表"), 80, 0);
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
   });

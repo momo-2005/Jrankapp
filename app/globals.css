@@ -113,6 +113,8 @@
 html,
 body {
   margin: 0;
+  /* ページを横に引っ張っても、ブラウザが前のページへ戻らないようにする（右スワイプはドロワー。AC104） */
+  overscroll-behavior-x: none;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;

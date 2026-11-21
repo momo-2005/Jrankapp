@@ -40,15 +40,21 @@ export const SWIPE_MIN_PX = 64;
 /** 画面の左端からこの幅（px）以内で触れ始めた動きは、ブラウザの「戻る」に任せて扱わない（AC101） */
 export const SWIPE_EDGE_PX = 24;
 
-/** ここで触れ始めた動きは、その場所の操作を優先してスワイプとして扱わない */
-const SWIPE_IGNORE = "input, select, textarea, .chart, .attack-defense-chart, .season-trends-chart";
+/**
+ * ここで触れ始めた動きは、その場所の操作を優先してスワイプとして扱わない。
+ * グラフは指のスワイプに反応しない（spec「グラフのタッチ操作」）ので入れない（AC104）
+ */
+const SWIPE_IGNORE = "input, select, textarea";
 
-/** 横にスクロールできる要素（順位表・対戦表など）の中か */
+/**
+ * 横にスクロールできる要素（順位表・対戦表など）の中で、まだ左へ戻せるか。
+ * いちばん左まで戻っているなら、右へのスワイプで表は動かないのでドロワーを開く（AC104）
+ */
 function inHorizontalScroller(el: Element | null): boolean {
   // ドロワーの中身は横にはスクロールしないので、ドロワーより外側は見ない（左スワイプで閉じられるように）
   for (let node = el; node && node !== document.body && !node.matches(".site-sidebar-menu"); node = node.parentElement) {
     const overflowX = window.getComputedStyle(node).overflowX;
-    if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth) return true;
+    if ((overflowX === "auto" || overflowX === "scroll") && node.scrollWidth > node.clientWidth && node.scrollLeft > 0) return true;
   }
   return false;
 }
@@ -120,15 +126,18 @@ export function SiteLayout({
     const onCancel = () => {
       start = null;
     };
-    document.addEventListener("touchstart", onStart, { passive: true });
-    document.addEventListener("touchmove", onMove, { passive: true });
-    document.addEventListener("touchend", onEnd);
-    document.addEventListener("touchcancel", onCancel);
+    // キャプチャ段階で受ける：グラフはタッチを外枠で止める（lib/touch の IGNORE_TOUCH）ので、
+    // 泡立ち段階ではグラフの上のスワイプが届かない（AC104 のレビュー指摘）
+    const options = { capture: true, passive: true } as const;
+    document.addEventListener("touchstart", onStart, options);
+    document.addEventListener("touchmove", onMove, options);
+    document.addEventListener("touchend", onEnd, options);
+    document.addEventListener("touchcancel", onCancel, options);
     return () => {
-      document.removeEventListener("touchstart", onStart);
-      document.removeEventListener("touchmove", onMove);
-      document.removeEventListener("touchend", onEnd);
-      document.removeEventListener("touchcancel", onCancel);
+      document.removeEventListener("touchstart", onStart, options);
+      document.removeEventListener("touchmove", onMove, options);
+      document.removeEventListener("touchend", onEnd, options);
+      document.removeEventListener("touchcancel", onCancel, options);
     };
   }, [narrow]);
 
