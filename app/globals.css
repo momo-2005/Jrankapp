@@ -24,6 +24,9 @@
   --draw-badge: #735517;
   --loss-badge: #ae313a;
   /* 順位表の圏の色（spec 4 章 画面 2「境目の線」）。線は地に対して 3:1 以上 */
+  --zone-acl: #5b3fb0;
+  --zone-acl-playoff: #a3307f;
+  --zone-acl2: #0e7477;
   --zone-promotion: var(--win);
   --zone-playoff: #1f5fa8;
   --zone-playoff-relegation: var(--draw);
@@ -60,6 +63,9 @@
     --draw: #c9a24f;
     --loss: #f0767f;
     --zone-playoff: #6ea8e6;
+    --zone-acl: #a48ef0;
+    --zone-acl-playoff: #e88bcf;
+    --zone-acl2: #4cc0c4;
     --header-bg: rgb(20 22 22 / 0.85);
     --tooltip-bg: rgb(24 24 27 / 0.97);
     --shadow: rgb(0 0 0 / 0.5);
@@ -895,10 +901,6 @@ tr.favorite td {
   background: color-mix(in srgb, var(--club) 12%, var(--bg));
 }
 
-tr.favorite td:first-child {
-  box-shadow: inset 3px 0 0 var(--club);
-}
-
 /* 対戦成績（spec 4 章 画面 3） */
 .head-to-head-pick {
   display: flex;
@@ -969,8 +971,32 @@ tr.favorite td:first-child {
   line-height: 1.35;
 }
 
+/* お気に入りの欄は背景だけで示す（縦棒は全クラブに付くので、左端の線は付けない。AC94） */
 .next-round-club.favorite-club {
-  box-shadow: inset 3px 0 0 var(--club);
+  background: color-mix(in srgb, var(--club) 12%, var(--bg));
+  border-radius: 4px;
+}
+
+/* クラブ名の横のクラブカラーの縦棒（spec 4 章「クラブカラーの縦棒」。AC94） */
+.club-bar {
+  display: inline-block;
+  flex: none;
+  width: 4px;
+  height: 1em;
+  border-radius: 2px;
+  background: var(--club);
+  vertical-align: middle;
+}
+
+/* 順位表：名前の左に置き、間を 8px あける */
+.standings .club-name .club-bar {
+  margin-right: 8px;
+}
+
+/* 試合の行：名前の 1 行目（line-height 1.35）の中心に揃える（下に順位・勝ち点が出る行でも） */
+.match-side .club-bar {
+  align-self: flex-start;
+  margin-top: 0.175em;
 }
 
 /* 節の試合結果（spec 4 章「画面 2 の下：節の試合結果」） */
@@ -1525,12 +1551,12 @@ button.result-badge:focus-visible {
     background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
-  tr.favorite td:first-child {
-    box-shadow: inset 3px 0 0 var(--club-dark);
+  .next-round-club.favorite-club {
+    background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
   }
 
-  .next-round-club.favorite-club {
-    box-shadow: inset 3px 0 0 var(--club-dark);
+  .club-bar {
+    background: var(--club-dark);
   }
 
   .end-label {
@@ -1767,9 +1793,117 @@ button.result-badge:focus-visible {
   line-height: 1.6;
 }
 
-.scatter-point:focus-visible circle {
+/* 文字の階層：区画名はいちばん控えめ、平均の値は数字として少しだけ目立たせる */
+.attack-defense-chart .quadrant-label {
+  fill: var(--ink-muted);
+  opacity: 0.7;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.attack-defense-chart .average-label {
+  fill: var(--ink-muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.attack-defense-chart .axis-title {
+  fill: var(--ink-muted);
+  font-size: 11px;
+}
+
+.attack-defense-chart .recharts-cartesian-axis-tick-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 点は背景色の縁で重なりを切り分ける。ホバー中はほかのクラブを薄くして、選んだ 1 点を浮かせる */
+.scatter-point {
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.15s ease;
+}
+
+.scatter-point circle {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+/* 前季と比べる（spec AC96）：切り替えボタンと凡例 */
+.attack-defense-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0 0 8px;
+}
+
+.compare-toggle {
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.compare-toggle[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.compare-toggle:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.compare-legend {
+  color: var(--ink-muted);
+  font-size: 12px;
+}
+
+/* 前季の点（中は背景色・縁はクラブカラー）と矢印。どちらも不透明度 60% */
+.scatter-previous {
+  opacity: 0.6;
+}
+
+.scatter-point .scatter-prev {
+  fill: var(--bg);
+  stroke: var(--club);
+  stroke-width: 1.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .scatter-point .scatter-prev {
+    fill: var(--bg);
+    stroke: var(--club-dark);
+  }
+
+  .scatter-point .scatter-arrow line {
+    stroke: var(--club-dark);
+  }
+
+  .scatter-point .scatter-arrow polygon {
+    fill: var(--club-dark);
+  }
+}
+
+.scatter-points.is-hovering .scatter-point:not(.is-hovered) {
+  opacity: 0.25;
+}
+
+.scatter-point:focus-visible circle:not(.scatter-prev) {
   stroke: var(--ink);
   stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scatter-point {
+    transition: none;
+  }
 }
 
 /* ダークでは、点と略称をダーク用のクラブカラーにする（ほかのグラフの線・ラベルと同じ） */
@@ -2611,6 +2745,20 @@ body:has(.bottom-tabs) {
 }
 
 /* 順位表の境目の線と圏内の背景（spec 4 章 画面 2「境目の線」）。圏の色は種類ごと（--zone-*） */
+.standings tr.zone-line-acl td,
+.standings tr.zone-line-acle td {
+  border-bottom: 2px solid var(--zone-acl);
+}
+
+.standings tr.zone-line-aclPlayoff td,
+.standings tr.zone-line-aclePlayoff td {
+  border-bottom: 2px solid var(--zone-acl-playoff);
+}
+
+.standings tr.zone-line-acl2 td {
+  border-bottom: 2px solid var(--zone-acl2);
+}
+
 .standings tr.zone-line-promotion td {
   border-bottom: 2px solid var(--zone-promotion);
 }
@@ -2628,6 +2776,20 @@ body:has(.bottom-tabs) {
 }
 
 /* 圏内の行は、圏の色を 8% だけ地の色に混ぜる（左に固定した列も同じ色にして、下の列が透けないように） */
+.standings tr.zone-row-acl td,
+.standings tr.zone-row-acle td {
+  background: color-mix(in srgb, var(--zone-acl) 8%, var(--bg));
+}
+
+.standings tr.zone-row-aclPlayoff td,
+.standings tr.zone-row-aclePlayoff td {
+  background: color-mix(in srgb, var(--zone-acl-playoff) 8%, var(--bg));
+}
+
+.standings tr.zone-row-acl2 td {
+  background: color-mix(in srgb, var(--zone-acl2) 8%, var(--bg));
+}
+
 .standings tr.zone-row-promotion td {
   background: color-mix(in srgb, var(--zone-promotion) 8%, var(--bg));
 }
@@ -2663,6 +2825,20 @@ body:has(.bottom-tabs) {
   margin-right: 4px;
   vertical-align: middle;
   border-top: 2px solid;
+}
+
+.zone-legend-mark-acl,
+.zone-legend-mark-acle {
+  border-top-color: var(--zone-acl);
+}
+
+.zone-legend-mark-aclPlayoff,
+.zone-legend-mark-aclePlayoff {
+  border-top-color: var(--zone-acl-playoff);
+}
+
+.zone-legend-mark-acl2 {
+  border-top-color: var(--zone-acl2);
 }
 
 .zone-legend-mark-promotion {
