@@ -254,14 +254,27 @@ button {
 }
 
 /* 読み込み中の表示（spec 4 章「全画面共通：読み込み中の表示」・AC105）。1 周 2.4 秒：罫線 → 折れ線 → 点と波紋 → 薄くなって次の周 */
+/* 画面全体に固定して重ね、絵の中心を画面の中心に置く。文字は絵の下にはみ出させて、絵の位置をずらさない */
 .loading-page {
+  position: fixed;
+  inset: 0;
   display: grid;
-  justify-items: center;
-  gap: 12px;
-  padding: 96px 0;
+  place-items: center;
+  pointer-events: none;
+}
+.loading-center {
+  position: relative;
+}
+.loading-mark {
+  display: block;
 }
 .loading-label {
-  margin: 0;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 12px 0 0;
+  white-space: nowrap;
   color: var(--ink-muted);
   font-size: 0.875rem;
 }

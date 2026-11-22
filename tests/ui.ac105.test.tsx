@@ -68,6 +68,25 @@ describe("AC105 読み込み中の表示", () => {
     expect(attrs(ring, ["cx", "cy", "r"])).toBe(attrs(iconDot, ["cx", "cy", "r"]));
   });
 
+  it("画面全体に固定して重ね、絵の中心を画面の中心に置く。文字は絵の下にはみ出し、クリックは受けない", () => {
+    const text = css();
+    const page = ruleIn(text, ".loading-page");
+    for (const decl of [/position:\s*fixed/, /inset:\s*0/, /display:\s*grid/, /place-items:\s*center/, /pointer-events:\s*none/]) {
+      expect(page).toMatch(decl);
+    }
+    expect(ruleIn(text, ".loading-center")).toMatch(/position:\s*relative/);
+    expect(ruleIn(text, ".loading-mark")).toMatch(/display:\s*block/);
+    const label = ruleIn(text, ".loading-label");
+    expect(label).toMatch(/position:\s*absolute/);
+    expect(label).toMatch(/top:\s*100%/);
+
+    // 文字は絵を包む .loading-center の中にあり、.loading-page の直下には .loading-center だけ
+    const { container } = render(<Loading />);
+    const root = container.querySelector(".loading-page")!;
+    expect([...root.children].map((c) => c.className)).toEqual(["loading-center"]);
+    expect(root.querySelector(".loading-center > .loading-label")).not.toBeNull();
+  });
+
   it("globals.css に 4 つの @keyframes があり、2.4 秒でくり返す。罫線の 2〜4 本目は 0.08 秒ずつ遅れる", () => {
     const text = css();
     const names = ["loading-rule", "loading-trace", "loading-dot", "loading-ring"];
