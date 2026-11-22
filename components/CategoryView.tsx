@@ -39,7 +39,6 @@ import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { ProgressChart } from "./ProgressChart";
 import { RoundResults } from "./RoundResults";
 import { SiteLayout } from "./SiteLayout";
-import { ShareButton } from "./ShareButton";
 import { StandingsTable } from "./StandingsTable";
 
 const MODES: { mode: ProgressMode; label: string }[] = [
@@ -196,124 +195,127 @@ export function CategoryView({ data, intro, previousScatter = null }: Props) {
       sections={{ kind: "tabs", sections, current: section, onChange: setSection }}
       results={{ href: resultsPath(data.season, data.category) }}
     >
-      {intro}
-      <FavoriteNextMatches data={data} basePath={basePath} />
-      {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
+      {/* 狭い画面では、開いてすぐグラフ・順位表が見えるようセクションを見出しのすぐ下に出す（CSS の order。AC103） */}
+      <div className="category-page">
+        {intro}
+        <FavoriteNextMatches data={data} basePath={basePath} />
+        {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
 
-      <div className="page-actions">
-        <ShareButton />
-        <button
-          type="button"
-          className="action-button"
-          disabled={progress.length === 0}
-          onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
-        >
-          順位表 CSV
-        </button>
-        <button
-          type="button"
-          className="action-button"
-          disabled={progress.length === 0 || selected.size === 0}
-          onClick={() => downloadCsv(progressCsv(data, progress, selected))}
-        >
-          推移 CSV
-        </button>
-        {progress.length > 0 ? (
-          canCompare ? (
-            <Link href={comparePath(compareItems)}>選択中のクラブを比較</Link>
-          ) : (
-            <>
-              <span className="link-disabled" aria-disabled="true">
-                選択中のクラブを比較
-              </span>
-              <span className="hint">比較できるのは {MAX_COMPARE_ITEMS} クラブまでです</span>
-            </>
-          )
-        ) : null}
-      </div>
+        {/* 共有のボタンは見出しの行（CategoryPageBody）。ここはダウンロードと比較 */}
+        <div className="page-actions">
+          <button
+            type="button"
+            className="action-button"
+            disabled={progress.length === 0}
+            onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
+          >
+            順位表 CSV
+          </button>
+          <button
+            type="button"
+            className="action-button"
+            disabled={progress.length === 0 || selected.size === 0}
+            onClick={() => downloadCsv(progressCsv(data, progress, selected))}
+          >
+            推移 CSV
+          </button>
+          {progress.length > 0 ? (
+            canCompare ? (
+              <Link href={comparePath(compareItems)}>選択中のクラブを比較</Link>
+            ) : (
+              <>
+                <span className="link-disabled" aria-disabled="true">
+                  選択中のクラブを比較
+                </span>
+                <span className="hint">比較できるのは {MAX_COMPARE_ITEMS} クラブまでです</span>
+              </>
+            )
+          ) : null}
+        </div>
 
-      <div className="section-panels">
-        {panel(
-          "chart",
-          progress.length === 0 ? (
-            <p className="empty">まだ試合結果がありません</p>
-          ) : (
-            <section className="progress" aria-label={`${CATEGORY_LABELS[data.category]} の推移`}>
-              <div className="tabs" role="tablist" aria-label="グラフの種類" onKeyDown={onTabKeyDown}>
-                {MODES.map(({ mode: m, label }, i) => (
-                  <button
-                    key={m}
-                    ref={(el) => {
-                      tabRefs.current[i] = el;
-                    }}
-                    id={`tab-${m}`}
-                    type="button"
-                    role="tab"
-                    className="tab"
-                    aria-selected={mode === m}
-                    aria-controls="progress-panel"
-                    tabIndex={mode === m ? 0 : -1}
-                    onClick={() => setMode(m)}
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
-              <div
-                className="progress-body"
-                id="progress-panel"
-                role="tabpanel"
-                aria-labelledby={`tab-${mode}`}
-              >
-                <ProgressChart
-                  progress={progress}
-                  clubs={shownClubs}
-                  mode={mode}
-                  clubCount={data.clubs.length}
-                  highlightedClubId={highlighted}
-                  onHighlight={setHovered}
-                  onSelectClub={togglePin}
-                  markerRound={round}
-                  favoriteClubIds={favorites}
-                />
-                <ClubSelector
-                  basePath={basePath}
-                  clubs={data.clubs}
-                  selected={selected}
-                  onToggle={toggle}
-                  onSelectAll={() => updateSelected(new Set(data.clubs.map((c) => c.clubId)))}
-                  onClearAll={() => updateSelected(new Set())}
-                  onHighlight={setHovered}
-                />
-              </div>
-            </section>
-          ),
-        )}
-        {panel(
-          "standings",
-          <StandingsTable
-            basePath={basePath}
-            data={data}
-            clubs={data.clubs}
-            progress={tableProgress}
-            round={round}
-            onRoundChange={changeStandingsRound}
-            table={table}
-            onTableChange={setTable}
-          />,
-        )}
-        {panel(
-          "results",
-          <RoundResults
-            data={data}
-            basePath={basePath}
-            round={matchRound}
-            onRoundChange={changeMatchRound}
-            finalRound={lastMatchRound}
-            latest={progress.at(-1) ?? []}
-          />,
-        )}
-        {panel("scatter", <AttackDefenseChart key={`${data.season}/${data.category}`} data={data} basePath={basePath} previous={previousScatter} />)}
+        <div className="section-panels">
+          {panel(
+            "chart",
+            progress.length === 0 ? (
+              <p className="empty">まだ試合結果がありません</p>
+            ) : (
+              <section className="progress" aria-label={`${CATEGORY_LABELS[data.category]} の推移`}>
+                <div className="tabs" role="tablist" aria-label="グラフの種類" onKeyDown={onTabKeyDown}>
+                  {MODES.map(({ mode: m, label }, i) => (
+                    <button
+                      key={m}
+                      ref={(el) => {
+                        tabRefs.current[i] = el;
+                      }}
+                      id={`tab-${m}`}
+                      type="button"
+                      role="tab"
+                      className="tab"
+                      aria-selected={mode === m}
+                      aria-controls="progress-panel"
+                      tabIndex={mode === m ? 0 : -1}
+                      onClick={() => setMode(m)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div
+                  className="progress-body"
+                  id="progress-panel"
+                  role="tabpanel"
+                  aria-labelledby={`tab-${mode}`}
+                >
+                  <ProgressChart
+                    progress={progress}
+                    clubs={shownClubs}
+                    mode={mode}
+                    clubCount={data.clubs.length}
+                    highlightedClubId={highlighted}
+                    onHighlight={setHovered}
+                    onSelectClub={togglePin}
+                    markerRound={round}
+                    favoriteClubIds={favorites}
+                  />
+                  <ClubSelector
+                    basePath={basePath}
+                    clubs={data.clubs}
+                    selected={selected}
+                    onToggle={toggle}
+                    onSelectAll={() => updateSelected(new Set(data.clubs.map((c) => c.clubId)))}
+                    onClearAll={() => updateSelected(new Set())}
+                    onHighlight={setHovered}
+                  />
+                </div>
+              </section>
+            ),
+          )}
+          {panel(
+            "standings",
+            <StandingsTable
+              basePath={basePath}
+              data={data}
+              clubs={data.clubs}
+              progress={tableProgress}
+              round={round}
+              onRoundChange={changeStandingsRound}
+              table={table}
+              onTableChange={setTable}
+            />,
+          )}
+          {panel(
+            "results",
+            <RoundResults
+              data={data}
+              basePath={basePath}
+              round={matchRound}
+              onRoundChange={changeMatchRound}
+              finalRound={lastMatchRound}
+              latest={progress.at(-1) ?? []}
+            />,
+          )}
+          {panel("scatter", <AttackDefenseChart key={`${data.season}/${data.category}`} data={data} basePath={basePath} previous={previousScatter} />)}
+        </div>
       </div>
     </SiteLayout>
   );

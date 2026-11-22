@@ -181,7 +181,7 @@ describe("AC64 クラブ検索", () => {
     expect(catalog.map((c) => c.clubId)).toEqual(["a1"]);
   });
 
-  it("候補が出ていても、狭い画面のドロワーの Tab は検索窓の次（対戦表のリンク）へ進む（レビュー指摘の再発防止）", async () => {
+  it("候補が出ていても、狭い画面のドロワーの Tab は検索窓の次（日程・結果のリンク）へ進む（レビュー指摘の再発防止）", async () => {
     const { SiteLayout } = await import("@/components/SiteLayout");
     const { NARROW_QUERY } = await import("@/lib/media");
     vi.stubGlobal(
@@ -197,11 +197,11 @@ describe("AC64 クラブ検索", () => {
     );
     fireEvent.click(screen.getByRole("button", { name: "メニューを表示" }));
     const box = screen.getByRole("combobox", { name: "クラブを検索" });
-    expect(box).toHaveFocus();
+    box.focus();
     fireEvent.change(box, { target: { value: "かしま" } });
     expect(options().length).toBeGreaterThan(0);
     fireEvent.keyDown(box, { key: "Tab" });
-    expect(screen.getByRole("link", { name: "対戦表" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "日程・結果" })).toHaveFocus();
     vi.unstubAllGlobals();
   });
 

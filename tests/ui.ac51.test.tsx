@@ -110,29 +110,32 @@ describe("AC51 比較ページのサイドバー", () => {
     expect(sidebar()).toContainElement(compareLink());
   });
 
-  it("狭い画面ではドロワーが閉じた状態で開き、開くと検索窓にフォーカスし、Tab / Shift+Tab でドロワーの中だけを回る", () => {
+  it("狭い画面ではドロワーが閉じた状態で開き、開くとドロワーにフォーカスし、Tab / Shift+Tab でドロワーの中だけを回る", () => {
     screenWidth(true);
     window.localStorage.setItem(SIDEBAR_KEY, "expanded");
     openCompare();
     expect(toggle()).toHaveAttribute("aria-expanded", "false");
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    expect(document.querySelector("#site-sidebar-menu")).toHaveFocus();
     const search = screen.getByRole("combobox", { name: "クラブを検索" });
-    expect(search).toHaveFocus();
 
-    // データを比較（最後）→ 先頭（検索窓）へ戻る
-    compareLink().focus();
-    expect(fireEvent.keyDown(compareLink(), { key: "Tab" })).toBe(false);
+    // 設定（最後）→ 先頭（検索窓）へ戻る
+    const settings = screen.getByRole("link", { name: "設定" });
+    settings.focus();
+    expect(fireEvent.keyDown(settings, { key: "Tab" })).toBe(false);
     expect(search).toHaveFocus();
-    // 先頭から Shift+Tab でデータを比較へ
+    // 先頭から Shift+Tab で設定へ、その前はデータを比較
     expect(fireEvent.keyDown(search, { key: "Tab", shiftKey: true })).toBe(false);
+    expect(settings).toHaveFocus();
+    fireEvent.keyDown(settings, { key: "Tab", shiftKey: true });
     expect(compareLink()).toHaveFocus();
-    // 対戦表も回る先に入っていて、その前は検索窓（セクションのリンクは画面下のタブバーにあり、ドロワーには無い）
+    // 対戦表も回る先に入っていて、その前はセクションのリンク（ドロワーにもセクションがある）
     fireEvent.keyDown(compareLink(), { key: "Tab", shiftKey: true });
     const results = screen.getByRole("link", { name: "対戦表" });
     expect(results).toHaveFocus();
     fireEvent.keyDown(results, { key: "Tab", shiftKey: true });
-    expect(search).toHaveFocus();
+    expect(document.activeElement).toHaveClass("section-tab");
 
     // Esc で閉じる
     fireEvent.keyDown(document, { key: "Escape" });

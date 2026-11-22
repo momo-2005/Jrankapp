@@ -12,34 +12,39 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-// AC87：X・LINE で共有
-describe("AC87 X・LINE で共有", () => {
-  it("「共有」の右に、読み上げ名「X でポスト」「LINE で送る」のボタンがこの順に並ぶ", () => {
+/** 共有のボタンで一覧を開く */
+const openMenu = () => fireEvent.click(screen.getByRole("button", { name: "共有" }));
+
+// AC87：共有の一覧の X・LINE
+describe("AC87 共有の一覧の X・LINE", () => {
+  it("文字の無い共有のボタンが 1 つだけあり、X・LINE は一覧を開くまで無い", () => {
     render(<ShareButton />);
     const buttons = screen.getAllByRole("button");
-    expect(buttons[0]).toHaveTextContent("共有");
-    expect(buttons.slice(1).map((b) => b.getAttribute("aria-label"))).toEqual(["X でポスト", "LINE で送る"]);
-    expect(screen.getByRole("button", { name: "X でポスト" })).toBe(buttons[1]);
-    expect(screen.getByRole("button", { name: "LINE で送る" })).toBe(buttons[2]);
+    expect(buttons).toHaveLength(1);
+    const toggle = buttons[0];
+    expect(toggle).toHaveAccessibleName("共有");
+    expect(toggle).toHaveAttribute("title", "共有");
+    expect(toggle.textContent).toBe("");
+    expect(toggle.children).toHaveLength(1);
+    expect(toggle.children[0].tagName.toLowerCase()).toBe("svg");
+    expect(toggle.children[0]).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByRole("button", { name: "X でポスト" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "LINE で送る" })).not.toBeInTheDocument();
   });
 
-  it("X・LINE のボタンは文字が無く、aria-hidden の SVG のアイコンだけで、title は読み上げ名と同じ", () => {
+  it("一覧には「X でポスト」「LINE で送る」「リンクをコピー」がこの順に並び、アイコンは aria-hidden", () => {
     render(<ShareButton />);
-    for (const name of ["X でポスト", "LINE で送る"]) {
-      const button = screen.getByRole("button", { name });
-      expect(button.textContent).toBe("");
-      expect(button).toHaveAttribute("title", name);
-      expect(button.children).toHaveLength(1);
-      const svg = button.children[0];
-      expect(svg.tagName.toLowerCase()).toBe("svg");
-      expect(svg).toHaveAttribute("aria-hidden", "true");
-    }
+    openMenu();
+    const list = screen.getByRole("list", { name: "共有の方法" });
+    const items = [...list.querySelectorAll("button")];
+    expect(items.map((b) => b.textContent)).toEqual(["X でポスト", "LINE で送る", "リンクをコピー"]);
+    for (const item of items) expect(item.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
   });
 
   it("「X でポスト」はタイトルと今の URL を符号化した投稿画面を新しいタブで開く", () => {
     const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<ShareButton />);
-
+    openMenu();
     fireEvent.click(screen.getByRole("button", { name: "X でポスト" }));
 
     const url = "http://localhost:3000/j2?view=rank&clubs=j2aa,j2bb";
@@ -54,7 +59,7 @@ describe("AC87 X・LINE で共有", () => {
   it("「LINE で送る」は今の URL を符号化した共有画面を新しいタブで開く", () => {
     const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<ShareButton />);
-
+    openMenu();
     fireEvent.click(screen.getByRole("button", { name: "LINE で送る" }));
 
     expect(open).toHaveBeenCalledWith(
@@ -68,7 +73,7 @@ describe("AC87 X・LINE で共有", () => {
     const open = vi.spyOn(window, "open").mockReturnValue(null);
     render(<ShareButton />);
     window.history.replaceState(null, "", "/j2?view=gap&clubs=j2cc");
-
+    openMenu();
     fireEvent.click(screen.getByRole("button", { name: "LINE で送る" }));
 
     expect(open).toHaveBeenCalledWith(

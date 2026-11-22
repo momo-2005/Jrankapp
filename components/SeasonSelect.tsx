@@ -21,7 +21,8 @@ export function SeasonSelect({
 }) {
   return (
     <label className="season-select">
-      シーズン
+      {/* 狭い画面の画面 1 では文字を隠す（読み上げ名には残す。AC103） */}
+      <span className="season-select-label">シーズン</span>
       <select value={season} onChange={(e) => window.location.assign(seasonSwitchPath(e.target.value, category, page))}>
         {SEASONS.map((s) => (
           <option key={s} value={s}>

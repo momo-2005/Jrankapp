@@ -24,7 +24,8 @@ function block(selector: string): string {
 
 /** ダーク表示の @media の中（字下げされた指定）。直前の @media がダーク表示であることも確かめる */
 function darkBlock(selector: string): string {
-  const start = css.indexOf(`\n  ${selector} {`);
+  // 設定のテーマ（AC102）のため、@media の中の指定は :where(:root:not([data-theme="light"])) で始まる
+  const start = css.indexOf(`\n  :where(:root:not([data-theme="light"])) ${selector} {`);
   if (start < 0) throw new Error(`ダーク表示の ${selector} が globals.css に無い`);
   expect(css.slice(css.lastIndexOf("@media", start), start)).toMatch(/^@media \(prefers-color-scheme: dark\)/);
   return css.slice(start, css.indexOf("}", start));

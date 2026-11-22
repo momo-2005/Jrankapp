@@ -23,7 +23,12 @@ export function HomeView({ today, selected, rows, matchDates }: Props) {
   return (
     <CompareSidebarLayout compareCurrent={false} homeCurrent>
       <div className="home">
-        <h1>日程・結果</h1>
+        {/* カレンダーのボタンは見出しの文字のすぐ右（AC100）。パネルは見出しの行の下に重ねる */}
+        <div className="home-head">
+          <h1>日程・結果</h1>
+          {/* 選んでいる日が変わったら、カレンダーの月をその日の月に戻す */}
+          <HomeCalendar key={selected} selected={selected} today={today} matchDates={matchDates} />
+        </div>
 
         <nav className="home-date-nav" aria-label="日付の切り替え">
           <Link href={homeHref(prev, today)} className="home-date-step" aria-label={`前の日 ${formatDayShort(prev)}`}>
@@ -37,8 +42,6 @@ export function HomeView({ today, selected, rows, matchDates }: Props) {
               <span>{formatDayLong(selected)}</span>
               {selected === today ? <span className="home-date-today">今日</span> : null}
             </p>
-            {/* 選んでいる日が変わったら、カレンダーの月をその日の月に戻す */}
-            <HomeCalendar key={selected} selected={selected} today={today} matchDates={matchDates} />
           </div>
           <Link href={homeHref(next, today)} className="home-date-step" aria-label={`次の日 ${formatDayShort(next)}`}>
             <span>{formatDayShort(next)}</span>{" "}

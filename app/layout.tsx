@@ -7,6 +7,7 @@ import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
 import type { ClubEntry } from "@/lib/types";
 import { siteUrl } from "@/lib/site";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description: "J1・J2・J3 の今シーズンの勝ち点推移と順位推移を節ごとに見られるサイト",
 };
 
-// 画面下のタブバーを iPhone のホームバーから離すため、セーフエリアの値を使えるようにする。
+// ドロワーの中身を iPhone のノッチ・ホームバーから離すため、セーフエリアの値を使えるようにする。
 // 拡大・縮小は禁止しない（spec 4 章「全画面共通：スマホでの使いやすさ」）
 export const viewport: Viewport = {
   width: "device-width",
@@ -29,7 +30,11 @@ const searchCatalog = buildSearchCatalog(clubs as ClubEntry[], getAllSeasons());
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ja">
+    // data-theme は <head> のスクリプトが React より先に付けるので、食い違いの警告は出さない（spec「全画面共通：ライト / ダーク」）
+    <html lang="ja" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <header className="site-header">
           <Link href="/" className="site-title">

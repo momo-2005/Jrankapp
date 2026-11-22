@@ -108,7 +108,8 @@ describe("AC91 ホームページのカレンダー", () => {
     expect(rule(".home-calendar-panel")).toMatch(/position:\s*absolute;/);
     // 画面の外にはみ出さない：幅は 340px と行の幅の小さい方
     expect(rule(".home-calendar-panel")).toMatch(/width:\s*min\(340px,\s*100%\);/);
-    expect(rule(".home-date-nav")).toMatch(/position:\s*relative;/);
+    // パネルの位置の基準は見出しの行（AC100。以前は日付の切り替えの行）
+    expect(rule(".home-head")).toMatch(/position:\s*relative;/);
     expect(rule(".home-calendar-backdrop")).toMatch(/position:\s*fixed;/);
   });
 
