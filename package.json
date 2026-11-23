@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "update-data": "tsx scripts/update-data.ts",
-    "fetch-season": "tsx scripts/fetch-season.ts"
+    "fetch-season": "tsx scripts/fetch-season.ts",
+    "fetch-cup": "tsx scripts/fetch-cup.ts"
   },
   "dependencies": {
     "next": "16.4.2",
