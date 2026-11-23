@@ -93,6 +93,19 @@ export function ResultsIcon() {
   );
 }
 
+/** カップ戦：トロフィー（spec 4 章「全画面共通：サイドバー」） */
+export function CupsIcon() {
+  return (
+    <Icon>
+      <path d="M7 4.5h10v4a5 5 0 0 1-10 0Z" />
+      <path d="M7 6.5H4.5a2.5 2.5 0 0 0 2.6 3.4" />
+      <path d="M17 6.5h2.5a2.5 2.5 0 0 1-2.6 3.4" />
+      <line x1="12" y1="13.5" x2="12" y2="17" />
+      <path d="M8.5 20.5h7l-.8-3.5h-5.4Z" />
+    </Icon>
+  );
+}
+
 /** データを比較：左右の矢印 */
 export function CompareIcon() {
   return (

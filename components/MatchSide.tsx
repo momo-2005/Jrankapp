@@ -10,18 +10,24 @@ type Props = {
   club: Club | undefined;
   /** home は右寄せ、away は左寄せ */
   side: "home" | "away";
-  /** 画面 1 の URL。詳細ページへのリンクの土台 */
-  basePath: string;
+  /** 画面 1 の URL。詳細ページへのリンクの土台（href を渡すときは不要） */
+  basePath?: string;
+  /** リンク先。null ならリンクにしない（カップ戦の J クラブ以外など）。省略時は {basePath}/clubs/{clubId} */
+  href?: string | null;
+  /** 出す名前。省略時は club.name（無ければ clubId） */
+  name?: string;
   favorite?: boolean;
   /** クラブ名の下に小さく出す文（次節の「{順位}位・{勝ち点}点」） */
   note?: ReactNode;
 };
 
 /** 試合の行のホーム・アウェイの欄（spec 4 章「試合の行の見た目」） */
-export function MatchSide({ clubId, club, side, basePath, favorite = false, note }: Props) {
+export function MatchSide({ clubId, club, side, basePath = "", href, name, favorite = false, note }: Props) {
+  const label = name ?? club?.name ?? clubId;
+  const target = href === undefined ? `${basePath}/clubs/${clubId}` : href;
   const text = (
     <span className="match-side-text">
-      <Link href={`${basePath}/clubs/${clubId}`}>{club?.name ?? clubId}</Link>
+      {target === null ? <span>{label}</span> : <Link href={target}>{label}</Link>}
       {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
       {note ? <span className="next-round-standing">{note}</span> : null}
     </span>

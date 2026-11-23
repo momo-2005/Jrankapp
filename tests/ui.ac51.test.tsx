@@ -130,8 +130,12 @@ describe("AC51 比較ページのサイドバー", () => {
     expect(settings).toHaveFocus();
     fireEvent.keyDown(settings, { key: "Tab", shiftKey: true });
     expect(compareLink()).toHaveFocus();
-    // 対戦表も回る先に入っていて、その前はセクションのリンク（ドロワーにもセクションがある）
+    // その前はカップ戦（対戦表とデータを比較の間。spec 4 章「全画面共通：サイドバー」）
     fireEvent.keyDown(compareLink(), { key: "Tab", shiftKey: true });
+    const cups = screen.getByRole("link", { name: "カップ戦" });
+    expect(cups).toHaveFocus();
+    // 対戦表も回る先に入っていて、その前はセクションのリンク（ドロワーにもセクションがある）
+    fireEvent.keyDown(cups, { key: "Tab", shiftKey: true });
     const results = screen.getByRole("link", { name: "対戦表" });
     expect(results).toHaveFocus();
     fireEvent.keyDown(results, { key: "Tab", shiftKey: true });

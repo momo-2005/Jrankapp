@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ClubPageBody } from "@/components/ClubPageBody";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { findClub, getAllSeasons, getSeason, isCategory } from "@/lib/data";
+import { clubCupRowsFor } from "@/lib/cupData";
 import { clubHistory } from "@/lib/headToHead";
 import { clubSeasonTrends } from "@/lib/seasonTrends";
 import { similarPastView } from "@/lib/similarPast";
@@ -47,6 +48,7 @@ export default async function ClubPage({ params }: Props) {
       history={clubHistory(getAllSeasons(), found.club.clubId)}
       trends={clubSeasonTrends(getAllSeasons(), found.club.clubId)}
       similar={similarPastView(found.data, found.club.clubId, getAllSeasons())}
+      cupRows={clubCupRowsFor(found.data.season, found.club.clubId, getAllSeasons())}
     />
   );
 }

@@ -6,7 +6,7 @@ import { useIsNarrow } from "@/lib/media";
 import { SECTION_LABELS } from "@/lib/sections";
 import type { Section } from "@/lib/viewState";
 import { ClubSearch } from "./ClubSearch";
-import { CalendarIcon, CompareIcon, MenuIcon, ResultsIcon, SectionIcon, SettingsIcon } from "./NavIcons";
+import { CalendarIcon, CompareIcon, CupsIcon, MenuIcon, ResultsIcon, SectionIcon, SettingsIcon } from "./NavIcons";
 
 // 全画面共通のサイドバーと本文の入れ物（spec 4 章「全画面共通：サイドバー」）。
 // 760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー（初期は閉じる。中身は同じ）。
@@ -24,6 +24,8 @@ type Props = {
   results: { href: string; current?: boolean };
   /** 画面 4（「データを比較」が今いるページ） */
   compareCurrent?: boolean;
+  /** /cups と画面 6（「カップ戦」が今いるページ） */
+  cupsCurrent?: boolean;
   /** ホームページ（「日程・結果」が今いるページ） */
   homeCurrent?: boolean;
   /** 設定ページ（「設定」が今いるページ） */
@@ -75,6 +77,7 @@ export function SiteLayout({
   sections,
   results,
   compareCurrent = false,
+  cupsCurrent = false,
   homeCurrent = false,
   settingsCurrent = false,
   children,
@@ -287,6 +290,15 @@ export function SiteLayout({
             >
               <ResultsIcon />
               <span>対戦表</span>
+            </Link>
+            <Link
+              href="/cups"
+              className="nav-item"
+              aria-current={cupsCurrent ? "page" : undefined}
+              onClick={onLinkClick}
+            >
+              <CupsIcon />
+              <span>カップ戦</span>
             </Link>
             <Link
               href="/compare"

@@ -62,7 +62,7 @@ describe("AC49 サイドバーの比較への入口", () => {
     expect(tablist.compareDocumentPosition(compareLink()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("狭い画面のドロワーでは、Tab キーがドロワーの中（検索窓・日程・結果・選んでいるタブ・対戦表・データを比較・設定）だけを回り、背面に抜けない", () => {
+  it("狭い画面のドロワーでは、Tab キーがドロワーの中（検索窓・日程・結果・選んでいるタブ・対戦表・カップ戦・データを比較・設定）だけを回り、背面に抜けない", () => {
     screenWidth(true);
     render(<CategoryView data={data} />);
     fireEvent.click(toggle());
@@ -74,6 +74,7 @@ describe("AC49 サイドバーの比較への入口", () => {
       screen.getByRole("link", { name: "日程・結果" }),
       screen.getByRole("tab", { name: "推移グラフ" }),
       screen.getByRole("link", { name: "対戦表" }),
+      screen.getByRole("link", { name: "カップ戦" }),
       compareLink(),
       screen.getByRole("link", { name: "設定" }),
     ];

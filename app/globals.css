@@ -948,6 +948,7 @@ button {
 .standings,
 .next-round,
 .head-to-head,
+.club-cups,
 .club-summary,
 .club-matches {
   border-top: 1px solid var(--border);
@@ -1206,6 +1207,16 @@ tr.favorite td {
 .next-round-vs {
   color: var(--ink-muted);
   font-size: 0.875rem;
+}
+
+/* カップ戦のスコアの下の「延長」「PK」の札（spec 4 章「カップ戦の共通の決まり」のスコア） */
+.cup-score-tag {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
 }
 
 .next-round-standing {
@@ -1687,6 +1698,11 @@ button.result-badge:focus-visible {
   font-weight: 600;
 }
 
+/* 画面 3「カップ戦」の PK（同点で PK 戦。勝敗はデータ元に無い。spec 4 章 画面 3） */
+.result-pk {
+  color: var(--ink-muted);
+}
+
 .back-link {
   display: inline-block;
   margin-bottom: 8px;
@@ -1717,6 +1733,7 @@ button.result-badge:focus-visible {
   .standings,
   .next-round,
   .head-to-head,
+  .club-cups,
   .club-summary,
   .club-matches {
     padding: 16px 0 24px;
@@ -2939,8 +2956,10 @@ button.result-badge:focus-visible {
   background: var(--loss-badge);
 }
 
-/* 節ごとの結果の「分」は色を付けない（今までどおり）ので、対戦成績の中だけに絞る */
-.head-to-head .result-draw {
+/* 節ごとの結果の「分」は色を付けない（今までどおり）ので、対戦成績の中だけに絞る。
+   画面 3「カップ戦」の結果も対戦成績と同じ色（spec 4 章 画面 3） */
+.head-to-head .result-draw,
+.club-cups .result-draw {
   color: var(--draw);
   font-weight: 600;
 }
@@ -3171,4 +3190,23 @@ button.result-badge:focus-visible {
 
 .zone-legend-mark-relegation {
   border-top-color: var(--zone-relegation);
+}
+
+/* カップ戦の一覧ページ（spec 4 章「カップ戦の一覧ページ `/cups`」） */
+.cups-index-item {
+  margin-top: 24px;
+}
+
+.cups-index-item h2 {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}
+
+.cups-index-seasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
