@@ -1,0 +1,1610 @@
+{
+  "cup": "acle",
+  "season": "2026-2027",
+  "updatedAt": "2026-11-23T02:49:41.341Z",
+  "teams": [
+    {
+      "teamId": "134472",
+      "name": "Adelaide United"
+    },
+    {
+      "teamId": "134474",
+      "name": "Newcastle Jets"
+    },
+    {
+      "teamId": "134635",
+      "name": "Beijing Guoan"
+    },
+    {
+      "teamId": "134640",
+      "name": "Shanghai Port"
+    },
+    {
+      "teamId": "136013",
+      "name": "Al-Hilal"
+    },
+    {
+      "teamId": "136015",
+      "name": "Al-Qadsiah"
+    },
+    {
+      "teamId": "136018",
+      "name": "Al-Ittihad"
+    },
+    {
+      "teamId": "136022",
+      "name": "Al-Nassr"
+    },
+    {
+      "teamId": "137648",
+      "name": "Al-Sadd"
+    },
+    {
+      "teamId": "137705",
+      "name": "Gamba Osaka",
+      "clubId": "gamba-osaka"
+    },
+    {
+      "teamId": "137707",
+      "name": "Kashima Antlers",
+      "clubId": "kashima"
+    },
+    {
+      "teamId": "137708",
+      "name": "Kashiwa Reysol",
+      "clubId": "kashiwa"
+    },
+    {
+      "teamId": "137717",
+      "name": "Vissel Kobe",
+      "clubId": "kobe"
+    },
+    {
+      "teamId": "137721",
+      "name": "Al-Ahli"
+    },
+    {
+      "teamId": "137828",
+      "name": "Shabab Al-Ahli Dubai"
+    },
+    {
+      "teamId": "137830",
+      "name": "Al Jazira"
+    },
+    {
+      "teamId": "137832",
+      "name": "Al Ain"
+    },
+    {
+      "teamId": "137835",
+      "name": "Al Wasl"
+    },
+    {
+      "teamId": "138029",
+      "name": "Al-Gharafa"
+    },
+    {
+      "teamId": "138108",
+      "name": "Gangwon FC"
+    },
+    {
+      "teamId": "138111",
+      "name": "Jeonbuk Hyundai Motors"
+    },
+    {
+      "teamId": "138112",
+      "name": "Pohang Steelers"
+    },
+    {
+      "teamId": "139012",
+      "name": "Esteghlal"
+    },
+    {
+      "teamId": "139018",
+      "name": "Johor Darul Ta'zim"
+    },
+    {
+      "teamId": "139020",
+      "name": "Pakhtakor"
+    },
+    {
+      "teamId": "139162",
+      "name": "Tractor"
+    },
+    {
+      "teamId": "139208",
+      "name": "Buriram United"
+    },
+    {
+      "teamId": "139217",
+      "name": "Ratchaburi"
+    },
+    {
+      "teamId": "139221",
+      "name": "Port"
+    },
+    {
+      "teamId": "139785",
+      "name": "Daejeon Hana Citizen"
+    },
+    {
+      "teamId": "139888",
+      "name": "Kyoto Sanga",
+      "clubId": "kyoto"
+    },
+    {
+      "teamId": "141174",
+      "name": "Al-Shamal"
+    },
+    {
+      "teamId": "141296",
+      "name": "Al-Quwa Al-Jawiya"
+    },
+    {
+      "teamId": "142130",
+      "name": "Al-Hussein Irbid"
+    },
+    {
+      "teamId": "142843",
+      "name": "Công An Hà Nội"
+    },
+    {
+      "teamId": "145007",
+      "name": "Neftchi Fergana"
+    }
+  ],
+  "matches": [
+    {
+      "matchId": "2504148",
+      "round": 1,
+      "kickoff": "2026-08-11T09:30:00Z",
+      "homeTeamId": "134472",
+      "awayTeamId": "142843",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2504149",
+      "round": 1,
+      "kickoff": "2026-08-11T10:30:00Z",
+      "homeTeamId": "138108",
+      "awayTeamId": "137705",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1,
+      "decidedBy": "extraTime"
+    },
+    {
+      "matchId": "2504151",
+      "round": 1,
+      "kickoff": "2026-08-11T15:00:00Z",
+      "homeTeamId": "139020",
+      "awayTeamId": "142130",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2504150",
+      "round": 1,
+      "kickoff": "2026-08-11T16:00:00Z",
+      "homeTeamId": "137830",
+      "awayTeamId": "136018",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579903",
+      "round": 1,
+      "kickoff": "2026-09-14T13:45:00Z",
+      "homeTeamId": "145007",
+      "awayTeamId": "141296",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579905",
+      "round": 1,
+      "kickoff": "2026-09-14T16:00:00Z",
+      "homeTeamId": "137828",
+      "awayTeamId": "139162",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579906",
+      "round": 1,
+      "kickoff": "2026-09-14T16:00:00Z",
+      "homeTeamId": "141174",
+      "awayTeamId": "136018",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579904",
+      "round": 1,
+      "kickoff": "2026-09-14T18:15:00Z",
+      "homeTeamId": "139012",
+      "awayTeamId": "137648",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579907",
+      "round": 1,
+      "kickoff": "2026-09-14T18:15:00Z",
+      "homeTeamId": "137721",
+      "awayTeamId": "139020",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579908",
+      "round": 1,
+      "kickoff": "2026-09-14T18:15:00Z",
+      "homeTeamId": "136015",
+      "awayTeamId": "137835",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579909",
+      "round": 1,
+      "kickoff": "2026-09-15T10:00:00Z",
+      "homeTeamId": "137707",
+      "awayTeamId": "134474",
+      "status": "finished",
+      "homeScore": 7,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579910",
+      "round": 1,
+      "kickoff": "2026-09-15T10:00:00Z",
+      "homeTeamId": "137705",
+      "awayTeamId": "142843",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579911",
+      "round": 1,
+      "kickoff": "2026-09-15T10:00:00Z",
+      "homeTeamId": "139785",
+      "awayTeamId": "139888",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579912",
+      "round": 1,
+      "kickoff": "2026-09-15T10:00:00Z",
+      "homeTeamId": "139217",
+      "awayTeamId": "134640",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 6,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579913",
+      "round": 1,
+      "kickoff": "2026-09-15T12:15:00Z",
+      "homeTeamId": "134635",
+      "awayTeamId": "138112",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579914",
+      "round": 1,
+      "kickoff": "2026-09-15T12:15:00Z",
+      "homeTeamId": "139018",
+      "awayTeamId": "139208",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579915",
+      "round": 1,
+      "kickoff": "2026-09-15T16:00:00Z",
+      "homeTeamId": "137832",
+      "awayTeamId": "136022",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579916",
+      "round": 1,
+      "kickoff": "2026-09-15T18:15:00Z",
+      "homeTeamId": "136013",
+      "awayTeamId": "138029",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579917",
+      "round": 1,
+      "kickoff": "2026-09-16T10:00:00Z",
+      "homeTeamId": "138111",
+      "awayTeamId": "137708",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579918",
+      "round": 1,
+      "kickoff": "2026-09-16T12:15:00Z",
+      "homeTeamId": "139221",
+      "awayTeamId": "137717",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579919",
+      "round": 2,
+      "kickoff": "2026-10-12T13:45:00Z",
+      "homeTeamId": "139020",
+      "awayTeamId": "136015",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579920",
+      "round": 2,
+      "kickoff": "2026-10-12T16:00:00Z",
+      "homeTeamId": "139162",
+      "awayTeamId": "141174",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579921",
+      "round": 2,
+      "kickoff": "2026-10-12T16:00:00Z",
+      "homeTeamId": "137835",
+      "awayTeamId": "137721",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579922",
+      "round": 2,
+      "kickoff": "2026-10-12T18:15:00Z",
+      "homeTeamId": "138029",
+      "awayTeamId": "139012",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579923",
+      "round": 2,
+      "kickoff": "2026-10-12T18:15:00Z",
+      "homeTeamId": "136022",
+      "awayTeamId": "145007",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579924",
+      "round": 2,
+      "kickoff": "2026-10-12T18:15:00Z",
+      "homeTeamId": "141296",
+      "awayTeamId": "137832",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579925",
+      "round": 2,
+      "kickoff": "2026-10-13T07:45:00Z",
+      "homeTeamId": "134474",
+      "awayTeamId": "137705",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579926",
+      "round": 2,
+      "kickoff": "2026-10-13T10:00:00Z",
+      "homeTeamId": "139888",
+      "awayTeamId": "139217",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579927",
+      "round": 2,
+      "kickoff": "2026-10-13T10:00:00Z",
+      "homeTeamId": "134640",
+      "awayTeamId": "139785",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579928",
+      "round": 2,
+      "kickoff": "2026-10-13T10:00:00Z",
+      "homeTeamId": "138112",
+      "awayTeamId": "139018",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579929",
+      "round": 2,
+      "kickoff": "2026-10-13T12:15:00Z",
+      "homeTeamId": "139208",
+      "awayTeamId": "134635",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579930",
+      "round": 2,
+      "kickoff": "2026-10-13T12:15:00Z",
+      "homeTeamId": "142843",
+      "awayTeamId": "137707",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579931",
+      "round": 2,
+      "kickoff": "2026-10-13T16:00:00Z",
+      "homeTeamId": "137648",
+      "awayTeamId": "136013",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579932",
+      "round": 2,
+      "kickoff": "2026-10-13T18:15:00Z",
+      "homeTeamId": "136018",
+      "awayTeamId": "137828",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579933",
+      "round": 2,
+      "kickoff": "2026-10-14T10:00:00Z",
+      "homeTeamId": "137708",
+      "awayTeamId": "139221",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579934",
+      "round": 2,
+      "kickoff": "2026-10-14T10:00:00Z",
+      "homeTeamId": "137717",
+      "awayTeamId": "138111",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579935",
+      "round": 3,
+      "kickoff": "2026-10-26T13:45:00Z",
+      "homeTeamId": "145007",
+      "awayTeamId": "136018",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579936",
+      "round": 3,
+      "kickoff": "2026-10-26T16:00:00Z",
+      "homeTeamId": "137832",
+      "awayTeamId": "139162",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579937",
+      "round": 3,
+      "kickoff": "2026-10-26T16:00:00Z",
+      "homeTeamId": "137721",
+      "awayTeamId": "138029",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579938",
+      "round": 3,
+      "kickoff": "2026-10-26T18:15:00Z",
+      "homeTeamId": "136015",
+      "awayTeamId": "137648",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579939",
+      "round": 3,
+      "kickoff": "2026-10-26T18:15:00Z",
+      "homeTeamId": "136022",
+      "awayTeamId": "137835",
+      "status": "postponed",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579940",
+      "round": 3,
+      "kickoff": "2026-10-26T18:15:00Z",
+      "homeTeamId": "141296",
+      "awayTeamId": "139020",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579941",
+      "round": 3,
+      "kickoff": "2026-10-27T10:00:00Z",
+      "homeTeamId": "139888",
+      "awayTeamId": "134474",
+      "status": "finished",
+      "homeScore": 5,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579942",
+      "round": 3,
+      "kickoff": "2026-10-27T10:00:00Z",
+      "homeTeamId": "134640",
+      "awayTeamId": "142843",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 3,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579943",
+      "round": 3,
+      "kickoff": "2026-10-27T10:00:00Z",
+      "homeTeamId": "139018",
+      "awayTeamId": "139221",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579944",
+      "round": 3,
+      "kickoff": "2026-10-27T10:00:00Z",
+      "homeTeamId": "139785",
+      "awayTeamId": "137717",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579945",
+      "round": 3,
+      "kickoff": "2026-10-27T12:15:00Z",
+      "homeTeamId": "134635",
+      "awayTeamId": "138111",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579946",
+      "round": 3,
+      "kickoff": "2026-10-27T12:15:00Z",
+      "homeTeamId": "139217",
+      "awayTeamId": "137708",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579947",
+      "round": 3,
+      "kickoff": "2026-10-27T16:00:00Z",
+      "homeTeamId": "137828",
+      "awayTeamId": "139012",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579948",
+      "round": 3,
+      "kickoff": "2026-10-27T18:15:00Z",
+      "homeTeamId": "141174",
+      "awayTeamId": "136013",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579949",
+      "round": 3,
+      "kickoff": "2026-10-28T10:00:00Z",
+      "homeTeamId": "137707",
+      "awayTeamId": "138112",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579950",
+      "round": 3,
+      "kickoff": "2026-10-28T10:00:00Z",
+      "homeTeamId": "137705",
+      "awayTeamId": "139208",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579951",
+      "round": 4,
+      "kickoff": "2026-11-02T13:45:00Z",
+      "homeTeamId": "139020",
+      "awayTeamId": "136022",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 6,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579952",
+      "round": 4,
+      "kickoff": "2026-11-02T16:00:00Z",
+      "homeTeamId": "139162",
+      "awayTeamId": "145007",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579953",
+      "round": 4,
+      "kickoff": "2026-11-02T16:00:00Z",
+      "homeTeamId": "137835",
+      "awayTeamId": "141296",
+      "status": "finished",
+      "homeScore": 4,
+      "awayScore": 3,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579954",
+      "round": 4,
+      "kickoff": "2026-11-02T16:00:00Z",
+      "homeTeamId": "137648",
+      "awayTeamId": "137721",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579955",
+      "round": 4,
+      "kickoff": "2026-11-02T18:15:00Z",
+      "homeTeamId": "138029",
+      "awayTeamId": "136015",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 5,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579956",
+      "round": 4,
+      "kickoff": "2026-11-02T18:15:00Z",
+      "homeTeamId": "136018",
+      "awayTeamId": "137832",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 4,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579957",
+      "round": 4,
+      "kickoff": "2026-11-03T07:45:00Z",
+      "homeTeamId": "134474",
+      "awayTeamId": "134640",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 4,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579958",
+      "round": 4,
+      "kickoff": "2026-11-03T10:00:00Z",
+      "homeTeamId": "137708",
+      "awayTeamId": "139785",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579959",
+      "round": 4,
+      "kickoff": "2026-11-03T10:00:00Z",
+      "homeTeamId": "137717",
+      "awayTeamId": "139217",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579960",
+      "round": 4,
+      "kickoff": "2026-11-03T10:00:00Z",
+      "homeTeamId": "138111",
+      "awayTeamId": "139018",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579961",
+      "round": 4,
+      "kickoff": "2026-11-03T12:15:00Z",
+      "homeTeamId": "139221",
+      "awayTeamId": "134635",
+      "status": "finished",
+      "homeScore": 7,
+      "awayScore": 4,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579962",
+      "round": 4,
+      "kickoff": "2026-11-03T12:15:00Z",
+      "homeTeamId": "142843",
+      "awayTeamId": "139888",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579963",
+      "round": 4,
+      "kickoff": "2026-11-03T16:00:00Z",
+      "homeTeamId": "139012",
+      "awayTeamId": "141174",
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579964",
+      "round": 4,
+      "kickoff": "2026-11-03T18:15:00Z",
+      "homeTeamId": "136013",
+      "awayTeamId": "137828",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579965",
+      "round": 4,
+      "kickoff": "2026-11-04T10:00:00Z",
+      "homeTeamId": "138112",
+      "awayTeamId": "137705",
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579966",
+      "round": 4,
+      "kickoff": "2026-11-04T12:15:00Z",
+      "homeTeamId": "139208",
+      "awayTeamId": "137707",
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
+    },
+    {
+      "matchId": "2579967",
+      "round": 5,
+      "kickoff": "2026-11-23T13:45:00Z",
+      "homeTeamId": "145007",
+      "awayTeamId": "136013",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579968",
+      "round": 5,
+      "kickoff": "2026-11-23T16:00:00Z",
+      "homeTeamId": "139162",
+      "awayTeamId": "137835",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579969",
+      "round": 5,
+      "kickoff": "2026-11-23T16:00:00Z",
+      "homeTeamId": "137832",
+      "awayTeamId": "139012",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579970",
+      "round": 5,
+      "kickoff": "2026-11-23T16:00:00Z",
+      "homeTeamId": "141174",
+      "awayTeamId": "137721",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579971",
+      "round": 5,
+      "kickoff": "2026-11-23T18:15:00Z",
+      "homeTeamId": "136018",
+      "awayTeamId": "139020",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579972",
+      "round": 5,
+      "kickoff": "2026-11-23T18:15:00Z",
+      "homeTeamId": "141296",
+      "awayTeamId": "138029",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579973",
+      "round": 5,
+      "kickoff": "2026-11-24T07:45:00Z",
+      "homeTeamId": "134474",
+      "awayTeamId": "137708",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579974",
+      "round": 5,
+      "kickoff": "2026-11-24T10:00:00Z",
+      "homeTeamId": "139888",
+      "awayTeamId": "138112",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579975",
+      "round": 5,
+      "kickoff": "2026-11-24T10:00:00Z",
+      "homeTeamId": "139785",
+      "awayTeamId": "134635",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579976",
+      "round": 5,
+      "kickoff": "2026-11-24T12:15:00Z",
+      "homeTeamId": "134640",
+      "awayTeamId": "139208",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579977",
+      "round": 5,
+      "kickoff": "2026-11-24T12:15:00Z",
+      "homeTeamId": "139217",
+      "awayTeamId": "139018",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579978",
+      "round": 5,
+      "kickoff": "2026-11-24T12:15:00Z",
+      "homeTeamId": "142843",
+      "awayTeamId": "137717",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579979",
+      "round": 5,
+      "kickoff": "2026-11-24T16:00:00Z",
+      "homeTeamId": "137828",
+      "awayTeamId": "136015",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579980",
+      "round": 5,
+      "kickoff": "2026-11-24T18:15:00Z",
+      "homeTeamId": "136022",
+      "awayTeamId": "137648",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579981",
+      "round": 5,
+      "kickoff": "2026-11-25T10:00:00Z",
+      "homeTeamId": "137707",
+      "awayTeamId": "138111",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579982",
+      "round": 5,
+      "kickoff": "2026-11-25T10:00:00Z",
+      "homeTeamId": "137705",
+      "awayTeamId": "139221",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579983",
+      "round": 6,
+      "kickoff": "2026-12-01T10:00:00Z",
+      "homeTeamId": "137708",
+      "awayTeamId": "142843",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579984",
+      "round": 6,
+      "kickoff": "2026-12-01T10:00:00Z",
+      "homeTeamId": "137717",
+      "awayTeamId": "134474",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579985",
+      "round": 6,
+      "kickoff": "2026-12-01T10:00:00Z",
+      "homeTeamId": "138112",
+      "awayTeamId": "134640",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579986",
+      "round": 6,
+      "kickoff": "2026-12-01T12:15:00Z",
+      "homeTeamId": "134635",
+      "awayTeamId": "139217",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579987",
+      "round": 6,
+      "kickoff": "2026-12-01T12:15:00Z",
+      "homeTeamId": "139018",
+      "awayTeamId": "139785",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579988",
+      "round": 6,
+      "kickoff": "2026-12-01T12:15:00Z",
+      "homeTeamId": "139208",
+      "awayTeamId": "139888",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579989",
+      "round": 6,
+      "kickoff": "2026-12-02T10:00:00Z",
+      "homeTeamId": "138111",
+      "awayTeamId": "137705",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579990",
+      "round": 6,
+      "kickoff": "2026-12-02T12:15:00Z",
+      "homeTeamId": "139221",
+      "awayTeamId": "137707",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579991",
+      "round": 6,
+      "kickoff": "2026-12-07T13:45:00Z",
+      "homeTeamId": "139020",
+      "awayTeamId": "139162",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579993",
+      "round": 6,
+      "kickoff": "2026-12-07T16:00:00Z",
+      "homeTeamId": "137835",
+      "awayTeamId": "136018",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579994",
+      "round": 6,
+      "kickoff": "2026-12-07T16:00:00Z",
+      "homeTeamId": "136015",
+      "awayTeamId": "141174",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579992",
+      "round": 6,
+      "kickoff": "2026-12-07T18:15:00Z",
+      "homeTeamId": "139012",
+      "awayTeamId": "145007",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579995",
+      "round": 6,
+      "kickoff": "2026-12-07T18:15:00Z",
+      "homeTeamId": "137648",
+      "awayTeamId": "141296",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579996",
+      "round": 6,
+      "kickoff": "2026-12-07T18:15:00Z",
+      "homeTeamId": "136013",
+      "awayTeamId": "137832",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579997",
+      "round": 6,
+      "kickoff": "2026-12-08T16:00:00Z",
+      "homeTeamId": "138029",
+      "awayTeamId": "136022",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579998",
+      "round": 6,
+      "kickoff": "2026-12-08T18:15:00Z",
+      "homeTeamId": "137721",
+      "awayTeamId": "137828",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2579999",
+      "round": 7,
+      "kickoff": "2027-02-08T13:45:00Z",
+      "homeTeamId": "139020",
+      "awayTeamId": "139012",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580000",
+      "round": 7,
+      "kickoff": "2027-02-08T16:00:00Z",
+      "homeTeamId": "139162",
+      "awayTeamId": "137648",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580001",
+      "round": 7,
+      "kickoff": "2027-02-08T16:00:00Z",
+      "homeTeamId": "137832",
+      "awayTeamId": "136015",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580002",
+      "round": 7,
+      "kickoff": "2027-02-08T18:15:00Z",
+      "homeTeamId": "136018",
+      "awayTeamId": "138029",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580003",
+      "round": 7,
+      "kickoff": "2027-02-08T18:15:00Z",
+      "homeTeamId": "136022",
+      "awayTeamId": "141174",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580004",
+      "round": 7,
+      "kickoff": "2027-02-08T18:15:00Z",
+      "homeTeamId": "141296",
+      "awayTeamId": "137828",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580005",
+      "round": 7,
+      "kickoff": "2027-02-09T07:45:00Z",
+      "homeTeamId": "134474",
+      "awayTeamId": "139018",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580006",
+      "round": 7,
+      "kickoff": "2027-02-09T10:00:00Z",
+      "homeTeamId": "139888",
+      "awayTeamId": "138111",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580007",
+      "round": 7,
+      "kickoff": "2027-02-09T10:00:00Z",
+      "homeTeamId": "134640",
+      "awayTeamId": "139221",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580008",
+      "round": 7,
+      "kickoff": "2027-02-09T10:00:00Z",
+      "homeTeamId": "139785",
+      "awayTeamId": "137707",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580009",
+      "round": 7,
+      "kickoff": "2027-02-09T12:15:00Z",
+      "homeTeamId": "139217",
+      "awayTeamId": "137705",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580010",
+      "round": 7,
+      "kickoff": "2027-02-09T12:15:00Z",
+      "homeTeamId": "142843",
+      "awayTeamId": "134635",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580011",
+      "round": 7,
+      "kickoff": "2027-02-09T13:45:00Z",
+      "homeTeamId": "145007",
+      "awayTeamId": "137721",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580012",
+      "round": 7,
+      "kickoff": "2027-02-09T16:00:00Z",
+      "homeTeamId": "137835",
+      "awayTeamId": "136013",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580013",
+      "round": 7,
+      "kickoff": "2027-02-10T10:00:00Z",
+      "homeTeamId": "137708",
+      "awayTeamId": "139208",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580014",
+      "round": 7,
+      "kickoff": "2027-02-10T10:00:00Z",
+      "homeTeamId": "137717",
+      "awayTeamId": "138112",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580015",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "139012",
+      "awayTeamId": "137835",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580016",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "137828",
+      "awayTeamId": "136022",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580017",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "137648",
+      "awayTeamId": "136018",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580018",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "138029",
+      "awayTeamId": "139162",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580019",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "141174",
+      "awayTeamId": "141296",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580020",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "137721",
+      "awayTeamId": "137832",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580021",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "136013",
+      "awayTeamId": "139020",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580022",
+      "round": 8,
+      "kickoff": "2027-02-15T18:15:00Z",
+      "homeTeamId": "136015",
+      "awayTeamId": "145007",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580023",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "137707",
+      "awayTeamId": "139217",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580024",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "137705",
+      "awayTeamId": "139785",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580025",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "134635",
+      "awayTeamId": "134474",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580026",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "139018",
+      "awayTeamId": "142843",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580027",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "138111",
+      "awayTeamId": "134640",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580028",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "138112",
+      "awayTeamId": "137708",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580029",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "139208",
+      "awayTeamId": "137717",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    },
+    {
+      "matchId": "2580030",
+      "round": 8,
+      "kickoff": "2027-02-16T10:00:00Z",
+      "homeTeamId": "139221",
+      "awayTeamId": "139888",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null,
+      "decidedBy": null
+    }
+  ]
+}
