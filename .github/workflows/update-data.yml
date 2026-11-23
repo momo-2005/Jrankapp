@@ -39,10 +39,12 @@ jobs:
       - name: Fetch results
         # 429 の待ちが続いても毎時の実行が長引かないよう、取り込みだけに制限時間を付ける。
         # 時間切れでも、それまでに成功したカテゴリのファイルは書き込み済みなので、次のコミットで反映する（spec 5.1）
-        timeout-minutes: ${{ inputs.full && 50 || 20 }}
+        # 朝の起動（17 21 * * *）はカップ戦の全ラウンドも取るので 35 分（spec 5.11）
+        timeout-minutes: ${{ inputs.full && 50 || (github.event.schedule == '17 21 * * *' && 35 || 20) }}
         env:
           THESPORTSDB_KEY: ${{ secrets.THESPORTSDB_KEY }}
-        run: npm run update-data -- ${{ inputs.full && '--full' || '' }}
+        # 朝の起動にだけ --discover を付け、カップ戦の新しいラウンドの日程を 1 日 1 回拾う（spec 5.11-2）
+        run: npm run update-data -- ${{ inputs.full && '--full' || '' }} ${{ github.event.schedule == '17 21 * * *' && '--discover' || '' }}
 
       # 取得に失敗したカテゴリがあっても、成功したカテゴリの更新はコミットする（spec 5.1-4）
       - name: Commit changes

@@ -29,9 +29,11 @@ describe("AC76 自動更新の頻度", () => {
     expect(jst.sort()).toEqual(["0:17", "15:17", "16:17", "17:17", "18:17", "19:17", "20:17", "21:17", "22:17", "23:17", "6:17"].sort());
   });
 
-  it("取り込みの段階の制限時間は 20 分（--full は 50 分）。push は pull --rebase して最大 3 回やり直す", () => {
+  it("取り込みの段階の制限時間は 20 分（--full は 50 分、朝の cron の起動は 35 分）。push は pull --rebase して最大 3 回やり直す", () => {
     const text = yml();
-    expect(text).toMatch(/- name: Fetch results\s*\n(?:\s*#.*\n)*\s*timeout-minutes: \$\{\{ inputs\.full && 50 \|\| 20 \}\}/);
+    expect(text).toMatch(
+      /- name: Fetch results\s*\n(?:\s*#.*\n)*\s*timeout-minutes: \$\{\{ inputs\.full && 50 \|\| \(github\.event\.schedule == '17 21 \* \* \*' && 35 \|\| 20\) \}\}/,
+    );
     expect(text).toMatch(/for i in 1 2 3; do\s*\n\s*git push && exit 0\s*\n\s*git pull --rebase/);
   });
 
