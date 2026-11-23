@@ -49,3 +49,40 @@ export type StandingRow = {
   goalDiff: number;
   points: number;
 };
+
+// カップ戦（spec 6 章 CupData / CupTeam / CupMatch）
+export const CUP_IDS = ["emperors", "levain", "acle", "acl2"] as const;
+export type CupId = (typeof CUP_IDS)[number];
+
+export type DecidedBy = "regular" | "extraTime" | "penalties";
+
+export type CupTeam = {
+  /** TheSportsDB の idTeam */
+  teamId: string;
+  /** データ元の名前（英語） */
+  name: string;
+  /** data/clubs.json に同じ sourceTeamId があるときだけ */
+  clubId?: string;
+};
+
+export type CupMatch = {
+  matchId: string;
+  /** データ元の intRound（ラウンドの種類。0 以上の整数） */
+  round: number;
+  kickoff: string;
+  homeTeamId: string;
+  awayTeamId: string;
+  status: MatchStatus;
+  homeScore: number | null;
+  awayScore: number | null;
+  /** finished のときは 3 つのどれか、それ以外は null */
+  decidedBy: DecidedBy | null;
+};
+
+export type CupData = {
+  cup: CupId;
+  season: string;
+  updatedAt: string;
+  teams: CupTeam[];
+  matches: CupMatch[];
+};
