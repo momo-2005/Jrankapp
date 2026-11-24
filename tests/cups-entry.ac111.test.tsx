@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CategoryView } from "@/components/CategoryView";
 import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
@@ -6,7 +6,7 @@ import { PageSidebarLayout } from "@/components/PageSidebarLayout";
 import type { CupData } from "@/lib/types";
 import { seasonFor } from "./uiFixture";
 
-// AC111 カップ戦の一覧とサイドバー（spec 4 章「カップ戦の一覧ページ」「全画面共通：サイドバー」）
+// AC111 カップ戦の入口とサイドバー（spec 4 章「`/cups`」「全画面共通：サイドバー」）
 
 vi.mock("next/navigation", () => ({
   notFound: vi.fn(() => {
@@ -25,6 +25,7 @@ const empty = (cup: CupData["cup"], season: string): CupData => ({
 const DATA: Record<string, CupData> = {
   "emperors:2026": empty("emperors", "2026"),
   "emperors:2025": empty("emperors", "2025"),
+  "acle:2024-2025": empty("acle", "2024-2025"),
   "levain:2026-2027": empty("levain", "2026-2027"),
   "acle:2026-2027": empty("acle", "2026-2027"),
   "acl2:2026-2027": empty("acl2", "2026-2027"),
@@ -34,8 +35,9 @@ vi.mock("@/lib/cupData", () => ({
   getClubEntries: () => [],
 }));
 
-const cupsPage = await import("@/app/cups/page");
 const cupPage = await import("@/app/cups/[cupId]/page");
+const pastCupPage = await import("@/app/cups/[cupId]/seasons/[season]/page");
+const { default: nextConfig } = await import("@/next.config");
 const settingsPage = await import("@/app/settings/page");
 
 const params = <T extends object>(p: T) => ({ params: Promise.resolve(p) }) as never;
@@ -46,38 +48,24 @@ const navLinks = () => {
   return [...group.querySelectorAll("a")].map((a) => a.textContent);
 };
 
-describe("AC111 カップ戦の一覧とサイドバー", () => {
-  it("/cups に見出し「カップ戦」と 4 大会の小見出しがこの順で出て、天皇杯の下に今季・2025 のリンクがある", () => {
-    render(cupsPage.default());
-
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("カップ戦");
-    const sections = screen.getAllByRole("region");
-    expect(sections.map((s) => within(s).getByRole("heading", { level: 2 }).textContent)).toEqual([
-      "天皇杯",
-      "ルヴァンカップ",
-      "ACLE",
-      "ACL2",
-    ]);
-    const emperors = within(sections[0]).getAllByRole("link");
-    expect(emperors.map((a) => [a.textContent, a.getAttribute("href")])).toEqual([
-      ["2026（今季）", "/cups/emperors"],
-      ["2025", "/cups/emperors/seasons/2025"],
-    ]);
-    expect(cupsPage.metadata.title).toBe("カップ戦｜TableTrace");
+describe("AC111 カップ戦の入口とサイドバー", () => {
+  it("/cups は /cups/emperors へ一時的にリダイレクトする", async () => {
+    const redirects = await nextConfig.redirects!();
+    expect(redirects).toContainEqual({ source: "/cups", destination: "/cups/emperors", permanent: false });
   });
 
-  it("サイドバーの「対戦表」と「データを比較」の間に /cups へのリンク「カップ戦」がある", () => {
-    render(cupsPage.default());
+  it("サイドバーの「対戦表」と「データを比較」の間に /cups/emperors へのリンク「カップ戦」がある", async () => {
+    render(await cupPage.default(params({ cupId: "emperors" })));
     expect(navLinks()).toEqual(["対戦表", "カップ戦", "データを比較", "設定"]);
-    expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("href", "/cups");
+    expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("href", "/cups/emperors");
   });
 
-  it("/cups と画面 6 では「カップ戦」に aria-current=\"page\" が付く", async () => {
-    render(cupsPage.default());
+  it("画面 6 では、現行シーズンでも過去シーズンでも「カップ戦」に aria-current=\"page\" が付く", async () => {
+    render(await cupPage.default(params({ cupId: "emperors" })));
     expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("aria-current", "page");
     cleanup();
 
-    render(await cupPage.default(params({ cupId: "emperors" })));
+    render(await pastCupPage.default(params({ cupId: "acle", season: "2024-2025" })));
     expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("aria-current", "page");
   });
 
@@ -93,7 +81,7 @@ describe("AC111 カップ戦の一覧とサイドバー", () => {
     for (const open of pages) {
       open();
       const link = screen.getByRole("link", { name: "カップ戦" });
-      expect(link).toHaveAttribute("href", "/cups");
+      expect(link).toHaveAttribute("href", "/cups/emperors");
       expect(link).not.toHaveAttribute("aria-current");
       cleanup();
     }

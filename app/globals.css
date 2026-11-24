@@ -3191,22 +3191,3 @@ button.result-badge:focus-visible {
 .zone-legend-mark-relegation {
   border-top-color: var(--zone-relegation);
 }
-
-/* カップ戦の一覧ページ（spec 4 章「カップ戦の一覧ページ `/cups`」） */
-.cups-index-item {
-  margin-top: 24px;
-}
-
-.cups-index-item h2 {
-  font-size: 1.125rem;
-  margin: 0 0 8px;
-}
-
-.cups-index-seasons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}

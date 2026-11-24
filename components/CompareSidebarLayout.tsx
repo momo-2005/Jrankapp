@@ -8,7 +8,7 @@ import { SiteLayout } from "./SiteLayout";
 const noSubscribe = () => () => {};
 
 /**
- * 画面 4・画面 6・/cups・ホームページ・設定ページのサイドバーと本文の入れ物（spec 4 章 画面 4「サイドバー」・「全画面共通：サイドバー」）。
+ * 画面 4・画面 6・ホームページ・設定ページのサイドバーと本文の入れ物（spec 4 章 画面 4「サイドバー」・「全画面共通：サイドバー」）。
  * セクション名は最後に開いた画面 1 の各セクションへのリンクにする。画面 4 では「データを比較」を今いるページにする
  */
 export function CompareSidebarLayout({
@@ -25,7 +25,7 @@ export function CompareSidebarLayout({
   homeCurrent?: boolean;
   /** 「設定」を今いるページにするか（設定ページでは true） */
   settingsCurrent?: boolean;
-  /** 「カップ戦」を今いるページにするか（/cups と画面 6 では true） */
+  /** 「カップ戦」を今いるページにするか（画面 6 では true） */
   cupsCurrent?: boolean;
 }) {
   // useSyncExternalStore は同じ値なら描き直さないので、比べやすい文字列で受け取る。

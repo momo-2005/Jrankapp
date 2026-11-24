@@ -24,7 +24,7 @@ type Props = {
   results: { href: string; current?: boolean };
   /** 画面 4（「データを比較」が今いるページ） */
   compareCurrent?: boolean;
-  /** /cups と画面 6（「カップ戦」が今いるページ） */
+  /** 画面 6（「カップ戦」が今いるページ） */
   cupsCurrent?: boolean;
   /** ホームページ（「日程・結果」が今いるページ） */
   homeCurrent?: boolean;
@@ -292,7 +292,7 @@ export function SiteLayout({
               <span>対戦表</span>
             </Link>
             <Link
-              href="/cups"
+              href="/cups/emperors"
               className="nav-item"
               aria-current={cupsCurrent ? "page" : undefined}
               onClick={onLinkClick}
