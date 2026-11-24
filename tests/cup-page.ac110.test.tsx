@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { ClubEntry, CupData, CupMatch } from "@/lib/types";
 
@@ -83,7 +83,12 @@ const { default: nextConfig } = await import("@/next.config");
 
 const params = <T extends object>(p: T) => ({ params: Promise.resolve(p) }) as never;
 
-const rounds = () => [...document.querySelectorAll<HTMLElement>("section.cup-round")];
+/** 表示中のラウンドの名前（ラウンドの切り替えの真ん中） */
+const shownRound = () => screen.getByRole("heading", { level: 2 }).textContent;
+/** 左の矢印（前のラウンド）を押して、そのラウンドまで戻る */
+const goBackTo = (label: string) => {
+  while (shownRound() !== label) fireEvent.click(screen.getByRole("button", { name: /^前のラウンド / }));
+};
 const matchRow = (id: string) => document.querySelector<HTMLElement>(`li[data-match-id="${id}"]`)!;
 
 describe("AC110 大会ページ", () => {
@@ -100,36 +105,47 @@ describe("AC110 大会ページ", () => {
     expect(options.map((o) => o.textContent)).toEqual(["2026（今季）", "2025"]);
   });
 
-  it("ラウンドの小見出しは「1回戦」「3回戦」「準決勝」の順で、各まとまりの試合はキックオフの早い順", async () => {
+  it("切り替えるラウンドは「1回戦」「3回戦」「準決勝」の順で、各ラウンドの試合はキックオフの早い順", async () => {
     render(await current.default(params({ cupId: "emperors" })));
 
-    expect(rounds().map((s) => within(s).getByRole("heading", { level: 2 }).textContent)).toEqual([
-      "1回戦",
-      "3回戦",
-      "準決勝",
+    // 準決勝から左の矢印で戻ると 3回戦 → 1回戦
+    const seen = [shownRound()];
+    while (screen.queryByRole("button", { name: /^前のラウンド / })) {
+      fireEvent.click(screen.getByRole("button", { name: /^前のラウンド / }));
+      seen.push(shownRound());
+    }
+    expect(seen.reverse()).toEqual(["1回戦", "3回戦", "準決勝"]);
+
+    goBackTo("1回戦");
+    fireEvent.click(screen.getByRole("button", { name: "次のラウンド 3回戦" }));
+    expect([...document.querySelectorAll<HTMLElement>("li[data-match-id]")].map((li) => li.dataset.matchId)).toEqual([
+      "R32a",
+      "R32b",
     ]);
-    const third = rounds()[1];
-    expect([...third.querySelectorAll("li")].map((li) => li.dataset.matchId)).toEqual(["R32a", "R32b"]);
   });
 
   it("AET の 2–1 は「2–1」と「延長」、PEN の 1–1 は「1–1」と「PK」の札が付く", async () => {
     render(await current.default(params({ cupId: "emperors" })));
 
+    // 初めは準決勝（最後に終わった試合のラウンド）
     const aet = matchRow("S1").querySelector(".round-score")!;
     expect(aet).toHaveTextContent("2–1");
     expect(aet.querySelector(".cup-score-tag")).toHaveTextContent("延長");
 
+    goBackTo("3回戦");
     const pen = matchRow("R32b").querySelector(".round-score")!;
     expect(pen).toHaveTextContent("1–1");
     expect(pen.querySelector(".cup-score-tag")).toHaveTextContent("PK");
 
     // 90 分で決まった試合・未実施の試合には札が無い
     expect(matchRow("R32a").querySelector(".cup-score-tag")).toBeNull();
+    goBackTo("1回戦");
     expect(matchRow("R1").querySelector(".round-score")).toHaveTextContent("vs");
   });
 
   it("柏は「柏レイソル」で /j1/clubs/kashiwa へのリンクと縦棒、京都産業大学はリンクも縦棒も無い", async () => {
     render(await current.default(params({ cupId: "emperors" })));
+    goBackTo("1回戦");
 
     const row = within(matchRow("R1"));
     expect(row.getByRole("link", { name: "柏レイソル" })).toHaveAttribute("href", "/j1/clubs/kashiwa");

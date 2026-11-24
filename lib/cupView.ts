@@ -180,3 +180,21 @@ export function clubCupRows(
     .sort((a, b) => a.sortKey - b.sortKey || a.matchId.localeCompare(b.matchId))
     .map(({ sortKey: _sortKey, ...row }) => row);
 }
+
+/**
+ * 画面 6 で初めに表示するラウンドの位置（rounds は cupRounds の並び）。
+ * finished の試合のうちキックオフが最も遅い試合（同じなら matchId の大きい方）のラウンド。無ければ 0（最初のラウンド）
+ */
+export function initialCupRoundIndex(rounds: readonly { matches: readonly CupMatch[] }[]): number {
+  let bestIndex = 0;
+  let best: CupMatch | undefined;
+  for (const [index, { matches }] of rounds.entries()) {
+    for (const match of matches) {
+      if (match.status === "finished" && (!best || byKickoff(match, best) > 0)) {
+        best = match;
+        bestIndex = index;
+      }
+    }
+  }
+  return bestIndex;
+}

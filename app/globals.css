@@ -1219,6 +1219,44 @@ tr.favorite td {
   line-height: 1.2;
 }
 
+/* 画面 6 のラウンドの切り替え（AC114）：見た目はホームページの日付の切り替え（.home-date-*）を使い、
+   ボタンをリンクと同じに見せる。ラウンドの名前は長いことがあるので折り返す */
+button.home-date-step {
+  border: 0;
+  background-color: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cup-round-nav .home-date-step {
+  white-space: normal;
+  text-align: start;
+}
+
+.cup-round-nav .home-date-step:last-child {
+  text-align: end;
+}
+
+.cup-round-nav .home-date-current {
+  white-space: normal;
+  text-align: center;
+  /* h2 の字間の詰め（全体の h2 の決まり）は掛けず、ホームページの日付と同じにする */
+  letter-spacing: normal;
+}
+
+/* 端でフォーカスを移したときの枠は出さない（ボタンではなく見出しのため） */
+.cup-round-nav .home-date-current:focus {
+  outline: none;
+}
+
+/* 狭い画面では矢印の下に名前が出るので、折り返した行も真ん中に揃える */
+@media (max-width: 639px) {
+  .cup-round-nav .home-date-step,
+  .cup-round-nav .home-date-step:last-child {
+    text-align: center;
+  }
+}
+
 .next-round-standing {
   color: var(--ink-muted);
   font-size: 0.8125rem;
