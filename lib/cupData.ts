@@ -8,7 +8,6 @@ import p2025emperors from "@/data/cups/seasons/2025/emperors.json";
 import p2022levain from "@/data/cups/seasons/2022/levain.json";
 import p2023levain from "@/data/cups/seasons/2023/levain.json";
 import p2024levain from "@/data/cups/seasons/2024/levain.json";
-import p2025levain from "@/data/cups/seasons/2025/levain.json";
 import p2024acle from "@/data/cups/seasons/2024-2025/acle.json";
 import p2025acle from "@/data/cups/seasons/2025-2026/acle.json";
 import p2024acl2 from "@/data/cups/seasons/2024-2025/acl2.json";
@@ -22,7 +21,7 @@ const CURRENT: Record<CupId, unknown> = { emperors, levain, acle, acl2 };
 
 const PAST: Record<CupId, Record<string, unknown>> = {
   emperors: { "2025": p2025emperors },
-  levain: { "2022": p2022levain, "2023": p2023levain, "2024": p2024levain, "2025": p2025levain },
+  levain: { "2022": p2022levain, "2023": p2023levain, "2024": p2024levain },
   acle: { "2024-2025": p2024acle, "2025-2026": p2025acle },
   acl2: { "2024-2025": p2024acl2, "2025-2026": p2025acl2 },
 };

@@ -28,7 +28,7 @@ export const CUPS: Readonly<Record<CupId, CupConfig>> = {
     fullName: "JリーグYBCルヴァンカップ",
     leagueId: "5188",
     currentSeason: "2026-2027",
-    pastSeasons: ["2022", "2023", "2024", "2025"],
+    pastSeasons: ["2022", "2023", "2024"],
   },
   acle: {
     label: "ACLE",

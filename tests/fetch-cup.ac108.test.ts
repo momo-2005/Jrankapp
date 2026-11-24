@@ -108,10 +108,10 @@ describe("AC108 過去のカップ戦の取り込み", () => {
 
   it("全ラウンドが 0 試合なら、ファイルを書かず終了コード 1", async () => {
     const { fetchImpl, requested } = mockApi({});
-    const { exitCode } = await runFetchCup("levain", "2025", deps(fetchImpl));
+    const { exitCode } = await runFetchCup("levain", "2024", deps(fetchImpl));
     expect(exitCode).toBe(1);
     expect(requested).toHaveLength(20);
-    expect(await exists(path.join(dataDir, "cups", "seasons", "2025", "levain.json"))).toBe(false);
+    expect(await exists(path.join(dataDir, "cups", "seasons", "2024", "levain.json"))).toBe(false);
   });
 
   it("npm run fetch-cup でスクリプトを呼べる", () => {

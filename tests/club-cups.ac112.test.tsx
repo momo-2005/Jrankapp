@@ -110,7 +110,7 @@ describe("AC112 クラブ詳細のカップ戦", () => {
     ]);
     expect(cupSeasonsForLeague("2025")).toEqual([
       { cup: "emperors", season: "2025" },
-      { cup: "levain", season: "2025" },
+      // ルヴァン 2025 は対象外（データ元の上限で途中までしか取れない）
       { cup: "acle", season: "2025-2026" },
       { cup: "acl2", season: "2025-2026" },
     ]);
