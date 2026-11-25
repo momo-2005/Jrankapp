@@ -253,6 +253,103 @@ button {
   list-style: none;
 }
 
+/* 読み込み中の表示（spec 4 章「全画面共通：読み込み中の表示」・AC105）。1 周 2.4 秒：罫線 → 折れ線 → 点と波紋 → 薄くなって次の周 */
+/* 画面全体に固定して重ね、絵の中心を画面の中心に置く。文字は絵の下にはみ出させて、絵の位置をずらさない */
+.loading-page {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.loading-center {
+  position: relative;
+}
+.loading-mark {
+  display: block;
+}
+.loading-label {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 12px 0 0;
+  white-space: nowrap;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.loading-mark .loading-rule,
+.loading-mark .loading-trace {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.loading-mark .loading-rule {
+  animation: loading-rule 2.4s ease-out infinite;
+}
+.loading-mark .loading-rule:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.loading-mark .loading-rule:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.loading-mark .loading-rule:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.loading-mark .loading-trace {
+  animation: loading-trace 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.loading-mark .loading-dot,
+.loading-mark .loading-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.loading-mark .loading-dot {
+  transform: scale(0);
+  animation: loading-dot 2.4s infinite;
+}
+.loading-mark .loading-ring {
+  opacity: 0;
+  animation: loading-ring 2.4s ease-out infinite;
+}
+@keyframes loading-rule {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  25%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes loading-trace {
+  0%, 25% { stroke-dashoffset: 1; opacity: 1; }
+  60%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes loading-dot {
+  0%, 58% { transform: scale(0); opacity: 1; }
+  66%, 90% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+@keyframes loading-ring {
+  0%, 64% { transform: scale(1); opacity: 0; }
+  66% { transform: scale(1); opacity: 0.7; }
+  90%, 100% { transform: scale(2.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-mark .loading-rule,
+  .loading-mark .loading-trace,
+  .loading-mark .loading-dot,
+  .loading-mark .loading-ring {
+    animation: none;
+  }
+  .loading-mark .loading-rule,
+  .loading-mark .loading-trace {
+    stroke-dashoffset: 0;
+  }
+  .loading-mark .loading-dot {
+    transform: none;
+  }
+  .loading-mark .loading-ring {
+    display: none;
+  }
+}
+
 /* 共有の一覧の位置の基準 */
 .share {
   position: relative;
@@ -851,6 +948,7 @@ button {
 .standings,
 .next-round,
 .head-to-head,
+.club-cups,
 .club-summary,
 .club-matches {
   border-top: 1px solid var(--border);
@@ -1109,6 +1207,54 @@ tr.favorite td {
 .next-round-vs {
   color: var(--ink-muted);
   font-size: 0.875rem;
+}
+
+/* カップ戦のスコアの下の「延長」「PK」の札（spec 4 章「カップ戦の共通の決まり」のスコア） */
+.cup-score-tag {
+  display: block;
+  margin-top: 2px;
+  color: var(--ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+/* 画面 6 のラウンドの切り替え（AC114）：見た目はホームページの日付の切り替え（.home-date-*）を使い、
+   ボタンをリンクと同じに見せる。ラウンドの名前は長いことがあるので折り返す */
+button.home-date-step {
+  border: 0;
+  background-color: transparent;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cup-round-nav .home-date-step {
+  white-space: normal;
+  text-align: start;
+}
+
+.cup-round-nav .home-date-step:last-child {
+  text-align: end;
+}
+
+.cup-round-nav .home-date-current {
+  white-space: normal;
+  text-align: center;
+  /* h2 の字間の詰め（全体の h2 の決まり）は掛けず、ホームページの日付と同じにする */
+  letter-spacing: normal;
+}
+
+/* 端でフォーカスを移したときの枠は出さない（ボタンではなく見出しのため） */
+.cup-round-nav .home-date-current:focus {
+  outline: none;
+}
+
+/* 狭い画面では矢印の下に名前が出るので、折り返した行も真ん中に揃える */
+@media (max-width: 639px) {
+  .cup-round-nav .home-date-step,
+  .cup-round-nav .home-date-step:last-child {
+    text-align: center;
+  }
 }
 
 .next-round-standing {
@@ -1590,6 +1736,11 @@ button.result-badge:focus-visible {
   font-weight: 600;
 }
 
+/* 画面 3「カップ戦」の PK（同点で PK 戦。勝敗はデータ元に無い。spec 4 章 画面 3） */
+.result-pk {
+  color: var(--ink-muted);
+}
+
 .back-link {
   display: inline-block;
   margin-bottom: 8px;
@@ -1620,6 +1771,7 @@ button.result-badge:focus-visible {
   .standings,
   .next-round,
   .head-to-head,
+  .club-cups,
   .club-summary,
   .club-matches {
     padding: 16px 0 24px;
@@ -2842,8 +2994,10 @@ button.result-badge:focus-visible {
   background: var(--loss-badge);
 }
 
-/* 節ごとの結果の「分」は色を付けない（今までどおり）ので、対戦成績の中だけに絞る */
-.head-to-head .result-draw {
+/* 節ごとの結果の「分」は色を付けない（今までどおり）ので、対戦成績の中だけに絞る。
+   画面 3「カップ戦」の結果も対戦成績と同じ色（spec 4 章 画面 3） */
+.head-to-head .result-draw,
+.club-cups .result-draw {
   color: var(--draw);
   font-weight: 600;
 }

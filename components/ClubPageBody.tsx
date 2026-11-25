@@ -9,7 +9,9 @@ import { availableSections } from "@/lib/sections";
 import { seasonLabel } from "@/lib/seasons";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
+import type { ClubCupRow } from "@/lib/cupView";
 import { BackToCategoryLink } from "./BackToCategoryLink";
+import { ClubCupMatches } from "./ClubCupMatches";
 import { ClubActions } from "./ClubActions";
 import { ClubDetail } from "./ClubDetail";
 import { FavoriteButton } from "./FavoriteButton";
@@ -25,10 +27,12 @@ type Props = {
   trends?: readonly SeasonTrend[];
   /** 過去の似た勝ち点のクラブ（lib/similarPast の similarPastView）。null・省略時は出さない */
   similar?: SimilarPastView | null;
+  /** カップ戦の欄の行（lib/cupData の clubCupRowsFor）。省略・0 件なら出さない */
+  cupRows?: readonly ClubCupRow[];
 };
 
 /** 画面 3 の中身。現行シーズンと過去シーズンで共通 */
-export function ClubPageBody({ data, club, history, trends, similar }: Props) {
+export function ClubPageBody({ data, club, history, trends, similar, cupRows = [] }: Props) {
   return (
     // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）
     <PageSidebarLayout season={data.season} category={data.category} sections={availableSections(data)}>
@@ -47,6 +51,8 @@ export function ClubPageBody({ data, club, history, trends, similar }: Props) {
         situational={computeSituationalRecord(data, club.clubId)}
         league={computeLeagueAverages(data)}
       />
+      {/* 対戦成績（ClubDetail の最後）の下・過去の順位表の上（spec 4 章 画面 3） */}
+      <ClubCupMatches rows={cupRows} />
       {trends ? (
         <SeasonTrends
           clubId={club.clubId}

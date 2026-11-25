@@ -97,14 +97,14 @@ export function toStatus(
   return "scheduled";
 }
 
-function toScore(value: string | null | undefined): number | null {
+export function toScore(value: string | null | undefined): number | null {
   if (value === null || value === undefined || value === "") return null;
   const n = Number(value);
   return Number.isInteger(n) ? n : NaN;
 }
 
 /** タイムゾーン無しの strTimestamp は UTC（spec 5.1-2-3） */
-function toKickoff(value: string | null | undefined): string {
+export function toKickoff(value: string | null | undefined): string {
   if (!value) return "";
   return /(Z|[+-]\d{2}:?\d{2})$/.test(value) ? value : `${value}Z`;
 }

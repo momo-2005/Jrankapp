@@ -2,23 +2,29 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { LEAGUE_IDS, SEASON, TOTAL_ROUNDS } from "../config";
-import { CATEGORIES, type Category, type Club, type ClubEntry, type Match, type SeasonData } from "../types";
 import {
-  fetchRound,
-  IngestError,
-  normalizeEvent,
-  RateLimitError,
-  type FetchLike,
-  type TsdbEvent,
-} from "./thesportsdb";
+  CATEGORIES,
+  type Category,
+  type Club,
+  type ClubEntry,
+  type CupId,
+  type Match,
+  type SeasonData,
+} from "../types";
+import { createThrottle, withRateLimitRetry, writeAtomic } from "./common";
+import { runCupUpdates, type CupResult } from "./cupUpdate";
+import { fetchRound, IngestError, normalizeEvent, type FetchLike, type TsdbEvent } from "./thesportsdb";
 
-/** リクエストの間隔（spec 3 章：5 秒以上） */
-export const REQUEST_INTERVAL_MS = 5000;
-
-/** HTTP 429 の再試行（spec 5.1-2-2） */
-export const RATE_LIMIT_MAX_RETRIES = 5;
-export const RATE_LIMIT_DEFAULT_WAIT_SEC = 60;
-export const RATE_LIMIT_MAX_WAIT_SEC = 300;
+// 共通の部品は common.ts に移した。今までの import 先（このファイル）からも使えるようにする
+export {
+  createThrottle,
+  RATE_LIMIT_DEFAULT_WAIT_SEC,
+  RATE_LIMIT_MAX_RETRIES,
+  RATE_LIMIT_MAX_WAIT_SEC,
+  REQUEST_INTERVAL_MS,
+  withRateLimitRetry,
+  writeAtomic,
+} from "./common";
 
 export type UpdateDeps = {
   dataDir: string;
@@ -29,6 +35,10 @@ export type UpdateDeps = {
   sleep: (ms: number) => Promise<void>;
   full?: boolean;
   categories?: readonly Category[];
+  /** カテゴリのあとに取り込むカップ戦（spec 5.1-5）。省略したら取り込まない（スクリプトが 4 大会を渡す） */
+  cups?: readonly CupId[];
+  /** カップ戦で C のすべてを取る（朝の起動だけ。spec 5.11-2） */
+  discover?: boolean;
   log?: (message: string) => void;
 };
 
@@ -138,50 +148,7 @@ export async function readExisting(file: string): Promise<SeasonData | null> {
   }
 }
 
-/** 途中で落ちても既存ファイルを壊さないよう、一時ファイルに書いてから置き換える */
-export async function writeAtomic(file: string, data: SeasonData | string): Promise<void> {
-  const tmp = `${file}.${process.pid}.tmp`;
-  try {
-    await fs.writeFile(tmp, typeof data === "string" ? data : `${JSON.stringify(data, null, 2)}\n`, "utf8");
-    await fs.rename(tmp, file);
-  } catch (err) {
-    await fs.rm(tmp, { force: true });
-    throw err;
-  }
-}
-
 const withoutUpdatedAt = (data: SeasonData) => JSON.stringify({ ...data, updatedAt: "" });
-
-/** リクエストの間を REQUEST_INTERVAL_MS あける関数を作る（最初の 1 回は待たない） */
-export function createThrottle(sleep: (ms: number) => Promise<void>): () => Promise<void> {
-  let first = true;
-  return async () => {
-    if (!first) await sleep(REQUEST_INTERVAL_MS);
-    first = false;
-  };
-}
-
-/** 429 なら Retry-After 秒待って同じリクエストを再試行する（spec 5.1-2-2）。what はログ用（例「[j1] 第3節」） */
-export async function withRateLimitRetry<T>(
-  what: string,
-  request: () => Promise<T>,
-  deps: Pick<UpdateDeps, "sleep" | "log">,
-  throttle: () => Promise<void>,
-): Promise<T> {
-  const log = deps.log ?? (() => {});
-  for (let attempt = 0; ; attempt++) {
-    // 再試行でも 5 秒間隔を守るため、429 の待ちの後にも throttle が入る（待ちは Retry-After + 5 秒）
-    await throttle();
-    try {
-      return await request();
-    } catch (err) {
-      if (!(err instanceof RateLimitError) || attempt >= RATE_LIMIT_MAX_RETRIES) throw err;
-      const waitSec = Math.min(err.retryAfterSec ?? RATE_LIMIT_DEFAULT_WAIT_SEC, RATE_LIMIT_MAX_WAIT_SEC);
-      log(`${what}が 429。${waitSec} 秒待って再試行します（${attempt + 1}/${RATE_LIMIT_MAX_RETRIES}）`);
-      await deps.sleep(waitSec * 1000);
-    }
-  }
-}
 
 export function fetchRoundWithRetry(
   category: Category,
@@ -251,10 +218,10 @@ async function updateCategory(
   return { category, status: "updated", rounds };
 }
 
-/** 全カテゴリを更新する。1 つでも失敗したら exitCode 1（spec 5.1-4） */
+/** 全カテゴリ（と deps.cups のカップ戦）を更新する。1 つでも失敗したら exitCode 1（spec 5.1-4・5.1-5） */
 export async function runUpdate(
   deps: UpdateDeps,
-): Promise<{ exitCode: 0 | 1; results: CategoryResult[] }> {
+): Promise<{ exitCode: 0 | 1; results: CategoryResult[]; cupResults: CupResult[] }> {
   const log = deps.log ?? (() => {});
   const throttle = createThrottle(deps.sleep);
 
@@ -270,5 +237,10 @@ export async function runUpdate(
       results.push({ category, status: "failed", error });
     }
   }
-  return { exitCode: results.some((r) => r.status === "failed") ? 1 : 0, results };
+
+  // リーグ戦とカップ戦の間も 5 秒あけるため、同じ throttle を使う
+  const cupResults = await runCupUpdates(deps.cups ?? [], deps, throttle);
+
+  const failed = [...results, ...cupResults].some((r) => r.status === "failed");
+  return { exitCode: failed ? 1 : 0, results, cupResults };
 }

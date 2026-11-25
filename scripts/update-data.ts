@@ -1,9 +1,9 @@
-// 使い方: npm run update-data [-- --full]
+// 使い方: npm run update-data [-- --full] [--discover]（--discover は朝の起動だけ。spec 5.11-2）
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { DEFAULT_KEY } from "../lib/ingest/thesportsdb";
 import { runUpdate } from "../lib/ingest/update";
-import type { Club } from "../lib/types";
+import { CUP_IDS, type Club } from "../lib/types";
 
 async function main(): Promise<number> {
   const dataDir = path.join(process.cwd(), "data");
@@ -17,6 +17,8 @@ async function main(): Promise<number> {
     now: () => new Date(),
     sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
     full: process.argv.includes("--full"),
+    cups: CUP_IDS,
+    discover: process.argv.includes("--discover"),
     log: (message) => console.log(message),
   });
   return exitCode;
