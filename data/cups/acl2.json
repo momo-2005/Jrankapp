@@ -1,7 +1,7 @@
 {
   "cup": "acl2",
   "season": "2026-2027",
-  "updatedAt": "2026-11-25T04:35:27.703Z",
+  "updatedAt": "2026-11-25T17:21:19.324Z",
   "teams": [
     {
       "teamId": "134472",
@@ -911,10 +911,10 @@
       "kickoff": "2026-11-25T07:45:00Z",
       "homeTeamId": "134477",
       "awayTeamId": "139501",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2598421",
@@ -922,10 +922,10 @@
       "kickoff": "2026-11-25T12:15:00Z",
       "homeTeamId": "139356",
       "awayTeamId": "138115",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580311",
@@ -933,10 +933,10 @@
       "kickoff": "2026-11-25T13:45:00Z",
       "homeTeamId": "139378",
       "awayTeamId": "143645",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580312",
