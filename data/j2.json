@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-11-25T17:20:37.715Z",
+  "updatedAt": "2026-11-28T15:38:30.180Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -2072,9 +2072,9 @@
       "kickoff": "2026-11-28T05:00:00Z",
       "homeClubId": "omiya",
       "awayClubId": "imabari",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
     },
     {
       "matchId": "2551898",

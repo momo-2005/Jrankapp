@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-11-25T17:20:48.126Z",
+  "updatedAt": "2026-11-28T15:38:35.322Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -2072,9 +2072,9 @@
       "kickoff": "2026-11-28T05:00:00Z",
       "homeClubId": "kochi",
       "awayClubId": "nara",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492574",
