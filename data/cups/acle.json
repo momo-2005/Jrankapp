@@ -1,7 +1,7 @@
 {
   "cup": "acle",
   "season": "2026-2027",
-  "updatedAt": "2026-12-02T02:50:20.786Z",
+  "updatedAt": "2026-12-02T17:05:43.838Z",
   "teams": [
     {
       "teamId": "134472",
@@ -1150,10 +1150,10 @@
       "kickoff": "2026-12-02T10:00:00Z",
       "homeTeamId": "138111",
       "awayTeamId": "137705",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2579990",
@@ -1161,10 +1161,10 @@
       "kickoff": "2026-12-02T12:15:00Z",
       "homeTeamId": "139221",
       "awayTeamId": "137707",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2579991",
