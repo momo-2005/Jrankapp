@@ -13,7 +13,7 @@
   --ink-muted: #626a64;
   --border: #dcdfd9;
   --grid: #e8eae5;
-  --axis: #c2c7c0;
+  --axis: #868d87;
   --accent: #181c1a;
   --accent-soft: #f0f1ed;
   --win: #176442;
@@ -63,7 +63,7 @@
     --ink-muted: #a4ada5;
     --border: #363d37;
     --grid: #262b27;
-    --axis: #4b534c;
+    --axis: #737b75;
     --accent: #f2f3ee;
     --accent-soft: #29302a;
     /* ダークの地（#141616）に対して 4.5:1 以上 */
@@ -90,7 +90,7 @@
   --ink-muted: #a4ada5;
   --border: #363d37;
   --grid: #262b27;
-  --axis: #4b534c;
+  --axis: #737b75;
   --accent: #f2f3ee;
   --accent-soft: #29302a;
   /* ダークの地（#141616）に対して 4.5:1 以上 */
@@ -667,7 +667,7 @@ button {
 }
 
 /* 日付の切り替え：前の日 / 選んでいる日（＋カレンダー） / 次の日 */
-/* 見出し「日程・結果」とカレンダーのボタン（AC100）。カレンダーのパネルの位置の基準で、
+/* 見出し「日程・結果」とカレンダーのボタン（AC100）。パネル・幕は fixed（AC113）で、
    開いている間はこの層ごとヘッダー（10）・サイドバー（15）より手前に出す */
 .home-head {
   position: relative;
@@ -746,7 +746,7 @@ button {
   font-size: 0.875rem;
 }
 
-/* カレンダー：ボタンは幕の上に出したままにする */
+/* カレンダー：ボタンは幕の上に出したままにする（パネルと重なるときはパネルが上。AC113） */
 .home-calendar-toggle {
   position: relative;
   z-index: 2;
@@ -800,15 +800,18 @@ button {
   background: rgb(0 0 0 / 0.4);
 }
 
-/* 見出しの行のすぐ下に、左端を見出しに揃えて重ねる（画面の外に出さない。下の試合の一覧は動かさない） */
+/* 画面の真ん中に大きく重ねる（AC113。画面の外に出さない。下の試合の一覧は動かさない） */
 .home-calendar-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 1;
-  width: min(340px, 100%);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
   box-sizing: border-box;
-  padding: 12px;
+  padding: 16px;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--bg);
@@ -828,20 +831,20 @@ button {
 
 .home-calendar-head h3 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .home-calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 2px;
+  gap: 4px;
   text-align: center;
 }
 
 .home-calendar-weekday {
   padding: 4px 0;
   color: var(--ink-muted);
-  font-size: 0.75rem;
+  font-size: 0.875rem;
 }
 
 .home-calendar-day {
@@ -849,12 +852,12 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 40px;
+  min-height: 56px;
   border: 1px solid transparent;
   border-radius: var(--radius-sm);
   color: var(--ink);
   font-family: var(--font-num);
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   text-decoration: none;
 }
 
@@ -862,11 +865,11 @@ button {
 .home-calendar-day.has-match::after {
   content: "";
   position: absolute;
-  bottom: 5px;
+  bottom: 6px;
   left: 50%;
-  width: 4px;
-  height: 4px;
-  margin-left: -2px;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
   border-radius: 50%;
   background: var(--win);
 }
@@ -908,6 +911,19 @@ button {
 
   .home-date-current {
     font-size: 0.9375rem;
+  }
+
+  .home-calendar-panel {
+    padding: 12px;
+  }
+
+  .home-calendar-day {
+    min-height: 44px;
+    font-size: 1rem;
+  }
+
+  .home-calendar-day.has-match::after {
+    bottom: 4px;
   }
 }
 
@@ -1024,7 +1040,7 @@ button {
 
 .swatch {
   display: inline-block;
-  background: var(--club);
+  background: var(--club-light, var(--club));
   width: 8px;
   height: 8px;
   border-radius: 999px;
@@ -2148,7 +2164,7 @@ button.result-badge:focus-visible {
 
 .scatter-point .scatter-prev {
   fill: var(--bg);
-  stroke: var(--club);
+  stroke: var(--club-light, var(--club));
   stroke-width: 1.5;
 }
 
@@ -3229,3 +3245,15 @@ button.result-badge:focus-visible {
 .zone-legend-mark-relegation {
   border-top-color: var(--zone-relegation);
 }
+
+/* 強調中のクラブの線の点（AC117）。ダーク表示ではダーク用の色にする */
+@media (prefers-color-scheme: dark) {
+  :where(:root:not([data-theme="light"])) .club-dot {
+    fill: var(--club-dark);
+  }
+}
+
+:where(:root[data-theme="dark"]) .club-dot {
+  fill: var(--club-dark);
+}
+

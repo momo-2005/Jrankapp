@@ -2,7 +2,7 @@
 
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { roundAxisEnd, roundTicks } from "@/lib/chart";
-import { clubColorVars } from "@/lib/color";
+import { clubColorVars, lightModeColor } from "@/lib/color";
 import { formTooltip, type FormPoint } from "@/lib/form";
 import { IGNORE_TOUCH } from "@/lib/touch";
 import type { Club } from "@/lib/types";
@@ -49,7 +49,7 @@ export function FormChart({ series, club, height = 200 }: Props) {
             className="club-line form-line"
             dataKey="value"
             name="直近5試合の1試合平均勝ち点"
-            stroke={club.color}
+            stroke={lightModeColor(club.color)}
             style={clubColorVars(club.color)}
             strokeWidth={2}
             dot={false}

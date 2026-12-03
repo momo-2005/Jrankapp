@@ -25,13 +25,9 @@ describe("AC100 日程・結果のカレンダーは見出しの横", () => {
     expect(within(nav).queryByRole("button", { name: "カレンダー" })).toBeNull();
   });
 
-  it("CSS：.home-head が位置の基準で横並び、パネルは左端を揃えて重ね、開いている間は z-index 50", () => {
+  it("CSS：.home-head が横並び、開いている間は z-index 50（パネルの位置は AC113）", () => {
     expect(rule(".home-head")).toMatch(/position:\s*relative;/);
     expect(rule(".home-head")).toMatch(/display:\s*flex;/);
-    const panel = rule(".home-calendar-panel");
-    expect(panel).toMatch(/position:\s*absolute;/);
-    expect(panel).toMatch(/left:\s*0;/);
-    expect(panel).not.toMatch(/translateX\(-50%\)/);
     expect(rule('.home-head:has(.home-calendar[data-open="true"])')).toMatch(/z-index:\s*50;/);
   });
 });

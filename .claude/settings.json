@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(cat .env*)",
+      "Edit(./data/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // .tool_response.filePath'); case \"$f\" in *.ts|*.tsx) cd \"$CLAUDE_PROJECT_DIR\" && out=$(npx --no-install eslint --fix \"$f\" 2>&1) || { echo \"$out\" >&2; exit 2; } ;; esac; exit 0",
+            "timeout": 60,
+            "statusMessage": "eslint --fix"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"作業が終わりました\" with title \"Claude Code\" sound name \"Glass\"' >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "osascript -e 'display notification \"確認待ちです\" with title \"Claude Code\" sound name \"Ping\"' >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ]
+  }
+}

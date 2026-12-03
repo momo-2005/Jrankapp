@@ -98,17 +98,13 @@ describe("AC91 ホームページのカレンダー", () => {
     expect(screen.getByRole("button", { name: "次の月" })).toHaveFocus();
   });
 
-  it("パネルは position: absolute、幕は position: fixed（下の試合の一覧を動かさない）", () => {
+  it("幕は position: fixed（下の試合の一覧を動かさない。パネルの位置は AC113）", () => {
     const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     const rule = (selector: string) =>
       [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
         .filter((m) => m[1].trim() === selector)
         .map((m) => m[2])
         .join("\n");
-    expect(rule(".home-calendar-panel")).toMatch(/position:\s*absolute;/);
-    // 画面の外にはみ出さない：幅は 340px と行の幅の小さい方
-    expect(rule(".home-calendar-panel")).toMatch(/width:\s*min\(340px,\s*100%\);/);
-    // パネルの位置の基準は見出しの行（AC100。以前は日付の切り替えの行）
     expect(rule(".home-head")).toMatch(/position:\s*relative;/);
     expect(rule(".home-calendar-backdrop")).toMatch(/position:\s*fixed;/);
   });
