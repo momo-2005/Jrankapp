@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { SearchCatalogProvider } from "@/components/SearchCatalog";
 import { SiteIcon } from "@/components/SiteIcon";
 import clubs from "@/data/clubs.json";
 import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
+import { DEFAULT_DESCRIPTION, descriptionMetadata } from "@/lib/pageDescriptions";
 import type { ClubEntry } from "@/lib/types";
-import { siteUrl } from "@/lib/site";
+import { REPORT_FORM_URL, siteUrl } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -14,7 +16,8 @@ export const metadata: Metadata = {
   // og:image などを絶対 URL にするための土台（spec 4 章「全画面共通：共有」）
   metadataBase: new URL(siteUrl()),
   title: "TableTrace｜Jリーグ 勝ち点・順位推移",
-  description: "J1・J2・J3 の今シーズンの勝ち点推移と順位推移を節ごとに見られるサイト",
+  // 下に説明文の無いページ（ホームページ・設定など）の既定（spec「全画面共通：検索エンジン向けの情報」。AC120）
+  ...descriptionMetadata(DEFAULT_DESCRIPTION),
 };
 
 // ドロワーの中身を iPhone のノッチ・ホームバーから離すため、セーフエリアの値を使えるようにする。
@@ -46,13 +49,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="site-main">
           <SearchCatalogProvider catalog={searchCatalog}>{children}</SearchCatalogProvider>
         </main>
-        {/* TheSportsDB の利用規約：データ元の明記とリンク（spec 4 章 画面 1） */}
+        {/* spec 4 章「全画面共通：フッター」（AC122） */}
         <footer className="site-footer">
-          データ提供：
-          <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer">
-            TheSportsDB
-          </a>
+          <p>TableTrace は、Jリーグ・各クラブとは関係のない非公式のファンサイトです。</p>
+          {/* TheSportsDB の利用規約：データ元の明記とリンク */}
+          <p>
+            データ提供：
+            <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer">
+              TheSportsDB
+            </a>
+          </p>
+          <p>
+            <a href={REPORT_FORM_URL} target="_blank" rel="noopener noreferrer">
+              誤りの報告・お問い合わせ
+            </a>
+            ｜<Link href="/privacy">プライバシーポリシー</Link>
+          </p>
         </footer>
+        {/* アクセス解析（Vercel Web Analytics。Cookie を使わない。spec 3 章・AC124） */}
+        <Analytics />
       </body>
     </html>
   );

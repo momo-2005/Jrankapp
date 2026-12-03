@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ResultsPageBody } from "@/components/ResultsPageBody";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { getSeason, isCategory } from "@/lib/data";
+import { descriptionMetadata, resultsDescription } from "@/lib/pageDescriptions";
 import { CATEGORIES } from "@/lib/types";
 
 // 画面 5：対戦表（spec 4 章）。generateStaticParams に無いカテゴリは 404
@@ -15,7 +16,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[category]/results">): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
-  return { title: `${CATEGORY_LABELS[category]} 対戦表｜TableTrace` };
+  return {
+    title: `${CATEGORY_LABELS[category]} 対戦表｜TableTrace`,
+    ...descriptionMetadata(resultsDescription(getSeason(category).season, category)),
+  };
 }
 
 export default async function ResultsPage({ params }: PageProps<"/[category]/results">) {

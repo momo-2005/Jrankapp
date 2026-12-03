@@ -154,13 +154,15 @@ type SearchParams = Record<string, string | string[] | undefined>;
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 /** og:image・twitter:card を出すメタデータ。image は /og?... の相対パス */
-export function ogMetadata(title: string, image: string): Metadata {
+export function ogMetadata(title: string, image: string, description: string): Metadata {
   const url = new URL(image, siteUrl()).toString();
   const images = [{ url, width: OG_SIZE.width, height: OG_SIZE.height }];
+  // 説明文は <meta name="description">・og:description・twitter:description に同じ文を出す（AC120）
   return {
     title,
-    openGraph: { title, images },
-    twitter: { card: "summary_large_image", title, images: [url] },
+    description,
+    openGraph: { title, description, images },
+    twitter: { card: "summary_large_image", title, description, images: [url] },
   };
 }
 

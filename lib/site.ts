@@ -7,3 +7,7 @@ export function siteUrl(env: Record<string, string | undefined> = process.env): 
   if (env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${env.VERCEL_PROJECT_PRODUCTION_URL}`;
   return "http://localhost:3000";
 }
+
+/** 誤りの報告・お問い合わせの Google フォーム（spec 4 章「全画面共通：フッター」） */
+export const REPORT_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeoJ-oRINHxtlC36xncI76YX66VzVMduxJKlxyAS2Bzv3ecbQ/viewform";

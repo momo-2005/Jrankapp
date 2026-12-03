@@ -562,6 +562,14 @@ button {
   font-size: 0.75rem;
 }
 
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer p + p {
+  margin-top: 4px;
+}
+
 .site-footer a {
   color: inherit;
   text-decoration: underline;
@@ -2353,6 +2361,27 @@ button.result-badge:focus-visible {
     border-top: 0;
     padding-top: 8px;
   }
+}
+
+/* プライバシーポリシー（spec 4 章「プライバシーポリシー `/privacy`」） */
+.privacy {
+  max-width: 720px;
+  line-height: 1.8;
+}
+
+.privacy h2 {
+  margin: 28px 0 8px;
+  font-size: 1.125rem;
+}
+
+.privacy p {
+  margin: 0;
+}
+
+.privacy .privacy-date {
+  margin-top: 32px;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
 }
 
 /* 設定ページ（spec 4 章「設定ページ `/settings`」） */
