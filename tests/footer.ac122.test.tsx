@@ -25,7 +25,8 @@ describe("AC122 フッター", () => {
   });
 
   it("「誤りの報告・お問い合わせ」は REPORT_FORM_URL を新しいタブで開く", () => {
-    expect(REPORT_FORM_URL.startsWith("https://")).toBe(true);
+    expect(REPORT_FORM_URL.startsWith("https://docs.google.com/forms/")).toBe(true);
+    expect(REPORT_FORM_URL).not.toContain("?");
     const link = [...footer().querySelectorAll("a")].find((a) => a.textContent === "誤りの報告・お問い合わせ")!;
     expect(link.getAttribute("href")).toBe(REPORT_FORM_URL);
     expect(link.getAttribute("target")).toBe("_blank");

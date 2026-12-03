@@ -8,8 +8,6 @@ export function siteUrl(env: Record<string, string | undefined> = process.env): 
   return "http://localhost:3000";
 }
 
-/**
- * 誤りの報告・お問い合わせの Google フォーム（spec 4 章「全画面共通：フッター」）。
- * ※要確認：運営者がフォームを作るまでの仮の URL。できたら差し替える
- */
-export const REPORT_FORM_URL = "https://forms.gle/placeholder";
+/** 誤りの報告・お問い合わせの Google フォーム（spec 4 章「全画面共通：フッター」） */
+export const REPORT_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSeoJ-oRINHxtlC36xncI76YX66VzVMduxJKlxyAS2Bzv3ecbQ/viewform";
