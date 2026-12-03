@@ -7,7 +7,7 @@ import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
 import { DEFAULT_DESCRIPTION, descriptionMetadata } from "@/lib/pageDescriptions";
 import type { ClubEntry } from "@/lib/types";
-import { siteUrl } from "@/lib/site";
+import { REPORT_FORM_URL, siteUrl } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -48,12 +48,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="site-main">
           <SearchCatalogProvider catalog={searchCatalog}>{children}</SearchCatalogProvider>
         </main>
-        {/* TheSportsDB の利用規約：データ元の明記とリンク（spec 4 章 画面 1） */}
+        {/* spec 4 章「全画面共通：フッター」（AC122） */}
         <footer className="site-footer">
-          データ提供：
-          <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer">
-            TheSportsDB
-          </a>
+          <p>TableTrace は、Jリーグ・各クラブとは関係のない非公式のファンサイトです。</p>
+          {/* TheSportsDB の利用規約：データ元の明記とリンク */}
+          <p>
+            データ提供：
+            <a href="https://www.thesportsdb.com" target="_blank" rel="noopener noreferrer">
+              TheSportsDB
+            </a>
+          </p>
+          <p>
+            <a href={REPORT_FORM_URL} target="_blank" rel="noopener noreferrer">
+              誤りの報告・お問い合わせ
+            </a>
+            ｜<Link href="/privacy">プライバシーポリシー</Link>
+          </p>
         </footer>
       </body>
     </html>
