@@ -14,7 +14,7 @@ J1・J2・J3 の節ごとの**勝ち点の推移**と**順位の推移**を、�
 
 仕様の正本は [docs/spec.md](docs/spec.md) です。挙動の細かい決まりは、すべてそこに書いてあります。
 
-**公開 URL：https://jrankapp.vercel.app**
+**公開 URL：https://www.jtabletrace.com**
 
 | 過去のシーズンとの比較（鹿島の今季〔実線〕と 2025〔破線〕、FC東京の今季、過去の J1 優勝ライン〔灰色の点線〕） |
 | --- |
