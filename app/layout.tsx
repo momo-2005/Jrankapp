@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import { SearchCatalogProvider } from "@/components/SearchCatalog";
 import { SiteIcon } from "@/components/SiteIcon";
 import clubs from "@/data/clubs.json";
@@ -65,6 +66,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             ｜<Link href="/privacy">プライバシーポリシー</Link>
           </p>
         </footer>
+        {/* アクセス解析（Vercel Web Analytics。Cookie を使わない。spec 3 章・AC124） */}
+        <Analytics />
       </body>
     </html>
   );
