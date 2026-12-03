@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { CupPageBody } from "@/components/CupPageBody";
 import { getClubEntries, getCupData } from "@/lib/cupData";
 import { CUPS } from "@/lib/cups";
+import { cupDescription, descriptionMetadata } from "@/lib/pageDescriptions";
 import { isCupId } from "@/lib/cupView";
 import { seasonLabel } from "@/lib/seasons";
 import { CUP_IDS } from "@/lib/types";
@@ -29,7 +30,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { cupId, season } = await params;
   const data = pastData(cupId, season);
   if (!data) return {};
-  return { title: `${CUPS[data.cup].label} ${seasonLabel(season)}｜TableTrace`, description: CUPS[data.cup].fullName };
+  return {
+    title: `${CUPS[data.cup].label} ${seasonLabel(season)}｜TableTrace`,
+    ...descriptionMetadata(cupDescription(CUPS[data.cup].label, season)),
+  };
 }
 
 export default async function PastCupPage({ params }: Props) {

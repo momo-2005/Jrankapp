@@ -5,6 +5,7 @@ import { SiteIcon } from "@/components/SiteIcon";
 import clubs from "@/data/clubs.json";
 import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
+import { DEFAULT_DESCRIPTION, descriptionMetadata } from "@/lib/pageDescriptions";
 import type { ClubEntry } from "@/lib/types";
 import { siteUrl } from "@/lib/site";
 import { THEME_SCRIPT } from "@/lib/theme";
@@ -14,7 +15,8 @@ export const metadata: Metadata = {
   // og:image などを絶対 URL にするための土台（spec 4 章「全画面共通：共有」）
   metadataBase: new URL(siteUrl()),
   title: "TableTrace｜Jリーグ 勝ち点・順位推移",
-  description: "J1・J2・J3 の今シーズンの勝ち点推移と順位推移を節ごとに見られるサイト",
+  // 下に説明文の無いページ（ホームページ・設定など）の既定（spec「全画面共通：検索エンジン向けの情報」。AC120）
+  ...descriptionMetadata(DEFAULT_DESCRIPTION),
 };
 
 // ドロワーの中身を iPhone のノッチ・ホームバーから離すため、セーフエリアの値を使えるようにする。

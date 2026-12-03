@@ -3,9 +3,10 @@ import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { CompareView } from "@/components/CompareView";
 import { buildCatalog, loadCompare } from "@/lib/compareData";
 import { compareOgPath, ogMetadata } from "@/lib/og";
+import { COMPARE_DESCRIPTION } from "@/lib/pageDescriptions";
 
 export async function generateMetadata({ searchParams }: PageProps<"/compare">): Promise<Metadata> {
-  return ogMetadata("比較｜TableTrace", compareOgPath(await searchParams));
+  return ogMetadata("比較｜TableTrace", compareOgPath(await searchParams), COMPARE_DESCRIPTION);
 }
 
 /** 画面 4：比較ページ（spec 4 章）。クエリで項目が決まるのでリクエストごとに描画する */

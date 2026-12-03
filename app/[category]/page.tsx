@@ -4,6 +4,7 @@ import { CategoryPageBody } from "@/components/CategoryPageBody";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { getSeason, isCategory } from "@/lib/data";
 import { categoryOgPath, ogMetadata } from "@/lib/og";
+import { categoryDescription } from "@/lib/pageDescriptions";
 import { CATEGORIES } from "@/lib/types";
 
 // generateStaticParams に無いカテゴリは、描画せずに 404 を返す
@@ -18,7 +19,8 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[ca
   const { category } = await params;
   if (!isCategory(category)) return {};
   const title = `${CATEGORY_LABELS[category]} 勝ち点・順位推移｜TableTrace`;
-  return ogMetadata(title, categoryOgPath(getSeason(category), await searchParams));
+  const data = getSeason(category);
+  return ogMetadata(title, categoryOgPath(data, await searchParams), categoryDescription(data.season, category));
 }
 
 export default async function CategoryPage({ params }: PageProps<"/[category]">) {

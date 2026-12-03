@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ResultsPageBody } from "@/components/ResultsPageBody";
 import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
 import { getPastSeason } from "@/lib/data";
+import { descriptionMetadata, resultsDescription } from "@/lib/pageDescriptions";
 import { seasonLabel } from "@/lib/seasons";
 
 type Props = PageProps<"/seasons/[season]/[category]/results">;
@@ -21,7 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { season, category } = await params;
   const data = getPastSeason(season, category);
   if (!data) return {};
-  return { title: `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 対戦表｜TableTrace` };
+  return {
+    title: `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 対戦表｜TableTrace`,
+    ...descriptionMetadata(resultsDescription(data.season, data.category)),
+  };
 }
 
 export default async function PastResultsPage({ params }: Props) {
