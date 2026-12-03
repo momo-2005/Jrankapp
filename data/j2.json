@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-11-21T14:45:11.759Z",
+  "updatedAt": "2026-11-25T04:42:18.999Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -1962,9 +1962,9 @@
       "kickoff": "2026-11-22T05:00:00Z",
       "homeClubId": "tokushima",
       "awayClubId": "shonan",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2
     },
     {
       "matchId": "2551887",

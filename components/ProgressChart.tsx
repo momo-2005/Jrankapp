@@ -22,7 +22,7 @@ import {
   toChartRows,
   type ProgressMode,
 } from "@/lib/chart";
-import { clubColorVars } from "@/lib/color";
+import { clubColorVars, lightModeColor } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
 import { IGNORE_TOUCH } from "@/lib/touch";
 
@@ -48,6 +48,16 @@ const MODE_LABELS: Record<ProgressMode, string> = {
   rank: "順位推移",
   gap: "首位との差",
 };
+
+/** 縦軸の名前（spec 4 章 画面 1「縦軸の名前」。AC117） */
+export const Y_AXIS_LABELS: Record<ProgressMode, string> = {
+  points: "勝ち点",
+  rank: "順位",
+  gap: "首位との差（点）",
+};
+
+/** 強調中のクラブの線に付ける点の半径（AC117） */
+const DOT_RADIUS = 3;
 
 const MARGIN = { top: 8, right: 64, bottom: 8, left: 0 };
 /** Recharts の XAxis の既定の高さ */
@@ -123,7 +133,16 @@ export function ProgressChart({
           <YAxis
             stroke="var(--axis)"
             tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
-            width={40}
+            width={52}
+            label={{
+              value: Y_AXIS_LABELS[mode],
+              angle: -90,
+              position: "insideLeft",
+              style: { textAnchor: "middle" },
+              fill: "var(--ink-muted)",
+              fontSize: 12,
+              className: "axis-title",
+            }}
             allowDecimals={false}
             reversed={mode !== "points"}
             domain={yDomain}
@@ -154,6 +173,8 @@ export function ProgressChart({
           />
           {orderedClubs.map((club) => {
             const dimmed = isDimmed(club.clubId);
+            const color = lightModeColor(club.color);
+            const emphasized = highlightedClubId === club.clubId;
             return (
               <Line
                 key={club.clubId}
@@ -161,10 +182,27 @@ export function ProgressChart({
                 dataKey={club.clubId}
                 name={club.shortName}
                 type="linear"
-                stroke={club.color}
-                strokeWidth={highlightedClubId === club.clubId || isFavorite(club.clubId) ? 3 : 2}
+                stroke={color}
+                strokeWidth={emphasized || isFavorite(club.clubId) ? 3 : 2}
                 strokeOpacity={dimmed ? 0.15 : 1}
-                dot={false}
+                dot={
+                  emphasized
+                    ? (props: { cx?: number; cy?: number; index?: number }) =>
+                        props.cx == null || props.cy == null ? (
+                          <g key={`dot-${club.clubId}-${props.index}`} />
+                        ) : (
+                          <circle
+                            key={`dot-${club.clubId}-${props.index}`}
+                            className="club-dot"
+                            cx={props.cx}
+                            cy={props.cy}
+                            r={DOT_RADIUS}
+                            fill={color}
+                            style={clubColorVars(club.color)}
+                          />
+                        )
+                    : false
+                }
                 activeDot={dimmed ? false : { r: 4 }}
                 isAnimationActive={false}
                 onMouseEnter={() => onHighlight?.(club.clubId)}
@@ -183,7 +221,7 @@ export function ProgressChart({
                       x={x + 6}
                       y={y}
                       dominantBaseline="middle"
-                      fill={club.color}
+                      fill={color}
                       fillOpacity={dimmed ? 0.2 : 1}
                       fontSize={11}
                       fontWeight={700}

@@ -25,7 +25,7 @@ import {
   type PreviousAttackDefense,
   type PreviousPoint,
 } from "@/lib/attackDefense";
-import { clubColorVars } from "@/lib/color";
+import { clubColorVars, lightModeColor } from "@/lib/color";
 import { useFavorites } from "@/lib/favorites";
 import { seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
@@ -288,19 +288,19 @@ function ScatterPoints({
             onBlur={hide}
           >
             {prevAt && prevAt.x !== undefined && prevAt.y !== undefined && (
-              <PreviousMark from={{ x: prevAt.x, y: prevAt.y }} to={{ x, y }} r={r} color={club.color} />
+              <PreviousMark from={{ x: prevAt.x, y: prevAt.y }} to={{ x, y }} r={r} color={lightModeColor(club.color)} />
             )}
             {placement.leader && (
-              <line className="scatter-leader" x1={x} y1={y} x2={end.x} y2={end.y} stroke={club.color} strokeWidth={1} aria-hidden />
+              <line className="scatter-leader" x1={x} y1={y} x2={end.x} y2={end.y} stroke={lightModeColor(club.color)} strokeWidth={1} aria-hidden />
             )}
-            <circle cx={x} cy={y} r={r} fill={club.color} />
+            <circle cx={x} cy={y} r={r} fill={lightModeColor(club.color)} />
             <text
               x={box.x}
               y={box.y + box.height / 2}
               dominantBaseline="middle"
               fontSize={LABEL_FONT_SIZE}
               fontWeight={700}
-              fill={club.color}
+              fill={lightModeColor(club.color)}
               aria-hidden
             >
               {club.shortName}

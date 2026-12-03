@@ -26,7 +26,7 @@ const monthOf = (key: string): Month => {
 /**
  * ホームページのカレンダー（spec 4 章「トップページ `/`（ホームページ）」）。
  * アイコンのボタンで開き、暗い幕の上にパネルを重ねる（下の試合の一覧は動かさない）。月の移動はブラウザの中だけで行う。
- * パネルの位置の基準は日付の切り替えの行（.home-date-nav）で、行の真ん中に揃える
+ * パネルは画面の真ん中に大きく出す（position: fixed。AC113）
  */
 export function HomeCalendar({ selected, today, matchDates }: Props) {
   const [open, setOpen] = useState(false);

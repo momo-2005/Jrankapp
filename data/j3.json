@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-11-21T14:45:16.889Z",
+  "updatedAt": "2026-11-25T04:42:29.732Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -1942,9 +1942,9 @@
       "kickoff": "2026-11-22T04:00:00Z",
       "homeClubId": "kumamoto",
       "awayClubId": "kitakyushu",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492555",
@@ -1952,9 +1952,9 @@
       "kickoff": "2026-11-22T05:00:00Z",
       "homeClubId": "yamaguchi",
       "awayClubId": "shiga",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492562",
@@ -1962,9 +1962,9 @@
       "kickoff": "2026-11-22T06:00:00Z",
       "homeClubId": "fc-osaka",
       "awayClubId": "sanuki",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 0
     },
     {
       "matchId": "2492567",

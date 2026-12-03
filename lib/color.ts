@@ -4,6 +4,10 @@ import type { CSSProperties } from "react";
 export const DARK_SURFACE = "#18181b";
 /** ダーク用の色と DARK_SURFACE との最小コントラスト比 */
 export const MIN_DARK_CONTRAST = 3;
+/** ライト表示の背景（spec 4 章「全画面共通：ライト / ダーク」）。globals.css の --bg と同じ値 */
+export const LIGHT_BG = "#fafaf8";
+/** ライト用の色と LIGHT_BG との最小コントラスト比（デジタル庁デザインシステムの「文字以外の要素は 3:1 以上」） */
+export const MIN_LIGHT_CONTRAST = 3;
 
 type Rgb = [number, number, number];
 type Hsl = [number, number, number];
@@ -78,7 +82,36 @@ function computeDarkModeColor(color: string): string {
   return "#FFFFFF";
 }
 
+/**
+ * ライト用の色：色相・彩度を保ったまま明度だけを下げ、LIGHT_BG とのコントラスト比が
+ * MIN_LIGHT_CONTRAST 以上になる最大の明度にする（もともと足りていればそのまま。spec AC116）
+ */
+export function lightModeColor(color: string): string {
+  let light = lightColorCache.get(color);
+  if (light === undefined) {
+    light = computeLightModeColor(color);
+    lightColorCache.set(color, light);
+  }
+  return light;
+}
+
+const lightColorCache = new Map<string, string>();
+
+function computeLightModeColor(color: string): string {
+  if (contrastRatio(color, LIGHT_BG) >= MIN_LIGHT_CONTRAST) return color;
+  const [h, s, l] = hexToHsl(color);
+  for (let step = Math.floor(l * 100); step >= 0; step--) {
+    const candidate = toHex(hslToRgb([h, s, step / 100]));
+    if (contrastRatio(candidate, LIGHT_BG) >= MIN_LIGHT_CONTRAST) return candidate;
+  }
+  return "#000000";
+}
+
 /** クラブカラーを持つ要素に渡す CSS 変数。どちらを使うかは globals.css が配色設定で切り替える */
 export function clubColorVars(color: string): CSSProperties {
-  return { "--club": color, "--club-dark": darkModeColor(color) } as CSSProperties;
+  return {
+    "--club": color,
+    "--club-light": lightModeColor(color),
+    "--club-dark": darkModeColor(color),
+  } as CSSProperties;
 }

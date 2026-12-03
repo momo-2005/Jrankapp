@@ -2,7 +2,7 @@
 
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { layoutEndLabels, pointTicks, rankTicks, roundAxisEnd, roundTicks, type ChartMode } from "@/lib/chart";
-import { clubColorVars } from "@/lib/color";
+import { clubColorVars, lightModeColor } from "@/lib/color";
 import { compareRows, seriesLabel, seriesName, standingAt, type CompareSeries } from "@/lib/compare";
 import { formatLineValue, type RankLine } from "@/lib/rankLines";
 import { IGNORE_TOUCH } from "@/lib/touch";
@@ -85,7 +85,16 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, height
           <YAxis
             stroke="var(--axis)"
             tick={{ fill: "var(--ink-muted)", fontSize: 12 }}
-            width={40}
+            width={52}
+            label={{
+              value: mode === "points" ? "勝ち点" : "順位",
+              angle: -90,
+              position: "insideLeft",
+              style: { textAnchor: "middle" },
+              fill: "var(--ink-muted)",
+              fontSize: 12,
+              className: "axis-title",
+            }}
             allowDecimals={false}
             reversed={mode === "rank"}
             domain={yDomain}
@@ -152,7 +161,7 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, height
               dataKey={s.id}
               name={seriesLabel(s)}
               type="linear"
-              stroke={s.club.color}
+              stroke={lightModeColor(s.club.color)}
               strokeWidth={2}
               strokeDasharray={s.dash || undefined}
               dot={false}
@@ -172,7 +181,7 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, height
                     x={x + 6}
                     y={y}
                     dominantBaseline="middle"
-                    fill={s.club.color}
+                    fill={lightModeColor(s.club.color)}
                     fontSize={11}
                     fontWeight={700}
                     style={clubColorVars(s.club.color)}
@@ -241,7 +250,7 @@ export function CompareTooltip({
 export function LineSample({ color, dash }: { color: string; dash: string }) {
   return (
     <svg className="line-sample" width="28" height="10" viewBox="0 0 28 10" aria-hidden style={clubColorVars(color)}>
-      <line x1="1" y1="5" x2="27" y2="5" stroke={color} strokeWidth="2.5" strokeDasharray={dash || undefined} />
+      <line x1="1" y1="5" x2="27" y2="5" stroke={lightModeColor(color)} strokeWidth="2.5" strokeDasharray={dash || undefined} />
     </svg>
   );
 }
