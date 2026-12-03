@@ -1,4 +1,4 @@
-import { PAST_SEASONS } from "./config";
+import { PAST_SEASONS, SEASON } from "./config";
 import { getCupData } from "./cupData";
 import { CUPS } from "./cups";
 import { getPastSeason, getSeason } from "./data";
@@ -35,4 +35,30 @@ export function listSitePaths(): string[] {
   }
 
   return paths;
+}
+
+/** 一覧には入れないが、ページがある（またはリダイレクトする）URL */
+function extraKnownPaths(): string[] {
+  const extra = ["/settings", "/cups"];
+  // 現行シーズンを [season] に入れた URL は、現行シーズンの URL へリダイレクトする（spec 4 章「URL とシーズン」）
+  for (const category of CATEGORIES) {
+    const base = `/seasons/${SEASON}/${category}`;
+    extra.push(base, `${base}/results`);
+    for (const club of getSeason(category).clubs) extra.push(`${base}/clubs/${club.clubId}`);
+  }
+  // 大会の現行シーズンを [season] に入れた URL も、/cups/{cupId} へリダイレクトする（画面 6）
+  for (const cupId of CUP_IDS) extra.push(`/cups/${cupId}/seasons/${CUPS[cupId].currentSeason}`);
+  return extra;
+}
+
+let knownPaths: Set<string> | undefined;
+
+/**
+ * 知っている URL か（spec 5.14）。Proxy が、ページの描画が始まる前に 404 を返すために使う。
+ * パスはクエリを除いたもの。末尾の "/" は "/" 自身を除いて取り除いてから比べる
+ */
+export function isKnownPath(pathname: string): boolean {
+  knownPaths ??= new Set([...listSitePaths(), ...extraKnownPaths()]);
+  const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") || "/" : pathname;
+  return knownPaths.has(path);
 }
