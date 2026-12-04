@@ -8,6 +8,7 @@ import { CategoryView } from "./CategoryView";
 import { SeasonReview } from "./SeasonReview";
 import { SeasonSelect } from "./SeasonSelect";
 import { ShareButton } from "./ShareButton";
+import { categoryStatus } from "@/lib/pageStatus";
 
 /** 画面 1 の中身。現行シーズン（/[category]）と過去シーズン（/seasons/...）で共通 */
 export function CategoryPageBody({ data }: { data: SeasonData }) {
@@ -30,6 +31,7 @@ export function CategoryPageBody({ data }: { data: SeasonData }) {
               <ShareButton />
             </div>
           </div>
+          <p className="page-status">{categoryStatus(data)}</p>
           <CategoryTabs season={data.season} current={data.category} />
           {/* 対戦表（画面 5）への入口はサイドバー（spec 4 章「全画面共通：サイドバー」） */}
           {/* 振り返りは過去シーズンだけ（spec 4 章 画面 1） */}
