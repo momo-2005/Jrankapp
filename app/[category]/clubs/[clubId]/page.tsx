@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClubPageBody } from "@/components/ClubPageBody";
-import { CATEGORY_LABELS } from "@/lib/config";
 import { findClub, getAllSeasons, getSeason, isCategory } from "@/lib/data";
 import { clubCupRowsFor } from "@/lib/cupData";
 import { clubHistory } from "@/lib/headToHead";
@@ -9,6 +8,7 @@ import { clubSeasonTrends } from "@/lib/seasonTrends";
 import { similarPastView } from "@/lib/similarPast";
 import { clubOgPath, ogMetadata } from "@/lib/og";
 import { clubDescription } from "@/lib/pageDescriptions";
+import { clubTitle } from "@/lib/pageTitles";
 import { CATEGORIES } from "@/lib/types";
 
 type Props = PageProps<"/[category]/clubs/[clubId]">;
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await resolve(params);
   if (!found) return {};
   return ogMetadata(
-    `${found.club.name}（${CATEGORY_LABELS[found.category]}）｜TableTrace`,
+    clubTitle(found.club.name, found.data.season, found.category),
     clubOgPath(found.data, found.club.clubId),
     clubDescription(found.club.name, found.data.season, found.category),
   );

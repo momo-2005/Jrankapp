@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryPageBody } from "@/components/CategoryPageBody";
-import { CATEGORY_LABELS } from "@/lib/config";
 import { getSeason, isCategory } from "@/lib/data";
 import { categoryOgPath, ogMetadata } from "@/lib/og";
 import { categoryDescription } from "@/lib/pageDescriptions";
+import { categoryTitle } from "@/lib/pageTitles";
 import { CATEGORIES } from "@/lib/types";
 
 // generateStaticParams に無いカテゴリは、描画せずに 404 を返す
@@ -18,8 +18,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params, searchParams }: PageProps<"/[category]">): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
-  const title = `${CATEGORY_LABELS[category]} 勝ち点・順位推移｜TableTrace`;
   const data = getSeason(category);
+  const title = categoryTitle(data.season, category);
   return ogMetadata(title, categoryOgPath(data, await searchParams), categoryDescription(data.season, category));
 }
 

@@ -34,7 +34,7 @@ describe("AC52 サイト名 TableTrace", () => {
       params: Promise.resolve({ category: "j2" }),
       searchParams: Promise.resolve({}),
     } as Parameters<typeof categoryMetadata>[0]);
-    expect(j2.title).toBe("J2 勝ち点・順位推移｜TableTrace");
+    expect(j2.title).toBe("J2 勝ち点・順位推移 2026–27｜Jリーグ｜TableTrace");
     const compare = await compareMetadata({ searchParams: Promise.resolve({}) } as Parameters<typeof compareMetadata>[0]);
     expect(compare.title).toBe("比較｜TableTrace");
   });

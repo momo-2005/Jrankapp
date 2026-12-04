@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryPageBody } from "@/components/CategoryPageBody";
-import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
+import { PAST_SEASONS } from "@/lib/config";
 import { getPastSeason } from "@/lib/data";
 import { categoryOgPath, ogMetadata } from "@/lib/og";
 import { categoryDescription } from "@/lib/pageDescriptions";
-import { seasonLabel } from "@/lib/seasons";
+import { categoryTitle } from "@/lib/pageTitles";
 
 type Props = PageProps<"/seasons/[season]/[category]">;
 
@@ -23,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { season, category } = await params;
   const data = getPastSeason(season, category);
   if (!data) return {};
-  const title = `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 勝ち点・順位推移｜TableTrace`;
+  const title = categoryTitle(data.season, data.category);
   return ogMetadata(title, categoryOgPath(data, await searchParams), categoryDescription(data.season, data.category));
 }
 
