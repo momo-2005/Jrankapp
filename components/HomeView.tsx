@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { addDays, formatDayLong, formatDayShort, homeHref, type DayMatchRow } from "@/lib/home";
+import { addDays, formatDayLong, formatDayShort, homeHref, type DayCupRow, type DayMatchRow } from "@/lib/home";
 import { CompareSidebarLayout } from "./CompareSidebarLayout";
 import { HomeCalendar } from "./HomeCalendar";
 import { HomeDayMatches } from "./HomeDayMatches";
@@ -11,12 +11,14 @@ type Props = {
   selected: string;
   /** 選んでいる日の試合（全シーズン・全カテゴリ。並べ替え済み） */
   rows: readonly DayMatchRow[];
+  /** 選んでいる日のカップ戦の試合（J クラブが出るもの。AC130） */
+  cupRows?: readonly DayCupRow[];
   /** 試合のある日（カレンダーの印） */
   matchDates: readonly string[];
 };
 
 /** ホームページ「日程・結果」（spec 4 章「トップページ `/`（ホームページ「日程・結果」）」） */
-export function HomeView({ today, selected, rows, matchDates }: Props) {
+export function HomeView({ today, selected, rows, cupRows, matchDates }: Props) {
   const prev = addDays(selected, -1);
   const next = addDays(selected, 1);
 
@@ -56,7 +58,7 @@ export function HomeView({ today, selected, rows, matchDates }: Props) {
           </p>
         ) : null}
 
-        <HomeDayMatches dayLabel={formatDayShort(selected)} rows={rows} />
+        <HomeDayMatches dayLabel={formatDayShort(selected)} rows={rows} cupRows={cupRows} />
       </div>
     </CompareSidebarLayout>
   );
