@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j1",
   "totalRounds": 38,
-  "updatedAt": "2026-11-29T15:39:43.272Z",
+  "updatedAt": "2026-12-04T15:55:06.866Z",
   "clubs": [
     {
       "clubId": "kashima",
@@ -1872,9 +1872,9 @@
       "kickoff": "2026-12-04T09:30:00Z",
       "homeClubId": "fc-tokyo",
       "awayClubId": "kawasaki",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492952",
