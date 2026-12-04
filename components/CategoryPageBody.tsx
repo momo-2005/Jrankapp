@@ -23,7 +23,7 @@ export function CategoryPageBody({ data }: { data: SeasonData }) {
           {/* 見出しの右にシーズン選択と共有のボタン（AC103）、その下にカテゴリタブ（Figma 01 カテゴリトップ / Overview） */}
           <div className="page-head">
             <h1>
-              {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} シーズン
+              {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} 勝ち点・順位推移
             </h1>
             <div className="page-head-tools">
               <SeasonSelect season={data.season} category={data.category} />

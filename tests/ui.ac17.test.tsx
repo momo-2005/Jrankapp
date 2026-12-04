@@ -44,10 +44,10 @@ beforeEach(() => {
 
 // AC17：過去シーズンの閲覧
 describe("AC17 過去シーズンの閲覧", () => {
-  it("/seasons/2025/j2 に 2025 年 J2 のクラブだけが出て、見出しが「J2 2025 シーズン」になる", async () => {
+  it("/seasons/2025/j2 に 2025 年 J2 のクラブだけが出て、見出しが「J2 2025 勝ち点・順位推移」になる", async () => {
     render(await categoryModule.default(catParams("2025", "j2")));
 
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J2 2025 シーズン");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J2 2025 勝ち点・順位推移");
     const panel = screen.getByRole("group", { name: "表示するクラブ" });
     expect(within(panel).getAllByRole("checkbox")).toHaveLength(PAST["2025"].j2!.clubs.length);
     for (const club of PAST["2025"].j2!.clubs) {
@@ -88,9 +88,9 @@ describe("AC17 過去シーズンの閲覧", () => {
     expect(seasonSwitchPath("2026-2027", "j3")).toBe("/j3");
   });
 
-  it("現行シーズンの見出しは「J1 2026–27 シーズン」", async () => {
+  it("現行シーズンの見出しは「J1 2026–27 勝ち点・順位推移」", async () => {
     render(await CurrentCategoryPage({ params: Promise.resolve({ category: "j1" }) } as never));
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J1 2026–27 シーズン");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J1 2026–27 勝ち点・順位推移");
   });
 
   it("/seasons/2025/j2/clubs/{clubId} は 2025 年の試合一覧を出し、対戦相手・一覧へ戻るのリンクが /seasons/2025/ の下になる", async () => {
