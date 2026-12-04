@@ -298,12 +298,21 @@ export function dayScoreLabel(row: Pick<DayMatchRow, "status" | "homeScore" | "a
   return row.status === "finished" ? `${row.homeScore}–${row.awayScore}` : "vs";
 }
 
-/** 試合のある日（延期でない試合がある JST の日付）。古い順・重複なし */
-export function matchDates(seasons: readonly SeasonData[]): string[] {
+/**
+ * 試合のある日（延期でない試合がある JST の日付）。古い順・重複なし。
+ * カップ戦は、試合の一覧に出すもの（延期でなく J クラブが出る試合）がある日だけ入れる（AC131）
+ */
+export function matchDates(seasons: readonly SeasonData[], cups: readonly CupData[] = []): string[] {
   const dates = new Set<string>();
   for (const data of seasons) {
     for (const m of data.matches) {
       if (m.status !== "postponed") dates.add(jstDateKey(new Date(m.kickoff)));
+    }
+  }
+  for (const data of cups) {
+    const teams = new Map(data.teams.map((t) => [t.teamId, t]));
+    for (const m of data.matches) {
+      if (isListedCupMatch(m, teams)) dates.add(jstDateKey(new Date(m.kickoff)));
     }
   }
   return [...dates].sort();

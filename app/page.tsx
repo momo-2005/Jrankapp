@@ -18,7 +18,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
   const seasons = getAllSeasons();
   const cups = getAllCupData();
   const clubs = new Map(getClubEntries().map((c) => [c.clubId, c]));
-  cachedMatchDates ??= matchDates(seasons);
+  cachedMatchDates ??= matchDates(seasons, cups);
   return (
     <HomeView
       today={today}
