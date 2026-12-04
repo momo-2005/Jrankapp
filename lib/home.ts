@@ -1,6 +1,19 @@
 // ホームページ（spec 4 章「トップページ `/`（ホームページ）」）の中身を作る純粋関数。日付は JST の `YYYY-MM-DD`
-import { categoryPath } from "./seasons";
-import { CATEGORIES, type Category, type Club, type Match, type SeasonData } from "./types";
+import { compareCupRounds, cupRoundLabel, CUPS } from "./cups";
+import { cupScore, cupTeamView, seasonStartYear, type CupTeamView } from "./cupView";
+import { categoryPath, clubPath } from "./seasons";
+import {
+  CATEGORIES,
+  CUP_IDS,
+  type Category,
+  type Club,
+  type ClubEntry,
+  type CupData,
+  type CupId,
+  type CupMatch,
+  type Match,
+  type SeasonData,
+} from "./types";
 
 const jstDate = new Intl.DateTimeFormat("en-CA", {
   timeZone: "Asia/Tokyo",
@@ -103,8 +116,42 @@ export type DayMatchRow = {
   away: Club | undefined;
 };
 
+/** 試合の一覧のカップ戦の 1 行（spec 4 章 ホームページ「カップ戦の試合」。AC130） */
+export type DayCupRow = {
+  matchId: string;
+  cup: CupId;
+  round: number;
+  kickoff: string;
+  status: CupMatch["status"];
+  /** スコア・「vs」 */
+  scoreText: string;
+  tag: "延長" | "PK" | null;
+  /** J クラブは名前・色・リンク先（対応するリーグのシーズンの画面 3。いなければ null）。ほかは英語名でリンク無し */
+  home: CupTeamView;
+  away: CupTeamView;
+};
+
+export type DayRow = DayMatchRow | DayCupRow;
+
+export const isCupRow = (row: DayRow): row is DayCupRow => "cup" in row;
+
 const categoryOrder = (c: Category) => CATEGORIES.indexOf(c);
 const compareIds = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+
+/** お気に入りのまとまりの並び：J1 → J2 → J3 → 天皇杯 → ルヴァン → ACLE → ACL2 */
+const competitionOrder = (row: DayRow) =>
+  isCupRow(row) ? CATEGORIES.length + CUP_IDS.indexOf(row.cup) : categoryOrder(row.category);
+/** ホームの clubId（カップ戦で J クラブでないホームは teamId） */
+const homeKey = (row: DayRow) => (isCupRow(row) ? (row.home.club?.clubId ?? row.home.teamId) : row.homeClubId);
+
+/** お気に入りのまとまり：キックオフの早い順 → 大会・カテゴリの順 → ホームの clubId 順 */
+function compareDayRows(a: DayRow, b: DayRow): number {
+  return (
+    Date.parse(a.kickoff) - Date.parse(b.kickoff) ||
+    competitionOrder(a) - competitionOrder(b) ||
+    compareIds(homeKey(a), homeKey(b))
+  );
+}
 
 /** キックオフの早い順 → J1・J2・J3 の順 → ホームの clubId 順 */
 export function compareRows(a: DayMatchRow, b: DayMatchRow): number {
@@ -142,23 +189,107 @@ export function dayMatches(seasons: readonly SeasonData[], key: string): DayMatc
     .sort(compareRows);
 }
 
+/** カップ戦の試合のうち、ホームページに出すもの：延期でなく、ホームかアウェイが J クラブ（clubId あり） */
+function isListedCupMatch(match: CupMatch, teams: ReadonlyMap<string, { clubId?: string }>): boolean {
+  return (
+    match.status !== "postponed" &&
+    (teams.get(match.homeTeamId)?.clubId !== undefined || teams.get(match.awayTeamId)?.clubId !== undefined)
+  );
+}
+
+/**
+ * キックオフがその日（JST）の、ホームページに出すカップ戦の試合（全大会・全シーズン。AC130）。
+ * J クラブのリンク先は、その大会・シーズンと始まりの年が同じリーグのシーズンの画面 3（いなければリンクにしない）。
+ * キックオフの早い順（同じなら matchId 順）
+ */
+export function dayCupMatches(
+  cups: readonly CupData[],
+  seasons: readonly SeasonData[],
+  clubs: ReadonlyMap<string, ClubEntry>,
+  key: string,
+): DayCupRow[] {
+  // 始まりの年 → clubId → そのシーズン・カテゴリの画面 3
+  const leagueClubs = new Map<number, Map<string, string>>();
+  for (const data of seasons) {
+    const year = seasonStartYear(data.season);
+    const byClub = leagueClubs.get(year) ?? new Map<string, string>();
+    for (const c of data.clubs) byClub.set(c.clubId, clubPath(data.season, data.category, c.clubId));
+    leagueClubs.set(year, byClub);
+  }
+
+  return cups
+    .flatMap((data) => {
+      const teams = new Map(data.teams.map((t) => [t.teamId, t]));
+      const hrefs = leagueClubs.get(seasonStartYear(data.season));
+      const view = (teamId: string): CupTeamView => {
+        const team = teams.get(teamId);
+        const base = cupTeamView(team, teamId, clubs);
+        const href = base.club && team?.clubId ? (hrefs?.get(team.clubId) ?? null) : null;
+        return { ...base, href };
+      };
+      return data.matches
+        .filter((m) => isListedCupMatch(m, teams) && jstDateKey(new Date(m.kickoff)) === key)
+        .map((m): DayCupRow => {
+          const score = cupScore(m);
+          return {
+            matchId: m.matchId,
+            cup: data.cup,
+            round: m.round,
+            kickoff: m.kickoff,
+            status: m.status,
+            scoreText: score.text,
+            tag: score.tag,
+            home: view(m.homeTeamId),
+            away: view(m.awayTeamId),
+          };
+        });
+    })
+    .sort((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff) || compareIds(a.matchId, b.matchId));
+}
+
+/** カップ戦の小見出し「{大会の画面の名前} {ラウンドの名前}」 */
+export function cupGroupLabel(cup: CupId, round: number): string {
+  return `${CUPS[cup].label} ${cupRoundLabel(cup, round)}`;
+}
+
 export type DayGroups = {
-  /** お気に入りのクラブが出る試合（一番上に出す） */
-  favorites: DayMatchRow[];
-  /** 残りの試合。J1 → J2 → J3。試合の無いカテゴリは入らない */
+  /** お気に入りのクラブが出る試合（一番上に出す）。リーグ戦・カップ戦が混ざる */
+  favorites: DayRow[];
+  /** 残りのリーグ戦。J1 → J2 → J3。試合の無いカテゴリは入らない */
   categories: { category: Category; rows: DayMatchRow[] }[];
+  /** 残りのカップ戦。大会の順 → ラウンドの並び順。試合の無い組は入らない */
+  cups: { cup: CupId; round: number; label: string; rows: DayCupRow[] }[];
 };
 
-/** お気に入りの試合を一番上に分け、残りをカテゴリごとにまとめる（同じ試合を 2 回出さない） */
-export function groupDayMatches(rows: readonly DayMatchRow[], favorites: ReadonlySet<string>): DayGroups {
+/** お気に入りの試合を一番上に分け、残りをカテゴリ・大会とラウンドごとにまとめる（同じ試合を 2 回出さない） */
+export function groupDayMatches(
+  rows: readonly DayMatchRow[],
+  favorites: ReadonlySet<string>,
+  cupRows: readonly DayCupRow[] = [],
+): DayGroups {
   const isFavorite = (r: DayMatchRow) => favorites.has(r.homeClubId) || favorites.has(r.awayClubId);
+  const isFavoriteCup = (r: DayCupRow) =>
+    [r.home, r.away].some((t) => t.club !== undefined && favorites.has(t.club.clubId));
   const rest = rows.filter((r) => !isFavorite(r));
+  const restCups = cupRows.filter((r) => !isFavoriteCup(r));
+
+  const cupGroups = new Map<string, DayGroups["cups"][number]>();
+  for (const row of restCups) {
+    const id = `${row.cup}:${row.round}`;
+    const group = cupGroups.get(id) ?? { cup: row.cup, round: row.round, label: cupGroupLabel(row.cup, row.round), rows: [] };
+    group.rows.push(row);
+    cupGroups.set(id, group);
+  }
+
   return {
-    favorites: rows.filter(isFavorite),
+    favorites: [...rows.filter(isFavorite), ...cupRows.filter(isFavoriteCup)].sort(compareDayRows),
     categories: CATEGORIES.flatMap((category) => {
       const inCategory = rest.filter((r) => r.category === category);
       return inCategory.length > 0 ? [{ category, rows: inCategory }] : [];
     }),
+    cups: [...cupGroups.values()].sort(
+      (a, b) => CUP_IDS.indexOf(a.cup) - CUP_IDS.indexOf(b.cup) || compareCupRounds(a.round, b.round),
+    ),
   };
 }
 
@@ -167,12 +298,21 @@ export function dayScoreLabel(row: Pick<DayMatchRow, "status" | "homeScore" | "a
   return row.status === "finished" ? `${row.homeScore}–${row.awayScore}` : "vs";
 }
 
-/** 試合のある日（延期でない試合がある JST の日付）。古い順・重複なし */
-export function matchDates(seasons: readonly SeasonData[]): string[] {
+/**
+ * 試合のある日（延期でない試合がある JST の日付）。古い順・重複なし。
+ * カップ戦は、試合の一覧に出すもの（延期でなく J クラブが出る試合）がある日だけ入れる（AC131）
+ */
+export function matchDates(seasons: readonly SeasonData[], cups: readonly CupData[] = []): string[] {
   const dates = new Set<string>();
   for (const data of seasons) {
     for (const m of data.matches) {
       if (m.status !== "postponed") dates.add(jstDateKey(new Date(m.kickoff)));
+    }
+  }
+  for (const data of cups) {
+    const teams = new Map(data.teams.map((t) => [t.teamId, t]));
+    for (const m of data.matches) {
+      if (isListedCupMatch(m, teams)) dates.add(jstDateKey(new Date(m.kickoff)));
     }
   }
   return [...dates].sort();
