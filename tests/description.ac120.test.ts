@@ -8,7 +8,9 @@ import { generateMetadata as resultsMetadata } from "@/app/[category]/results/pa
 import { generateMetadata as pastCategoryMetadata } from "@/app/seasons/[season]/[category]/page";
 import { generateMetadata as compareMetadata } from "@/app/compare/page";
 import { generateMetadata as cupMetadata } from "@/app/cups/[cupId]/page";
+import { getSeason } from "@/lib/data";
 import { PRIVACY_DESCRIPTION } from "@/lib/pageDescriptions";
+import { categoryStatus, clubStatus } from "@/lib/pageStatus";
 
 const noQuery = Promise.resolve({});
 
@@ -31,18 +33,22 @@ describe("AC120 ページごとの説明文", () => {
   it("画面 1（現行 /j1・過去 /seasons/2025/j2）", async () => {
     const j1 = await categoryMetadata({ params: Promise.resolve({ category: "j1" }), searchParams: noQuery } as never);
     expect(descriptionOf(j1)).toBe(
-      "J1 2026–27 シーズンの勝ち点推移・順位推移を、節ごとのグラフで。節ごとの順位表と試合結果、攻撃と守備の散布図も見られます。",
+      categoryStatus(getSeason("j1")) +
+        "J1 2026–27 シーズンの勝ち点推移・順位推移を、節ごとのグラフで。節ごとの順位表と試合結果、攻撃と守備の散布図も見られます。",
     );
     const past = await pastCategoryMetadata({
       params: Promise.resolve({ season: "2025", category: "j2" }),
       searchParams: noQuery,
     } as never);
-    expect(descriptionOf(past).startsWith("J2 2025 シーズンの")).toBe(true);
+    expect(descriptionOf(past).startsWith("最終順位は1位が")).toBe(true);
+    expect(descriptionOf(past)).toContain("J2 2025 シーズンの勝ち点推移");
   });
 
   it("画面 3（/j1/clubs/urawa）", async () => {
     const meta = await clubMetadata({ params: Promise.resolve({ category: "j1", clubId: "urawa" }) } as never);
-    expect(descriptionOf(meta)).toBe("浦和レッズ（J1）の 2026–27 シーズンの勝ち点・順位の推移、試合結果、記録、対戦成績。");
+    expect(descriptionOf(meta)).toBe(
+      clubStatus(getSeason("j1"), "urawa") + "浦和レッズ（J1）の 2026–27 シーズンの勝ち点・順位の推移、試合結果、記録、対戦成績。",
+    );
   });
 
   it("画面 5（/j1/results）", async () => {

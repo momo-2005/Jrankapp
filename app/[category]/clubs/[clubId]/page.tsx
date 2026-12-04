@@ -8,6 +8,7 @@ import { clubSeasonTrends } from "@/lib/seasonTrends";
 import { similarPastView } from "@/lib/similarPast";
 import { clubOgPath, ogMetadata } from "@/lib/og";
 import { clubDescription } from "@/lib/pageDescriptions";
+import { clubStatus } from "@/lib/pageStatus";
 import { clubTitle } from "@/lib/pageTitles";
 import { CATEGORIES } from "@/lib/types";
 
@@ -36,7 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return ogMetadata(
     clubTitle(found.club.name, found.data.season, found.category),
     clubOgPath(found.data, found.club.clubId),
-    clubDescription(found.club.name, found.data.season, found.category),
+    clubStatus(found.data, found.club.clubId) + clubDescription(found.club.name, found.data.season, found.category),
   );
 }
 

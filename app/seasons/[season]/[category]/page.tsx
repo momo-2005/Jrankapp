@@ -5,6 +5,7 @@ import { PAST_SEASONS } from "@/lib/config";
 import { getPastSeason } from "@/lib/data";
 import { categoryOgPath, ogMetadata } from "@/lib/og";
 import { categoryDescription } from "@/lib/pageDescriptions";
+import { categoryStatus } from "@/lib/pageStatus";
 import { categoryTitle } from "@/lib/pageTitles";
 
 type Props = PageProps<"/seasons/[season]/[category]">;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const data = getPastSeason(season, category);
   if (!data) return {};
   const title = categoryTitle(data.season, data.category);
-  return ogMetadata(title, categoryOgPath(data, await searchParams), categoryDescription(data.season, data.category));
+  return ogMetadata(title, categoryOgPath(data, await searchParams), categoryStatus(data) + categoryDescription(data.season, data.category));
 }
 
 export default async function PastCategoryPage({ params }: Props) {
