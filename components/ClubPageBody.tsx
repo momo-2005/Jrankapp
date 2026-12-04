@@ -7,6 +7,7 @@ import { categoryRankSeries } from "@/lib/categoryHistory";
 import { attackTrail } from "@/lib/attackTrail";
 import { availableSections } from "@/lib/sections";
 import { seasonLabel } from "@/lib/seasons";
+import { clubStatus } from "@/lib/pageStatus";
 import type { HistoryMatch } from "@/lib/headToHead";
 import type { Club, SeasonData } from "@/lib/types";
 import type { ClubCupRow } from "@/lib/cupView";
@@ -45,6 +46,7 @@ export function ClubPageBody({ data, club, history, trends, similar, cupRows = [
       <p className="club-season">
         {seasonLabel(data.season)} {CATEGORY_LABELS[data.category]}
       </p>
+      <p className="page-status">{clubStatus(data, club.clubId)}</p>
       <ClubActions data={data} clubId={club.clubId} />
       <ClubDetail data={data} club={club} history={history}
         similar={similar}

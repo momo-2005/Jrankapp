@@ -613,6 +613,11 @@ button {
   font-size: 0.875rem;
 }
 
+/* クラブ詳細の「2025 J2」のすぐ下の状況の文（AC128）。間を詰める */
+.club-season + .page-status {
+  margin-top: -12px;
+}
+
 /* 下線型のタブ（カテゴリ切り替え・グラフの種類・順位表の種類）。選んでいるものを太字＋下線 2px で示す */
 .tabs {
   display: inline-flex;
