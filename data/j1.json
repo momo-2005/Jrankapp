@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j1",
   "totalRounds": 38,
-  "updatedAt": "2026-12-04T15:55:06.866Z",
+  "updatedAt": "2026-12-05T15:32:48.413Z",
   "clubs": [
     {
       "clubId": "kashima",
@@ -1882,9 +1882,9 @@
       "kickoff": "2026-12-05T04:00:00Z",
       "homeClubId": "chiba",
       "awayClubId": "kashima",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2
     },
     {
       "matchId": "2492957",
@@ -1892,9 +1892,9 @@
       "kickoff": "2026-12-05T05:00:00Z",
       "homeClubId": "urawa",
       "awayClubId": "nagoya",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "matchId": "2492958",
@@ -1912,9 +1912,9 @@
       "kickoff": "2026-12-05T06:00:00Z",
       "homeClubId": "cerezo-osaka",
       "awayClubId": "mito",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1
     },
     {
       "matchId": "2492959",
@@ -1922,9 +1922,9 @@
       "kickoff": "2026-12-05T06:00:00Z",
       "homeClubId": "nagasaki",
       "awayClubId": "shimizu",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
     },
     {
       "matchId": "2492956",
