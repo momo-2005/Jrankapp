@@ -2627,33 +2627,30 @@ button.result-badge:focus-visible {
     display: block;
   }
 
-  /* 開くボタンは画面に出さない（右へのスワイプで開く。AC101）ので、サイドバーは場所を取らない */
+  /* 開くボタンはヘッダーの上に固定して出すので、サイドバーは本文の場所を取らない */
   .site-sidebar {
     z-index: 15;
     width: max-content;
     margin: 0;
   }
 
-  /* キーボード・読み上げのためにボタンは残し、キーボードでフォーカスしたときだけ左上に出す */
-  .site-sidebar-toggle:not(:focus-visible) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    min-width: 0;
-    min-height: 0;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
+  /* 開くボタンはヘッダーの左端に常に出す（spec「全画面共通：サイドバー」の開き方。AC132）。
+     サイドバーの層（15）はヘッダー（10）より手前なので、ヘッダーに重ねて出せる。
+     ヘッダー（640〜759px は 18＋サイト名 28.8＋18＋線 1≒66px）の縦の真ん中にそろえる */
+  .site-sidebar-toggle {
+    position: fixed;
+    top: 11px;
+    left: max(8px, env(safe-area-inset-left));
+    width: 44px;
+    height: 44px;
     border: 0;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    background: transparent;
+    box-shadow: none;
   }
 
-  /* ヘッダー（10）より手前の層なので、ヘッダーの高さによらず画面の左上に重ねて出す */
-  .site-sidebar-toggle:focus-visible {
-    position: fixed;
-    top: calc(8px + env(safe-area-inset-top));
-    left: 12px;
+  /* サイト名がボタンに重ならないよう、サイドバーのあるページだけヘッダーの左を空ける（8＋44＋8px） */
+  body:has(.site-sidebar) .site-header {
+    padding-left: max(60px, calc(env(safe-area-inset-left) + 52px));
   }
 
   /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごとヘッダー（10）より手前に出す */
@@ -2690,6 +2687,14 @@ button.result-badge:focus-visible {
     inset: 0;
     z-index: 30;
     background: rgb(0 0 0 / 0.32);
+  }
+}
+
+/* 640px 未満はヘッダーが薄い（45px）ので、44px のボタンを上端に寄せて真ん中にそろえる。
+   上の top: 11px より後ろに置いて上書きする */
+@media (max-width: 639px) {
+  .site-sidebar-toggle {
+    top: 0;
   }
 }
 
