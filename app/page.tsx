@@ -1,10 +1,9 @@
 import { connection } from "next/server";
 import { HomeView } from "@/components/HomeView";
 import { getAllCupData, getClubEntries } from "@/lib/cupData";
-import { getAllSeasons, getSeason } from "@/lib/data";
+import { getAllSeasons } from "@/lib/data";
 import { dayCupMatches, dayMatches, jstDateKey, matchDates, selectedDateKey } from "@/lib/home";
 import { canonicalMetadata } from "@/lib/canonical";
-import { homeCategories } from "@/lib/homeCategories";
 
 // 正規の URL は `/`（`?date=` は付けない。spec「全画面共通：検索エンジン向けの情報」。AC140）
 export const metadata = canonicalMetadata("/");
@@ -31,7 +30,6 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       rows={dayMatches(seasons, selected)}
       cupRows={dayCupMatches(cups, seasons, clubs, selected)}
       matchDates={cachedMatchDates}
-      categories={homeCategories(getSeason)}
     />
   );
 }
