@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-12-05T15:32:53.579Z",
+  "updatedAt": "2026-12-06T15:36:42.486Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -2232,9 +2232,9 @@
       "kickoff": "2026-12-06T04:00:00Z",
       "homeClubId": "yamagata",
       "awayClubId": "iwaki",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
     },
     {
       "matchId": "2551914",
@@ -2242,9 +2242,9 @@
       "kickoff": "2026-12-06T05:00:00Z",
       "homeClubId": "sendai",
       "awayClubId": "shonan",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 1
     },
     {
       "matchId": "2551915",
@@ -2252,9 +2252,9 @@
       "kickoff": "2026-12-06T05:00:00Z",
       "homeClubId": "toyama",
       "awayClubId": "omiya",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 3
     },
     {
       "matchId": "2551916",
@@ -2262,7 +2262,7 @@
       "kickoff": "2026-12-06T06:00:00Z",
       "homeClubId": "imabari",
       "awayClubId": "oita",
-      "status": "scheduled",
+      "status": "postponed",
       "homeScore": null,
       "awayScore": null
     },

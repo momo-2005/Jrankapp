@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j3",
   "totalRounds": 38,
-  "updatedAt": "2026-12-05T15:32:58.742Z",
+  "updatedAt": "2026-12-06T15:36:52.883Z",
   "clubs": [
     {
       "clubId": "fukushima",
@@ -2212,9 +2212,9 @@
       "kickoff": "2026-12-06T04:00:00Z",
       "homeClubId": "nagano",
       "awayClubId": "kanazawa",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 2
     },
     {
       "matchId": "2492585",
@@ -2222,17 +2222,7 @@
       "kickoff": "2026-12-06T05:00:00Z",
       "homeClubId": "yamaguchi",
       "awayClubId": "kumamoto",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "matchId": "2492586",
-      "round": 21,
-      "kickoff": "2026-12-06T05:00:00Z",
-      "homeClubId": "sanuki",
-      "awayClubId": "fukushima",
-      "status": "scheduled",
+      "status": "postponed",
       "homeScore": null,
       "awayScore": null
     },
@@ -2242,7 +2232,7 @@
       "kickoff": "2026-12-06T05:00:00Z",
       "homeClubId": "ehime",
       "awayClubId": "ryukyu",
-      "status": "scheduled",
+      "status": "postponed",
       "homeScore": null,
       "awayScore": null
     },
@@ -2252,9 +2242,9 @@
       "kickoff": "2026-12-06T05:00:00Z",
       "homeClubId": "tottori",
       "awayClubId": "kagoshima",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 0
     },
     {
       "matchId": "2492592",
@@ -2262,7 +2252,17 @@
       "kickoff": "2026-12-06T05:00:00Z",
       "homeClubId": "nara",
       "awayClubId": "fc-osaka",
-      "status": "scheduled",
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2
+    },
+    {
+      "matchId": "2492586",
+      "round": 21,
+      "kickoff": "2026-12-06T05:50:00Z",
+      "homeClubId": "sanuki",
+      "awayClubId": "fukushima",
+      "status": "postponed",
       "homeScore": null,
       "awayScore": null
     },
@@ -2309,7 +2309,7 @@
     {
       "matchId": "2492602",
       "round": 22,
-      "kickoff": "2026-12-12T11:00:00Z",
+      "kickoff": "2026-12-12T06:00:00Z",
       "homeClubId": "fc-osaka",
       "awayClubId": "sagamihara",
       "status": "scheduled",
