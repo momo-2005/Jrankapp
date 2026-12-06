@@ -15,12 +15,12 @@ const rule = (selector: string) =>
 
 // AC100：日程・結果のカレンダーは見出しの横
 describe("AC100 日程・結果のカレンダーは見出しの横", () => {
-  it("見出しの行に h1「日程・結果」があり、そのすぐ右にカレンダーのボタン。日付の切り替えの中には無い", () => {
+  it("見出しの行に h2「日程・結果」があり、そのすぐ右にカレンダーのボタン。日付の切り替えの中には無い", () => {
     const { container } = render(<HomeView today="2026-11-20" selected="2026-11-20" rows={[]} matchDates={[]} />);
     const head = container.querySelector<HTMLElement>(".home-head")!;
-    const h1 = within(head).getByRole("heading", { level: 1, name: "日程・結果" });
+    const h2 = within(head).getByRole("heading", { level: 2, name: "日程・結果" });
     const button = within(head).getByRole("button", { name: "カレンダー" });
-    expect(h1.nextElementSibling).toContainElement(button);
+    expect(h2.nextElementSibling).toContainElement(button);
     const nav = screen.getByRole("navigation", { name: "日付の切り替え" });
     expect(within(nav).queryByRole("button", { name: "カレンダー" })).toBeNull();
   });

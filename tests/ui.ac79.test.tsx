@@ -34,11 +34,11 @@ describe("AC79 ホームページと日付の切り替え", () => {
   it("/ を開いてもリダイレクトされず、見出し（すぐ右にカレンダー）・日付の切り替え・試合の一覧 がこの順に出る", async () => {
     const { container } = await open();
     expect(replace).not.toHaveBeenCalled();
-    expect(screen.getByRole("heading", { level: 1, name: "日程・結果" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "日程・結果" })).toBeInTheDocument();
 
     const home = container.querySelector(".home")!;
     const order = [
-      home.querySelector("h1"),
+      home.querySelector(".home-head h2"),
       dateNav(),
       screen.getByRole("heading", { level: 2, name: "11/20(金)の試合" }),
     ];
