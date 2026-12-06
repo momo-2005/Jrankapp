@@ -5,6 +5,8 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { getSeason, isCategory } from "@/lib/data";
 import { descriptionMetadata, resultsDescription } from "@/lib/pageDescriptions";
 import { CATEGORIES } from "@/lib/types";
+import { canonicalMetadata } from "@/lib/canonical";
+import { resultsPath } from "@/lib/seasons";
 
 // 画面 5：対戦表（spec 4 章）。generateStaticParams に無いカテゴリは 404
 export const dynamicParams = false;
@@ -19,6 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/[category]/result
   return {
     title: `${CATEGORY_LABELS[category]} 対戦表｜TableTrace`,
     ...descriptionMetadata(resultsDescription(getSeason(category).season, category)),
+    ...canonicalMetadata(resultsPath(getSeason(category).season, category)),
   };
 }
 

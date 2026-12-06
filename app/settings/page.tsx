@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { ThemeSettings } from "@/components/ThemeSettings";
+import { canonicalMetadata } from "@/lib/canonical";
 
-export const metadata: Metadata = { title: "設定｜TableTrace" };
+export const metadata: Metadata = { title: "設定｜TableTrace", ...canonicalMetadata("/settings") };
 
 /** 設定ページ（spec 4 章「設定ページ `/settings`」）。最初はテーマだけ */
 export default function SettingsPage() {

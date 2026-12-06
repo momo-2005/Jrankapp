@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { descriptionMetadata, PRIVACY_DESCRIPTION } from "@/lib/pageDescriptions";
 import { REPORT_FORM_URL } from "@/lib/site";
+import { canonicalMetadata } from "@/lib/canonical";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー｜TableTrace",
   ...descriptionMetadata(PRIVACY_DESCRIPTION),
+  ...canonicalMetadata("/privacy"),
 };
 
 /** プライバシーポリシー（spec 4 章「プライバシーポリシー `/privacy`」。AC123） */

@@ -11,6 +11,8 @@ import { clubOgPath, ogMetadata } from "@/lib/og";
 import { clubDescription } from "@/lib/pageDescriptions";
 import { clubStatus } from "@/lib/pageStatus";
 import { clubTitle } from "@/lib/pageTitles";
+import { canonicalMetadata } from "@/lib/canonical";
+import { clubPath } from "@/lib/seasons";
 
 type Props = PageProps<"/seasons/[season]/[category]/clubs/[clubId]">;
 
@@ -36,11 +38,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await resolve(params);
   if (!found) return {};
   const { data, club } = found;
-  return ogMetadata(
-    clubTitle(club.name, data.season, data.category),
-    clubOgPath(data, club.clubId),
-    clubStatus(data, club.clubId) + clubDescription(club.name, data.season, data.category),
-  );
+  return {
+    ...ogMetadata(
+      clubTitle(club.name, data.season, data.category),
+      clubOgPath(data, club.clubId),
+      clubStatus(data, club.clubId) + clubDescription(club.name, data.season, data.category),
+    ),
+    ...canonicalMetadata(clubPath(data.season, data.category, club.clubId)),
+  };
 }
 
 export default async function PastClubPage({ params }: Props) {

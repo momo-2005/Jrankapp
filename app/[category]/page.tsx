@@ -7,6 +7,8 @@ import { categoryDescription } from "@/lib/pageDescriptions";
 import { categoryStatus } from "@/lib/pageStatus";
 import { categoryTitle } from "@/lib/pageTitles";
 import { CATEGORIES } from "@/lib/types";
+import { canonicalMetadata } from "@/lib/canonical";
+import { categoryPath } from "@/lib/seasons";
 
 // generateStaticParams に無いカテゴリは、描画せずに 404 を返す
 export const dynamicParams = false;
@@ -21,7 +23,10 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[ca
   if (!isCategory(category)) return {};
   const data = getSeason(category);
   const title = categoryTitle(data.season, category);
-  return ogMetadata(title, categoryOgPath(data, await searchParams), categoryStatus(data) + categoryDescription(data.season, category));
+  return {
+    ...ogMetadata(title, categoryOgPath(data, await searchParams), categoryStatus(data) + categoryDescription(data.season, category)),
+    ...canonicalMetadata(categoryPath(data.season, category)),
+  };
 }
 
 export default async function CategoryPage({ params }: PageProps<"/[category]">) {

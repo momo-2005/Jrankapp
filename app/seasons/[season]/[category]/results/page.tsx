@@ -4,7 +4,8 @@ import { ResultsPageBody } from "@/components/ResultsPageBody";
 import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
 import { getPastSeason } from "@/lib/data";
 import { descriptionMetadata, resultsDescription } from "@/lib/pageDescriptions";
-import { seasonLabel } from "@/lib/seasons";
+import { resultsPath, seasonLabel } from "@/lib/seasons";
+import { canonicalMetadata } from "@/lib/canonical";
 
 type Props = PageProps<"/seasons/[season]/[category]/results">;
 
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 対戦表｜TableTrace`,
     ...descriptionMetadata(resultsDescription(data.season, data.category)),
+    ...canonicalMetadata(resultsPath(data.season, data.category)),
   };
 }
 

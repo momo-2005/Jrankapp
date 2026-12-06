@@ -3,6 +3,10 @@ import { HomeView } from "@/components/HomeView";
 import { getAllCupData, getClubEntries } from "@/lib/cupData";
 import { getAllSeasons } from "@/lib/data";
 import { dayCupMatches, dayMatches, jstDateKey, matchDates, selectedDateKey } from "@/lib/home";
+import { canonicalMetadata } from "@/lib/canonical";
+
+// 正規の URL は `/`（`?date=` は付けない。spec「全画面共通：検索エンジン向けの情報」。AC140）
+export const metadata = canonicalMetadata("/");
 
 // 試合のある日の一覧は、データがビルド時に固まるので一度だけ作る
 let cachedMatchDates: string[] | undefined;
