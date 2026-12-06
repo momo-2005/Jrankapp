@@ -2526,15 +2526,9 @@ button.result-badge:focus-visible {
 }
 
 /* 検索窓と設定は右端に寄せる */
-.site-header-tools {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-left: auto;
-}
-
-.site-header-tools .club-search {
+.site-header-search {
   width: 200px;
+  margin-left: auto;
 }
 
 .site-settings {
@@ -2628,7 +2622,7 @@ button.result-badge:focus-visible {
   width: 44px;
   height: 44px;
   /* ヘッダーの高さを変えないよう、上下にはみ出させる */
-  margin: -8px -16px -8px -8px;
+  margin: -8px 0 -8px -8px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -2688,12 +2682,23 @@ button.result-badge:focus-visible {
   }
 }
 
-/* 960px 未満：ナビゲーション・検索・設定はドロワーにまとめる。
+/* 960px 未満：ナビゲーション・設定はドロワーにまとめ、クラブ検索だけヘッダーの右端に残す（AC147）。
    サーバーの描画は広い画面として描くので、読み込んだ直後も CSS で隠しておく */
 @media (max-width: 959px) {
+  .site-header {
+    gap: 12px;
+  }
+
   .site-nav,
-  .site-header-tools {
+  .site-settings {
     display: none;
+  }
+
+  .site-header-search {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: 200px;
   }
 }
 
@@ -2898,6 +2903,16 @@ button.result-badge:focus-visible {
 
 .club-search-list[hidden] {
   display: none;
+}
+
+/* 960px 未満は検索窓が細いので、候補の一覧は広く取り、右端をそろえる（AC147。上の left: 0 より後ろで上書きする） */
+@media (max-width: 959px) {
+  .club-search-list,
+  .club-search-empty {
+    left: auto;
+    right: 0;
+    width: min(320px, calc(100vw - 32px));
+  }
 }
 
 .club-search-empty {

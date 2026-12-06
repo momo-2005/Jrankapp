@@ -107,11 +107,10 @@ describe("AC134 狭い画面のドロワー", () => {
   const toggle = () => screen.getByRole("button", { name: /メニューを(表示|隠す)/ });
   const drawer = () => document.getElementById("site-drawer");
 
-  it("960px 未満ではナビゲーション・検索窓・設定がヘッダーに無く、左端に「メニューを表示」", () => {
+  it("960px 未満ではナビゲーション・設定がヘッダーに無く（検索窓は残る。AC147）、左端に「メニューを表示」", () => {
     open("/j1");
     const header = document.querySelector<HTMLElement>(".site-header")!;
     expect(within(header).queryByRole("navigation")).toBeNull();
-    expect(within(header).queryByRole("combobox")).toBeNull();
     expect(within(header).queryByRole("link", { name: "設定" })).toBeNull();
     expect(header.firstElementChild).toBe(toggle());
     expect(toggle()).toHaveAccessibleName("メニューを表示");
@@ -119,7 +118,7 @@ describe("AC134 狭い画面のドロワー", () => {
     expect(drawer()).toBeNull();
   });
 
-  it("押すと開いてドロワーにフォーカスが移り、中身は 検索窓・日程・結果・J1・J2・J3・カップ戦・データを比較・設定 の順", () => {
+  it("押すと開いてドロワーにフォーカスが移り、中身は 日程・結果・J1・J2・J3・カップ戦・データを比較・設定 の順", () => {
     open("/j1");
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-expanded", "true");
@@ -128,7 +127,7 @@ describe("AC134 狭い画面のドロワー", () => {
     const items = [...drawer()!.querySelectorAll<HTMLElement>("input, a")].map((el) =>
       el.tagName === "INPUT" ? el.getAttribute("aria-label") ?? el.getAttribute("placeholder") : el.textContent,
     );
-    expect(items).toEqual(["クラブを検索", "日程・結果", "J1", "J2", "J3", "カップ戦", "データを比較", "設定"]);
+    expect(items).toEqual(["日程・結果", "J1", "J2", "J3", "カップ戦", "データを比較", "設定"]);
     expect(within(drawer()!).getByRole("link", { name: "J1" })).toHaveAttribute("aria-current", "page");
   });
 
@@ -201,5 +200,30 @@ describe("AC134 狭い画面のドロワー", () => {
     open("/j1");
     expect(screen.queryByRole("button", { name: "メニューを表示" })).toBeNull();
     expect(drawer()).toBeNull();
+  });
+});
+
+// AC147：狭い画面でもヘッダーに検索窓
+describe("AC147 狭い画面でもヘッダーに検索窓", () => {
+  beforeEach(() => setWidth(true));
+
+  it("ヘッダーに メニューを表示・TableTrace・検索窓 がこの順に並び、ドロワーの中に検索窓は無い", () => {
+    open("/j1");
+    const header = document.querySelector<HTMLElement>(".site-header")!;
+    const toggle = within(header).getByRole("button", { name: "メニューを表示" });
+    const title = within(header).getByRole("link", { name: "TableTrace" });
+    const search = within(header).getByRole("combobox", { name: "クラブを検索" });
+    expect(toggle.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(title.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    fireEvent.click(toggle);
+    expect(within(document.getElementById("site-drawer")!).queryByRole("combobox")).toBeNull();
+  });
+
+  it("globals.css：959px 以下で検索窓は最大 200px、候補の一覧は右端そろえで min(320px, 100vw − 32px)", () => {
+    const narrow = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/@media \(max-width: 959px\) \{([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+    expect(narrow).toMatch(/\.site-header-search \{[^}]*max-width: 200px;/);
+    expect(narrow).toMatch(/\.club-search-list,\s*\.club-search-empty \{[^}]*left: auto;[^}]*right: 0;[^}]*width: min\(320px, calc\(100vw - 32px\)\);/);
+    // 元の left: 0 より後ろで上書きする
+    expect(css.lastIndexOf("width: min(320px, calc(100vw - 32px))")).toBeGreaterThan(css.indexOf(".club-search-list,\n.club-search-empty {"));
   });
 });

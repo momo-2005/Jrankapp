@@ -102,31 +102,32 @@ export function SiteHeader() {
         </a>
         {/* サーバーの描画は広い画面として描く。狭い画面では、読み込んだ直後も CSS で隠す */}
         {narrow ? null : (
-          <>
-            <nav className="site-nav" aria-label="サイトのメニュー">
-              <ul>
-                {NAV_ITEMS.map((item) => (
-                  <li key={item.href}>
-                    <Link href={item.href} className="site-nav-item" aria-current={navCurrent(item.href, pathname)}>
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-            <div className="site-header-tools">
-              <ClubSearch />
-              <Link
-                href={SETTINGS_ITEM.href}
-                className="site-settings"
-                aria-label={SETTINGS_ITEM.label}
-                title={SETTINGS_ITEM.label}
-                aria-current={navCurrent(SETTINGS_ITEM.href, pathname)}
-              >
-                <SettingsIcon />
-              </Link>
-            </div>
-          </>
+          <nav className="site-nav" aria-label="サイトのメニュー">
+            <ul>
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="site-nav-item" aria-current={navCurrent(item.href, pathname)}>
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        {/* クラブ検索は、狭い画面でもヘッダーの右端に出す（メニューを開かずに探せるように。AC147） */}
+        <div className="site-header-search">
+          <ClubSearch />
+        </div>
+        {narrow ? null : (
+          <Link
+            href={SETTINGS_ITEM.href}
+            className="site-settings"
+            aria-label={SETTINGS_ITEM.label}
+            title={SETTINGS_ITEM.label}
+            aria-current={navCurrent(SETTINGS_ITEM.href, pathname)}
+          >
+            <SettingsIcon />
+          </Link>
         )}
       </header>
       {/* ヘッダーには backdrop-filter があり、中の position: fixed がヘッダー基準になるので、ドロワーはヘッダーの外に置く */}
@@ -141,7 +142,6 @@ export function SiteHeader() {
             tabIndex={-1}
             onKeyDown={onDrawerKeyDown}
           >
-            <ClubSearch onNavigate={close} />
             <nav aria-label="サイトのメニュー">
               <ul>
                 {[...NAV_ITEMS, SETTINGS_ITEM].map((item) => (
