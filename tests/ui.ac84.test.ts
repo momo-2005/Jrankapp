@@ -49,9 +49,9 @@ const TALL = [
   ".more-toggle",
   ".favorite-button",
   ".club-toggle",
-  ".site-sidebar-toggle",
+  ".site-menu-toggle",
 ];
-const SQUARE = [".round-slider button", ".compare-items .remove", ".favorite-button", ".site-sidebar-toggle"];
+const SQUARE = [".round-slider button", ".compare-items .remove", ".favorite-button", ".site-menu-toggle"];
 
 // AC84：押す場所 44px（spec 4 章「全画面共通：スマホでの使いやすさ」）
 describe("AC84 押す場所 44px", () => {

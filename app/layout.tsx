@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SearchCatalogProvider } from "@/components/SearchCatalog";
-import { SiteIcon } from "@/components/SiteIcon";
+import { SiteHeader } from "@/components/SiteHeader";
 import clubs from "@/data/clubs.json";
 import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
@@ -39,16 +39,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <header className="site-header">
-          <Link href="/" className="site-title">
-            <SiteIcon />
-            TableTrace
-          </Link>
-          <span className="site-subtitle">Jリーグ 勝ち点・順位推移</span>
-        </header>
-        <main className="site-main">
-          <SearchCatalogProvider catalog={searchCatalog}>{children}</SearchCatalogProvider>
-        </main>
+        {/* ヘッダーの検索窓も候補を使うので、ヘッダーと本文の両方を包む */}
+        <SearchCatalogProvider catalog={searchCatalog}>
+          {/* spec 4 章「全画面共通：ヘッダーのナビゲーション」（AC133・AC134） */}
+          <SiteHeader />
+          <main className="site-main">{children}</main>
+        </SearchCatalogProvider>
         {/* spec 4 章「全画面共通：フッター」（AC122） */}
         <footer className="site-footer">
           <p>TableTrace は、Jリーグ・各クラブとは関係のない非公式のファンサイトです。</p>

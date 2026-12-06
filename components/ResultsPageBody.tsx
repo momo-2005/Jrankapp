@@ -4,9 +4,8 @@ import { categoryStatus } from "@/lib/pageStatus";
 import { cellKey, cellLabel, homeResult, resultsGrid } from "@/lib/results";
 import { clubPath } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
-import { availableSections, pageHeading } from "@/lib/sections";
+import { pageHeading } from "@/lib/sections";
 import { CategoryTabs } from "./CategoryTabs";
-import { PageSidebarLayout } from "./PageSidebarLayout";
 import { SeasonSelect } from "./SeasonSelect";
 import { SectionTabs } from "./SectionTabs";
 import { ShareButton } from "./ShareButton";
@@ -16,8 +15,7 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
   const { clubs, cells } = resultsGrid(data);
 
   return (
-    // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）
-    <PageSidebarLayout season={data.season} category={data.category} sections={availableSections(data)} resultsCurrent>
+    <>
       {/* 画面 1 のほかのページと同じ上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（spec 4 章 画面 5。AC135） */}
       <div className="page-head">
         <h1>{pageHeading("results", data.season, data.category)}</h1>
@@ -88,6 +86,6 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
           </table>
         </div>
       </section>
-    </PageSidebarLayout>
+    </>
   );
 }

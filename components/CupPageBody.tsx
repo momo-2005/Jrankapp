@@ -4,7 +4,6 @@ import { CUPS } from "@/lib/cups";
 import { cupRounds, cupTabHref, cupTeamView } from "@/lib/cupView";
 import { seasonLabel } from "@/lib/seasons";
 import { CUP_IDS, type ClubEntry, type CupData } from "@/lib/types";
-import { CompareSidebarLayout } from "./CompareSidebarLayout";
 import { CupRoundList, type CupRoundRows } from "./CupRoundList";
 import { CupSeasonSelect } from "./CupSeasonSelect";
 
@@ -22,7 +21,7 @@ export function CupPageBody({ data, clubs }: { data: CupData; clubs: readonly Cl
   }));
 
   return (
-    <CompareSidebarLayout compareCurrent={false} cupsCurrent>
+    <>
       <div className="page-head">
         <h1>
           {CUPS[data.cup].label} {seasonLabel(data.season)}
@@ -38,6 +37,6 @@ export function CupPageBody({ data, clubs }: { data: CupData; clubs: readonly Cl
       </nav>
       <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p>
       <CupRoundList rounds={rounds} />
-    </CompareSidebarLayout>
+    </>
   );
 }

@@ -19,16 +19,13 @@ import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
-import { writeLastCategory } from "@/lib/lastCategory";
 import { finalRound, nextRound } from "@/lib/nextRound";
-import { availableSections } from "@/lib/sections";
 import { getSearch, getServerSearch, subscribeSearch, URL_CHANGE } from "@/lib/urlSearch";
 import { lastQueryKey, parseViewState, serializeViewState, type Section, type ViewState } from "@/lib/viewState";
 import { AttackDefenseChart } from "./AttackDefenseChart";
 import type { PreviousAttackDefense } from "@/lib/attackDefense";
 import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
-import { PageSidebarLayout } from "./PageSidebarLayout";
 import { ProgressChart } from "./ProgressChart";
 import { RoundResults } from "./RoundResults";
 import { StandingsTable } from "./StandingsTable";
@@ -53,7 +50,7 @@ type Props = {
   data: SeasonData;
   /** このページで出すセクション（推移グラフ・順位表・節ごとの試合・攻撃と守備）。省略時は推移グラフ */
   section?: Section;
-  /** 本文の上の部分（見出し・シーズン選択・カテゴリタブなど）。サイドバーの右に、本文と一緒に出す */
+  /** 本文の上の部分（見出し・シーズン選択・カテゴリタブなど）。本文と一緒に出す */
   intro?: ReactNode;
   /** 中身の下のいちばん後ろ（過去シーズンの推移グラフのページのシーズンの振り返り） */
   outro?: ReactNode;
@@ -70,8 +67,6 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
   // そのページで使うクエリだけを読む（推移グラフは view・clubs・focus、順位表は table。spec「画面 1：セクションのページ」）
   const { mode, selected, pinned, table } = useMemo(() => pageViewState(parseViewState(search, clubIds), section, clubIds), [search, clubIds, section]);
-  // 置くページ（spec 4 章「画面 1：セクションのページ」）。サイドバーのリンクに使う
-  const sections = useMemo(() => availableSections(data), [data]);
   // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
   const tableProgress = useMemo(
     () => (table === "all" ? progress : computeProgress(data, table)),
@@ -125,11 +120,6 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     }
   }, [data.category, data.season, currentQuery, section]);
 
-  // 画面 4 のサイドバーから戻ってこられるよう、最後に開いた画面 1 と出せるセクションを覚える
-  useEffect(() => {
-    writeLastCategory({ season: data.season, category: data.category, sections: [...sections] });
-  }, [data.season, data.category, sections]);
-
   const setMode = (next: ProgressMode) => writeState({ mode: next });
   const setTable = (next: StandingsTableKind) => writeState({ table: next });
 
@@ -163,8 +153,7 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   const canCompare = compareItems.length >= 1 && compareItems.length <= MAX_COMPARE_ITEMS;
 
   return (
-    // セクションは本文のセクションタブ（intro の中）で移る。サイドバーには各ページへのリンクを出す
-    <PageSidebarLayout season={data.season} category={data.category} sections={sections}>
+    <>
       {/* 上の部分（intro）→ セクションの中身 → 中身の下、の順。どの画面幅でも同じ HTML の順（spec「画面 1：セクションのページ」。AC139） */}
       <div className="category-page">
         {intro}
@@ -294,6 +283,6 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
         ) : null}
         {outro}
       </div>
-    </PageSidebarLayout>
+    </>
   );
 }

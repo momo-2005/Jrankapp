@@ -3,9 +3,10 @@ import { describe, expect, it, vi } from "vitest";
 import { isKnownPath } from "@/lib/sitePaths";
 import { REPORT_FORM_URL } from "@/lib/site";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), usePathname: () => "/privacy" }));
 
 const privacyPage = await import("@/app/privacy/page");
+const { SiteHeader } = await import("@/components/SiteHeader");
 
 /** h2 の次の段落の文 */
 const bodyOf = (heading: string) => screen.getByRole("heading", { level: 2, name: heading }).nextElementSibling!;
@@ -64,10 +65,15 @@ describe("AC123 プライバシーポリシーのページ", () => {
     expect(screen.getByText("制定日：2026年12月3日")).toBeTruthy();
   });
 
-  it("サイドバー（検索窓）が出て、aria-current=page の項目は無い", () => {
-    const { container } = render(privacyPage.default());
-    expect(container.querySelector('input[type="search"]')).not.toBeNull();
-    expect(container.querySelector('[aria-current="page"]')).toBeNull();
+  it("ヘッダーに検索窓があり、ナビゲーションに aria-current の付いた項目は無い", () => {
+    const { container } = render(
+      <>
+        <SiteHeader />
+        {privacyPage.default()}
+      </>,
+    );
+    expect(container.querySelector('.site-header input[type="search"]')).not.toBeNull();
+    expect(screen.getByRole("navigation", { name: "サイトのメニュー" }).querySelector("[aria-current]")).toBeNull();
   });
 
   it("<title> と説明文、知っている URL", () => {

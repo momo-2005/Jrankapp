@@ -7,7 +7,7 @@
   /* 入力欄・ツールチップ・固定列の面。欄はカードで囲まないので、ライトでは地と同じ色 */
   --surface: #fafaf8;
   --surface-muted: #f0f1ed;
-  /* サイドバーの選んでいる項目の背景。ホバー（--surface-muted）より一段濃い */
+  /* ドロワーの今いる場所の項目の背景。ホバー（--surface-muted）より一段濃い */
   --nav-current: #e2e5de;
   --ink: #181c1a;
   --ink-muted: #626a64;
@@ -113,8 +113,6 @@
 html,
 body {
   margin: 0;
-  /* ページを横に引っ張っても、ブラウザが前のページへ戻らないようにする（右スワイプはドロワー。AC104） */
-  overscroll-behavior-x: none;
   background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
@@ -203,26 +201,16 @@ button {
   color: var(--ink);
 }
 
-.site-subtitle {
-  color: var(--ink-muted);
-  font-size: 0.8125rem;
-}
-
 @media (max-width: 639px) {
   /* 縦の場所を本文に回すため薄くする（spec 4 章「全画面共通：スマホでの使いやすさ」のヘッダー）。
      横の余白は広い画面と同じ指定のまま、上下だけを変える */
   .site-header {
-    gap: 16px;
     padding-top: 10px;
     padding-bottom: 10px;
   }
 
   .site-title {
     font-size: 1.125rem;
-  }
-
-  .site-subtitle {
-    display: none;
   }
 }
 
@@ -702,7 +690,7 @@ button {
 
 /* 日付の切り替え：前の日 / 選んでいる日（＋カレンダー） / 次の日 */
 /* 見出し「日程・結果」とカレンダーのボタン（AC100）。パネル・幕は fixed（AC113）で、
-   開いている間はこの層ごとヘッダー（10）・サイドバー（15）より手前に出す */
+   開いている間はこの層ごとヘッダー（10）より手前に出す */
 .home-head {
   position: relative;
   display: flex;
@@ -2457,73 +2445,62 @@ button.result-badge:focus-visible {
   gap: 8px;
 }
 
-/* 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）。PC の X の左のナビゲーションの形。
-   760px 以上は常に左に表示（開閉ボタンなし）、760px 未満は本文に重ねて出すドロワー */
-.site-layout {
-  display: grid;
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: 0 32px;
-  align-items: start;
+/* ヘッダーのナビゲーション（spec 4 章「全画面共通：ヘッダーのナビゲーション」。AC133）。
+   960px 以上はヘッダーに横に並べ、960px 未満は左端のボタンから開くドロワー（AC134） */
+.site-nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.site-content {
-  min-width: 0;
+.site-nav-item {
+  display: inline-block;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  white-space: nowrap;
 }
 
-
-.site-sidebar {
-  position: sticky;
-  top: 76px;
+/* 今いる場所：太字と下の 2px の線（タブと同じ示し方） */
+.site-nav-item[aria-current] {
+  border-bottom-color: var(--ink);
+  font-weight: 700;
 }
 
-/* 640px 未満はヘッダーが薄い（10＋アイコン 24＋10＋線 1＝45px）ので、45px＋10px のすぐ下に残す。
-   上の top: 76px より後ろに置いて上書きする */
-@media (max-width: 639px) {
-  .site-sidebar {
-    top: 55px;
+@media (hover: hover) {
+  .site-nav-item:hover {
+    border-bottom-color: var(--ink);
   }
 }
 
-.site-sidebar-menu {
+/* 検索窓と設定は右端に寄せる */
+.site-header-tools {
   display: flex;
-  flex-direction: column;
-  max-height: calc(100vh - 92px);
-  overflow-y: auto;
-  /* フォーカスの輪・ホバーの背景の端が切れないよう、左右に少し余白 */
-  padding: 2px 4px 16px;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
 }
 
-.nav-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 8px 0;
-  list-style: none;
-  border-top: 1px solid var(--border);
+.site-header-tools .club-search {
+  width: 200px;
 }
 
-/* 区切り線は「日程・結果」とセクションの間だけ。検索窓と「日程・結果」、セクションと対戦表・データを比較の間には引かない */
-.nav-group + .nav-group {
-  border-top: 0;
-  padding-top: 0;
+.site-settings {
+  display: inline-grid;
+  place-items: center;
+  color: var(--ink);
 }
 
-.nav-group.nav-home {
-  border-top: 0;
-  padding-bottom: 8px;
+.site-settings[aria-current] {
+  color: var(--accent);
 }
 
-.nav-group.nav-home + .nav-group {
-  border-top: 1px solid var(--border);
-  padding-top: 8px;
-}
-
-.nav-group li {
-  display: flex;
-  flex-direction: column;
-}
-
+/* ドロワーの項目 */
 .nav-item {
   display: flex;
   align-items: center;
@@ -2563,9 +2540,8 @@ button.result-badge:focus-visible {
   flex: none;
 }
 
-/* 比較ページへの入口 */
-.section-link {
-  color: var(--accent);
+.nav-icon {
+  flex: none;
 }
 
 /* クラブ検索の入力欄（spec 4 章「全画面共通：クラブ検索」） */
@@ -2574,7 +2550,6 @@ button.result-badge:focus-visible {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 0 8px;
   padding: 0 16px;
   min-height: 44px;
   border-radius: 999px;
@@ -2598,99 +2573,62 @@ button.result-badge:focus-visible {
   outline-offset: 0;
 }
 
-/* 開くボタン（狭い画面だけ。3 本線のアイコン） */
-.site-sidebar-toggle {
+/* 開くボタン（960px 未満だけ。3 本線のアイコン。枠線と影の無い丸いボタン） */
+.site-menu-toggle {
   display: inline-grid;
+  flex: none;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
+  /* ヘッダーの高さを変えないよう、上下にはみ出させる */
+  margin: -8px -16px -8px -8px;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 0;
   border-radius: 999px;
-  background: var(--bg);
+  background: transparent;
   color: var(--ink);
-  box-shadow: 0 2px 8px var(--shadow);
   cursor: pointer;
 }
 
-@media (max-width: 759px) {
-  /* グリッドにすると sticky がグリッドの 1 行目の中でしか効かないので、ふつうの縦並びにする */
-  .site-layout {
-    display: block;
-  }
-
-  /* 開くボタンはヘッダーの上に固定して出すので、サイドバーは本文の場所を取らない */
-  .site-sidebar {
-    z-index: 15;
-    width: max-content;
-    margin: 0;
-  }
-
-  /* 開くボタンはヘッダーの左端に常に出す（spec「全画面共通：サイドバー」の開き方。AC132）。
-     サイドバーの層（15）はヘッダー（10）より手前なので、ヘッダーに重ねて出せる。
-     ヘッダー（640〜759px は 18＋サイト名 28.8＋18＋線 1≒66px）の縦の真ん中にそろえる */
-  .site-sidebar-toggle {
-    position: fixed;
-    top: 11px;
-    left: max(8px, env(safe-area-inset-left));
-    width: 44px;
-    height: 44px;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-
-  /* サイト名がボタンに重ならないよう、サイドバーのあるページだけヘッダーの左を空ける（8＋44＋8px） */
-  body:has(.site-sidebar) .site-header {
-    padding-left: max(60px, calc(env(safe-area-inset-left) + 52px));
-  }
-
-  /* sticky＋z-index で重なりの層がここで閉じるので、開いている間はこの層ごとヘッダー（10）より手前に出す */
-  .site-sidebar[data-drawer="true"] {
-    z-index: 40;
-  }
-
-  /* ドロワーは data-drawer="true" のときだけ出す */
-  .site-sidebar-menu {
-    display: none;
-  }
-
-  .site-sidebar[data-drawer="true"] .site-sidebar-menu {
-    position: fixed;
-    inset: 0 auto 0 0;
-    z-index: 31;
-    display: flex;
-    width: min(280px, 80vw);
-    max-height: none;
-    padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
-    border-right: 1px solid var(--border);
-    background: var(--bg);
-    box-shadow: 8px 0 24px var(--shadow);
-    animation: site-drawer-in 200ms ease-out;
-  }
-
-  /* ドロワーの中にフォーカスを移しても、入れ物そのものに輪は出さない（中の項目には出す） */
-  .site-sidebar-menu:focus {
-    outline: none;
-  }
-
-  .site-sidebar-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 30;
-    background: rgb(0 0 0 / 0.32);
-  }
+/* ドロワーは本文に重ねて出す。ヘッダー（10）より手前 */
+.site-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 31;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(280px, 80vw);
+  overflow-y: auto;
+  padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+  border-right: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: 8px 0 24px var(--shadow);
+  animation: site-drawer-in 200ms ease-out;
 }
 
-/* 640px 未満はヘッダーが薄い（45px）ので、44px のボタンを上端に寄せて真ん中にそろえる。
-   上の top: 11px より後ろに置いて上書きする */
-@media (max-width: 639px) {
-  .site-sidebar-toggle {
-    top: 0;
-  }
+.site-drawer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* ドロワーは左から滑り出る（spec 4 章「全画面共通：サイドバー」の動き） */
+/* ドロワーの中にフォーカスを移しても、入れ物そのものに輪は出さない（中の項目には出す） */
+.site-drawer:focus {
+  outline: none;
+}
+
+.site-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgb(0 0 0 / 0.32);
+}
+
+/* ドロワーは左から滑り出る */
 @keyframes site-drawer-in {
   from {
     transform: translateX(-100%);
@@ -2698,8 +2636,17 @@ button.result-badge:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-sidebar[data-drawer="true"] .site-sidebar-menu {
+  .site-drawer {
     animation: none;
+  }
+}
+
+/* 960px 未満：ナビゲーション・検索・設定はドロワーにまとめる。
+   サーバーの描画は広い画面として描くので、読み込んだ直後も CSS で隠しておく */
+@media (max-width: 959px) {
+  .site-nav,
+  .site-header-tools {
+    display: none;
   }
 }
 
@@ -2742,7 +2689,7 @@ button.result-badge:focus-visible {
   .more-toggle,
   .favorite-button,
   .club-toggle,
-  .site-sidebar-toggle {
+  .site-menu-toggle {
     min-height: 44px;
   }
 
@@ -2750,7 +2697,7 @@ button.result-badge:focus-visible {
   .round-slider button,
   .compare-items .remove,
   .favorite-button,
-  .site-sidebar-toggle {
+  .site-menu-toggle {
     min-width: 44px;
   }
 }

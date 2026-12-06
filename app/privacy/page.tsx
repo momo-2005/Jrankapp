@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { descriptionMetadata, PRIVACY_DESCRIPTION } from "@/lib/pageDescriptions";
 import { REPORT_FORM_URL } from "@/lib/site";
 import { canonicalMetadata } from "@/lib/canonical";
@@ -13,8 +12,7 @@ export const metadata: Metadata = {
 /** プライバシーポリシー（spec 4 章「プライバシーポリシー `/privacy`」。AC123） */
 export default function PrivacyPage() {
   return (
-    // サイドバーは画面 4 と同じ中身で、どの項目も今いるページにはしない
-    <CompareSidebarLayout compareCurrent={false}>
+    <>
       <div className="privacy">
         <h1>プライバシーポリシー</h1>
         <h2>運営者</h2>
@@ -50,6 +48,6 @@ export default function PrivacyPage() {
         <p>内容を変えるときは、このページを更新します。</p>
         <p className="privacy-date">制定日：2026年12月3日</p>
       </div>
-    </CompareSidebarLayout>
+    </>
   );
 }

@@ -133,7 +133,7 @@ describe("AC80 エンブレムを出さない", () => {
     expect(container.querySelectorAll(".swatch")).toHaveLength(0);
   });
 
-  it("サイドバーのクラブ検索：候補の行はクラブ名と所属だけで、画像も色見本も出ない", () => {
+  it("ヘッダーのクラブ検索：候補の行はクラブ名と所属だけで、画像も色見本も出ない", () => {
     const plain: ClubEntry[] = [
       { clubId: "kashima", sourceTeamId: "1", category: "j1", name: "鹿島アントラーズ", shortName: "鹿島", color: "#B71940" },
       { clubId: "kashiwa", sourceTeamId: "2", category: "j1", name: "柏レイソル", shortName: "柏", color: "#E3B500" },

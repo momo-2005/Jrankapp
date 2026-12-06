@@ -32,9 +32,6 @@ export function parseViewState(search: string, clubIds: readonly string[]): View
 export const SECTIONS = ["chart", "standings", "results", "scatter"] as const;
 export type Section = (typeof SECTIONS)[number];
 
-/** 以前の「次節」のタブ（`section=next`）。今は「節ごとの試合」（results）にまとめた */
-export const LEGACY_NEXT_SECTION = "next";
-
 /**
  * 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字）。
  * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く

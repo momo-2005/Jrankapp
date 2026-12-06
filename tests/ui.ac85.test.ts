@@ -44,7 +44,7 @@ describe("AC85 ホバー色はホバーできる端末だけ", () => {
     expect(notHover).toEqual([]);
   });
 
-  it(":focus-visible の指定は @media (hover: hover) の外にも残っている（サイドバーの項目・詳細リンクを含む）", () => {
+  it(":focus-visible の指定は @media (hover: hover) の外にも残っている（ドロワーの項目・詳細リンクを含む）", () => {
     const focusOutside = rules()
       .filter((r) => !r.atRules.includes("@media (hover: hover)"))
       .flatMap((r) => r.selector.split(",").map((s) => s.trim()))

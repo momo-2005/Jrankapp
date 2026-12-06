@@ -1,14 +1,13 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { CategoryView } from "@/components/CategoryView";
-import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
-import { PageSidebarLayout } from "@/components/PageSidebarLayout";
+import { SiteHeader } from "@/components/SiteHeader";
 import type { CupData } from "@/lib/types";
-import { seasonFor } from "./uiFixture";
 
-// AC111 カップ戦の入口とサイドバー（spec 4 章「`/cups`」「全画面共通：サイドバー」）
+// AC111 カップ戦の入口（spec 4 章「`/cups`」「全画面共通：ヘッダーのナビゲーション」）
 
+const nav = vi.hoisted(() => ({ pathname: "/" }));
 vi.mock("next/navigation", () => ({
+  usePathname: () => nav.pathname,
   notFound: vi.fn(() => {
     throw new Error("NOT_FOUND");
   }),
@@ -35,55 +34,22 @@ vi.mock("@/lib/cupData", () => ({
   getClubEntries: () => [],
 }));
 
-const cupPage = await import("@/app/cups/[cupId]/page");
-const pastCupPage = await import("@/app/cups/[cupId]/seasons/[season]/page");
 const { default: nextConfig } = await import("@/next.config");
-const settingsPage = await import("@/app/settings/page");
 
-const params = <T extends object>(p: T) => ({ params: Promise.resolve(p) }) as never;
+/** ヘッダーのナビゲーションのリンクの文字の並び */
+const navLinks = () => [...screen.getByRole("navigation", { name: "サイトのメニュー" }).querySelectorAll("a")].map((a) => a.textContent);
 
-/** サイドバーのページへの入口（対戦表・カップ戦・データを比較・設定）の並び */
-const navLinks = () => {
-  const group = screen.getByRole("link", { name: "対戦表" }).closest(".nav-group")!;
-  return [...group.querySelectorAll("a")].map((a) => a.textContent);
-};
-
-describe("AC111 カップ戦の入口とサイドバー", () => {
+describe("AC111 カップ戦の入口", () => {
   it("/cups は /cups/emperors へ一時的にリダイレクトする", async () => {
     const redirects = await nextConfig.redirects!();
     expect(redirects).toContainEqual({ source: "/cups", destination: "/cups/emperors", permanent: false });
   });
 
-  it("サイドバーの「対戦表」と「データを比較」の間に /cups/emperors へのリンク「カップ戦」がある", async () => {
-    render(await cupPage.default(params({ cupId: "emperors" })));
-    expect(navLinks()).toEqual(["対戦表", "カップ戦", "データを比較", "設定"]);
+  it("ヘッダーのナビゲーションの「カップ戦」のリンク先は /cups/emperors（J3 と「データを比較」の間）", () => {
+    nav.pathname = "/j1";
+    render(<SiteHeader />);
+    expect(navLinks()).toEqual(["日程・結果", "J1", "J2", "J3", "カップ戦", "データを比較"]);
     expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("href", "/cups/emperors");
-  });
-
-  it("画面 6 では、現行シーズンでも過去シーズンでも「カップ戦」に aria-current=\"page\" が付く", async () => {
-    render(await cupPage.default(params({ cupId: "emperors" })));
-    expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("aria-current", "page");
     cleanup();
-
-    render(await pastCupPage.default(params({ cupId: "acle", season: "2024-2025" })));
-    expect(screen.getByRole("link", { name: "カップ戦" })).toHaveAttribute("aria-current", "page");
-  });
-
-  it("画面 1・3・4・5・ホームページ・設定ページでは「カップ戦」のリンクがあり、aria-current は付かない", () => {
-    const pages = [
-      () => render(<CategoryView data={seasonFor("j1")} />),
-      () => render(<PageSidebarLayout season="2026-2027" category="j1" sections={["chart"]}><p>本文</p></PageSidebarLayout>),
-      () => render(<PageSidebarLayout season="2026-2027" category="j1" sections={["chart"]} resultsCurrent><p>本文</p></PageSidebarLayout>),
-      () => render(<CompareSidebarLayout><p>本文</p></CompareSidebarLayout>),
-      () => render(<CompareSidebarLayout compareCurrent={false} homeCurrent><p>本文</p></CompareSidebarLayout>),
-      () => render(settingsPage.default()),
-    ];
-    for (const open of pages) {
-      open();
-      const link = screen.getByRole("link", { name: "カップ戦" });
-      expect(link).toHaveAttribute("href", "/cups/emperors");
-      expect(link).not.toHaveAttribute("aria-current");
-      cleanup();
-    }
   });
 });
