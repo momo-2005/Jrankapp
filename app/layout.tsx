@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SearchCatalogProvider } from "@/components/SearchCatalog";
+import { SiteFooterNav } from "@/components/SiteFooterNav";
 import { SiteHeader } from "@/components/SiteHeader";
 import clubs from "@/data/clubs.json";
 import { buildSearchCatalog } from "@/lib/clubSearch";
@@ -47,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </SearchCatalogProvider>
         {/* spec 4 章「全画面共通：フッター」（AC122） */}
         <footer className="site-footer">
+          <SiteFooterNav />
           <p>TableTrace は、Jリーグ・各クラブとは関係のない非公式のファンサイトです。</p>
           {/* TheSportsDB の利用規約：データ元の明記とリンク */}
           <p>

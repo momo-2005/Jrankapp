@@ -558,6 +558,35 @@ button {
   margin-top: 4px;
 }
 
+/* フッターのサイトマップ（AC141）：4 つのまとまりを横に並べる（760px 未満では 2 列） */
+.footer-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-bottom: 24px;
+}
+
+.site-footer .footer-nav-title {
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 759px) {
+  .footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .site-footer a {
   color: inherit;
   text-decoration: underline;
