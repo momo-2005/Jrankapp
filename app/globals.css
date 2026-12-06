@@ -1040,11 +1040,7 @@ button {
   }
 }
 
-/* グラフと「過去と比較」の説明文（AC148）。グリッドの左の列に一緒に入れる */
-.progress-main {
-  min-width: 0;
-}
-
+/* 推移グラフの「過去と比較」（AC148・AC149）。比較ページの追加の欄・項目の一覧・グラフを縦に並べる */
 .past-view-note {
   margin: 8px 0 0;
   color: var(--ink-muted);

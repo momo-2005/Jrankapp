@@ -9,7 +9,6 @@ import { seasonLabel } from "./seasons";
 import { siteUrl } from "./site";
 import { computeProgress } from "./standings";
 import type { SeasonData } from "./types";
-import { pastViewOf, pastViewOption } from "./pastView";
 import { chartModeOf, parseViewState } from "./viewState";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
@@ -176,10 +175,9 @@ export function categoryOgPath(data: SeasonData, searchParams: SearchParams): st
     const value = first(searchParams[key]);
     if (value !== undefined) raw.set(key, value);
   }
-  // 「過去と比較」は、表示中のクラブの勝ち点推移の画像にする（ラインは入れない。spec 4 章 画面 1。AC148）
-  // 過去シーズンの計算は重いので、view=past のときだけ行う
-  const past = raw.get("view") === "past" ? pastViewOption(pastViewOf(data)) : null;
-  const { mode: view, selected } = parseViewState(`?${raw}`, clubIds, past);
+  // 「過去と比較」（view=past）は、クエリの無い推移グラフと同じ画像にする（spec 4 章 画面 1。AC148）
+  if (raw.get("view") === "past") raw.delete("clubs");
+  const { mode: view, selected } = parseViewState(`?${raw}`, clubIds);
   const mode = chartModeOf(view);
   const q = new URLSearchParams({ page: "category", season: data.season, category: data.category });
   if (mode !== "points") q.set("view", mode);

@@ -29,7 +29,7 @@ const { default: CategoryPage } = await import("@/app/[category]/page");
 // 順位表は別のページ（spec「画面 1：セクションのページ」）
 const { default: StandingsPage } = await import("@/app/[category]/standings/page");
 
-const params = (category: string) => ({ params: Promise.resolve({ category }) }) as never;
+const params = (category: string) => ({ params: Promise.resolve({ category }), searchParams: Promise.resolve({}) }) as never;
 
 // AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る（/ の行き先は AC144）
 describe("AC4 カテゴリ切り替え", () => {

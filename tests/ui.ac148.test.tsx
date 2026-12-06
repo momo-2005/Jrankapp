@@ -2,13 +2,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ChartTooltip } from "@/components/ProgressChart";
+import { CompareTooltip } from "@/components/CompareChart";
 import type { Category, Club, Match, SeasonData } from "@/lib/types";
 import { URL_CHANGE } from "@/lib/urlSearch";
 
+const { replace } = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({
   redirect: vi.fn(),
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  useRouter: () => ({ push: vi.fn(), replace }),
   usePathname: () => "/j2",
   notFound: vi.fn(() => {
     throw new Error("NOT_FOUND");
@@ -78,10 +79,13 @@ const pastSeasonPage = await import("@/app/seasons/[season]/[category]/page");
 const { pastViewOf } = await import("@/lib/pastView");
 const { computeRankLine, referenceSeasons } = await import("@/lib/rankLines");
 const { computeProgress } = await import("@/lib/standings");
+const { buildSeries, datasetKey } = await import("@/lib/compare");
 const { carriedQuery } = await import("@/lib/viewState");
+const { parsePastItems, pastViewQuery } = await import("@/lib/pastItems");
 const { categoryOgPath } = await import("@/lib/og");
 
-const params = (p: Record<string, string>) => ({ params: Promise.resolve(p), searchParams: Promise.resolve({}) }) as never;
+const params = (p: Record<string, string>, query: Record<string, string> = {}) =>
+  ({ params: Promise.resolve(p), searchParams: Promise.resolve(query) }) as never;
 
 function openAt(url: string) {
   act(() => {
@@ -94,10 +98,13 @@ const leaderOf = (data: SeasonData) => computeProgress(data).at(-1)!.find((r) =>
 const graphTabs = () => within(screen.getByRole("tablist", { name: "グラフの種類" })).getAllByRole("tab");
 const endLabels = (c: HTMLElement) => [...c.querySelectorAll(".end-label")].map((e) => e.textContent);
 const lineLabels = (c: HTMLElement) => [...c.querySelectorAll(".rank-line-label")].map((e) => e.textContent);
+const itemRows = (c: HTMLElement) => [...c.querySelectorAll(".compare-items li a")].map((e) => e.textContent);
 
+/** /{category}?… を開く（サーバーにはクエリを渡し、ブラウザでは URL を読み直す） */
 async function openCurrent(category: string, url: string) {
   window.history.replaceState(null, "", url);
-  const view = render(await chartPage.default(params({ category })));
+  const query = Object.fromEntries(new URL(url, "http://localhost").searchParams);
+  const view = render(await chartPage.default(params({ category }, query)));
   openAt(url);
   return view;
 }
@@ -105,14 +112,17 @@ async function openCurrent(category: string, url: string) {
 beforeEach(() => {
   window.history.replaceState(null, "", "/j2");
   window.sessionStorage.clear();
+  replace.mockClear();
 });
+
+const j2 = CURRENT.j2;
+const leader = leaderOf(j2);
+const leaderClub = j2.clubs.find((c) => c.clubId === leader)!;
+const LINES = "&lines=j2:2,j2:6";
 
 // AC148：過去と比較
 describe("AC148 過去と比較", () => {
-  const j2 = CURRENT.j2;
-  const leader = leaderOf(j2);
-
-  it("タブは 勝ち点推移・順位推移・首位との差・過去と比較 の順で、「過去と比較」を押すと view=past が付く（clubs は無い）", async () => {
+  it("タブは 勝ち点推移・順位推移・首位との差・過去と比較 の順で、「過去と比較」を押すと view=past が付く（items は無い）", async () => {
     await openCurrent("j2", "/j2");
     expect(graphTabs().map((t) => t.textContent)).toEqual(["勝ち点推移", "順位推移", "首位との差", "過去と比較"]);
     fireEvent.click(screen.getByRole("tab", { name: "過去と比較" }));
@@ -120,11 +130,11 @@ describe("AC148 過去と比較", () => {
     expect(screen.getByRole("tab", { name: "過去と比較" })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("首位のクラブの線だけと、「自動昇格」「プレーオフ」の灰色の点線 2 本が出る。横軸の右端はラインの最後の節", async () => {
+  it("首位の線だけ（右端ラベル「{略称} 2026–27」）と、「自動昇格」「プレーオフ」の灰色の点線 2 本が出る。横軸の右端はラインの最後の節", async () => {
     const { container } = await openCurrent("j2", "/j2?view=past");
-    expect(endLabels(container)).toEqual([leader.toUpperCase()]);
+    expect(endLabels(container)).toEqual([`${leaderClub.shortName} 2026–27`]);
     expect(lineLabels(container)).toEqual(["自動昇格", "プレーオフ"]);
-    const lines = [...container.querySelectorAll(".past-line .recharts-line-curve")];
+    const lines = [...container.querySelectorAll(".rank-line .recharts-line-curve")];
     expect(lines).toHaveLength(2);
     for (const l of lines) expect(l.getAttribute("stroke-dasharray")).toBe("3 3");
     // 消化済みは 2 節、ラインは 5 節まで
@@ -143,27 +153,18 @@ describe("AC148 過去と比較", () => {
     expect(view.seasons).toEqual(["2025", "2024"]);
   });
 
-  it("グラフの下に説明文と、ラインも入れた比較ページへのリンクがある", async () => {
+  it("グラフの下に説明文と、項目とラインを入れた比較ページへのリンクがあり、クラブ選択パネルは無い", async () => {
     const { container } = await openCurrent("j2", "/j2?view=past");
     const note = container.querySelector(".past-view-note")!;
     expect(note.textContent).toContain("点線は、過去のシーズン（2025・2024）に最終2・6位だったクラブの、節ごとの勝ち点の平均です。");
-    expect(within(note as HTMLElement).getByRole("link", { name: "比較ページで、昨季のクラブやほかのリーグとも比べる" })).toHaveAttribute(
-      "href",
-      `/compare?items=2026-2027:j2:${leader}&lines=j2:2,j2:6`,
-    );
-    // 「選択中のクラブを比較」も同じリンク先
-    expect(screen.getByRole("link", { name: "選択中のクラブを比較" })).toHaveAttribute(
-      "href",
-      `/compare?items=2026-2027:j2:${leader}&lines=j2:2,j2:6`,
-    );
+    const href = `/compare?items=2026-2027:j2:${leader}${LINES}`;
+    expect(within(note as HTMLElement).getByRole("link", { name: "比較ページで、ほかのリーグや優勝・残留ラインとも比べる" })).toHaveAttribute("href", href);
+    expect(screen.getByRole("link", { name: "選択中のクラブを比較" })).toHaveAttribute("href", href);
+    expect(screen.queryByRole("button", { name: "全選択" })).toBeNull();
   });
 
-  it("全選択で clubs が付いて全クラブ、勝ち点推移で clubs が消えて全クラブ、もう一度過去と比較で首位だけ", async () => {
-    const { container } = await openCurrent("j2", "/j2?view=past");
-    fireEvent.click(screen.getByRole("button", { name: "全選択" }));
-    expect(new URLSearchParams(window.location.search).get("clubs")).toBe(j2.clubs.map((c) => c.clubId).join(","));
-    expect(endLabels(container)).toHaveLength(6);
-
+  it("「勝ち点推移」に切り替えると view・items が消えて全クラブ、もう一度「過去と比較」で首位だけに戻る", async () => {
+    const { container } = await openCurrent("j2", `/j2?view=past&items=2026-2027:j2:${leader},2025:j2:j2b`);
     fireEvent.click(screen.getByRole("tab", { name: "勝ち点推移" }));
     expect(window.location.search).toBe("");
     expect(endLabels(container)).toHaveLength(6);
@@ -171,7 +172,7 @@ describe("AC148 過去と比較", () => {
 
     fireEvent.click(screen.getByRole("tab", { name: "過去と比較" }));
     expect(window.location.search).toBe("?view=past");
-    expect(endLabels(container)).toEqual([leader.toUpperCase()]);
+    expect(itemRows(container)).toEqual([`${leaderClub.name} 2026–27 J2`]);
   });
 
   it("/j1?view=past のラインは「優勝」の 1 本", async () => {
@@ -185,48 +186,33 @@ describe("AC148 過去と比較", () => {
     openAt("/seasons/2025/j2?view=past");
     expect(graphTabs().map((t) => t.textContent)).toEqual(["勝ち点推移", "順位推移", "首位との差"]);
     expect(screen.getByRole("tab", { name: "勝ち点推移" })).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("figure", { name: "勝ち点推移" })).toBeInTheDocument();
     expect(lineLabels(container)).toEqual([]);
     expect(endLabels(container)).toHaveLength(6);
   });
 
-  it("ツールチップは、クラブの行の後ろに「自動昇格ライン {値}」「プレーオフライン {値}」が小数 1 桁で出る", () => {
+  it("ツールチップは、項目の行の後ろに「自動昇格ライン {値}」「プレーオフライン {値}」が小数 1 桁で出る", () => {
     const view = pastViewOf(j2)!;
-    const progress = computeProgress(j2);
-    const clubsById = new Map(j2.clubs.map((c) => [c.clubId, c]));
-    const { container } = render(
-      <ChartTooltip
-        active
-        label={2}
-        payload={[{ dataKey: leader }]}
-        progress={progress}
-        clubsById={clubsById}
-        highlightedClubId={null}
-        mode="points"
-        pastLines={view.lines}
-      />,
+    const series = buildSeries(
+      [{ season: "2026-2027", category: "j2", clubId: leader }],
+      { [datasetKey("2026-2027", "j2")]: j2 },
+      () => computeProgress(j2),
     );
+    const { container } = render(<CompareTooltip series={series} rankLines={view.lines} round={2} />);
     expect(container.querySelectorAll(".chart-tooltip-list li")).toHaveLength(1);
     expect([...container.querySelectorAll(".chart-tooltip-lines li")].map((li) => li.textContent)).toEqual(
-      view.lines.map((l) => `${l.label}${l.values[1]!.toFixed(1)}`),
+      view.lines.map((l) => `${l.name}${l.values[1]!.toFixed(1)}`),
     );
-    expect(view.lines.map((l) => l.label)).toEqual(["自動昇格ライン", "プレーオフライン"]);
+    expect(view.lines.map((l) => l.name)).toEqual(["自動昇格ライン", "プレーオフライン"]);
   });
 
   it("消化済みの最大節より後の節のツールチップは、ラインの行だけ", () => {
     const view = pastViewOf(j2)!;
-    const { container } = render(
-      <ChartTooltip
-        active
-        label={4}
-        payload={[{ dataKey: view.lines[0].key }]}
-        progress={computeProgress(j2)}
-        clubsById={new Map(j2.clubs.map((c) => [c.clubId, c]))}
-        highlightedClubId={null}
-        mode="points"
-        pastLines={view.lines}
-      />,
+    const series = buildSeries(
+      [{ season: "2026-2027", category: "j2", clubId: leader }],
+      { [datasetKey("2026-2027", "j2")]: j2 },
+      () => computeProgress(j2),
     );
+    const { container } = render(<CompareTooltip series={series} rankLines={view.lines} round={4} />);
     expect(container.querySelector(".chart-tooltip-list")).toBeNull();
     expect(container.querySelectorAll(".chart-tooltip-lines li")).toHaveLength(2);
   });
@@ -238,8 +224,9 @@ describe("AC148 過去と比較", () => {
     expect(within(nav).getByRole("link", { name: "J1" })).toHaveAttribute("href", "/j1?view=past");
   });
 
-  it("categoryOgPath は view=past を入れず、clubs に首位の clubId を入れる", () => {
-    expect(categoryOgPath(j2, { view: "past" })).toBe(`/og?page=category&season=2026-2027&category=j2&clubs=${leader}`);
+  it("categoryOgPath は view=past のとき view・clubs を入れない", () => {
+    expect(categoryOgPath(j2, { view: "past", items: "2025:j2:j2b" })).toBe("/og?page=category&season=2026-2027&category=j2");
+    expect(categoryOgPath(j2, { view: "past", clubs: "j2a,j2b" })).toBe("/og?page=category&season=2026-2027&category=j2");
   });
 
   it("globals.css の max-width: 639px の中で .progress .tabs .tab の左右の余白が 8px", () => {
@@ -248,5 +235,85 @@ describe("AC148 過去と比較", () => {
     const rule = [...narrow.matchAll(/([^{}]+)\{([^}]*)\}/g)].find((m) => m[1].trim() === ".progress .tabs .tab")?.[2] ?? "";
     expect(rule).toMatch(/padding-left:\s*8px;/);
     expect(rule).toMatch(/padding-right:\s*8px;/);
+  });
+});
+
+// AC149：過去と比較のクラブの追加
+describe("AC149 過去と比較のクラブの追加", () => {
+  const form = () => screen.getByRole("form", { name: "比較するクラブを追加" });
+  const select = (name: string) => within(form()).getByRole("combobox", { name }) as HTMLSelectElement;
+  const selectedText = (name: string) => select(name).selectedOptions[0].textContent;
+
+  it("追加のフォームの初めは 今季・J2・1位 {首位}", async () => {
+    await openCurrent("j2", "/j2?view=past");
+    expect(selectedText("シーズン")).toBe("2026–27（今季）");
+    expect(selectedText("カテゴリ")).toBe("J2");
+    expect(selectedText("クラブ")).toBe(`1位 ${leaderClub.name}`);
+  });
+
+  it("2025・J2・j2b を選んで「追加」を押すと、router.replace に items を足した URL が渡される", async () => {
+    await openCurrent("j2", "/j2?view=past");
+    fireEvent.change(select("シーズン"), { target: { value: "2025" } });
+    fireEvent.change(select("カテゴリ"), { target: { value: "j2" } });
+    fireEvent.change(select("クラブ"), { target: { value: "j2b" } });
+    fireEvent.click(within(form()).getByRole("button", { name: "追加" }));
+    expect(replace).toHaveBeenCalledWith(`/j2?view=past&items=2026-2027:j2:${leader},2025:j2:j2b`, { scroll: false });
+  });
+
+  it("items に 2 つあると、一覧に 2 行・グラフに 2 本の線とライン 2 本。削除で router.replace に /j2?view=past", async () => {
+    const { container } = await openCurrent("j2", `/j2?view=past&items=2026-2027:j2:${leader},2025:j2:j2b`);
+    expect(itemRows(container)).toEqual([`${leaderClub.name} 2026–27 J2`, "J2B クラブ 2025 J2"]);
+    expect(endLabels(container)).toEqual([`${leaderClub.shortName} 2026–27`, "J2B 2025"]);
+    expect(lineLabels(container)).toEqual(["自動昇格", "プレーオフ"]);
+    expect(screen.getByRole("link", { name: "選択中のクラブを比較" })).toHaveAttribute(
+      "href",
+      `/compare?items=2026-2027:j2:${leader},2025:j2:j2b${LINES}`,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "J2B クラブ 2025を削除" }));
+    expect(replace).toHaveBeenCalledWith("/j2?view=past", { scroll: false });
+  });
+
+  it("同じ項目があるとき・項目が 6 つあるときは「追加」が押せない", async () => {
+    const first = await openCurrent("j2", "/j2?view=past");
+    // 初めの選択（今季・J2・首位）は既にある
+    expect(within(form()).getByRole("button", { name: "追加" })).toBeDisabled();
+    first.unmount();
+    const six = ["a", "b", "c", "d", "e", "f"].map((x) => `2025:j2:j2${x}`).join(",");
+    await openCurrent("j2", `/j2?view=past&items=${six}`);
+    fireEvent.change(select("シーズン"), { target: { value: "2024" } });
+    expect(within(form()).getByRole("button", { name: "追加" })).toBeDisabled();
+  });
+
+  it("items の読み書き：無ければ首位だけ、空文字は項目なし、首位だけなら items を省く", () => {
+    const initial = { season: "2026-2027", category: "j2" as const, clubId: leader };
+    const all = () => true;
+    expect(parsePastItems("?view=past", initial, all)).toEqual([initial]);
+    expect(parsePastItems("?view=past&items=", initial, all)).toEqual([]);
+    expect(parsePastItems("?view=past&items=2025:j2:j2b,2025:j2:j2b", initial, all)).toEqual([
+      { season: "2025", category: "j2", clubId: "j2b" },
+    ]);
+    expect(pastViewQuery([initial], initial)).toBe("?view=past");
+    expect(pastViewQuery([], initial)).toBe("?view=past&items=");
+    expect(pastViewQuery([{ season: "2025", category: "j2", clubId: "j2b" }], initial)).toBe("?view=past&items=2025:j2:j2b");
+  });
+
+  it("buildSeries はデータの無い項目を飛ばし、線の種類は残った項目で決める", () => {
+    const items = [
+      { season: "2025", category: "j2" as const, clubId: "j2a" },
+      { season: "2019", category: "j2" as const, clubId: "j2a" },
+      { season: "2024", category: "j2" as const, clubId: "j2a" },
+    ];
+    const datasets = { [datasetKey("2025", "j2")]: PAST["2025"].j2!, [datasetKey("2024", "j2")]: PAST["2024"].j2! };
+    const series = buildSeries(items, datasets, () => []);
+    expect(series.map((s) => s.item.season)).toEqual(["2025", "2024"]);
+    // 同じクラブ（同じ色）なので 1 本めは実線、2 本めは破線
+    expect(series.map((s) => s.dash)).toEqual(["", "8 4"]);
+  });
+
+  it("items= では「比較するクラブを追加してください」が出てグラフは無く、追加のフォームはある", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&items=");
+    expect(screen.getByText("比較するクラブを追加してください")).toBeInTheDocument();
+    expect(container.querySelector(".past-compare figure.chart")).toBeNull();
+    expect(form()).toBeInTheDocument();
   });
 });

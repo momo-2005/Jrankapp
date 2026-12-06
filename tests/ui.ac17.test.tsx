@@ -94,7 +94,7 @@ describe("AC17 過去シーズンの閲覧", () => {
   });
 
   it("現行シーズンの見出しは「J1 2026–27 勝ち点・順位推移」", async () => {
-    render(await CurrentCategoryPage({ params: Promise.resolve({ category: "j1" }) } as never));
+    render(await CurrentCategoryPage({ params: Promise.resolve({ category: "j1" }), searchParams: Promise.resolve({}) } as never));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J1 2026–27 勝ち点・順位推移");
   });
 

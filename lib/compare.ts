@@ -2,7 +2,7 @@
 import type { ChartMode, ChartRow } from "./chart";
 import { lineRefKey, type RankLineRef } from "./rankLines";
 import { seasonLabel } from "./seasons";
-import { CATEGORIES, type Category, type Club, type StandingRow } from "./types";
+import { CATEGORIES, type Category, type Club, type SeasonData, type StandingRow } from "./types";
 
 export const MAX_COMPARE_ITEMS = 6;
 
@@ -111,6 +111,31 @@ export type CompareSeries = {
   clubCount: number;
   dash: string;
 };
+
+/**
+ * 項目 → グラフの線。データの無い項目（まだ描き直しの届いていない項目など）は飛ばす。
+ * 線の種類は残った項目で決める（spec 4 章 画面 4）。比較ページと画面 1 の「過去と比較」で使う
+ */
+export function buildSeries(
+  items: readonly CompareItem[],
+  datasets: Readonly<Record<string, SeasonData>>,
+  progressOf: (key: string) => StandingRow[][],
+): CompareSeries[] {
+  const resolved = items.flatMap((item) => {
+    const data = datasets[datasetKey(item.season, item.category)];
+    const club = data?.clubs.find((c) => c.clubId === item.clubId);
+    return data && club ? [{ item, club, data }] : [];
+  });
+  const dashes = assignDashes(resolved.map((r) => r.club.color));
+  return resolved.map(({ item, club, data }, i) => ({
+    id: `s${i}`,
+    item,
+    club,
+    progress: progressOf(datasetKey(item.season, item.category)),
+    clubCount: data.clubs.length,
+    dash: dashes[i],
+  }));
+}
 
 /** 右端ラベル：「{略称} {シーズン表記}」 */
 export const seriesLabel = (s: Pick<CompareSeries, "club" | "item">) => `${s.club.shortName} ${seasonLabel(s.item.season)}`;

@@ -9,17 +9,6 @@ export type GraphView = ProgressMode | "past";
 /** 「過去と比較」は勝ち点の線に昇格・優勝ラインを重ねたもの。OG 画像などでは勝ち点推移として扱う */
 export const chartModeOf = (view: GraphView): ProgressMode => (view === "past" ? "points" : view);
 
-/**
- * 「過去と比較」を使えるページのときに渡す（現行シーズンで、出せるラインがあるとき）。
- * leaderId はこのグラフで初めに表示する首位のクラブ
- */
-export type PastViewOption = { leaderId: string } | null;
-
-/** その種類のグラフの、初めのクラブの選択：「過去と比較」は首位だけ、ほかは全クラブ（spec 4 章 画面 1） */
-export function defaultSelection(view: GraphView, clubIds: readonly string[], past: PastViewOption = null): Set<string> {
-  return view === "past" && past ? new Set([past.leaderId]) : new Set(clubIds);
-}
-
 /** 画面 1 の、URL のクエリに保つ状態（spec 4 章 画面 1「状態の URL 保持」） */
 export type ViewState = {
   mode: GraphView;
@@ -29,16 +18,19 @@ export type ViewState = {
   table: StandingsTableKind;
 };
 
-/** クエリ → 状態。知らない値・そのカテゴリに無い clubId は無視する */
-export function parseViewState(search: string, clubIds: readonly string[], past: PastViewOption = null): ViewState {
+/**
+ * クエリ → 状態。知らない値・そのカテゴリに無い clubId は無視する。
+ * pastAllowed は「過去と比較」を使えるページか（現行シーズンで、出せるラインがあるとき。AC148）
+ */
+export function parseViewState(search: string, clubIds: readonly string[], pastAllowed = false): ViewState {
   const params = new URLSearchParams(search);
   const known = new Set(clubIds);
   const view = params.get("view");
   // 「過去と比較」を使えないページでは、view=past は勝ち点推移として扱う
-  const mode: GraphView = view === "rank" || view === "gap" || (view === "past" && past) ? view : "points";
+  const mode: GraphView = view === "rank" || view === "gap" || (view === "past" && pastAllowed) ? view : "points";
   const clubs = params.get("clubs");
   const selected =
-    clubs === null ? defaultSelection(mode, clubIds, past) : new Set(clubs.split(",").filter((id) => known.has(id)));
+    clubs === null ? new Set(clubIds) : new Set(clubs.split(",").filter((id) => known.has(id)));
   const focus = params.get("focus");
   const pinned = focus !== null && selected.has(focus) ? focus : null;
   const tableParam = params.get("table");
@@ -54,13 +46,12 @@ export type Section = (typeof SECTIONS)[number];
  * 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字）。
  * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く
  */
-export function serializeViewState(state: ViewState, clubIds: readonly string[], past: PastViewOption = null): string {
+export function serializeViewState(state: ViewState, clubIds: readonly string[]): string {
+  // 「過去と比較」は clubs・focus を使わない（項目は items。lib/pastItems）。切り替えると項目は初めに戻る（AC149）
+  if (state.mode === "past") return "?view=past";
   const parts: string[] = [];
   if (state.mode !== "points") parts.push(`view=${state.mode}`);
-  // 初めの選択（「過去と比較」は首位だけ、ほかは全クラブ）と同じなら省略する
-  const initial = defaultSelection(state.mode, clubIds, past);
-  const isInitial = initial.size === state.selected.size && [...initial].every((id) => state.selected.has(id));
-  if (!isInitial) {
+  if (clubIds.some((id) => !state.selected.has(id))) {
     parts.push(`clubs=${clubIds.filter((id) => state.selected.has(id)).join(",")}`);
   }
   if (state.pinned !== null && state.selected.has(state.pinned)) parts.push(`focus=${state.pinned}`);

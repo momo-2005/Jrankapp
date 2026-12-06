@@ -1,5 +1,6 @@
 import { SEASON } from "@/lib/config";
 import { previousAttackDefense } from "@/lib/attackDefense";
+import { buildCatalog } from "@/lib/compareData";
 import { getAnySeason } from "@/lib/data";
 import { categorySwitchHrefs, seasonSwitchHrefs } from "@/lib/pageLinks";
 import { categoryStatus } from "@/lib/pageStatus";
@@ -19,8 +20,19 @@ import { ShareButton } from "./ShareButton";
  * 推移グラフ・順位表・節ごとの試合・攻撃と守備のページの中身（spec 4 章「画面 1：セクションのページ」）。
  * 現行シーズン（/[category]/…）と過去シーズン（/seasons/…）で共通
  */
-export function CategoryPageBody({ data, section = "chart" }: { data: SeasonData; section?: Section }) {
+export function CategoryPageBody({
+  data,
+  section = "chart",
+  pastDatasets = {},
+}: {
+  data: SeasonData;
+  section?: Section;
+  /** 推移グラフの「過去と比較」の項目（URL の items）が使う、このページに無いデータ（AC149） */
+  pastDatasets?: Record<string, SeasonData>;
+}) {
   const page = SECTION_PAGES[section];
+  // 推移グラフの「過去と比較」。過去シーズンのデータはブラウザに送らず、ラインの値だけを渡す（AC148）
+  const pastView = section === "chart" ? pastViewOf(data) : null;
   // 散布図の「前季と比べる」（spec AC96）。前季の試合データはブラウザに送らず、点だけを渡す
   const previousSeason = previousSeasonOf(data.season);
   const previousScatter =
@@ -32,8 +44,7 @@ export function CategoryPageBody({ data, section = "chart" }: { data: SeasonData
       data={data}
       section={section}
       previousScatter={previousScatter}
-      // 推移グラフの「過去と比較」。過去シーズンのデータはブラウザに送らず、ラインの値だけを渡す（AC148）
-      pastView={section === "chart" ? pastViewOf(data) : null}
+      past={pastView ? { pastView, catalog: buildCatalog(), datasets: pastDatasets } : null}
       intro={
         <>
           {/* どのページにも共通の上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（AC135） */}
