@@ -41,7 +41,7 @@ function CupSide({ team, side }: { team: CupTeamView; side: "home" | "away" }) {
   return <MatchSide clubId={team.club?.clubId ?? team.teamId} club={team.club} side={side} href={team.href} name={team.name} />;
 }
 
-/** カップ戦の行（spec 4 章 ホームページ「カップ戦の試合」。スコア・名前は「カップ戦の共通の決まり」） */
+/** カップ戦の行（spec 4 章 日程・結果「カップ戦の試合」。スコア・名前は「カップ戦の共通の決まり」） */
 function CupRow({ row, withCup }: { row: DayCupRow; withCup: boolean }) {
   const time = formatKickoffTime(row.kickoff);
   return (
@@ -65,7 +65,7 @@ function AnyRow({ row }: { row: DayRow }) {
 const NO_CUP_ROWS: readonly DayCupRow[] = [];
 
 /**
- * ホームページの試合の一覧（spec 4 章「トップページ `/`（ホームページ）」）。
+ * 日程・結果の試合の一覧（spec 4 章「日程・結果 `/schedule`」）。
  * お気に入りはブラウザでしか分からないので、ここで一番上のまとまりに分ける
  */
 export function HomeDayMatches({ dayLabel, rows, cupRows = NO_CUP_ROWS }: Props) {

@@ -16,7 +16,7 @@ type Props = {
   matchDates: readonly string[];
 };
 
-/** ホームページ「日程・結果」（spec 4 章「トップページ `/`（ホームページ「日程・結果」）」） */
+/** 日程・結果のページの中身（spec 4 章「日程・結果 `/schedule`」） */
 export function HomeView({ today, selected, rows, cupRows, matchDates }: Props) {
   const prev = addDays(selected, -1);
   const next = addDays(selected, 1);
@@ -24,11 +24,9 @@ export function HomeView({ today, selected, rows, cupRows, matchDates }: Props) 
   return (
     <>
       <div className="home">
-        {/* サイトの入口として、何を見られる所かを見出しで伝える（AC142） */}
-        <h1>Jリーグ 勝ち点・順位推移</h1>
         {/* カレンダーのボタンは見出しの文字のすぐ右（AC100）。パネルは見出しの行の下に重ねる */}
         <div className="home-head">
-          <h2>日程・結果</h2>
+          <h1>日程・結果</h1>
           {/* 選んでいる日が変わったら、カレンダーの月をその日の月に戻す */}
           <HomeCalendar key={selected} selected={selected} today={today} matchDates={matchDates} />
         </div>
@@ -55,7 +53,7 @@ export function HomeView({ today, selected, rows, cupRows, matchDates }: Props) 
         </nav>
         {selected !== today ? (
           <p className="home-date-back">
-            <Link href="/">今日に戻る</Link>
+            <Link href={homeHref(today, today)}>今日に戻る</Link>
           </p>
         ) : null}
 

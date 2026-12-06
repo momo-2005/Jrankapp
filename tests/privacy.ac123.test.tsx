@@ -32,6 +32,7 @@ describe("AC123 プライバシーポリシーのページ", () => {
     expect(bodyOf("アクセス解析").textContent).toContain("Cookie は使いません");
     expect(bodyOf("ブラウザへの保存").textContent).toContain("localStorage");
     expect(bodyOf("ブラウザへの保存").textContent).toContain("sessionStorage");
+    expect(bodyOf("ブラウザへの保存").textContent).toContain("Cookie（jrank_home_league）");
   });
 
   it.each([
@@ -42,7 +43,7 @@ describe("AC123 プライバシーポリシーのページ", () => {
     ],
     [
       "ブラウザへの保存",
-      "お気に入りクラブとテーマ（ライト / ダーク）の設定を、お使いのブラウザの中（localStorage）に保存します。また、最後に開いたカテゴリと表示の条件を、そのタブを閉じるまでの間だけ（sessionStorage）保存します。どちらもサーバーには送りません。ブラウザのサイトデータを削除すると消えます。",
+      "お気に入りクラブとテーマ（ライト / ダーク）の設定を、お使いのブラウザの中（localStorage）に保存します。また、最後に開いたカテゴリと表示の条件を、そのタブを閉じるまでの間だけ（sessionStorage）保存します。どちらもサーバーには送りません。ブラウザのサイトデータを削除すると消えます。最初に開くリーグの設定は Cookie（jrank_home_league）に保存し、トップページを開いたときの行き先を決めるためだけにサーバーで読みます。",
     ],
     [
       "個人情報",

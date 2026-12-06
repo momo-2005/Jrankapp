@@ -76,7 +76,7 @@ describe("AC141 フッターのサイトマップ", () => {
     expect(g["過去のシーズン"][0]).toEqual(["2025", "/seasons/2025/j1"]);
     expect(g["過去のシーズン"].find(([name]) => name === "2021")).toEqual(["2021", "/seasons/2021/j2"]);
     expect(g["ほかのページ"]).toEqual([
-      ["日程・結果", "/"],
+      ["日程・結果", "/schedule"],
       ["データを比較", "/compare"],
       ["設定", "/settings"],
     ]);

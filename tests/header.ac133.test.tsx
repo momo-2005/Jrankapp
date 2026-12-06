@@ -46,7 +46,7 @@ describe("AC133 ヘッダーのナビゲーション", () => {
   it("960px 以上の /j2/standings：6 つのリンクがこの順に並び、「J2」だけが aria-current=true", () => {
     open("/j2/standings");
     expect(navLinks()).toEqual([
-      ["日程・結果", "/", null],
+      ["日程・結果", "/schedule", null],
       ["J1", "/j1", null],
       ["J2", "/j2", "true"],
       ["J3", "/j3", null],
@@ -61,7 +61,7 @@ describe("AC133 ヘッダーのナビゲーション", () => {
     ["/seasons/2025/j2/results", [["J2", "true"]]],
     ["/cups/acle/seasons/2024-2025", [["カップ戦", "true"]]],
     ["/cups/emperors", [["カップ戦", "page"]]],
-    ["/", [["日程・結果", "page"]]],
+    ["/schedule", [["日程・結果", "page"]]],
     ["/compare", [["データを比較", "page"]]],
     ["/settings", []],
     ["/privacy", []],

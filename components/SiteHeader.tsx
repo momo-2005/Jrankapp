@@ -93,10 +93,13 @@ export function SiteHeader() {
             <span className="visually-hidden">{label}</span>
           </button>
         ) : null}
-        <Link href="/" className="site-title">
+        {/* `/` は Proxy が人ごとの「最初に開くリーグ」へ移すので、画面内の遷移（プリフェッチ・ルーターのキャッシュ）を使わず、
+            毎回サーバーに聞く（設定を変えた直後に古いリーグへ移らないように。AC144） */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/" className="site-title">
           <SiteIcon />
           TableTrace
-        </Link>
+        </a>
         {/* サーバーの描画は広い画面として描く。狭い画面では、読み込んだ直後も CSS で隠す */}
         {narrow ? null : (
           <>

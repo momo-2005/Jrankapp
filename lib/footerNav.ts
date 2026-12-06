@@ -35,7 +35,7 @@ export function footerGroups(): FooterGroup[] {
     {
       title: "ほかのページ",
       links: [
-        { label: "日程・結果", href: "/" },
+        { label: "日程・結果", href: "/schedule" },
         { label: "データを比較", href: "/compare" },
         { label: "設定", href: "/settings" },
       ],

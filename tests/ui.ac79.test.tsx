@@ -7,7 +7,7 @@ const replace = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ replace }), usePathname: () => "/" }));
 vi.mock("next/server", () => ({ connection: vi.fn(async () => {}) }));
 
-const { default: Home } = await import("@/app/page");
+const { default: Home } = await import("@/app/schedule/page");
 
 /** 2026-11-20 19:30（JST） */
 const NOW = new Date("2026-11-20T10:30:00Z");
@@ -31,14 +31,14 @@ describe("AC79 ホームページと日付の切り替え", () => {
     window.localStorage.clear();
   });
 
-  it("/ を開いてもリダイレクトされず、見出し（すぐ右にカレンダー）・日付の切り替え・試合の一覧 がこの順に出る", async () => {
+  it("/schedule を開くと、見出し h1（すぐ右にカレンダー）・日付の切り替え・試合の一覧 がこの順に出る", async () => {
     const { container } = await open();
     expect(replace).not.toHaveBeenCalled();
-    expect(screen.getByRole("heading", { level: 2, name: "日程・結果" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "日程・結果" })).toBeInTheDocument();
 
     const home = container.querySelector(".home")!;
     const order = [
-      home.querySelector(".home-head h2"),
+      home.querySelector(".home-head h1"),
       dateNav(),
       screen.getByRole("heading", { level: 2, name: "11/20(金)の試合" }),
     ];
@@ -55,18 +55,18 @@ describe("AC79 ホームページと日付の切り替え", () => {
     const nav = dateNav();
     expect(nav.querySelector(".home-date-current")).toHaveTextContent("2026/11/20(金)今日");
     const prev = within(nav).getByRole("link", { name: "前の日 11/19(木)" });
-    expect(prev).toHaveAttribute("href", "/?date=2026-11-19");
+    expect(prev).toHaveAttribute("href", "/schedule?date=2026-11-19");
     expect(prev).toHaveTextContent("‹ 11/19(木)");
-    expect(within(nav).getByRole("link", { name: "次の日 11/21(土)" })).toHaveAttribute("href", "/?date=2026-11-21");
+    expect(within(nav).getByRole("link", { name: "次の日 11/21(土)" })).toHaveAttribute("href", "/schedule?date=2026-11-21");
     expect(screen.queryByRole("link", { name: "今日に戻る" })).toBeNull();
   });
 
-  it("/?date=2026-11-21：「今日」の印が無く、前の日のリンク先は /、「今日に戻る」がある", async () => {
+  it("/schedule?date=2026-11-21：「今日」の印が無く、前の日のリンク先は /schedule、「今日に戻る」がある", async () => {
     await open("2026-11-21");
     const nav = dateNav();
     expect(nav.querySelector(".home-date-current")).toHaveTextContent(/^2026\/11\/21\(土\)$/);
-    expect(within(nav).getByRole("link", { name: "前の日 11/20(金)" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "今日に戻る" })).toHaveAttribute("href", "/");
+    expect(within(nav).getByRole("link", { name: "前の日 11/20(金)" })).toHaveAttribute("href", "/schedule");
+    expect(screen.getByRole("link", { name: "今日に戻る" })).toHaveAttribute("href", "/schedule");
   });
 
   it.each(["2026-02-30", "abc", "9999-12-31", "0100-01-01"])("date=%s のときは今日として出る", async (date) => {
@@ -74,9 +74,9 @@ describe("AC79 ホームページと日付の切り替え", () => {
     expect(dateNav().querySelector(".home-date-current")).toHaveTextContent("2026/11/20(金)今日");
   });
 
-  it("/?date=2026-12-31 の次の日は /?date=2027-01-01", async () => {
+  it("/schedule?date=2026-12-31 の次の日は /schedule?date=2027-01-01", async () => {
     await open("2026-12-31");
-    expect(within(dateNav()).getByRole("link", { name: "次の日 1/1(金)" })).toHaveAttribute("href", "/?date=2027-01-01");
+    expect(within(dateNav()).getByRole("link", { name: "次の日 1/1(金)" })).toHaveAttribute("href", "/schedule?date=2027-01-01");
   });
 
   it("「順位推移を見る」の見出しと J1・J2・J3 へのリンクの欄は無い", async () => {

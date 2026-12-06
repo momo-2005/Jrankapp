@@ -704,7 +704,7 @@ button {
   margin: 0 0 16px;
 }
 
-/* ホームページ（spec 4 章「トップページ `/`（ホームページ）」） */
+/* 日程・結果（spec 4 章「日程・結果 `/schedule`」） */
 .home-section {
   margin: 0 0 40px;
 }
@@ -728,7 +728,7 @@ button {
   margin: 8px 0 24px;
 }
 
-.home-head h2 {
+.home-head h1 {
   margin: 0;
 }
 
@@ -1286,7 +1286,7 @@ tr.favorite td {
   line-height: 1.2;
 }
 
-/* 画面 6 のラウンドの切り替え（AC114）：見た目はホームページの日付の切り替え（.home-date-*）を使い、
+/* 画面 6 のラウンドの切り替え（AC114）：見た目は日程・結果の日付の切り替え（.home-date-*）を使い、
    ボタンをリンクと同じに見せる。ラウンドの名前は長いことがあるので折り返す */
 button.home-date-step {
   border: 0;
@@ -1307,7 +1307,7 @@ button.home-date-step {
 .cup-round-nav .home-date-current {
   white-space: normal;
   text-align: center;
-  /* h2 の字間の詰め（全体の h2 の決まり）は掛けず、ホームページの日付と同じにする */
+  /* h2 の字間の詰め（全体の h2 の決まり）は掛けず、日程・結果の日付と同じにする */
   letter-spacing: normal;
 }
 
@@ -2448,6 +2448,12 @@ button.result-badge:focus-visible {
   min-height: 48px;
   padding: 0 16px;
   cursor: pointer;
+}
+
+.settings-note {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
 }
 
 .settings-option + .settings-option {

@@ -46,6 +46,9 @@ export function cupDescription(cupLabel: string, season: string): string {
   return `${cupLabel} ${seasonLabel(season)} のラウンドごとの試合と結果。`;
 }
 
+/** 日程・結果 `/schedule` の説明文（spec「全画面共通：検索エンジン向けの情報」。AC145） */
+export const SCHEDULE_DESCRIPTION = "J1・J2・J3 とカップ戦の、日ごとの試合の予定と結果。お気に入りクラブの試合を一番上に出します。";
+
 /** `<meta name="description">`・`og:description`・`twitter:description` に同じ文を入れる */
 export function descriptionMetadata(description: string): Pick<Metadata, "description" | "openGraph" | "twitter"> {
   return { description, openGraph: { description }, twitter: { description } };

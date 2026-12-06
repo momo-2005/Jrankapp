@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   // og:image などを絶対 URL にするための土台（spec 4 章「全画面共通：共有」）
   metadataBase: new URL(siteUrl()),
   title: "TableTrace｜Jリーグ 勝ち点・順位推移",
-  // 下に説明文の無いページ（ホームページ・設定など）の既定（spec「全画面共通：検索エンジン向けの情報」。AC120）
+  // 下に説明文の無いページ（設定など）の既定（spec「全画面共通：検索エンジン向けの情報」。AC120）
   ...descriptionMetadata(DEFAULT_DESCRIPTION),
 };
 

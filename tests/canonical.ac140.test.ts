@@ -2,7 +2,7 @@
 import type { Metadata } from "next";
 import { describe, expect, it } from "vitest";
 import { metadata as layoutMetadata } from "@/app/layout";
-import { metadata as homeMetadata } from "@/app/page";
+import { metadata as homeMetadata } from "@/app/schedule/page";
 import { metadata as notFoundMetadata } from "@/app/not-found";
 import { metadata as privacyMetadata } from "@/app/privacy/page";
 import { metadata as settingsMetadata } from "@/app/settings/page";
@@ -36,11 +36,9 @@ describe("AC140 正規の URL", () => {
     expect(canonicalOf(notFoundMetadata)).toBeUndefined();
   });
 
-  it("ホームページは `/`（?date= は付けない）。layout の title・description は消さない", () => {
+  it("日程・結果は `/schedule`（?date= は付けない。AC145）", () => {
     const home: Metadata = homeMetadata;
-    expect(canonicalOf(home)).toBe("/");
-    expect(home.title).toBeUndefined();
-    expect(home.description).toBeUndefined();
+    expect(canonicalOf(home)).toBe("/schedule");
   });
 
   it("/j1?view=rank&clubs=a は /j1", async () => {

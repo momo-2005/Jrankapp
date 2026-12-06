@@ -14,12 +14,12 @@ afterEach(() => {
 describe("AC119 サイトマップ", () => {
   const paths = listSitePaths();
 
-  it("先頭は / ・ /compare ・ /privacy、次に J1 のページ（推移グラフ・順位表・節ごとの試合・攻撃と守備のうち置くもの・対戦表）、J1 の最初のクラブ", () => {
+  it("先頭は /schedule ・ /compare ・ /privacy、次に J1 のページ（推移グラフ・順位表・節ごとの試合・攻撃と守備のうち置くもの・対戦表）、J1 の最初のクラブ", () => {
     const j1 = getSeason("j1");
     const j1Pages = availablePages(j1).map((page) => pagePath(page, j1.season, "j1"));
     expect(j1Pages[0]).toBe("/j1");
     expect(j1Pages.at(-1)).toBe("/j1/results");
-    const head = ["/", "/compare", "/privacy", ...j1Pages, `/j1/clubs/${j1.clubs[0].clubId}`];
+    const head = ["/schedule", "/compare", "/privacy", ...j1Pages, `/j1/clubs/${j1.clubs[0].clubId}`];
     expect(paths.slice(0, head.length)).toEqual(head);
   });
 
@@ -86,7 +86,7 @@ describe("AC119 サイトマップ", () => {
       ...pages.cup.generateStaticParams().map((p) => `/cups/${p.cupId}`),
       ...pages.pastCup.generateStaticParams().map((p) => `/cups/${p.cupId}/seasons/${p.season}`),
     ];
-    const expected = new Set(["/", "/compare", "/privacy", ...fromPages]);
+    const expected = new Set(["/schedule", "/compare", "/privacy", ...fromPages]);
     expect(new Set(paths)).toEqual(expected);
   });
 

@@ -5,7 +5,7 @@ export type NavItem = { label: string; href: string };
 
 /** ナビゲーションの項目（この順に並べる）。J1・J2・J3 は現行シーズンの推移グラフのページ */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { label: "日程・結果", href: "/" },
+  { label: "日程・結果", href: "/schedule" },
   ...CATEGORIES.map((category) => ({ label: category.toUpperCase(), href: `/${category}` })),
   { label: "カップ戦", href: "/cups/emperors" },
   { label: "データを比較", href: "/compare" },

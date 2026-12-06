@@ -82,9 +82,12 @@ export function formatDayLong(key: string): string {
   return `${y}/${formatDayShort(key)}`;
 }
 
-/** その日のホームページの URL（今日ならクエリを付けない） */
+/** 日程・結果のページ（spec 4 章「日程・結果 `/schedule`」。AC145） */
+export const SCHEDULE_PATH = "/schedule";
+
+/** その日の日程・結果のページの URL（今日ならクエリを付けない） */
 export function homeHref(key: string, today: string): string {
-  return key === today ? "/" : `/?date=${key}`;
+  return key === today ? SCHEDULE_PATH : `${SCHEDULE_PATH}?date=${key}`;
 }
 
 const kickoffTime = new Intl.DateTimeFormat("ja-JP", {

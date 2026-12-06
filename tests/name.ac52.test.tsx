@@ -51,14 +51,14 @@ describe("AC52 サイト名 TableTrace", () => {
     expect(compareCsv([]).filename).toBe("tabletrace_compare.csv");
   });
 
-  it("画面・タイトル・ファイル名を作るコードに Jrank は残っていない（保存キーの jrank: を除く）", () => {
+  it("画面・タイトル・ファイル名を作るコードに Jrank は残っていない（保存キーの jrank: と Cookie 名 jrank_home_league を除く）", () => {
     const hits = ["app", "components", "lib"]
       .flatMap((dir) => readdirSync(dir, { recursive: true, encoding: "utf8" }).map((f) => path.join(dir, f)))
       .filter((f) => /\.tsx?$/.test(f))
       .flatMap((f) =>
         readFileSync(f, "utf8")
           .split("\n")
-          .map((line, i) => ({ where: `${f}:${i + 1}`, line: line.replace(/jrank:/g, "") }))
+          .map((line, i) => ({ where: `${f}:${i + 1}`, line: line.replace(/jrank:|jrank_home_league/g, "") }))
           .filter(({ line }) => /jrank/i.test(line))
           .map(({ where }) => where),
       );

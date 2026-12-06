@@ -40,7 +40,7 @@ export function MenuIcon() {
   );
 }
 
-/** カレンダーの枠と日付の点（ホームページ「日程・結果」の入口と、カレンダーのボタン） */
+/** カレンダーの枠と日付の点（日程・結果のカレンダーのボタン） */
 export function CalendarIcon() {
   return (
     <Icon>

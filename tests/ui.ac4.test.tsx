@@ -24,22 +24,14 @@ vi.mock("@/lib/data", () => ({
   findClub: (d: { clubs: { clubId: string }[] }, id: string) => d.clubs.find((c) => c.clubId === id),
 }));
 
-const { default: Home } = await import("@/app/page");
 const { default: CategoryPage } = await import("@/app/[category]/page");
 // 順位表は別のページ（spec「画面 1：セクションのページ」）
 const { default: StandingsPage } = await import("@/app/[category]/standings/page");
 
 const params = (category: string) => ({ params: Promise.resolve({ category }) }) as never;
 
-// AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る。/ はリダイレクトせずホームページを出す（AC79）
+// AC4：/j2 を開くと J2 のデータにあるクラブだけがグラフ・クラブ選択パネル・順位表に出る（/ の行き先は AC144）
 describe("AC4 カテゴリ切り替え", () => {
-  it("/ はリダイレクトせず、ホームページを出す", async () => {
-    window.localStorage.clear();
-    render(await Home({ searchParams: Promise.resolve({}) } as never));
-    expect(replace).not.toHaveBeenCalled();
-    expect(screen.getByRole("heading", { level: 1, name: "Jリーグ 勝ち点・順位推移" })).toBeInTheDocument();
-  });
-
   it("/j2 ではクラブ選択パネルに、/j2/standings では順位表に J2 のクラブだけが出る", async () => {
     render(await CategoryPage(params("j2")));
     const j2Ids = FIXTURES.j2.clubs.map((c) => c.clubId);

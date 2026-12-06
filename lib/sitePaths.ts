@@ -23,7 +23,7 @@ function categoryPagePaths(data: SeasonData, base?: string): string[] {
  * リダイレクトするだけの URL（/cups など）と /settings は入れない
  */
 export function listSitePaths(): string[] {
-  const paths = ["/", "/compare", "/privacy"];
+  const paths = ["/schedule", "/compare", "/privacy"];
 
   for (const category of CATEGORIES) {
     paths.push(...categoryPagePaths(getSeason(category)));
@@ -52,7 +52,8 @@ export function listSitePaths(): string[] {
 
 /** 一覧には入れないが、ページがある（またはリダイレクトする）URL */
 function extraKnownPaths(): string[] {
-  const extra = ["/settings", "/cups"];
+  // `/` は最初に開くリーグへリダイレクトするだけ（AC144）
+  const extra = ["/", "/settings", "/cups"];
   // 現行シーズンを [season] に入れた URL は、現行シーズンの URL へリダイレクトする（spec 4 章「URL とシーズン」）
   for (const category of CATEGORIES) {
     const base = `/seasons/${SEASON}/${category}`;
