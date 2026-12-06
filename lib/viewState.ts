@@ -35,12 +35,6 @@ export type Section = (typeof SECTIONS)[number];
 /** 以前の「次節」のタブ（`section=next`）。今は「節ごとの試合」（results）にまとめた */
 export const LEGACY_NEXT_SECTION = "next";
 
-/** 以前の URL のクエリ `section` の値 → セクション（`next` は `results` として読む）。知らない値は undefined */
-export function sectionOf(value: string | null): Section | undefined {
-  if (value === LEGACY_NEXT_SECTION) return "results";
-  return SECTIONS.find((s) => s === value);
-}
-
 /**
  * 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字）。
  * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く

@@ -1,4 +1,5 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { legacySectionRedirect } from "@/lib/legacySection";
 import { isKnownPath } from "@/lib/sitePaths";
 
 /**
@@ -13,6 +14,9 @@ export const NOT_FOUND_PATH = "/404/not/found";
  * ページの描画（ストリーミング）が始まる前に URL を確かめる
  */
 export function proxy(request: NextRequest): NextResponse {
+  // 以前の ?section= 付きの URL は、新しいセクションのページへ恒久的なリダイレクト（AC137）
+  const legacy = legacySectionRedirect(request.nextUrl.pathname, request.nextUrl.search);
+  if (legacy !== null) return NextResponse.redirect(new URL(legacy, request.url), 308);
   if (isKnownPath(request.nextUrl.pathname)) return NextResponse.next();
   return NextResponse.rewrite(new URL(NOT_FOUND_PATH, request.url), { status: 404 });
 }
