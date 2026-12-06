@@ -9,10 +9,10 @@ import {
   type KeyboardEvent,
   type ReactNode,
 } from "react";
-import type { ProgressMode } from "@/lib/chart";
+import type { PastView } from "@/lib/pastView";
 import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
-import { comparePath, MAX_COMPARE_ITEMS } from "@/lib/compare";
+import { MAX_COMPARE_ITEMS, serializeCompareState } from "@/lib/compare";
 import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
@@ -21,7 +21,16 @@ import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { finalRound, nextRound } from "@/lib/nextRound";
 import { getSearch, getServerSearch, subscribeSearch, URL_CHANGE } from "@/lib/urlSearch";
-import { lastQueryKey, parseViewState, serializeViewState, type Section, type ViewState } from "@/lib/viewState";
+import {
+  chartModeOf,
+  defaultSelection,
+  lastQueryKey,
+  parseViewState,
+  serializeViewState,
+  type GraphView,
+  type Section,
+  type ViewState,
+} from "@/lib/viewState";
 import { AttackDefenseChart } from "./AttackDefenseChart";
 import type { PreviousAttackDefense } from "@/lib/attackDefense";
 import { ClubSelector } from "./ClubSelector";
@@ -30,10 +39,11 @@ import { ProgressChart } from "./ProgressChart";
 import { RoundResults } from "./RoundResults";
 import { StandingsTable } from "./StandingsTable";
 
-const MODES: { mode: ProgressMode; label: string }[] = [
+const ALL_MODES: { mode: GraphView; label: string }[] = [
   { mode: "points", label: "勝ち点推移" },
   { mode: "rank", label: "順位推移" },
   { mode: "gap", label: "首位との差" },
+  { mode: "past", label: "過去と比較" },
 ];
 
 /**
@@ -56,17 +66,22 @@ type Props = {
   outro?: ReactNode;
   /** 散布図の「前季と比べる」に使う前季の点（サーバー側で計算。spec AC96）。null・省略時はボタンを出さない */
   previousScatter?: PreviousAttackDefense | null;
+  /** 推移グラフの「過去と比較」の中身（サーバー側で計算。AC148）。null・省略時はタブを出さない */
+  pastView?: PastView | null;
 };
 
-export function CategoryView({ data, section = "chart", intro, outro, previousScatter = null }: Props) {
+export function CategoryView({ data, section = "chart", intro, outro, previousScatter = null, pastView = null }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const clubIds = useMemo(() => data.clubs.map((c) => c.clubId), [data]);
   const basePath = categoryPath(data.season, data.category);
+  // 「過去と比較」を使えるとき（現行シーズンで、出せるラインがあるとき）だけタブを出す（AC148）
+  const past = useMemo(() => (pastView ? { leaderId: pastView.leaderId } : null), [pastView]);
+  const MODES = past ? ALL_MODES : ALL_MODES.filter((m) => m.mode !== "past");
   // グラフの種類・クラブ選択・強調の固定は URL のクエリが正（spec 4 章 画面 1）。
   // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
   // そのページで使うクエリだけを読む（推移グラフは view・clubs・focus、順位表は table。spec「画面 1：セクションのページ」）
-  const { mode, selected, pinned, table } = useMemo(() => pageViewState(parseViewState(search, clubIds), section, clubIds), [search, clubIds, section]);
+  const { mode, selected, pinned, table } = useMemo(() => pageViewState(parseViewState(search, clubIds, past), section, clubIds), [search, clubIds, section, past]);
   // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
   const tableProgress = useMemo(
     () => (table === "all" ? progress : computeProgress(data, table)),
@@ -100,17 +115,17 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
 
   const writeState = (patch: Partial<ViewState>) => {
     // 描画時点ではなく今の URL を土台にし、続けて呼ばれても前の変更を消さない
-    const next = { ...pageViewState(parseViewState(window.location.search, clubIds), section, clubIds), ...patch };
+    const next = { ...pageViewState(parseViewState(window.location.search, clubIds, past), section, clubIds), ...patch };
     // 固定中のクラブの線が消えたら固定を解除する（spec 4 章 画面 1）
     if (next.pinned !== null && !next.selected.has(next.pinned)) next.pinned = null;
-    const query = serializeViewState(next, clubIds);
+    const query = serializeViewState(next, clubIds, past);
     // 操作のたびに履歴を増やさない
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
     window.dispatchEvent(new Event(URL_CHANGE));
   };
 
   // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、推移グラフのページの状態（view・clubs・focus）を覚えておく（spec 4 章 画面 3）
-  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds);
+  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds, past);
   useEffect(() => {
     if (section !== "chart") return;
     try {
@@ -120,7 +135,13 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     }
   }, [data.category, data.season, currentQuery, section]);
 
-  const setMode = (next: ProgressMode) => writeState({ mode: next });
+  // 「過去と比較」との切り替えでは、クラブの選択をそのグラフの初め（首位だけ／全クラブ）に戻し、固定を解除する（AC148）
+  const setMode = (next: GraphView) =>
+    writeState(
+      (next === "past") === (mode === "past")
+        ? { mode: next }
+        : { mode: next, selected: defaultSelection(next, clubIds, past), pinned: null },
+    );
   const setTable = (next: StandingsTableKind) => writeState({ table: next });
 
   /** このページのセクションのときだけ中身を描く（ほかのセクションは別のページ。HTML にも入れない） */
@@ -151,6 +172,13 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     .filter((row) => selected.has(row.clubId))
     .map((row) => ({ season: data.season, category: data.category, clubId: row.clubId }));
   const canCompare = compareItems.length >= 1 && compareItems.length <= MAX_COMPARE_ITEMS;
+  // 「過去と比較」のときは、ラインも比較ページに入れる（AC148）
+  const pastLines = mode === "past" && pastView ? pastView.lines : [];
+  const compareHref = `/compare${serializeCompareState(
+    compareItems,
+    "points",
+    pastLines.map((line) => ({ category: data.category, rank: line.rank })),
+  )}`;
 
   return (
     <>
@@ -190,16 +218,26 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
                   role="tabpanel"
                   aria-labelledby={`tab-${mode}`}
                 >
-                  <ProgressChart
-                    progress={progress}
-                    clubs={shownClubs}
-                    mode={mode}
-                    clubCount={data.clubs.length}
-                    highlightedClubId={highlighted}
-                    onHighlight={setHovered}
-                    onSelectClub={togglePin}
-                    favoriteClubIds={favorites}
-                  />
+                  <div className="progress-main">
+                    <ProgressChart
+                      progress={progress}
+                      clubs={shownClubs}
+                      mode={chartModeOf(mode)}
+                      pastLines={pastLines}
+                      clubCount={data.clubs.length}
+                      highlightedClubId={highlighted}
+                      onHighlight={setHovered}
+                      onSelectClub={togglePin}
+                      favoriteClubIds={favorites}
+                    />
+                    {pastView && pastLines.length > 0 ? (
+                      <p className="past-view-note">
+                        点線は、過去のシーズン（{pastView.seasons.join("・")}）に最終{pastLines.map((l) => l.rank).join("・")}
+                        位だったクラブの、節ごとの勝ち点の平均です。
+                        {canCompare ? <Link href={compareHref}>比較ページで、昨季のクラブやほかのリーグとも比べる</Link> : null}
+                      </p>
+                    ) : null}
+                  </div>
                   <ClubSelector
                     basePath={basePath}
                     clubs={data.clubs}
@@ -269,7 +307,7 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
             </button>
             {progress.length > 0 ? (
               canCompare ? (
-                <Link href={comparePath(compareItems)}>選択中のクラブを比較</Link>
+                <Link href={compareHref}>選択中のクラブを比較</Link>
               ) : (
                 <>
                   <span className="link-disabled" aria-disabled="true">

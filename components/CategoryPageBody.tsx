@@ -3,6 +3,7 @@ import { previousAttackDefense } from "@/lib/attackDefense";
 import { getAnySeason } from "@/lib/data";
 import { categorySwitchHrefs, seasonSwitchHrefs } from "@/lib/pageLinks";
 import { categoryStatus } from "@/lib/pageStatus";
+import { pastViewOf } from "@/lib/pastView";
 import { pageHeading, SECTION_PAGES } from "@/lib/sections";
 import { previousSeasonOf } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
@@ -31,6 +32,8 @@ export function CategoryPageBody({ data, section = "chart" }: { data: SeasonData
       data={data}
       section={section}
       previousScatter={previousScatter}
+      // 推移グラフの「過去と比較」。過去シーズンのデータはブラウザに送らず、ラインの値だけを渡す（AC148）
+      pastView={section === "chart" ? pastViewOf(data) : null}
       intro={
         <>
           {/* どのページにも共通の上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（AC135） */}

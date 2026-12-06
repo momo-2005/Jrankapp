@@ -8,7 +8,7 @@ import { seasonFor } from "./uiFixture";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 // 散布図の「前季と比べる」（AC96）の前季のデータは無いものとする
-vi.mock("@/lib/data", () => ({ getAnySeason: () => undefined }));
+vi.mock("@/lib/data", () => ({ getAnySeason: () => undefined, getPastSeasonsOf: () => [] }));
 
 const toggle = () => screen.getByRole("button", { name: "共有" });
 const list = () => screen.queryByRole("list", { name: "共有の方法" });

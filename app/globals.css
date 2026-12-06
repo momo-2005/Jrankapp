@@ -675,6 +675,12 @@ button {
     min-width: 0;
     padding: 9px 12px;
   }
+
+  /* グラフ切り替えタブは 4 つを 1 行に収める（AC148） */
+  .progress .tabs .tab {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
 }
 
 /* セクションタブ（spec 4 章「画面 1：セクションのページ」。AC135）。カテゴリタブのすぐ下に横 1 列で並べ、
@@ -1032,6 +1038,22 @@ button {
   .progress-body {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* グラフと「過去と比較」の説明文（AC148）。グリッドの左の列に一緒に入れる */
+.progress-main {
+  min-width: 0;
+}
+
+.past-view-note {
+  margin: 8px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+
+.past-view-note a {
+  display: inline-block;
+  margin-top: 4px;
 }
 
 .chart {

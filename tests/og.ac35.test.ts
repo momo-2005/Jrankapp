@@ -11,6 +11,7 @@ vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: string) => DATA[`2026-2027:${c}`],
   getPastSeason: (s: string, c: string) => DATA[`${s}:${c}`],
+  getPastSeasonsOf: () => [],
   getAnySeason: (s: string, c: string) => DATA[`${s}:${c}`],
   findClub: (d: SeasonData, id: string) => d.clubs.find((c) => c.clubId === id),
 }));

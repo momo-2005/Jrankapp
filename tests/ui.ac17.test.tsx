@@ -22,6 +22,7 @@ vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: "j1" | "j2" | "j3") => FIXTURES[c],
   getPastSeason: (s: string, c: string) => PAST[s]?.[c],
+  getPastSeasonsOf: () => [],
   // 散布図の「前季と比べる」（AC96）の前季のデータ
   getAnySeason: (s: string, c: string) => PAST[s]?.[c],
   getAllSeasons: () => [...Object.values(FIXTURES), ...Object.values(PAST).flatMap((byCategory) => Object.values(byCategory))],

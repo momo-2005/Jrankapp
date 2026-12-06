@@ -21,6 +21,7 @@ vi.mock("@/lib/data", () => ({
   // 散布図の「前季と比べる」（AC96）の前季のデータ。このテストでは前季なし
   getAnySeason: () => undefined,
   getAllSeasons: () => [FIXTURES.j1, FIXTURES.j2, FIXTURES.j3],
+  getPastSeasonsOf: () => [],
   findClub: (d: { clubs: { clubId: string }[] }, id: string) => d.clubs.find((c) => c.clubId === id),
 }));
 

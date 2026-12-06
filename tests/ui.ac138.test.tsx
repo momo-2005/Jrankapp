@@ -29,6 +29,7 @@ vi.mock("@/lib/data", () => ({
   isCategory: (v: string) => v === "j1" || v === "j2" || v === "j3",
   getSeason: (c: string) => CURRENT[c],
   getPastSeason: (s: string, c: string) => PAST[s]?.[c],
+  getPastSeasonsOf: () => [],
   getAnySeason: (s: string, c: string) => (s === SEASON ? CURRENT[c] : PAST[s]?.[c]),
 }));
 

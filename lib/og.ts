@@ -9,7 +9,8 @@ import { seasonLabel } from "./seasons";
 import { siteUrl } from "./site";
 import { computeProgress } from "./standings";
 import type { SeasonData } from "./types";
-import { parseViewState } from "./viewState";
+import { pastViewOf, pastViewOption } from "./pastView";
+import { chartModeOf, parseViewState } from "./viewState";
 
 export const OG_SIZE = { width: 1200, height: 630 } as const;
 export const OG_FOOTER = "TableTrace｜データ提供：TheSportsDB";
@@ -49,7 +50,8 @@ function categoryCard(data: SeasonData, q: Query): OgCard {
   // view・clubs の知らない値は画面 1 と同じく無視する
   const search = new URLSearchParams();
   for (const key of ["view", "clubs"]) if (q.get(key) !== null) search.set(key, q.get(key)!);
-  const { mode, selected } = parseViewState(`?${search}`, clubIds);
+  const { mode: view, selected } = parseViewState(`?${search}`, clubIds);
+  const mode = chartModeOf(view);
   const progress = computeProgress(data);
   const lines = data.clubs
     .filter((c) => selected.has(c.clubId))
@@ -174,7 +176,11 @@ export function categoryOgPath(data: SeasonData, searchParams: SearchParams): st
     const value = first(searchParams[key]);
     if (value !== undefined) raw.set(key, value);
   }
-  const { mode, selected } = parseViewState(`?${raw}`, clubIds);
+  // 「過去と比較」は、表示中のクラブの勝ち点推移の画像にする（ラインは入れない。spec 4 章 画面 1。AC148）
+  // 過去シーズンの計算は重いので、view=past のときだけ行う
+  const past = raw.get("view") === "past" ? pastViewOption(pastViewOf(data)) : null;
+  const { mode: view, selected } = parseViewState(`?${raw}`, clubIds, past);
+  const mode = chartModeOf(view);
   const q = new URLSearchParams({ page: "category", season: data.season, category: data.category });
   if (mode !== "points") q.set("view", mode);
   if (clubIds.some((id) => !selected.has(id))) q.set("clubs", clubIds.filter((id) => selected.has(id)).join(","));
