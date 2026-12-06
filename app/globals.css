@@ -1424,6 +1424,18 @@ button.home-date-step {
   min-width: 0;
 }
 
+/* 狭い画面のクラブ選択パネルの開閉ボタン（AC143） */
+.club-selector-toggle {
+  margin-top: 12px;
+}
+
+@media (max-width: 759px) {
+  /* 初めは閉じておく。JS が動く前（サーバーの描画）でも隠れるよう CSS でも指定する */
+  .club-selector:not([data-open="true"]) {
+    display: none;
+  }
+}
+
 .club-selector legend {
   font-size: 0.75rem;
   font-weight: 600;
