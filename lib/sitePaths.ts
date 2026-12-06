@@ -2,7 +2,20 @@ import { PAST_SEASONS, SEASON } from "./config";
 import { getCupData } from "./cupData";
 import { CUPS } from "./cups";
 import { getPastSeason, getSeason } from "./data";
-import { CATEGORIES, CUP_IDS } from "./types";
+import { availablePages } from "./sections";
+import { pagePath } from "./seasons";
+import { CATEGORIES, CUP_IDS, type SeasonData } from "./types";
+
+/**
+ * 1 つのシーズン・カテゴリのページ：推移グラフ・順位表・節ごとの試合・攻撃と守備（置く条件を満たすものだけ）・対戦表の順。
+ * base を渡すと、`/{category}` の代わりにその前置きを付ける（現行シーズンを /seasons/ に入れた URL 用）
+ */
+function categoryPagePaths(data: SeasonData, base?: string): string[] {
+  return availablePages(data).map((page) => {
+    const path = pagePath(page, data.season, data.category);
+    return base === undefined ? path : `${base}${path.slice(`/${data.category}`.length)}`;
+  });
+}
 
 /**
  * サイトの URL の一覧（spec 5.13。sitemap.xml の中身）。
@@ -13,7 +26,7 @@ export function listSitePaths(): string[] {
   const paths = ["/", "/compare", "/privacy"];
 
   for (const category of CATEGORIES) {
-    paths.push(`/${category}`, `/${category}/results`);
+    paths.push(...categoryPagePaths(getSeason(category)));
     for (const club of getSeason(category).clubs) paths.push(`/${category}/clubs/${club.clubId}`);
   }
 
@@ -22,7 +35,7 @@ export function listSitePaths(): string[] {
       const data = getPastSeason(season, category);
       if (!data) continue;
       const base = `/seasons/${season}/${category}`;
-      paths.push(base, `${base}/results`);
+      paths.push(...categoryPagePaths(data));
       for (const club of data.clubs) paths.push(`${base}/clubs/${club.clubId}`);
     }
   }
@@ -43,7 +56,7 @@ function extraKnownPaths(): string[] {
   // 現行シーズンを [season] に入れた URL は、現行シーズンの URL へリダイレクトする（spec 4 章「URL とシーズン」）
   for (const category of CATEGORIES) {
     const base = `/seasons/${SEASON}/${category}`;
-    extra.push(base, `${base}/results`);
+    extra.push(...categoryPagePaths(getSeason(category), base));
     for (const club of getSeason(category).clubs) extra.push(`${base}/clubs/${club.clubId}`);
   }
   // 大会の現行シーズンを [season] に入れた URL も、/cups/{cupId} へリダイレクトする（画面 6）

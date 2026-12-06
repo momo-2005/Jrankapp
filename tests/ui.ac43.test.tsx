@@ -53,7 +53,7 @@ describe("AC43 試合の行の揃え", () => {
   ] as const;
 
   it.each(cases)("節ごとの試合の%s：各行は 日時 / ホーム / スコア・vs / アウェイ の 4 つの子要素がこの順に並ぶ", (_, move) => {
-    render(<CategoryView data={season()} />);
+    render(<CategoryView data={season()} section="results" />);
     move();
     const items = within(roundSection()).getAllByRole("listitem");
     expect(items.length).toBeGreaterThan(0);
@@ -69,7 +69,7 @@ describe("AC43 試合の行の揃え", () => {
 
   it("scheduled の行の「{順位}位・{勝ち点}点」はクラブ名と同じ欄の中に出る", () => {
     const data = season();
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="results" />);
     goFuture();
     const latest = new Map(computeStandings(data, 3).map((r) => [r.clubId, r]));
     const li = row(roundSection(), "r4-ab");

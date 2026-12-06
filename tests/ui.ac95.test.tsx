@@ -25,7 +25,7 @@ const points = (container: HTMLElement) => container.querySelector(".scatter-poi
 // AC95：散布図の見た目（モダン・ミニマル）
 describe("AC95 散布図の見た目（モダン・ミニマル）", () => {
   it("軸の線と目盛りの線が無く、目盛りの位置に --grid の格子がある", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     const fig = figure(container);
     expect(fig.querySelector(".recharts-cartesian-axis-line")).toBeNull();
     expect(fig.querySelector(".recharts-cartesian-axis-tick-line")).toBeNull();
@@ -36,14 +36,14 @@ describe("AC95 散布図の見た目（モダン・ミニマル）", () => {
   });
 
   it("軸の名前は「1試合平均得点 →」「1試合平均失点（少ない ↑）」", () => {
-    render(<CategoryView data={data()} />);
+    render(<CategoryView data={data()} section="scatter" />);
     const region = screen.getByRole("region", { name: "攻撃と守備" });
     expect(within(region).getByText("1試合平均得点 →")).toBeInTheDocument();
     expect(within(region).getByText("1試合平均失点（少ない ↑）")).toBeInTheDocument();
   });
 
   it("右上「攻守とも上位」の区画だけが --win・不透明度 0.06 で塗られる", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     const areas = [...figure(container).querySelectorAll(".quadrant path, path.quadrant")];
     expect(areas).toHaveLength(4);
     const filled = areas.filter((a) => a.getAttribute("fill") !== "none");
@@ -61,7 +61,7 @@ describe("AC95 散布図の見た目（モダン・ミニマル）", () => {
   });
 
   it("点にホバーすると is-hovering / is-hovered が付き、外れると外れる", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     expect(points(container)).not.toHaveClass("is-hovering");
     fireEvent.mouseEnter(pointOf(container, "a"));
     expect(points(container)).toHaveClass("is-hovering");
@@ -74,7 +74,7 @@ describe("AC95 散布図の見た目（モダン・ミニマル）", () => {
   });
 
   it("フォーカスでも同じく強調され、外れると戻る", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     fireEvent.focus(pointOf(container, "c"));
     expect(points(container)).toHaveClass("is-hovering");
     expect(pointOf(container, "c")).toHaveClass("is-hovered");

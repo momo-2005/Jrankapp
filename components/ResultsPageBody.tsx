@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { CATEGORY_LABELS } from "@/lib/config";
+import { categorySwitchHrefs, seasonSwitchHrefs } from "@/lib/pageLinks";
+import { categoryStatus } from "@/lib/pageStatus";
 import { cellKey, cellLabel, homeResult, resultsGrid } from "@/lib/results";
-import { categoryPath, clubPath, seasonLabel } from "@/lib/seasons";
+import { clubPath } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
-import { availableSections } from "@/lib/sections";
+import { availableSections, pageHeading } from "@/lib/sections";
 import { CategoryTabs } from "./CategoryTabs";
 import { PageSidebarLayout } from "./PageSidebarLayout";
 import { SeasonSelect } from "./SeasonSelect";
+import { SectionTabs } from "./SectionTabs";
+import { ShareButton } from "./ShareButton";
 
 /** 画面 5：対戦表（星取表）。現行シーズンと過去シーズンで共通 */
 export function ResultsPageBody({ data }: { data: SeasonData }) {
@@ -15,17 +18,17 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
   return (
     // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）
     <PageSidebarLayout season={data.season} category={data.category} sections={availableSections(data)} resultsCurrent>
-      <Link href={categoryPath(data.season, data.category)} className="back-link">
-        一覧へ戻る
-      </Link>
-      {/* 画面 1 と同じく、見出しの右にシーズン選択、その下にカテゴリタブ（spec 4 章 画面 5） */}
+      {/* 画面 1 のほかのページと同じ上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（spec 4 章 画面 5。AC135） */}
       <div className="page-head">
-        <h1>
-          {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} 対戦表
-        </h1>
-        <SeasonSelect season={data.season} category={data.category} page="results" />
+        <h1>{pageHeading("results", data.season, data.category)}</h1>
+        <div className="page-head-tools">
+          <SeasonSelect season={data.season} category={data.category} page="results" hrefs={seasonSwitchHrefs("results", data.category)} />
+          <ShareButton />
+        </div>
       </div>
-      <CategoryTabs season={data.season} current={data.category} page="results" />
+      <p className="page-status">{categoryStatus(data)}</p>
+      <CategoryTabs current={data.category} links={categorySwitchHrefs("results", data.season)} page="results" />
+      <SectionTabs data={data} current="results" />
       <section className="results-grid" aria-labelledby="results-caption">
         <p id="results-caption" className="results-note">
           行がホーム、列がアウェイ。色はホームから見た結果です

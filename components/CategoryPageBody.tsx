@@ -1,43 +1,53 @@
-import { CATEGORY_LABELS, SEASON } from "@/lib/config";
+import { SEASON } from "@/lib/config";
 import { previousAttackDefense } from "@/lib/attackDefense";
 import { getAnySeason } from "@/lib/data";
-import { previousSeasonOf, seasonLabel } from "@/lib/seasons";
+import { categorySwitchHrefs, seasonSwitchHrefs } from "@/lib/pageLinks";
+import { categoryStatus } from "@/lib/pageStatus";
+import { pageHeading, SECTION_PAGES } from "@/lib/sections";
+import { previousSeasonOf } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
+import type { Section } from "@/lib/viewState";
 import { CategoryTabs } from "./CategoryTabs";
 import { CategoryView } from "./CategoryView";
 import { SeasonReview } from "./SeasonReview";
 import { SeasonSelect } from "./SeasonSelect";
+import { SectionTabs } from "./SectionTabs";
 import { ShareButton } from "./ShareButton";
-import { categoryStatus } from "@/lib/pageStatus";
 
-/** 画面 1 の中身。現行シーズン（/[category]）と過去シーズン（/seasons/...）で共通 */
-export function CategoryPageBody({ data }: { data: SeasonData }) {
+/**
+ * 推移グラフ・順位表・節ごとの試合・攻撃と守備のページの中身（spec 4 章「画面 1：セクションのページ」）。
+ * 現行シーズン（/[category]/…）と過去シーズン（/seasons/…）で共通
+ */
+export function CategoryPageBody({ data, section = "chart" }: { data: SeasonData; section?: Section }) {
+  const page = SECTION_PAGES[section];
   // 散布図の「前季と比べる」（spec AC96）。前季の試合データはブラウザに送らず、点だけを渡す
   const previousSeason = previousSeasonOf(data.season);
-  const previousScatter = previousAttackDefense(data, previousSeason ? getAnySeason(previousSeason, data.category) : undefined);
+  const previousScatter =
+    section === "scatter"
+      ? previousAttackDefense(data, previousSeason ? getAnySeason(previousSeason, data.category) : undefined)
+      : null;
   return (
     <CategoryView
       data={data}
+      section={section}
       previousScatter={previousScatter}
       intro={
         <>
-          {/* 見出しの右にシーズン選択と共有のボタン（AC103）、その下にカテゴリタブ（Figma 01 カテゴリトップ / Overview） */}
+          {/* どのページにも共通の上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（AC135） */}
           <div className="page-head">
-            <h1>
-              {CATEGORY_LABELS[data.category]} {seasonLabel(data.season)} 勝ち点・順位推移
-            </h1>
+            <h1>{pageHeading(page, data.season, data.category)}</h1>
             <div className="page-head-tools">
-              <SeasonSelect season={data.season} category={data.category} />
+              <SeasonSelect season={data.season} category={data.category} page={page} hrefs={seasonSwitchHrefs(page, data.category)} />
               <ShareButton />
             </div>
           </div>
           <p className="page-status">{categoryStatus(data)}</p>
-          <CategoryTabs season={data.season} current={data.category} />
-          {/* 対戦表（画面 5）への入口はサイドバー（spec 4 章「全画面共通：サイドバー」） */}
-          {/* 振り返りは過去シーズンだけ（spec 4 章 画面 1） */}
-          {data.season !== SEASON ? <SeasonReview data={data} /> : null}
+          <CategoryTabs current={data.category} links={categorySwitchHrefs(page, data.season)} page={page} />
+          <SectionTabs data={data} current={page} />
         </>
       }
+      // 振り返りは過去シーズンの推移グラフのページだけで、中身の下のいちばん後ろ（spec「画面 1：セクションのページ」。AC139）
+      outro={section === "chart" && data.season !== SEASON ? <SeasonReview data={data} /> : null}
     />
   );
 }

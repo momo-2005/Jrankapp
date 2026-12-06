@@ -18,7 +18,7 @@ describe("AC6 節スライダー", () => {
   const data = seasonFor("j1");
 
   it("初期値は消化済みの最大節（第 3 節。第 4 節は未実施）", () => {
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     const slider = screen.getByRole("slider", { name: "表示する節" });
     expect(slider).toHaveValue("3");
     expect(slider).toHaveAttribute("max", "3");
@@ -33,7 +33,7 @@ describe("AC6 節スライダー", () => {
   });
 
   it.each([1, 2, 3])("第 %i 節に合わせると computeStandings の結果と一致する", (round) => {
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     fireEvent.change(screen.getByRole("slider", { name: "表示する節" }), { target: { value: String(round) } });
     expect(screen.getByRole("heading", { name: `第${round}節終了時点` })).toBeInTheDocument();
     const expected = computeStandings(data, round).map((r) => [r.clubId, r.rank, r.points]);
@@ -41,7 +41,7 @@ describe("AC6 節スライダー", () => {
   });
 
   it("第 2 節：勝ち点が同じ CC と DD は得失点差で DD が上（DD −1 / CC −2）", () => {
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     fireEvent.change(screen.getByRole("slider", { name: "表示する節" }), { target: { value: "2" } });
     // 手計算：CC は 1-1・1-3 で得失点差 −2、DD は 1-1・0-1 で −1
     expect(tableRows(container)).toEqual([
@@ -56,7 +56,7 @@ describe("AC6 節スライダー", () => {
 describe("試合結果が無いとき", () => {
   it("グラフの代わりに「まだ試合結果がありません」と表示する", () => {
     const data = { ...seasonFor("j1"), matches: [] };
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="chart" />);
     expect(screen.getByText("まだ試合結果がありません")).toBeInTheDocument();
     expect(screen.queryByRole("slider")).toBeNull();
   });

@@ -63,7 +63,7 @@ describe("AC24 お気に入りクラブ", () => {
 
   it("お気に入りの行は目立つ表示で「（お気に入り）」が読み上げられ、ほかの行は変わらない", () => {
     window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1bb"]));
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
 
     expect(row("j1bb")).toHaveClass("favorite");
     expect(within(row("j1bb")).getByText("（お気に入り）")).toHaveClass("visually-hidden");
@@ -94,7 +94,7 @@ describe("AC24 お気に入りクラブ", () => {
   });
 
   it("別のタブで変わったら（storage イベント）反映する", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     expect(row("j1cc")).not.toHaveClass("favorite");
 
     act(() => {
@@ -106,7 +106,8 @@ describe("AC24 お気に入りクラブ", () => {
 
   it.each([["{壊れた"], ['{"a":1}'], ['["J1AA", 3, "../x"]']])("壊れた値 %j ならお気に入りなしで表示する", (raw) => {
     window.localStorage.setItem(FAVORITES_KEY, raw);
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
+    expect(document.querySelectorAll("tr[data-club-id]").length).toBeGreaterThan(0);
     expect(document.querySelectorAll("tr.favorite")).toHaveLength(0);
   });
 
@@ -117,7 +118,8 @@ describe("AC24 お気に入りクラブ", () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new Error("blocked");
     });
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
+    expect(document.querySelectorAll("tr[data-club-id]").length).toBeGreaterThan(0);
     expect(document.querySelectorAll("tr.favorite")).toHaveLength(0);
     cleanup();
 

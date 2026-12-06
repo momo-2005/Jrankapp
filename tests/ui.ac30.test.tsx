@@ -102,6 +102,7 @@ describe("AC30 お気に入りの次の試合", () => {
     });
     render(<CategoryView data={data} />);
     expect(screen.queryByRole("list", { name: "お気に入りクラブの次の試合" })).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "第3節終了時点" })).toBeInTheDocument();
+    // ほかの欄はそのまま出る（推移グラフのページのグラフの種類のタブ）
+    expect(screen.getByRole("tab", { name: "勝ち点推移" })).toBeInTheDocument();
   });
 });

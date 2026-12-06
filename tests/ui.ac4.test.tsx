@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { FIXTURES } from "./uiFixture";
 
@@ -26,6 +26,8 @@ vi.mock("@/lib/data", () => ({
 
 const { default: Home } = await import("@/app/page");
 const { default: CategoryPage } = await import("@/app/[category]/page");
+// 順位表は別のページ（spec「画面 1：セクションのページ」）
+const { default: StandingsPage } = await import("@/app/[category]/standings/page");
 
 const params = (category: string) => ({ params: Promise.resolve({ category }) }) as never;
 
@@ -38,8 +40,8 @@ describe("AC4 カテゴリ切り替え", () => {
     expect(screen.getByRole("heading", { level: 1, name: "日程・結果" })).toBeInTheDocument();
   });
 
-  it("/j2 ではクラブ選択パネルと順位表に J2 のクラブだけが出る", async () => {
-    const { container } = render(await CategoryPage(params("j2")));
+  it("/j2 ではクラブ選択パネルに、/j2/standings では順位表に J2 のクラブだけが出る", async () => {
+    render(await CategoryPage(params("j2")));
     const j2Ids = FIXTURES.j2.clubs.map((c) => c.clubId);
 
     const panel = screen.getByRole("group", { name: "表示するクラブ" });
@@ -51,12 +53,20 @@ describe("AC4 カテゴリ切り替え", () => {
       );
     }
 
+    // J1・J3 のクラブは推移グラフのページのどこにも出ない
+    for (const other of [...FIXTURES.j1.clubs, ...FIXTURES.j3.clubs]) {
+      expect(screen.queryByText(other.shortName)).toBeNull();
+      expect(screen.queryByText(other.name)).toBeNull();
+    }
+
+    cleanup();
+    const { container } = render(await StandingsPage(params("j2")));
     const tableIds = [...container.querySelectorAll("tr[data-club-id]")].map((tr) =>
       tr.getAttribute("data-club-id"),
     );
     expect(tableIds.sort()).toEqual([...j2Ids].sort());
 
-    // J1・J3 のクラブはどこにも出ない
+    // J1・J3 のクラブは順位表のページのどこにも出ない
     for (const other of [...FIXTURES.j1.clubs, ...FIXTURES.j3.clubs]) {
       expect(screen.queryByText(other.shortName)).toBeNull();
       expect(screen.queryByText(other.name)).toBeNull();

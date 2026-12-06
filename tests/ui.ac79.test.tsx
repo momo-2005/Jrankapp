@@ -112,28 +112,4 @@ describe("AC79 ホームページと日付の切り替え", () => {
     expect(container.querySelector(".home-favorite-card")).toBeNull();
     expect(screen.queryByRole("heading", { name: "お気に入りクラブ" })).toBeNull();
   });
-
-  it("サイドバーが出て、検索窓・日程・結果（aria-current=page）・J1 の 4 つのセクション・対戦表・データを比較へのリンクがある", async () => {
-    await open();
-    const nav = screen.getByRole("navigation", { name: "サイトのメニュー" });
-    expect(within(nav).getByRole("combobox", { name: "クラブを検索" })).toBeInTheDocument();
-    const expected: [string, string][] = [
-      ["推移グラフ", "/j1"],
-      ["順位表", "/j1?section=standings"],
-      ["節ごとの試合", "/j1?section=results"],
-      ["攻撃と守備", "/j1?section=scatter"],
-      ["対戦表", "/j1/results"],
-      ["データを比較", "/compare"],
-    ];
-    for (const [name, href] of expected) {
-      const link = within(nav).getByRole("link", { name });
-      expect(link).toHaveAttribute("href", href);
-      expect(link).not.toHaveAttribute("aria-current");
-    }
-    const home = within(nav).getByRole("link", { name: "日程・結果" });
-    expect(home).toHaveAttribute("href", "/");
-    expect(home).toHaveAttribute("aria-current", "page");
-    expect(within(nav).queryByRole("link", { name: "試合結果" })).toBeNull();
-    expect(within(nav).queryByRole("link", { name: "次節" })).toBeNull();
-  });
 });

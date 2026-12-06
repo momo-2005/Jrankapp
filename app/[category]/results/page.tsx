@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResultsPageBody } from "@/components/ResultsPageBody";
-import { CATEGORY_LABELS } from "@/lib/config";
 import { getSeason, isCategory } from "@/lib/data";
-import { descriptionMetadata, resultsDescription } from "@/lib/pageDescriptions";
+import { resultsDescription } from "@/lib/pageDescriptions";
+import { sectionPageTitle } from "@/lib/pageTitles";
 import { CATEGORIES } from "@/lib/types";
 import { canonicalMetadata } from "@/lib/canonical";
 import { resultsPath } from "@/lib/seasons";
@@ -18,10 +18,16 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[category]/results">): Promise<Metadata> {
   const { category } = await params;
   if (!isCategory(category)) return {};
+  const { season } = getSeason(category);
+  // タイトルは「J1 対戦表 2026–27｜Jリーグ｜TableTrace」（spec「画面 1：セクションのページ」。AC136）
+  const title = sectionPageTitle("results", season, category);
+  const description = resultsDescription(season, category);
   return {
-    title: `${CATEGORY_LABELS[category]} 対戦表｜TableTrace`,
-    ...descriptionMetadata(resultsDescription(getSeason(category).season, category)),
-    ...canonicalMetadata(resultsPath(getSeason(category).season, category)),
+    title,
+    description,
+    openGraph: { title, description },
+    twitter: { title, description },
+    ...canonicalMetadata(resultsPath(season, category)),
   };
 }
 

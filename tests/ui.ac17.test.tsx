@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SeasonData } from "@/lib/types";
 import { lastQueryKey } from "@/lib/viewState";
@@ -29,6 +29,8 @@ vi.mock("@/lib/data", () => ({
 }));
 
 const categoryModule = await import("@/app/seasons/[season]/[category]/page");
+// 順位表は別のページ（spec「画面 1：セクションのページ」）
+const standingsModule = await import("@/app/seasons/[season]/[category]/standings/page");
 const clubModule = await import("@/app/seasons/[season]/[category]/clubs/[clubId]/page");
 const { default: CurrentCategoryPage } = await import("@/app/[category]/page");
 const { seasonSwitchPath } = await import("@/components/SeasonSelect");
@@ -56,14 +58,16 @@ describe("AC17 過去シーズンの閲覧", () => {
         `/seasons/2025/j2/clubs/${club.clubId}`,
       );
     }
-    // 順位表のクラブ名もそのシーズンの詳細へ
+    // カテゴリタブは同じシーズンのまま
+    const nav = screen.getByRole("navigation", { name: "カテゴリ" });
+    expect(within(nav).getByRole("link", { name: "J1" })).toHaveAttribute("href", "/seasons/2025/j1");
+    // 順位表（/seasons/2025/j2/standings）のクラブ名もそのシーズンの詳細へ
+    cleanup();
+    render(await standingsModule.default(catParams("2025", "j2")));
     const table = screen.getByRole("table");
     for (const link of within(table).getAllByRole("link")) {
       expect(link.getAttribute("href")).toMatch(/^\/seasons\/2025\/j2\/clubs\//);
     }
-    // カテゴリタブは同じシーズンのまま
-    const nav = screen.getByRole("navigation", { name: "カテゴリ" });
-    expect(within(nav).getByRole("link", { name: "J1" })).toHaveAttribute("href", "/seasons/2025/j1");
   });
 
   it("シーズン選択は新しい順で、現行シーズンは「2026–27（今季）」", async () => {

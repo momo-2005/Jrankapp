@@ -16,29 +16,21 @@ import { comparePath, MAX_COMPARE_ITEMS } from "@/lib/compare";
 import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
-import { categoryPath, resultsPath } from "@/lib/seasons";
+import { categoryPath } from "@/lib/seasons";
 import { computeProgress, type StandingsTableKind } from "@/lib/standings";
 import type { SeasonData } from "@/lib/types";
 import { writeLastCategory } from "@/lib/lastCategory";
 import { finalRound, nextRound } from "@/lib/nextRound";
 import { availableSections } from "@/lib/sections";
 import { getSearch, getServerSearch, subscribeSearch, URL_CHANGE } from "@/lib/urlSearch";
-import {
-  LEGACY_NEXT_SECTION,
-  lastQueryKey,
-  parseSection,
-  parseViewState,
-  serializeViewState,
-  type Section,
-  type ViewState,
-} from "@/lib/viewState";
+import { lastQueryKey, parseViewState, serializeViewState, type Section, type ViewState } from "@/lib/viewState";
 import { AttackDefenseChart } from "./AttackDefenseChart";
 import type { PreviousAttackDefense } from "@/lib/attackDefense";
 import { ClubSelector } from "./ClubSelector";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
+import { PageSidebarLayout } from "./PageSidebarLayout";
 import { ProgressChart } from "./ProgressChart";
 import { RoundResults } from "./RoundResults";
-import { SiteLayout } from "./SiteLayout";
 import { StandingsTable } from "./StandingsTable";
 
 const MODES: { mode: ProgressMode; label: string }[] = [
@@ -47,27 +39,39 @@ const MODES: { mode: ProgressMode; label: string }[] = [
   { mode: "gap", label: "首位との差" },
 ];
 
-/** カテゴリ推移ページの本体（spec 4 章 画面 1・2） */
+/**
+ * そのページで使わないクエリを省略時の値に戻す（spec 4 章「画面 1：セクションのページ」）。
+ * 推移グラフのページは table を、ほかのページは view・clubs・focus を使わない（順位表のページだけ table を使う）
+ */
+function pageViewState(state: ViewState, section: Section, clubIds: readonly string[]): ViewState {
+  if (section === "chart") return { ...state, table: "all" };
+  return { mode: "points", selected: new Set(clubIds), pinned: null, table: section === "standings" ? state.table : "all" };
+}
+
+/** 1 つのシーズン・カテゴリのページの本体（spec 4 章 画面 1・2「画面 1：セクションのページ」） */
 type Props = {
   data: SeasonData;
+  /** このページで出すセクション（推移グラフ・順位表・節ごとの試合・攻撃と守備）。省略時は推移グラフ */
+  section?: Section;
   /** 本文の上の部分（見出し・シーズン選択・カテゴリタブなど）。サイドバーの右に、本文と一緒に出す */
   intro?: ReactNode;
+  /** 中身の下のいちばん後ろ（過去シーズンの推移グラフのページのシーズンの振り返り） */
+  outro?: ReactNode;
   /** 散布図の「前季と比べる」に使う前季の点（サーバー側で計算。spec AC96）。null・省略時はボタンを出さない */
   previousScatter?: PreviousAttackDefense | null;
 };
 
-export function CategoryView({ data, intro, previousScatter = null }: Props) {
+export function CategoryView({ data, section = "chart", intro, outro, previousScatter = null }: Props) {
   const progress = useMemo(() => computeProgress(data), [data]);
   const clubIds = useMemo(() => data.clubs.map((c) => c.clubId), [data]);
   const basePath = categoryPath(data.season, data.category);
   // グラフの種類・クラブ選択・強調の固定は URL のクエリが正（spec 4 章 画面 1）。
   // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
-  const { mode, selected, pinned, table } = useMemo(() => parseViewState(search, clubIds), [search, clubIds]);
-  // 出せるセクション（spec 4 章「画面 1：セクションタブ」）。次節・消化済みの試合の有無で決まる
+  // そのページで使うクエリだけを読む（推移グラフは view・clubs・focus、順位表は table。spec「画面 1：セクションのページ」）
+  const { mode, selected, pinned, table } = useMemo(() => pageViewState(parseViewState(search, clubIds), section, clubIds), [search, clubIds, section]);
+  // 置くページ（spec 4 章「画面 1：セクションのページ」）。サイドバーのリンクに使う
   const sections = useMemo(() => availableSections(data), [data]);
-  const available = useMemo(() => new Set<Section>(sections), [sections]);
-  const section = parseSection(search, available);
   // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
   const tableProgress = useMemo(
     () => (table === "all" ? progress : computeProgress(data, table)),
@@ -99,46 +103,27 @@ export function CategoryView({ data, intro, previousScatter = null }: Props) {
   // ホバー中のクラブを固定より優先する。非表示のクラブは強調しない
   const highlighted = [hovered, pinned].find((id) => id !== null && selected.has(id)) ?? null;
 
-  const writeState = (patch: Partial<ViewState>, nextSection?: Section) => {
+  const writeState = (patch: Partial<ViewState>) => {
     // 描画時点ではなく今の URL を土台にし、続けて呼ばれても前の変更を消さない
-    const next = { ...parseViewState(window.location.search, clubIds), ...patch };
+    const next = { ...pageViewState(parseViewState(window.location.search, clubIds), section, clubIds), ...patch };
     // 固定中のクラブの線が消えたら固定を解除する（spec 4 章 画面 1）
     if (next.pinned !== null && !next.selected.has(next.pinned)) next.pinned = null;
-    const query = serializeViewState(
-      next,
-      clubIds,
-      nextSection ?? parseSection(window.location.search, available),
-    );
+    const query = serializeViewState(next, clubIds);
     // 操作のたびに履歴を増やさない
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
     window.dispatchEvent(new Event(URL_CHANGE));
   };
 
-  // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、表示中の状態を覚えておく（spec 4 章 画面 3）
-  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds, section);
+  // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、推移グラフのページの状態（view・clubs・focus）を覚えておく（spec 4 章 画面 3）
+  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds);
   useEffect(() => {
+    if (section !== "chart") return;
     try {
       window.sessionStorage.setItem(lastQueryKey(data.category, data.season), currentQuery);
     } catch {
       // 保存できなくても、戻ったときに省略時の状態になるだけ
     }
-  }, [data.category, data.season, currentQuery]);
-  // 以前の「次節」のタブ（?section=next）で開いたら、節ごとの試合を次節で開き、URL を section=results に直す
-  useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("section") !== LEGACY_NEXT_SECTION) return;
-    // 節ごとの試合が出せない（試合が 1 つも無い）ときは推移グラフとして扱い、section を省く
-    if (!available.has("results")) {
-      writeState({}, "chart");
-      return;
-    }
-    const next = nextRound(data);
-    // URL はサーバーでは分からないので、ブラウザで開いたあとに 1 回だけ次節へ合わせる（以前の URL の移し替え）
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (next) changeMatchRound(next.round);
-    writeState({}, "results");
-    // 開いたときに 1 回だけ
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [data.category, data.season, currentQuery, section]);
 
   // 画面 4 のサイドバーから戻ってこられるよう、最後に開いた画面 1 と出せるセクションを覚える
   useEffect(() => {
@@ -147,21 +132,9 @@ export function CategoryView({ data, intro, previousScatter = null }: Props) {
 
   const setMode = (next: ProgressMode) => writeState({ mode: next });
   const setTable = (next: StandingsTableKind) => writeState({ table: next });
-  const setSection = (next: Section) => writeState({}, next);
 
-  /** セクションの入れ物。選んでいないものは CSS で隠す（.section-panel[data-active="false"]） */
-  const panel = (id: Section, children: ReactNode) =>
-    available.has(id) ? (
-      <div
-        className="section-panel"
-        id={`section-panel-${id}`}
-        role="tabpanel"
-        aria-labelledby={`section-tab-${id}`}
-        data-active={section === id}
-      >
-        {children}
-      </div>
-    ) : null;
+  /** このページのセクションのときだけ中身を描く（ほかのセクションは別のページ。HTML にも入れない） */
+  const panel = (id: Section, children: ReactNode) => (section === id ? children : null);
   const updateSelected = (next: ReadonlySet<string>) => writeState({ selected: next });
 
   const toggle = (clubId: string) => {
@@ -190,50 +163,12 @@ export function CategoryView({ data, intro, previousScatter = null }: Props) {
   const canCompare = compareItems.length >= 1 && compareItems.length <= MAX_COMPARE_ITEMS;
 
   return (
-    // 全画面共通のサイドバー（spec 4 章「全画面共通：サイドバー」）。画面 1 ではセクションがタブになる
-    <SiteLayout
-      sections={{ kind: "tabs", sections, current: section, onChange: setSection }}
-      results={{ href: resultsPath(data.season, data.category) }}
-    >
-      {/* 狭い画面では、開いてすぐグラフ・順位表が見えるようセクションを見出しのすぐ下に出す（CSS の order。AC103） */}
+    // セクションは本文のセクションタブ（intro の中）で移る。サイドバーには各ページへのリンクを出す
+    <PageSidebarLayout season={data.season} category={data.category} sections={sections}>
+      {/* 上の部分（intro）→ セクションの中身 → 中身の下、の順。どの画面幅でも同じ HTML の順（spec「画面 1：セクションのページ」。AC139） */}
       <div className="category-page">
         {intro}
-        <FavoriteNextMatches data={data} basePath={basePath} />
-        {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
-
-        {/* 共有のボタンは見出しの行（CategoryPageBody）。ここはダウンロードと比較 */}
-        <div className="page-actions">
-          <button
-            type="button"
-            className="action-button"
-            disabled={progress.length === 0}
-            onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
-          >
-            順位表 CSV
-          </button>
-          <button
-            type="button"
-            className="action-button"
-            disabled={progress.length === 0 || selected.size === 0}
-            onClick={() => downloadCsv(progressCsv(data, progress, selected))}
-          >
-            推移 CSV
-          </button>
-          {progress.length > 0 ? (
-            canCompare ? (
-              <Link href={comparePath(compareItems)}>選択中のクラブを比較</Link>
-            ) : (
-              <>
-                <span className="link-disabled" aria-disabled="true">
-                  選択中のクラブを比較
-                </span>
-                <span className="hint">比較できるのは {MAX_COMPARE_ITEMS} クラブまでです</span>
-              </>
-            )
-          ) : null}
-        </div>
-
-        <div className="section-panels">
+        <div className="section-body">
           {panel(
             "chart",
             progress.length === 0 ? (
@@ -274,7 +209,6 @@ export function CategoryView({ data, intro, previousScatter = null }: Props) {
                     highlightedClubId={highlighted}
                     onHighlight={setHovered}
                     onSelectClub={togglePin}
-                    markerRound={round}
                     favoriteClubIds={favorites}
                   />
                   <ClubSelector
@@ -316,7 +250,50 @@ export function CategoryView({ data, intro, previousScatter = null }: Props) {
           )}
           {panel("scatter", <AttackDefenseChart key={`${data.season}/${data.category}`} data={data} basePath={basePath} previous={previousScatter} />)}
         </div>
+
+        {/* 中身の下：お気に入りの次の試合（推移グラフのページだけ）→ 最終更新 → ダウンロードの行 → 振り返り（AC139） */}
+        {section === "chart" ? <FavoriteNextMatches data={data} basePath={basePath} /> : null}
+        {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
+
+        {/* ダウンロードと比較。推移グラフのページは推移 CSV と比較、順位表のページは順位表 CSV。ほかのページには行ごと無い */}
+        {section === "standings" ? (
+          <div className="page-actions">
+            <button
+              type="button"
+              className="action-button"
+              disabled={progress.length === 0}
+              onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
+            >
+              順位表 CSV
+            </button>
+          </div>
+        ) : null}
+        {section === "chart" ? (
+          <div className="page-actions">
+            <button
+              type="button"
+              className="action-button"
+              disabled={progress.length === 0 || selected.size === 0}
+              onClick={() => downloadCsv(progressCsv(data, progress, selected))}
+            >
+              推移 CSV
+            </button>
+            {progress.length > 0 ? (
+              canCompare ? (
+                <Link href={comparePath(compareItems)}>選択中のクラブを比較</Link>
+              ) : (
+                <>
+                  <span className="link-disabled" aria-disabled="true">
+                    選択中のクラブを比較
+                  </span>
+                  <span className="hint">比較できるのは {MAX_COMPARE_ITEMS} クラブまでです</span>
+                </>
+              )
+            ) : null}
+          </div>
+        ) : null}
+        {outro}
       </div>
-    </SiteLayout>
+    </PageSidebarLayout>
   );
 }

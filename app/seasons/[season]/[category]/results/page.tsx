@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ResultsPageBody } from "@/components/ResultsPageBody";
-import { CATEGORY_LABELS, PAST_SEASONS } from "@/lib/config";
+import { PAST_SEASONS } from "@/lib/config";
 import { getPastSeason } from "@/lib/data";
-import { descriptionMetadata, resultsDescription } from "@/lib/pageDescriptions";
-import { resultsPath, seasonLabel } from "@/lib/seasons";
+import { resultsDescription } from "@/lib/pageDescriptions";
+import { sectionPageTitle } from "@/lib/pageTitles";
+import { resultsPath } from "@/lib/seasons";
 import { canonicalMetadata } from "@/lib/canonical";
 
 type Props = PageProps<"/seasons/[season]/[category]/results">;
@@ -23,9 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { season, category } = await params;
   const data = getPastSeason(season, category);
   if (!data) return {};
+  // タイトルは「J2 対戦表 2025｜Jリーグ｜TableTrace」（spec「画面 1：セクションのページ」。AC136）
+  const title = sectionPageTitle("results", data.season, data.category);
+  const description = resultsDescription(data.season, data.category);
   return {
-    title: `${CATEGORY_LABELS[data.category]} ${seasonLabel(season)} 対戦表｜TableTrace`,
-    ...descriptionMetadata(resultsDescription(data.season, data.category)),
+    title,
+    description,
+    openGraph: { title, description },
+    twitter: { title, description },
     ...canonicalMetadata(resultsPath(data.season, data.category)),
   };
 }

@@ -83,16 +83,18 @@ describe("AC37 対戦表", () => {
     expect(cell("j1cc", "j1aa")).toBeEmptyDOMElement();
   });
 
-  it("行見出しのクラブ名は画面 3 へのリンク。「一覧へ戻る」はクエリなしの画面 1", async () => {
+  it("行見出しのクラブ名は画面 3 へのリンク。「一覧へ戻る」は無く、推移グラフへはセクションタブで移る（AC135）", async () => {
     render(await current.default(params({ category: "j1" })));
     expect(within(table()).getByRole("link", { name: "J1CC クラブ" })).toHaveAttribute("href", "/j1/clubs/j1cc");
-    expect(screen.getByRole("link", { name: "一覧へ戻る" })).toHaveAttribute("href", "/j1");
+    expect(screen.queryByRole("link", { name: "一覧へ戻る" })).toBeNull();
+    const tabs = screen.getByRole("navigation", { name: "表示する内容" });
+    expect(within(tabs).getByRole("link", { name: "推移グラフ" })).toHaveAttribute("href", "/j1");
   });
 
   it("/seasons/2025/j2/results は 2025 年 J2 の表、/seasons/2020/j3/results は 404", async () => {
     render(await past.default(params({ season: "2025", category: "j2" })));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J2 2025 対戦表");
-    expect(screen.getByRole("link", { name: "一覧へ戻る" })).toHaveAttribute("href", "/seasons/2025/j2");
+    expect(screen.queryByRole("link", { name: "一覧へ戻る" })).toBeNull();
     await expect(past.default(params({ season: "2020", category: "j3" }))).rejects.toThrow("NOT_FOUND");
     await expect(current.default(params({ category: "j4" }))).rejects.toThrow("NOT_FOUND");
     expect(past.dynamicParams).toBe(false);
@@ -116,9 +118,11 @@ describe("AC37 対戦表", () => {
     expect(resultsGrid(data).clubs.map((c) => c.club.clubId)).toEqual(["j1aa", "j1bb", "j1cc", "j1dd"]);
   });
 
-  it("画面 1 の本文には「対戦表」のリンクが無い（入口はサイドバー。AC65）", () => {
+  it("画面 1 の見出しの近くには「対戦表」のリンクが無く、入口はセクションタブ（AC135）", () => {
     render(<CategoryPageBody data={PAST["2025"].j2!} />);
-    const content = document.querySelector(".site-content") as HTMLElement;
-    expect(within(content).queryByRole("link", { name: "対戦表" })).toBeNull();
+    const head = document.querySelector(".page-head") as HTMLElement;
+    expect(within(head).queryByRole("link", { name: "対戦表" })).toBeNull();
+    const tabs = screen.getByRole("navigation", { name: "表示する内容" });
+    expect(within(tabs).getByRole("link", { name: "対戦表" })).toHaveAttribute("href", "/seasons/2025/j2/results");
   });
 });

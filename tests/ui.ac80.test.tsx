@@ -72,19 +72,27 @@ beforeEach(() => window.localStorage.clear());
 describe("AC80 エンブレムを出さない", () => {
   it("画面 1・2：クラブ選択パネル・お気に入りの次の試合・順位表・節ごとの試合に画像が出ない", () => {
     window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1aa"]));
-    const { container } = render(<CategoryView data={categoryData()} />);
-
+    // セクションはそれぞれ別のページ（spec「画面 1：セクションのページ」）なので、ページごとに確かめる
+    const chart = render(<CategoryView data={categoryData()} />);
     // 確かめる欄がちゃんと描画されていること
     expect(screen.getByRole("list", { name: "お気に入りクラブの次の試合" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /^第\d+節の試合$/ })).toBeInTheDocument();
     expect(screen.getAllByRole("checkbox", { name: /クラブを表示$/ }).length).toBe(4);
+    expect(chart.container.querySelectorAll("img")).toHaveLength(0);
+    chart.unmount();
 
-    expect(container.querySelectorAll("img")).toHaveLength(0);
+    const standings = render(<CategoryView data={categoryData()} section="standings" />);
+    expect(screen.getAllByRole("table").length).toBeGreaterThan(0);
+    expect(standings.container.querySelectorAll("img")).toHaveLength(0);
+    standings.unmount();
+
+    const matches = render(<CategoryView data={categoryData()} section="results" />);
+    expect(screen.getByRole("region", { name: /^第\d+節の試合$/ })).toBeInTheDocument();
+    expect(matches.container.querySelectorAll("img")).toHaveLength(0);
   });
 
   it("画面 1・2：色見本はクラブ選択パネルの凡例にだけ残り、ほかの欄（順位表・試合の行・お気に入り）には出ない", () => {
     window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1aa"]));
-    const { container } = render(<CategoryView data={categoryData()} />);
+    const { container, unmount } = render(<CategoryView data={categoryData()} />);
 
     const swatches = [...container.querySelectorAll(".swatch")];
     // クラブ選択パネルの各クラブに 1 つずつ（線との対応を示す凡例）
@@ -93,8 +101,11 @@ describe("AC80 エンブレムを出さない", () => {
       expect(label.querySelectorAll(".swatch")).toHaveLength(1);
     }
     for (const s of swatches) expect(s.closest("label")).not.toBeNull();
+    unmount();
 
-    // 順位表のクラブ名の欄は、クラブ名のリンクだけ
+    // 順位表（別のページ）にも節ごとの試合にも色見本は無く、順位表のクラブ名の欄はクラブ名のリンクだけ
+    const standings = render(<CategoryView data={categoryData()} section="standings" />);
+    expect(standings.container.querySelectorAll(".swatch")).toHaveLength(0);
     const table = screen.getAllByRole("table")[0];
     for (const td of table.querySelectorAll("td.club-name")) {
       expect(td.querySelector(".swatch, img")).toBeNull();

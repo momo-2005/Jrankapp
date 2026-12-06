@@ -45,13 +45,12 @@ function season(): SeasonData {
 const section = () => screen.getByRole("region", { name: /の試合$/ });
 const rows = () => within(section()).getAllByRole("listitem");
 const heading = () => within(section()).getByRole("heading", { level: 2 });
-const slider = () => screen.getByRole("slider", { name: "表示する節" });
 const nextButton = () => within(section()).getByRole("button", { name: "次の節の試合" });
 
 beforeEach(() => {
   window.localStorage.clear();
   window.sessionStorage.clear();
-  window.history.replaceState(null, "", "/j1?section=results");
+  window.history.replaceState(null, "", "/j1/matches");
 });
 
 // AC29：節ごとの試合のこれからの節
@@ -64,7 +63,7 @@ describe("AC29 節ごとの試合のこれからの節", () => {
   });
 
   it("「次の節」で第 4 節へ進むと、第 4 節の全試合がキックオフ順に並び、scheduled は「vs」、延期は「延期」", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="results" />);
     expect(heading()).toHaveTextContent("第3節の試合");
     fireEvent.click(nextButton());
     expect(heading()).toHaveTextContent("第4節の試合");
@@ -73,8 +72,8 @@ describe("AC29 節ごとの試合のこれからの節", () => {
     expect(rows()[1].querySelector(".round-score")).toHaveTextContent(/^vs$/);
   });
 
-  it("scheduled の行には第 3 節終了時点の「{順位}位・{勝ち点}点」が出て、延期の行には出ない。スライダーを動かしても変わらない", () => {
-    render(<CategoryView data={data} />);
+  it("scheduled の行には第 3 節終了時点の「{順位}位・{勝ち点}点」が出て、延期の行には出ない", () => {
+    render(<CategoryView data={data} section="results" />);
     fireEvent.click(nextButton());
     const latest = new Map(computeStandings(data, 3).map((r) => [r.clubId, r]));
     const expected = (id: string) => `${latest.get(id)!.rank}位・${latest.get(id)!.points}点`;
@@ -86,22 +85,10 @@ describe("AC29 節ごとの試合のこれからの節", () => {
     expect(cd).toHaveTextContent(`J1DD クラブ${expected("j1dd")}`);
     expect(postponed).not.toHaveTextContent("位・");
 
-    // 先の節を見ている間、順位表のスライダーは第 3 節のまま
-    expect(slider()).toHaveValue("3");
-    // 順位表の種類を変えても、全体の表の値のまま
-    fireEvent.click(screen.getByRole("tab", { name: "アウェイ" }));
-    expect(rows()[1]).toHaveTextContent(`J1CC クラブ${expected("j1cc")}`);
-  });
-
-  it("順位表のスライダーを動かすと、節ごとの試合もその節に戻る", () => {
-    render(<CategoryView data={data} />);
-    fireEvent.click(nextButton());
-    fireEvent.change(slider(), { target: { value: "2" } });
-    expect(heading()).toHaveTextContent("第2節の試合");
   });
 
   it("最終節（第 6 節）では「次の節」が押せない", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="results" />);
     fireEvent.click(nextButton());
     fireEvent.click(nextButton());
     fireEvent.click(nextButton());
@@ -109,23 +96,15 @@ describe("AC29 節ごとの試合のこれからの節", () => {
     expect(nextButton()).toBeDisabled();
   });
 
-  it("?section=next で開くと「節ごとの試合」が選ばれて第 4 節が出て、URL が ?section=results に書き換わる", () => {
-    window.history.replaceState(null, "", "/j1?section=next");
-    render(<CategoryView data={data} />);
-    expect(screen.getAllByRole("tab", { name: "節ごとの試合" })[0]).toHaveAttribute("aria-selected", "true");
-    expect(heading()).toHaveTextContent("第4節の試合");
-    expect(window.location.search).toBe("?section=results");
-  });
-
   it("クラブ名は、そのクラブの画面 3 へのリンク", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="results" />);
     fireEvent.click(nextButton());
     expect(within(rows()[1]).getByRole("link", { name: "J1CC クラブ" })).toHaveAttribute("href", "/j1/clubs/j1cc");
   });
 
   it("お気に入りのクラブには目印と、読み上げだけの「（お気に入り）」が付く。ほかのクラブは変わらない", () => {
     window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1dd"]));
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="results" />);
     fireEvent.click(nextButton());
     const cd = rows()[1];
     const dd = cd.querySelector('[data-club-id="j1dd"]')!;
@@ -139,7 +118,7 @@ describe("AC29 節ごとの試合のこれからの節", () => {
   it("消化済みの試合が無いときは、次節（第 4 節）から始まり、順位・勝ち点を出さない", () => {
     const base = season();
     const fresh: SeasonData = { ...base, matches: base.matches.filter((m) => m.status !== "finished") };
-    render(<CategoryView data={fresh} />);
+    render(<CategoryView data={fresh} section="results" />);
     expect(heading()).toHaveTextContent("第4節の試合");
     expect(rows()[1]).toHaveTextContent("J1CC クラブvsJ1DD クラブ");
     expect(section()).not.toHaveTextContent("位・");

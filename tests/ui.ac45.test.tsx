@@ -52,7 +52,7 @@ describe("AC45 順位表の追加の列と横スクロール", () => {
   });
 
   it("表の平均勝ち点：aa は 6 試合 10 点で 1.67、bb は 7 点で 1.17", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     // 列：順位 / 前節比 / クラブ / 勝ち点 / 試合 / 勝 / 分 / 負 / 得点 / 失点 / 得失点差 / 平均勝ち点 / 直近 5 試合
     expect(cells("aa")[3]).toBe("10");
     expect(cells("aa")[11]).toBe("1.67");
@@ -60,7 +60,7 @@ describe("AC45 順位表の追加の列と横スクロール", () => {
   });
 
   it("直近 5 試合は、キックオフの遅い 5 試合を古い順に並べる（勝 分 負 勝 勝 負 → 分 負 勝 勝 負）", () => {
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     expect(formOf("aa")).toHaveAccessibleName("直近5試合 分 負 勝 勝 負");
     expect(formOf("bb")).toHaveAccessibleName("直近5試合 分 勝 負 負 勝");
     const marks = [...row("aa").querySelectorAll(".form-mark")].map((m) => [m.textContent, m.className]);
@@ -75,13 +75,13 @@ describe("AC45 順位表の追加の列と横スクロール", () => {
   });
 
   it("スライダーの節までの試合で数える（第 3 節なら 勝 分 負）", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     fireEvent.change(screen.getByRole("slider", { name: "表示する節" }), { target: { value: "3" } });
     expect(formOf("aa")).toHaveAccessibleName("直近3試合 勝 分 負");
   });
 
   it("種類をホームにするとホームの試合だけ、アウェイならアウェイの試合だけから選ぶ", () => {
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     fireEvent.click(screen.getByRole("tab", { name: "ホーム" }));
     expect(formOf("aa")).toHaveAccessibleName("直近3試合 勝 負 勝");
     fireEvent.click(screen.getByRole("tab", { name: "アウェイ" }));
@@ -106,7 +106,7 @@ describe("AC45 順位表の追加の列と横スクロール", () => {
   });
 
   it("どの列も隠す指定が無く、順位とクラブの列は左に固定される", () => {
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     expect(container.querySelectorAll(".standings .hide-narrow")).toHaveLength(0);
     const ths = within(screen.getByRole("region", { name: /節終了時点/ })).getAllByRole("columnheader");
     expect(ths[0]).toHaveClass("sticky-rank");

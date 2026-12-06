@@ -660,6 +660,27 @@ button {
   }
 }
 
+/* セクションタブ（spec 4 章「画面 1：セクションのページ」。AC135）。カテゴリタブのすぐ下に横 1 列で並べ、
+   画面幅より広いときはタブの列だけを横にスクロールさせる（ページ全体は横にスクロールさせない） */
+.section-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.section-tabs .tab {
+  flex: none;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+/* カテゴリタブの次にセクションタブが来るときは、2 つの列の間を詰める */
+.tabs:has(+ .section-tabs) {
+  margin-bottom: 4px;
+}
+
 .updated-at {
   color: var(--ink-muted);
   font-size: 0.75rem;
@@ -2317,35 +2338,13 @@ button.result-badge:focus-visible {
   gap: 8px;
 }
 
-/* 画面 1 のスマホの並び（AC103）：見出し・カテゴリタブのすぐ下にセクションを出し、
-   お気に入りの次の試合・最終更新・ダウンロード・シーズンの振り返りはその下へ回す */
+/* セクションの中身と、その下（お気に入りの次の試合・最終更新・ダウンロード・振り返り）の間をあける。
+   並びは HTML の順のまま（以前の狭い画面だけの CSS の order はやめた。AC139） */
+.category-page > .section-body {
+  margin-bottom: 24px;
+}
+
 @media (max-width: 759px) {
-  .category-page {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .category-page > .section-panels {
-    order: 1;
-    margin-bottom: 24px;
-  }
-
-  .category-page > .favorite-next {
-    order: 2;
-  }
-
-  .category-page > .updated-at {
-    order: 3;
-  }
-
-  .category-page > .page-actions {
-    order: 4;
-  }
-
-  .category-page > .season-review {
-    order: 5;
-  }
-
   .category-page .page-head {
     margin-bottom: 12px;
   }
@@ -2364,12 +2363,8 @@ button.result-badge:focus-visible {
     white-space: nowrap;
   }
 
-  .category-page .page-status + .tabs {
-    margin-bottom: 4px;
-  }
-
   /* カテゴリタブの下線のすぐ下なので、セクションの上の罫線は重ねない */
-  .category-page > .section-panels .section-panel > :first-child {
+  .category-page > .section-body > :first-child {
     border-top: 0;
     padding-top: 8px;
   }
@@ -2475,9 +2470,6 @@ button.result-badge:focus-visible {
   min-width: 0;
 }
 
-.section-panel[data-active="false"] {
-  display: none;
-}
 
 .site-sidebar {
   position: sticky;

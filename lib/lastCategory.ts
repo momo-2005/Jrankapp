@@ -1,6 +1,7 @@
 // 最後に開いた画面 1 を覚えて、画面 4 のサイドバーのリンク先に使う（spec 4 章「画面 1：セクションタブ」・画面 4）
 import { SEASON } from "./config";
-import { categoriesOf, categoryPath, SEASONS } from "./seasons";
+import { SECTION_PAGES } from "./sections";
+import { categoriesOf, pagePath, SEASONS } from "./seasons";
 import type { Category } from "./types";
 import { isStoredQuery, LEGACY_NEXT_SECTION, lastQueryKey, SECTIONS, type Section } from "./viewState";
 
@@ -53,12 +54,18 @@ export function readLastCategory(): { last: LastCategory; query: string } {
   }
 }
 
-/** 画面 1 の URL のうち、クエリ `section` だけを差し替える（chart なら省く）。ほかのクエリの順は保つ */
+/** そのセクションのページで使うクエリ（推移グラフは view・clubs・focus、順位表は table。ほかは無し） */
+const PAGE_QUERY_KEYS: Record<Section, readonly string[]> = {
+  chart: ["view", "clubs", "focus"],
+  standings: ["table"],
+  results: [],
+  scatter: [],
+};
+
+/** セクションのページの URL。覚えておいたクエリのうち、そのページで使うものだけを元の順で残す */
 export function sectionHref(last: LastCategory, query: string, section: Section): string {
-  const params = new URLSearchParams(query);
-  params.delete("section");
+  const keys = PAGE_QUERY_KEYS[section];
   // URLSearchParams はカンマを %2C にするので、自分で組み立てる（clubs=a,b の形を保つ）
-  const parts = [...params].map(([k, v]) => `${k}=${v}`);
-  if (section !== "chart") parts.push(`section=${section}`);
-  return `${categoryPath(last.season, last.category)}${parts.length > 0 ? `?${parts.join("&")}` : ""}`;
+  const parts = [...new URLSearchParams(query)].filter(([k]) => keys.includes(k)).map(([k, v]) => `${k}=${v}`);
+  return `${pagePath(SECTION_PAGES[section], last.season, last.category)}${parts.length > 0 ? `?${parts.join("&")}` : ""}`;
 }
