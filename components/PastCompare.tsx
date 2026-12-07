@@ -15,13 +15,13 @@ import {
 import { CATEGORY_LABELS } from "@/lib/config";
 import { pastViewQuery } from "@/lib/pastItems";
 import type { PastView } from "@/lib/pastView";
-import { lineRefKey, type RankLine } from "@/lib/rankLines";
+import { lineRefKey, MAX_RANK_LINES, type RankLine, type RankLineRef } from "@/lib/rankLines";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import { URL_CHANGE } from "@/lib/urlSearch";
 import type { SeasonData } from "@/lib/types";
 import { CompareChart, LineSample, RankLineSample } from "./CompareChart";
-import { AddItemForm } from "./CompareView";
+import { AddItemForm, AddLineForm, LineNotes } from "./CompareView";
 
 type Props = {
   /** このページ（今季のこのカテゴリ）のデータ */
@@ -31,7 +31,7 @@ type Props = {
   catalog: CatalogEntry[];
   /** URL の items から読んだ項目 */
   items: CompareItem[];
-  /** URL の lines から読んだ、表示中のライン（AC150） */
+  /** URL の lines から読んだ、表示中のライン（AC150・AC156） */
   lines: RankLine[];
   /** 初めの項目（今季のこのカテゴリの首位） */
   initial: CompareItem;
@@ -42,15 +42,15 @@ type Props = {
 };
 
 /**
- * 推移グラフの「過去と比較」（spec 4 章 画面 1。AC148・AC149）。
- * 項目は比較ページと同じプルダウンで足し、昇格・優勝ラインを重ねる。項目は URL の items が正
+ * 推移グラフの「過去と比較」（spec 4 章 画面 1。AC148・AC149・AC150・AC156）。
+ * 項目とラインは比較ページと同じプルダウンで足し、昇格・優勝ラインを重ねる。項目とラインは URL の items・lines が正
  */
 export function PastCompare({ data, basePath, pastView, catalog, items, lines, initial, datasets, compareHref }: Props) {
   const router = useRouter();
   // 過去のシーズンなど、このページに無いデータが要るので、比較ページと同じくサーバーに描き直させる。
   // 描き直しの途中に次の操作をすると前の操作を上書きするので、終わるまで押せなくする
   const [pending, startTransition] = useTransition();
-  const navigate = (nextItems: readonly CompareItem[], nextLines: readonly RankLine[] = lines) =>
+  const navigate = (nextItems: readonly CompareItem[], nextLines: readonly RankLineRef[] = lines) =>
     startTransition(() =>
       router.replace(`${basePath}${pastViewQuery(nextItems, initial, nextLines, pastView.lines)}`, { scroll: false }),
     );
@@ -73,6 +73,9 @@ export function PastCompare({ data, basePath, pastView, catalog, items, lines, i
     [items, allData, progressByDataset],
   );
   const keys = new Set(items.map(itemKey));
+  const lineKeys = new Set(lines.map(lineRefKey));
+  // 説明文の順位は、このページのカテゴリの平均のラインだけ（ほかのラインは名前で分かる。AC156）
+  const ownLines = lines.filter((l) => l.category === data.category && !l.season);
 
   return (
     <div className="past-compare">
@@ -81,6 +84,11 @@ export function PastCompare({ data, basePath, pastView, catalog, items, lines, i
         initialCategory={data.category}
         canAdd={(item) => !pending && items.length < MAX_COMPARE_ITEMS && !keys.has(itemKey(item))}
         onAdd={(item) => navigate([...items, item])}
+      />
+      <AddLineForm
+        catalog={catalog}
+        canAdd={(ref) => !pending && lines.length < MAX_RANK_LINES && !lineKeys.has(lineRefKey(ref))}
+        onAdd={(ref) => navigate(items, [...lines, ref])}
       />
       {series.length > 0 || lines.length > 0 ? (
         <ul className="compare-items" aria-label="比較する項目">
@@ -101,7 +109,7 @@ export function PastCompare({ data, basePath, pastView, catalog, items, lines, i
               </button>
             </li>
           ))}
-          {/* 表示中のライン。消せるが、ほかのラインを足す欄は置かない（AC150） */}
+          {/* 表示中のライン（AC150・AC156） */}
           {lines.map((line) => (
             <li key={line.key}>
               <RankLineSample />
@@ -119,6 +127,7 @@ export function PastCompare({ data, basePath, pastView, catalog, items, lines, i
           ))}
         </ul>
       ) : null}
+      <LineNotes lines={lines} />
       {items.length === 0 ? (
         <p className="empty">比較するクラブを追加してください</p>
       ) : (
@@ -126,9 +135,9 @@ export function PastCompare({ data, basePath, pastView, catalog, items, lines, i
           {/* ラインはシーズンの最後まで引く（AC148） */}
           <CompareChart series={series} rankLines={lines} mode="points" extendToLines />
           <p className="past-view-note">
-            {lines.length > 0 ? (
+            {ownLines.length > 0 ? (
               <>
-                点線は、過去のシーズン（{pastView.seasons.join("・")}）に最終{lines.map((l) => l.rank).join("・")}
+                点線は、過去のシーズン（{pastView.seasons.join("・")}）に最終{ownLines.map((l) => l.rank).join("・")}
                 位だったクラブの、節ごとの勝ち点の平均です。
               </>
             ) : null}

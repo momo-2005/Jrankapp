@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryPageBody } from "@/components/CategoryPageBody";
 import { datasetKey } from "@/lib/compare";
-import { loadCompare } from "@/lib/compareData";
+import { loadCompare, loadRankLines } from "@/lib/compareData";
 import { getSeason, isCategory } from "@/lib/data";
 import { categoryOgPath, ogMetadata } from "@/lib/og";
 import { categoryDescription } from "@/lib/pageDescriptions";
 import { categoryStatus } from "@/lib/pageStatus";
 import { categoryTitle } from "@/lib/pageTitles";
+import { pastLineOf } from "@/lib/pastView";
 import { CATEGORIES } from "@/lib/types";
 import { canonicalMetadata } from "@/lib/canonical";
 import { categoryPath } from "@/lib/seasons";
@@ -41,5 +42,11 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
   const pastDatasets = view === "past" ? loadCompare({ items: query.items }).datasets : {};
   // このページのデータは本体と一緒に送るので、重ねて送らない
   delete pastDatasets[datasetKey(data.season, data.category)];
-  return <CategoryPageBody data={data} pastDatasets={pastDatasets} />;
+  // 「過去と比較」の URL の lines のライン（ほかのカテゴリ・年ごとも。値だけを送る。AC156）
+  const linesQuery = Array.isArray(query.lines) ? query.lines[0] : query.lines;
+  const pastLines =
+    view === "past" && linesQuery !== undefined
+      ? loadRankLines(linesQuery).rankLines.map((line) => pastLineOf(line, category))
+      : [];
+  return <CategoryPageBody data={data} pastDatasets={pastDatasets} pastLines={pastLines} />;
 }

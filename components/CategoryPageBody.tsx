@@ -5,6 +5,7 @@ import { getAnySeason } from "@/lib/data";
 import { categorySwitchHrefs, seasonSwitchHrefs } from "@/lib/pageLinks";
 import { categoryStatus } from "@/lib/pageStatus";
 import { pastViewOf } from "@/lib/pastView";
+import type { RankLine } from "@/lib/rankLines";
 import { pageHeading, SECTION_PAGES } from "@/lib/sections";
 import { previousSeasonOf } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
@@ -24,11 +25,14 @@ export function CategoryPageBody({
   data,
   section = "chart",
   pastDatasets = {},
+  pastLines = [],
 }: {
   data: SeasonData;
   section?: Section;
   /** 推移グラフの「過去と比較」の項目（URL の items）が使う、このページに無いデータ（AC149） */
   pastDatasets?: Record<string, SeasonData>;
+  /** 推移グラフの「過去と比較」の URL の lines のライン（サーバーで集計した値。AC156） */
+  pastLines?: RankLine[];
 }) {
   const page = SECTION_PAGES[section];
   // 推移グラフの「過去と比較」。過去シーズンのデータはブラウザに送らず、ラインの値だけを渡す（AC148）
@@ -44,7 +48,7 @@ export function CategoryPageBody({
       data={data}
       section={section}
       previousScatter={previousScatter}
-      past={pastView ? { pastView, catalog: buildCatalog(), datasets: pastDatasets } : null}
+      past={pastView ? { pastView, catalog: buildCatalog(), datasets: pastDatasets, lines: pastLines } : null}
       intro={
         <>
           {/* どのページにも共通の上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（AC135） */}
