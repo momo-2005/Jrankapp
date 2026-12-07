@@ -23,6 +23,14 @@ export function categoryDescription(season: string, category: Category): string 
   return `${CATEGORY_LABELS[category]} ${seasonLabel(season)} シーズンの勝ち点推移・順位推移を、節ごとのグラフで。節ごとの順位表と試合結果、攻撃と守備の散布図も見られます。`;
 }
 
+/** 順位表・節ごとの試合・攻撃と守備のページ（状況の文のあとに続く文。AC136） */
+export function sectionDescription(page: "standings" | "matches" | "attack-defense", season: string, category: Category): string {
+  const base = `${CATEGORY_LABELS[category]} ${seasonLabel(season)} シーズン`;
+  if (page === "standings") return `${base}の節ごとの順位表。ホーム・アウェイ・直近 5 試合の順位表も見られます。`;
+  if (page === "matches") return `${base}の節ごとの試合結果と日程。`;
+  return `${base}の全クラブの得点と失点を、散布図で比べられます。`;
+}
+
 /** 画面 3 */
 export function clubDescription(clubName: string, season: string, category: Category): string {
   return `${clubName}（${CATEGORY_LABELS[category]}）の ${seasonLabel(season)} シーズンの勝ち点・順位の推移、試合結果、記録、対戦成績。`;
@@ -37,6 +45,9 @@ export function resultsDescription(season: string, category: Category): string {
 export function cupDescription(cupLabel: string, season: string): string {
   return `${cupLabel} ${seasonLabel(season)} のラウンドごとの試合と結果。`;
 }
+
+/** 日程・結果 `/schedule` の説明文（spec「全画面共通：検索エンジン向けの情報」。AC145） */
+export const SCHEDULE_DESCRIPTION = "J1・J2・J3 とカップ戦の、日ごとの試合の予定と結果。お気に入りクラブの試合を一番上に出します。";
 
 /** `<meta name="description">`・`og:description`・`twitter:description` に同じ文を入れる */
 export function descriptionMetadata(description: string): Pick<Metadata, "description" | "openGraph" | "twitter"> {

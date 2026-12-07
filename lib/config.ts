@@ -45,6 +45,13 @@ export const RANK_LINES: Record<Category, readonly { label: string; rank: number
   ],
 };
 
+/** 画面 1 の「過去と比較」で重ねる昇格・優勝ラインの順位（RANK_LINES のうち。spec 4 章 画面 1。AC148） */
+export const PAST_VIEW_LINES: Record<Category, readonly number[]> = {
+  j1: [1],
+  j2: [2, 6],
+  j3: [2, 6],
+};
+
 /**
  * 画面 2 の順位表の境目の線（spec 4 章 画面 2「境目の線」）。シーズンごとの規定の区切り。
  * promotion＝自動昇格圏の最後の順位 a、playoff＝昇格プレーオフ圏の最後の順位 b、

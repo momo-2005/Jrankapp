@@ -116,7 +116,7 @@ describe("AC28 順位表の種類（画面 2）", () => {
 
   it("「ホーム」を選ぶと computeStandings(データ, N, \"home\") と同じ表になり、URL に table=home が付く。「全体」で省略される", () => {
     openAt("");
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     fireEvent.click(screen.getByRole("tab", { name: "ホーム" }));
     expect(screen.getByRole("tab", { name: "ホーム" })).toHaveAttribute("aria-selected", "true");
     expect(window.location.search).toBe("?table=home");
@@ -129,7 +129,7 @@ describe("AC28 順位表の種類（画面 2）", () => {
 
   it("前節比は同じ種類の第 N−1 節の表と比べ、スライダーを動かしても種類はそのまま", () => {
     openAt("?table=form");
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     expect(screen.getByRole("tab", { name: "直近 5 試合" })).toHaveAttribute("aria-selected", "true");
     expect(tableRows(container)).toEqual(expectedRows(data, 7, "form"));
 
@@ -141,14 +141,14 @@ describe("AC28 順位表の種類（画面 2）", () => {
 
   it("知らない table の値は全体になる", () => {
     openAt("?table=bogus");
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
     expect(screen.getByRole("tab", { name: "全体" })).toHaveAttribute("aria-selected", "true");
     expect(tableRows(container)).toEqual(expectedRows(data, 7, "all"));
   });
 
   it("タブは左右の矢印キーでも切り替えられる", () => {
     openAt("");
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     fireEvent.keyDown(screen.getByRole("tab", { name: "全体" }), { key: "ArrowRight" });
     expect(window.location.search).toBe("?table=home");
     fireEvent.keyDown(screen.getByRole("tab", { name: "ホーム" }), { key: "ArrowLeft" });
@@ -185,7 +185,7 @@ describe("AC28 順位表 CSV", () => {
 
   it("「順位表 CSV」は選んでいる種類の表を出す", async () => {
     openAt("?table=away");
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     fireEvent.click(screen.getByRole("button", { name: "順位表 CSV" }));
     expect(downloads).toEqual(["tabletrace_2025_j2_away_r7.csv"]);
     const text = await blobs[0].text();

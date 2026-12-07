@@ -35,7 +35,7 @@ const color = (el: HTMLElement) => getComputedStyle(el).color;
 describe("AC81 前節比の文字色", () => {
   it("上がったセルは --win、下がったセルは --loss、変わらないセルはほかの数字の列と同じ --ink-muted", () => {
     // uiFixture の j1 は第 3 節で順位が入れ替わる（初期表示はスライダーが消化済みの最大節＝第 3 節）
-    render(<CategoryView data={seasonFor("j1")} />);
+    render(<CategoryView data={seasonFor("j1")} section="standings" />);
     const { up, down } = rankChangeCells();
     expect(up.length).toBeGreaterThan(0);
     expect(down.length).toBeGreaterThan(0);
@@ -51,7 +51,7 @@ describe("AC81 前節比の文字色", () => {
 
   it("第 1 節では全クラブが – で、どのセルも --ink-muted", () => {
     const data = seasonFor("j1");
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="standings" />);
     // 第 3 節 → 第 1 節
     const prev = screen.getByRole("button", { name: "前の節", hidden: true });
     fireEvent.click(prev);

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { CategoryView } from "@/components/CategoryView";
 import { attackDefense } from "@/lib/attackDefense";
@@ -44,7 +44,7 @@ describe("AC40 攻撃と守備の散布図", () => {
   });
 
   it("画面 1 の下に出て、点の読み上げ名は「{クラブ名} 平均得点 1.50 平均失点 0.80」、押すと画面 3 へ", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     expect(within(region()).getByText(/^右ほど得点が多く、上ほど失点が少ないクラブです/)).toBeInTheDocument();
     const a = within(region()).getByRole("link", { name: "a FC 平均得点 1.50 平均失点 0.80" });
     expect(a).toHaveAttribute("href", "/j1/clubs/a");
@@ -52,7 +52,7 @@ describe("AC40 攻撃と守備の散布図", () => {
   });
 
   it("縦軸は失点の少ない方が上、横軸は得点の多い方が右", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     // b：5 試合 7 得点 13 失点（1.40・2.60）。c：5 試合 1 得点 2 失点（0.20・0.40）
     const [a, b, c] = ["a", "b", "c"].map((id) => circleOf(container, id));
     expect(c.y).toBeLessThan(a.y);
@@ -62,7 +62,7 @@ describe("AC40 攻撃と守備の散布図", () => {
   });
 
   it("平均線と「平均 {値}」、4 つの区画の名前が出る", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     expect(container.querySelectorAll(".average-line")).toHaveLength(2);
     expect(within(region()).getAllByText("平均 1.15")).toHaveLength(2);
     for (const name of ["攻守とも上位", "守備型", "攻撃型", "攻守とも下位"]) {
@@ -71,23 +71,23 @@ describe("AC40 攻撃と守備の散布図", () => {
   });
 
   it("クラブ選択でクラブを外しても点は消えない", () => {
-    window.history.replaceState(null, "", "/j1");
-    const { container } = render(<CategoryView data={data()} />);
-    fireEvent.click(screen.getByRole("button", { name: "全解除" }));
+    // クラブ選択は推移グラフのページのもの。全部外した URL（clubs が空）で開いても、散布図の点は全クラブ分出る
+    window.history.replaceState(null, "", "/j1/attack-defense?clubs=");
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     expect(pointOf(container, "a")).not.toBeNull();
     expect(pointOf(container, "b")).not.toBeNull();
   });
 
   it("お気に入りのクラブの点は半径 8px（ほかは 6px）", () => {
     window.localStorage.setItem("jrank:favorites", JSON.stringify(["b"]));
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     expect(circleOf(container, "b").r).toBe("8");
     expect(circleOf(container, "a").r).toBe("6");
     window.localStorage.clear();
   });
 
   it("消化済みの試合が無いシーズンでは欄が出ない", () => {
-    render(<CategoryView data={season(["a", "b"], [match(1, "a", "b")])} />);
+    render(<CategoryView data={season(["a", "b"], [match(1, "a", "b")])} section="scatter" />);
     expect(screen.queryByRole("region", { name: "攻撃と守備" })).toBeNull();
   });
 });

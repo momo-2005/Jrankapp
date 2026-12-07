@@ -7,6 +7,7 @@ import { cupDescription, descriptionMetadata } from "@/lib/pageDescriptions";
 import { isCupId } from "@/lib/cupView";
 import { seasonLabel } from "@/lib/seasons";
 import { CUP_IDS } from "@/lib/types";
+import { canonicalMetadata } from "@/lib/canonical";
 
 type Props = PageProps<"/cups/[cupId]/seasons/[season]">;
 
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${CUPS[data.cup].label} ${seasonLabel(season)}｜TableTrace`,
     ...descriptionMetadata(cupDescription(CUPS[data.cup].label, season)),
+    ...canonicalMetadata(`/cups/${data.cup}/seasons/${season}`),
   };
 }
 

@@ -20,3 +20,23 @@ export function useIsNarrow(): boolean {
     () => false,
   );
 }
+
+/** ヘッダーのナビゲーションの区切り。globals.css の @media (max-width: 959px) と同じ（spec「全画面共通：ヘッダーのナビゲーション」） */
+export const NAV_NARROW_QUERY = "(max-width: 959px)";
+
+const navQuery = () => (typeof window.matchMedia === "function" ? window.matchMedia(NAV_NARROW_QUERY) : null);
+
+function subscribeNav(onChange: () => void) {
+  const list = navQuery();
+  list?.addEventListener("change", onChange);
+  return () => list?.removeEventListener("change", onChange);
+}
+
+/** 画面幅が 960px 未満か（ナビゲーションをドロワーにまとめる幅）。サーバーと、matchMedia の無い環境では広い画面として扱う */
+export function useIsNavNarrow(): boolean {
+  return useSyncExternalStore(
+    subscribeNav,
+    () => navQuery()?.matches ?? false,
+    () => false,
+  );
+}

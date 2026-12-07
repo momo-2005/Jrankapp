@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
 import { descriptionMetadata, PRIVACY_DESCRIPTION } from "@/lib/pageDescriptions";
 import { REPORT_FORM_URL } from "@/lib/site";
+import { canonicalMetadata } from "@/lib/canonical";
 
 export const metadata: Metadata = {
   title: "プライバシーポリシー｜TableTrace",
   ...descriptionMetadata(PRIVACY_DESCRIPTION),
+  ...canonicalMetadata("/privacy"),
 };
 
 /** プライバシーポリシー（spec 4 章「プライバシーポリシー `/privacy`」。AC123） */
 export default function PrivacyPage() {
   return (
-    // サイドバーは画面 4 と同じ中身で、どの項目も今いるページにはしない
-    <CompareSidebarLayout compareCurrent={false}>
+    <>
       <div className="privacy">
         <h1>プライバシーポリシー</h1>
         <h2>運営者</h2>
@@ -26,7 +26,7 @@ export default function PrivacyPage() {
         <h2>ブラウザへの保存</h2>
         <p>
           お気に入りクラブとテーマ（ライト /
-          ダーク）の設定を、お使いのブラウザの中（localStorage）に保存します。また、最後に開いたカテゴリと表示の条件を、そのタブを閉じるまでの間だけ（sessionStorage）保存します。どちらもサーバーには送りません。ブラウザのサイトデータを削除すると消えます。
+          ダーク）の設定を、お使いのブラウザの中（localStorage）に保存します。また、最後に開いたカテゴリと表示の条件を、そのタブを閉じるまでの間だけ（sessionStorage）保存します。どちらもサーバーには送りません。ブラウザのサイトデータを削除すると消えます。最初に開くリーグの設定は Cookie（jrank_home_league）に保存し、トップページを開いたときの行き先を決めるためだけにサーバーで読みます。
         </p>
         <h2>個人情報</h2>
         <p>
@@ -48,6 +48,6 @@ export default function PrivacyPage() {
         <p>内容を変えるときは、このページを更新します。</p>
         <p className="privacy-date">制定日：2026年12月3日</p>
       </div>
-    </CompareSidebarLayout>
+    </>
   );
 }

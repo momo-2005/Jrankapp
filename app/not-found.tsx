@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   title: "ページが見つかりません｜TableTrace",
 };
 
-/** 404 ページ（spec 4 章「全画面共通：エラーページ」）。サイドバーは出さない */
+/** 404 ページ（spec 4 章「全画面共通：エラーページ」）。ヘッダーのナビゲーションはルートの layout が出す */
 export default function NotFound() {
   return (
     <div className="error-page">

@@ -14,6 +14,8 @@ type Props = {
   mode: ChartMode;
   /** 縦の補助線を引く節（要約表の比較節） */
   markerRound?: number;
+  /** 横軸をラインの値のある最後の節まで延ばす（画面 1 の「過去と比較」。AC148） */
+  extendToLines?: boolean;
   height?: number;
 };
 
@@ -23,8 +25,11 @@ const X_AXIS_HEIGHT = 30;
 const LABEL_GAP = 12;
 
 /** 比較ページの折れ線グラフ（spec 4 章 画面 4）。1 項目＝1 本の線 */
-export function CompareChart({ series, rankLines = [], mode, markerRound, height = 380 }: Props) {
-  const axisEnd = roundAxisEnd(Math.max(0, ...series.map((s) => s.progress.length)));
+export function CompareChart({ series, rankLines = [], mode, markerRound, extendToLines = false, height = 380 }: Props) {
+  const axisEnd = Math.max(
+    roundAxisEnd(Math.max(0, ...series.map((s) => s.progress.length))),
+    ...(extendToLines ? rankLines.map((line) => line.values.findLastIndex((v) => v !== null) + 1) : []),
+  );
   const rows = compareRows(series, mode, axisEnd);
   for (const line of rankLines) {
     rows.forEach((row, i) => {
@@ -148,7 +153,7 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, height
                     fontSize={10}
                     style={{ pointerEvents: "none" }}
                   >
-                    {line.name}
+                    {line.endLabel ?? line.name}
                   </text>
                 );
               }}

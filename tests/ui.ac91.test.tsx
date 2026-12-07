@@ -109,11 +109,11 @@ describe("AC91 ホームページのカレンダー", () => {
     expect(rule(".home-calendar-backdrop")).toMatch(/position:\s*fixed;/);
   });
 
-  it("今日（11/20）は / で aria-current=date、11/19 は /?date=2026-11-19", () => {
+  it("今日（11/20）は /schedule で aria-current=date、11/19 は /schedule?date=2026-11-19", () => {
     openCalendar();
-    expect(day("2026-11-20")).toHaveAttribute("href", "/");
+    expect(day("2026-11-20")).toHaveAttribute("href", "/schedule");
     expect(day("2026-11-20")).toHaveAttribute("aria-current", "date");
-    expect(day("2026-11-19")).toHaveAttribute("href", "/?date=2026-11-19");
+    expect(day("2026-11-19")).toHaveAttribute("href", "/schedule?date=2026-11-19");
     expect(day("2026-11-19")).not.toHaveAttribute("aria-current");
   });
 
@@ -147,7 +147,7 @@ describe("AC91 ホームページのカレンダー", () => {
     expect(screen.getByRole("button", { name: "前の月" })).toBeDisabled();
   });
 
-  it("/?date=2025-03-15 で開くと、カレンダーの見出しは 2025年3月", () => {
+  it("/schedule?date=2025-03-15 で開くと、カレンダーの見出しは 2025年3月", () => {
     openCalendar("2025-03-15");
     expect(heading()).toHaveTextContent("2025年3月");
     expect(day("2025-03-15")).toHaveAttribute("aria-current", "date");

@@ -35,9 +35,9 @@ describe("AC124 アクセス解析", () => {
     expect(source).toMatch(/import\s*\{\s*Analytics\s*\}\s*from\s*["']@vercel\/analytics\/next["']/);
   });
 
-  it("app・components・lib に document.cookie を書くコードが無い", () => {
+  it("app・components・lib で document.cookie を使うのは、最初に開くリーグの設定（AC146）の部品だけ", () => {
     const files = ["app", "components", "lib"].flatMap((dir) => sourceFiles(path.join(process.cwd(), dir)));
     const offenders = files.filter((file) => readFileSync(file, "utf8").includes("document.cookie"));
-    expect(offenders).toEqual([]);
+    expect(offenders.map((file) => path.relative(process.cwd(), file))).toEqual([path.join("components", "HomeLeagueSettings.tsx")]);
   });
 });

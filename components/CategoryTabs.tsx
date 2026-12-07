@@ -2,33 +2,34 @@
 
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
-import { CATEGORY_LABELS, SEASON } from "@/lib/config";
-import { categoriesOf, pagePath, type CategoryPage } from "@/lib/seasons";
+import { CATEGORY_LABELS } from "@/lib/config";
+import type { CategoryPage } from "@/lib/seasons";
 import type { Category } from "@/lib/types";
 import { getSearch, getServerSearch, subscribeSearch } from "@/lib/urlSearch";
 import { carriedQuery } from "@/lib/viewState";
 
 /**
- * カテゴリタブ。そのシーズンにデータのあるカテゴリだけ出す（spec 4 章 画面 1・画面 5）。
- * 画面 1 では、今の表示の設定（section・view・table）をリンク先に引き継ぐ
+ * カテゴリタブ（spec 4 章 画面 1・画面 5）。そのシーズンにデータのあるカテゴリだけ出す。
+ * 行き先は同じシーズンの各カテゴリの同じページ（無ければ推移グラフ。サーバーの lib/pageLinks で決める。AC138）。
+ * 推移グラフのページはグラフの種類（view）、順位表のページは順位表の種類（table）を引き継ぐ
  */
 export function CategoryTabs({
   current,
-  season = SEASON,
+  links,
   page = "category",
 }: {
   current: Category;
-  season?: string;
+  links: readonly { category: Category; href: string; page: CategoryPage }[];
   page?: CategoryPage;
 }) {
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
-  const query = page === "category" ? carriedQuery(search) : "";
   return (
     <nav className="tabs" aria-label="カテゴリ">
-      {categoriesOf(season).map((category) => (
+      {links.map(({ category, href, page: dest }) => (
         <Link
           key={category}
-          href={`${pagePath(page, season, category)}${query}`}
+          // 行き先が同じ種類のページのときだけ表示の設定を引き継ぐ（推移グラフへ戻るときは table を付けない）
+          href={`${href}${dest === page ? carriedQuery(search, page) : ""}`}
           className="tab"
           aria-current={category === current ? "page" : undefined}
         >

@@ -81,7 +81,7 @@ describe("AC66 散布図の略称の重なり回避", () => {
       match(2, "a", "d", [1, 0]),
       match(2, "b", "c", [1, 0]),
     ];
-    const { container } = render(<CategoryView data={season(["a", "b", "c", "d", "e", "f"], matches)} />);
+    const { container } = render(<CategoryView data={season(["a", "b", "c", "d", "e", "f"], matches)} section="scatter" />);
     const textX = (id: string) => Number(container.querySelector(`.scatter-point-${id} text`)!.getAttribute("x"));
     const cx = (id: string) => Number(container.querySelector(`.scatter-point-${id} circle`)!.getAttribute("cx"));
     // 決める順は clubId の昇順なので a が右、b が左

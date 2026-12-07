@@ -6,7 +6,7 @@ import { searchAffiliation, searchClubs, searchHref } from "@/lib/clubSearch";
 import { SearchIcon } from "./NavIcons";
 import { useSearchCatalog } from "./SearchCatalog";
 
-// クラブ検索（spec 4 章「全画面共通：クラブ検索」）。サイドバーの一番上の検索窓。ARIA の combobox の形
+// クラブ検索（spec 4 章「全画面共通：クラブ検索」）。ヘッダー（狭い画面ではドロワーの一番上）の検索窓。ARIA の combobox の形
 
 type Props = {
   ref?: Ref<HTMLInputElement>;

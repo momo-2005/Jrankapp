@@ -80,7 +80,7 @@ describe("AC96 攻撃と守備を前季と比べる", () => {
 
   it("ボタンを押すと前季の点・凡例が出て読み上げ名に前季が付き、もう一度押すと元に戻る", () => {
     const data = current();
-    const { container } = render(<CategoryView data={data} previousScatter={previousAttackDefense(data, previous())} />);
+    const { container } = render(<CategoryView data={data} previousScatter={previousAttackDefense(data, previous())} section="scatter" />);
     expect(toggle()).toHaveAttribute("aria-pressed", "false");
     expect(container.querySelector(".scatter-prev")).toBeNull();
     const plain = "a FC 平均得点 1.00 平均失点 1.00";
@@ -110,7 +110,7 @@ describe("AC96 攻撃と守備を前季と比べる", () => {
 
   it("前季の点は横 1.50・縦 1.00 の位置（今季 1.00・1.00 の a より右、同じ高さ）", () => {
     const data = current();
-    const { container } = render(<CategoryView data={data} previousScatter={previousAttackDefense(data, previous())} />);
+    const { container } = render(<CategoryView data={data} previousScatter={previousAttackDefense(data, previous())} section="scatter" />);
     fireEvent.click(toggle());
     const a = pointOf(container, "a");
     const now = a.querySelector("circle:not(.scatter-prev)")!;
@@ -122,16 +122,16 @@ describe("AC96 攻撃と守備を前季と比べる", () => {
   it("カテゴリ（シーズン）が替わると、初期のオフに戻る", () => {
     const data = current();
     const prev = previousAttackDefense(data, previous());
-    const { rerender } = render(<CategoryView data={data} previousScatter={prev} />);
+    const { rerender } = render(<CategoryView data={data} previousScatter={prev} section="scatter" />);
     fireEvent.click(toggle());
     expect(toggle()).toHaveAttribute("aria-pressed", "true");
     const j2 = { ...data, category: "j2" as const };
-    rerender(<CategoryView data={j2} previousScatter={prev} />);
+    rerender(<CategoryView data={j2} previousScatter={prev} section="scatter" />);
     expect(toggle()).toHaveAttribute("aria-pressed", "false");
   });
 
   it("前季の点が無いとき（previousScatter が null）はボタンが出ない", () => {
-    render(<CategoryView data={current()} previousScatter={null} />);
+    render(<CategoryView data={current()} previousScatter={null} section="scatter" />);
     expect(screen.queryByRole("button", { name: "前季と比べる" })).toBeNull();
   });
 });

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { NARROW_QUERY } from "@/lib/media";
+import { NARROW_QUERY, NAV_NARROW_QUERY } from "@/lib/media";
 
 const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
@@ -28,11 +28,12 @@ const ruleIn = (body: string, selector: string) =>
 
 // AC86：狭い画面のヘッダーと区切り（spec 4 章「全画面共通：スマホでの使いやすさ」）
 describe("AC86 狭い画面のヘッダーと区切り", () => {
-  it("画面幅の区切りは max-width: 759px と 639px だけ（760px・640px は無い）", () => {
+  it("画面幅の区切りは max-width: 959px・759px・639px だけ（960px・760px・640px は無い）", () => {
     const widths = [...css.matchAll(/max-width:\s*(\d+)px\)/g)].map((m) => m[1]);
-    expect(new Set(widths)).toEqual(new Set(["759", "639"]));
+    expect(new Set(widths)).toEqual(new Set(["959", "759", "639"]));
     // JS 側の狭い画面の判定も同じ区切り
     expect(NARROW_QUERY).toBe("(max-width: 759px)");
+    expect(NAV_NARROW_QUERY).toBe("(max-width: 959px)");
   });
 
   it("639px 以下ではヘッダーの上下の余白が 10px、サイト名が 1.125rem", () => {
@@ -43,7 +44,7 @@ describe("AC86 狭い画面のヘッダーと区切り", () => {
     expect(ruleIn(narrow, ".site-title").join("\n")).toMatch(/font-size:\s*1\.125rem;/);
   });
 
-  it("上書きが元の指定より後ろにあって効く（ヘッダー・サイト名・メニューボタンの固定位置）", () => {
+  it("上書きが元の指定より後ろにあって効く（ヘッダー・サイト名）", () => {
     const narrow = blocks("@media (max-width: 639px) {");
     const lastAt = (selector: string, prop: RegExp) =>
       Math.max(...narrow.filter((b) => ruleIn(b.body, selector).some((r) => prop.test(r))).map((b) => b.at));
@@ -55,7 +56,5 @@ describe("AC86 狭い画面のヘッダーと区切り", () => {
     };
     expect(lastAt(".site-header", /padding-top/)).toBeGreaterThan(baseAt(".site-header"));
     expect(lastAt(".site-title", /font-size/)).toBeGreaterThan(baseAt(".site-title"));
-    // メニューを開くボタンは薄いヘッダー（45px）の下に残す
-    expect(lastAt(".site-sidebar", /top:\s*55px/)).toBeGreaterThan(baseAt(".site-sidebar"));
   });
 });

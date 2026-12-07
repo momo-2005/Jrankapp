@@ -181,27 +181,22 @@ describe("AC64 クラブ検索", () => {
     expect(catalog.map((c) => c.clubId)).toEqual(["a1"]);
   });
 
-  it("候補が出ていても、狭い画面のドロワーの Tab は検索窓の次（日程・結果のリンク）へ進む（レビュー指摘の再発防止）", async () => {
-    const { SiteLayout } = await import("@/components/SiteLayout");
-    const { NARROW_QUERY } = await import("@/lib/media");
+  it("狭い画面でも、ヘッダーの検索窓で「かしま」と入れると鹿島アントラーズが出る（AC147）", async () => {
+    const { SiteHeader } = await import("@/components/SiteHeader");
+    const { NAV_NARROW_QUERY } = await import("@/lib/media");
     vi.stubGlobal(
       "matchMedia",
-      vi.fn((query: string) => ({ matches: query === NARROW_QUERY, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+      vi.fn((query: string) => ({ matches: query === NAV_NARROW_QUERY, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
     );
     render(
       <SearchCatalogProvider catalog={real}>
-        <SiteLayout sections={{ kind: "links", links: [{ section: "chart", href: "/j1" }] }} results={{ href: "/j1/results" }}>
-          <p>本文</p>
-        </SiteLayout>
+        <SiteHeader />
       </SearchCatalogProvider>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "メニューを表示" }));
-    const box = screen.getByRole("combobox", { name: "クラブを検索" });
-    box.focus();
+    const header = document.querySelector<HTMLElement>(".site-header")!;
+    const box = within(header).getByRole("combobox", { name: "クラブを検索" });
     fireEvent.change(box, { target: { value: "かしま" } });
-    expect(options().length).toBeGreaterThan(0);
-    fireEvent.keyDown(box, { key: "Tab" });
-    expect(screen.getByRole("link", { name: "日程・結果" })).toHaveFocus();
+    expect(options().map((o) => o.textContent)).toContainEqual(expect.stringContaining("鹿島アントラーズ"));
     vi.unstubAllGlobals();
   });
 

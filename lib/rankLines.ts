@@ -17,6 +17,8 @@ export type RankLine = RankLineRef & {
   key: string;
   /** 平均は「{カテゴリ} {ライン名}」、年ごとは「{カテゴリ} {ライン名} {シーズン表記}」 */
   name: string;
+  /** グラフの右端ラベル。省略時は name（画面 1 の「過去と比較」では短い名前。AC148） */
+  endLabel?: string;
   /** 年ごとのラインで、そのシーズンのクラブ数が現行シーズンと違うとき（注意書き用） */
   clubCountNote: { clubs: number; current: number } | null;
   /** values[N - 1] が第 N 節の値（参考シーズンの平均）。どの参考シーズンにも第 N 節が無ければ null */

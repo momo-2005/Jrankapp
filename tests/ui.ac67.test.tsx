@@ -33,7 +33,7 @@ const circle = (container: HTMLElement, id: string) => {
 // AC67：散布図のツールチップ
 describe("AC67 散布図のツールチップ", () => {
   it("点にホバーするとクラブ名と 1 試合平均得点・失点が出て、ホバーが外れると消える", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     expect(tooltip(container)).toBeNull();
     fireEvent.mouseEnter(pointOf(container, "a"));
     const tip = tooltip(container)!;
@@ -47,7 +47,7 @@ describe("AC67 散布図のツールチップ", () => {
   });
 
   it("キーボードでフォーカスしても出て、フォーカスが外れると消える", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     fireEvent.focus(pointOf(container, "c"));
     expect(tooltip(container)).toHaveTextContent("c FC");
     expect(tooltip(container)).toHaveTextContent("1試合平均得点 0.20");
@@ -57,7 +57,7 @@ describe("AC67 散布図のツールチップ", () => {
   });
 
   it("左半分の点では点の右に、右半分の点では点の左に、縁から 8px 離して点の縦の中心に出る", () => {
-    const { container } = render(<CategoryView data={data()} />);
+    const { container } = render(<CategoryView data={data()} section="scatter" />);
     fireEvent.mouseEnter(pointOf(container, "c"));
     const c = circle(container, "c");
     let tip = tooltip(container)!;
@@ -75,10 +75,10 @@ describe("AC67 散布図のツールチップ", () => {
   });
 
   it("ホバー中にシーズン・カテゴリのデータが差し替わると、ホバーが外れたものとして消える", () => {
-    const { container, rerender } = render(<CategoryView data={data()} />);
+    const { container, rerender } = render(<CategoryView data={data()} section="scatter" />);
     fireEvent.mouseEnter(pointOf(container, "a"));
     expect(tooltip(container)).not.toBeNull();
-    rerender(<CategoryView data={data()} />);
+    rerender(<CategoryView data={data()} section="scatter" />);
     expect(tooltip(container)).toBeNull();
   });
 

@@ -27,12 +27,17 @@ export function resultsPath(season: string, category: Category): string {
   return `${categoryPath(season, category)}/results`;
 }
 
-/** カテゴリタブ・シーズン選択の移り先の画面（画面 1 か画面 5） */
-export type CategoryPage = "category" | "results";
+/**
+ * 1 つのシーズン・カテゴリのページ（spec 4 章「画面 1：セクションのページ」）。
+ * category＝推移グラフ（画面 1）・standings＝順位表・matches＝節ごとの試合・attack-defense＝攻撃と守備・results＝対戦表（画面 5）
+ */
+export const CATEGORY_PAGES = ["category", "standings", "matches", "attack-defense", "results"] as const;
+export type CategoryPage = (typeof CATEGORY_PAGES)[number];
 
-/** 画面 1 か画面 5 の URL */
+/** そのシーズン・カテゴリのページの URL（推移グラフは `/[category]`、ほかはその下） */
 export function pagePath(page: CategoryPage, season: string, category: Category): string {
-  return page === "results" ? resultsPath(season, category) : categoryPath(season, category);
+  const base = categoryPath(season, category);
+  return page === "category" ? base : `${base}/${page}`;
 }
 
 /** 画面 3 の URL */

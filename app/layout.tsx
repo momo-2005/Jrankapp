@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { SearchCatalogProvider } from "@/components/SearchCatalog";
-import { SiteIcon } from "@/components/SiteIcon";
+import { SiteFooterNav } from "@/components/SiteFooterNav";
+import { SiteHeader } from "@/components/SiteHeader";
 import clubs from "@/data/clubs.json";
 import { buildSearchCatalog } from "@/lib/clubSearch";
 import { getAllSeasons } from "@/lib/data";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   // og:image などを絶対 URL にするための土台（spec 4 章「全画面共通：共有」）
   metadataBase: new URL(siteUrl()),
   title: "TableTrace｜Jリーグ 勝ち点・順位推移",
-  // 下に説明文の無いページ（ホームページ・設定など）の既定（spec「全画面共通：検索エンジン向けの情報」。AC120）
+  // 下に説明文の無いページ（設定など）の既定（spec「全画面共通：検索エンジン向けの情報」。AC120）
   ...descriptionMetadata(DEFAULT_DESCRIPTION),
 };
 
@@ -39,18 +40,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
-        <header className="site-header">
-          <Link href="/" className="site-title">
-            <SiteIcon />
-            TableTrace
-          </Link>
-          <span className="site-subtitle">Jリーグ 勝ち点・順位推移</span>
-        </header>
-        <main className="site-main">
-          <SearchCatalogProvider catalog={searchCatalog}>{children}</SearchCatalogProvider>
-        </main>
+        {/* ヘッダーの検索窓も候補を使うので、ヘッダーと本文の両方を包む */}
+        <SearchCatalogProvider catalog={searchCatalog}>
+          {/* spec 4 章「全画面共通：ヘッダーのナビゲーション」（AC133・AC134） */}
+          <SiteHeader />
+          <main className="site-main">{children}</main>
+        </SearchCatalogProvider>
         {/* spec 4 章「全画面共通：フッター」（AC122） */}
         <footer className="site-footer">
+          <SiteFooterNav />
           <p>TableTrace は、Jリーグ・各クラブとは関係のない非公式のファンサイトです。</p>
           {/* TheSportsDB の利用規約：データ元の明記とリンク */}
           <p>

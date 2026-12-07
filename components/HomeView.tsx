@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { addDays, formatDayLong, formatDayShort, homeHref, type DayCupRow, type DayMatchRow } from "@/lib/home";
-import { CompareSidebarLayout } from "./CompareSidebarLayout";
 import { HomeCalendar } from "./HomeCalendar";
 import { HomeDayMatches } from "./HomeDayMatches";
 
@@ -17,13 +16,13 @@ type Props = {
   matchDates: readonly string[];
 };
 
-/** ホームページ「日程・結果」（spec 4 章「トップページ `/`（ホームページ「日程・結果」）」） */
+/** 日程・結果のページの中身（spec 4 章「日程・結果 `/schedule`」） */
 export function HomeView({ today, selected, rows, cupRows, matchDates }: Props) {
   const prev = addDays(selected, -1);
   const next = addDays(selected, 1);
 
   return (
-    <CompareSidebarLayout compareCurrent={false} homeCurrent>
+    <>
       <div className="home">
         {/* カレンダーのボタンは見出しの文字のすぐ右（AC100）。パネルは見出しの行の下に重ねる */}
         <div className="home-head">
@@ -54,12 +53,12 @@ export function HomeView({ today, selected, rows, cupRows, matchDates }: Props) 
         </nav>
         {selected !== today ? (
           <p className="home-date-back">
-            <Link href="/">今日に戻る</Link>
+            <Link href={homeHref(today, today)}>今日に戻る</Link>
           </p>
         ) : null}
 
         <HomeDayMatches dayLabel={formatDayShort(selected)} rows={rows} cupRows={cupRows} />
       </div>
-    </CompareSidebarLayout>
+    </>
   );
 }

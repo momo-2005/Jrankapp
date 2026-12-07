@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CategoryPageBody } from "@/components/CategoryPageBody";
+import { datasetKey } from "@/lib/compare";
+import { loadCompare } from "@/lib/compareData";
 import { getSeason, isCategory } from "@/lib/data";
 import { categoryOgPath, ogMetadata } from "@/lib/og";
 import { categoryDescription } from "@/lib/pageDescriptions";
 import { categoryStatus } from "@/lib/pageStatus";
 import { categoryTitle } from "@/lib/pageTitles";
 import { CATEGORIES } from "@/lib/types";
+import { canonicalMetadata } from "@/lib/canonical";
+import { categoryPath } from "@/lib/seasons";
 
 // generateStaticParams に無いカテゴリは、描画せずに 404 を返す
 export const dynamicParams = false;
@@ -21,11 +25,21 @@ export async function generateMetadata({ params, searchParams }: PageProps<"/[ca
   if (!isCategory(category)) return {};
   const data = getSeason(category);
   const title = categoryTitle(data.season, category);
-  return ogMetadata(title, categoryOgPath(data, await searchParams), categoryStatus(data) + categoryDescription(data.season, category));
+  return {
+    ...ogMetadata(title, categoryOgPath(data, await searchParams), categoryStatus(data) + categoryDescription(data.season, category)),
+    ...canonicalMetadata(categoryPath(data.season, category)),
+  };
 }
 
-export default async function CategoryPage({ params }: PageProps<"/[category]">) {
+export default async function CategoryPage({ params, searchParams }: PageProps<"/[category]">) {
   const { category } = await params;
   if (!isCategory(category)) notFound();
-  return <CategoryPageBody data={getSeason(category)} />;
+  // 「過去と比較」の項目（items）が使う、ほかのシーズン・カテゴリのデータ（spec 4 章 画面 1。AC149）
+  const query = await searchParams;
+  const view = Array.isArray(query.view) ? query.view[0] : query.view;
+  const data = getSeason(category);
+  const pastDatasets = view === "past" ? loadCompare({ items: query.items }).datasets : {};
+  // このページのデータは本体と一緒に送るので、重ねて送らない
+  delete pastDatasets[datasetKey(data.season, data.category)];
+  return <CategoryPageBody data={data} pastDatasets={pastDatasets} />;
 }

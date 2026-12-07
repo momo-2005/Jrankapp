@@ -2,13 +2,11 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CategoryView } from "@/components/CategoryView";
-import { CompareSidebarLayout } from "@/components/CompareSidebarLayout";
-import { PageSidebarLayout } from "@/components/PageSidebarLayout";
+import { SiteHeader } from "@/components/SiteHeader";
 import { THEME_KEY, THEME_SCRIPT } from "@/lib/theme";
-import { seasonFor } from "./uiFixture";
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
+const nav = vi.hoisted(() => ({ pathname: "/" }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), usePathname: () => nav.pathname }));
 
 const settingsPage = await import("@/app/settings/page");
 const root = document.documentElement;
@@ -23,38 +21,37 @@ afterEach(() => {
   root.removeAttribute("data-theme");
 });
 
-const sidebar = () => document.querySelector<HTMLElement>(".site-sidebar-menu")!;
+/** ヘッダー（ナビゲーション・検索窓・設定） */
+const header = () => document.querySelector<HTMLElement>(".site-header")!;
 
 // AC102：設定ページとテーマ
 describe("AC102 設定ページとテーマ", () => {
-  it("サイドバーの「データを比較」の下に /settings への「設定」がある（画面 1・3・4・5・ホームページ）", () => {
-    const views = [
-      () => render(<CategoryView data={seasonFor("j1")} />),
-      () => render(<PageSidebarLayout season="2026-2027" category="j1" sections={["chart"]}><p>本文</p></PageSidebarLayout>),
-      () => render(<PageSidebarLayout season="2026-2027" category="j1" sections={["chart"]} resultsCurrent><p>本文</p></PageSidebarLayout>),
-      () => render(<CompareSidebarLayout><p>本文</p></CompareSidebarLayout>),
-      () => render(<CompareSidebarLayout compareCurrent={false} homeCurrent><p>本文</p></CompareSidebarLayout>),
-    ];
-    for (const view of views) {
-      const { unmount } = view();
-      const settings = within(sidebar()).getByRole("link", { name: "設定" });
+  it("ヘッダーに /settings への「設定」がある（画面 1・3・4・5・ホームページ）", () => {
+    for (const pathname of ["/j1", "/j1/clubs/j1aa", "/compare", "/j1/results", "/"]) {
+      nav.pathname = pathname;
+      const { unmount } = render(<SiteHeader />);
+      const settings = within(header()).getByRole("link", { name: "設定" });
       expect(settings).toHaveAttribute("href", "/settings");
       expect(settings).not.toHaveAttribute("aria-current");
-      const compare = within(sidebar()).getByRole("link", { name: "データを比較" });
-      expect(compare.compareDocumentPosition(settings) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
       unmount();
     }
   });
 
   it("設定ページ：見出し「設定」「表示」、テーマの radiogroup。「設定」が今いるページ。title は「設定｜TableTrace」", () => {
-    render(settingsPage.default());
+    nav.pathname = "/settings";
+    render(
+      <>
+        <SiteHeader />
+        {settingsPage.default()}
+      </>,
+    );
     expect(screen.getByRole("heading", { level: 1, name: "設定" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "表示" })).toBeInTheDocument();
     const group = screen.getByRole("radiogroup", { name: "テーマ" });
     const radios = within(group).getAllByRole("radio");
     expect(radios.map((r) => r.closest("label")!.textContent)).toEqual(["端末の設定に合わせる", "ライト", "ダーク"]);
     expect(within(group).getByRole("radio", { name: "端末の設定に合わせる" })).toBeChecked();
-    expect(within(sidebar()).getByRole("link", { name: "設定" })).toHaveAttribute("aria-current", "page");
+    expect(within(header()).getByRole("link", { name: "設定" })).toHaveAttribute("aria-current", "page");
     expect(settingsPage.metadata.title).toBe("設定｜TableTrace");
   });
 

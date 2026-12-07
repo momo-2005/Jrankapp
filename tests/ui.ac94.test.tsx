@@ -48,7 +48,7 @@ describe("AC94 クラブカラーの縦棒", () => {
   it("順位表：全体・ホーム・アウェイ・直近 5 試合のどの表でも、クラブ名のリンクの前に縦棒が 1 つある", () => {
     const data = seasonFor("j1");
     const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
-    const { container } = render(<CategoryView data={data} />);
+    const { container } = render(<CategoryView data={data} section="standings" />);
 
     for (const name of ["全体", "ホーム", "アウェイ", "直近 5 試合"]) {
       fireEvent.click(screen.getByRole("tab", { name }));
@@ -71,7 +71,7 @@ describe("AC94 クラブカラーの縦棒", () => {
   it("節ごとの試合：ホームは名前のあと、アウェイは名前の前に縦棒がある", () => {
     const data = seasonFor("j1");
     const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
-    render(<CategoryView data={data} />);
+    render(<CategoryView data={data} section="results" />);
     const region = screen.getByRole("region", { name: /^第\d+節の試合$/ });
     const sides = [...region.querySelectorAll<HTMLElement>(".match-side")];
     expect(sides.length).toBeGreaterThan(0);
@@ -128,8 +128,11 @@ describe("AC94 クラブカラーの縦棒", () => {
 
   it("お気に入りの行・欄は背景だけで示し、左端の線は付けない", () => {
     window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(["j1aa"]));
-    const { container } = render(<CategoryView data={seasonFor("j1")} />);
-    expect(container.querySelector('.standings tr[data-club-id="j1aa"]')).toHaveClass("favorite");
+    // 順位表と節ごとの試合は別のページ（spec「画面 1：セクションのページ」）
+    const standings = render(<CategoryView data={seasonFor("j1")} section="standings" />);
+    expect(standings.container.querySelector('.standings tr[data-club-id="j1aa"]')).toHaveClass("favorite");
+    standings.unmount();
+    const { container } = render(<CategoryView data={seasonFor("j1")} section="results" />);
     const favSides = container.querySelectorAll('.match-side[data-club-id="j1aa"]');
     expect(favSides.length).toBeGreaterThan(0);
     for (const s of favSides) expect(s).toHaveClass("favorite-club");

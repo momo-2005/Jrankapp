@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, useTransition } from "react";
 import type { ChartMode } from "@/lib/chart";
 import {
-  assignDashes,
+  buildSeries,
   initialCompareRound,
   itemKey,
   MAX_COMPARE_ITEMS,
@@ -15,7 +15,6 @@ import {
   type CatalogEntry,
   type CompareItem,
   type CompareSeries,
-  datasetKey,
 } from "@/lib/compare";
 import { CATEGORY_LABELS, SEASON } from "@/lib/config";
 import { compareCsv, downloadCsv } from "@/lib/csv";
@@ -71,22 +70,10 @@ export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalo
     () => new Map(Object.entries(datasets).map(([key, data]) => [key, computeProgress(data)])),
     [datasets],
   );
-  const series = useMemo<CompareSeries[]>(() => {
-    const resolved = items.flatMap((item) => {
-      const data = datasets[datasetKey(item.season, item.category)];
-      const club = data?.clubs.find((c) => c.clubId === item.clubId);
-      return data && club ? [{ item, club, data }] : [];
-    });
-    const dashes = assignDashes(resolved.map((r) => r.club.color));
-    return resolved.map(({ item, club, data }, i) => ({
-      id: `s${i}`,
-      item,
-      club,
-      progress: progressByDataset.get(datasetKey(item.season, item.category)) ?? [],
-      clubCount: data.clubs.length,
-      dash: dashes[i],
-    }));
-  }, [items, datasets, progressByDataset]);
+  const series = useMemo<CompareSeries[]>(
+    () => buildSeries(items, datasets, (key) => progressByDataset.get(key) ?? []),
+    [items, datasets, progressByDataset],
+  );
 
   const keys = new Set(items.map(itemKey));
   const add = (item: CompareItem) => navigate([...items, item], mode);
@@ -308,18 +295,23 @@ function CompareBody({
   );
 }
 
-/** 項目の追加：シーズン → カテゴリ → クラブ（順位順）→「追加」 */
-function AddItemForm({
+/**
+ * 項目の追加：シーズン → カテゴリ → クラブ（順位順）→「追加」。
+ * 画面 1 の「過去と比較」でも使い、そのときは初めのカテゴリをそのページのカテゴリにする（AC149）
+ */
+export function AddItemForm({
   catalog,
   canAdd,
   onAdd,
+  initialCategory = "j1",
 }: {
   catalog: CatalogEntry[];
   canAdd: (item: CompareItem) => boolean;
   onAdd: (item: CompareItem) => void;
+  initialCategory?: Category;
 }) {
   const [season, setSeason] = useState(SEASON);
-  const [category, setCategory] = useState<Category>("j1");
+  const [category, setCategory] = useState<Category>(initialCategory);
   const entry = catalog.find((e) => e.season === season && e.category === category);
   const [clubId, setClubId] = useState(entry?.clubs[0]?.clubId ?? "");
   const item: CompareItem = { season, category, clubId };

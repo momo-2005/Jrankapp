@@ -1,7 +1,9 @@
-// 画面 1 で出せるセクション（spec 4 章「画面 1：セクションタブ」の「タブを出す条件」）。
-// 画面 1 のタブと、画面 3・5 のサイドバーのリンクで同じ決め方を使う
+// 1 つのシーズン・カテゴリのページ（spec 4 章「画面 1：セクションのページ」）。
+// どのページを置くか・セクションタブの文字・見出しとタイトルの名前をここで決める
+import { CATEGORY_LABELS } from "./config";
+import { pagePath, seasonLabel, type CategoryPage } from "./seasons";
 import { lastPlayedRound } from "./standings";
-import type { SeasonData } from "./types";
+import type { Category, SeasonData } from "./types";
 import { SECTIONS, type Section } from "./viewState";
 
 export const SECTION_LABELS: Record<Section, string> = {
@@ -16,4 +18,53 @@ export function availableSections(data: SeasonData): Section[] {
   const played = lastPlayedRound(data) > 0;
   const hasMatches = data.matches.length > 0;
   return SECTIONS.filter((s) => s === "chart" || (s === "results" ? hasMatches : played));
+}
+
+/** セクション → そのページ */
+export const SECTION_PAGES: Record<Section, CategoryPage> = {
+  chart: "category",
+  standings: "standings",
+  results: "matches",
+  scatter: "attack-defense",
+};
+
+/** セクションタブの文字 */
+export const PAGE_TAB_LABELS: Record<CategoryPage, string> = {
+  category: "推移グラフ",
+  standings: "順位表",
+  matches: "節ごとの試合",
+  "attack-defense": "攻撃と守備",
+  results: "対戦表",
+};
+
+/** 見出し（h1）のカテゴリ・シーズンの後ろの言葉 */
+const HEADING_NAMES: Record<CategoryPage, string> = {
+  category: "勝ち点・順位推移",
+  standings: "順位表",
+  matches: "試合結果・日程",
+  "attack-defense": "攻撃と守備（得点・失点）",
+  results: "対戦表",
+};
+
+/** 見出し（h1）：「{カテゴリ} {シーズン表記} {名前}」 */
+export function pageHeading(page: CategoryPage, season: string, category: Category): string {
+  return `${CATEGORY_LABELS[category]} ${seasonLabel(season)} ${HEADING_NAMES[page]}`;
+}
+
+/**
+ * そのシーズン・カテゴリに置くページ（セクションタブの並び）。
+ * 推移グラフ・対戦表はいつも、ほかはセクションを出す条件（availableSections）を満たすときだけ
+ */
+export function availablePages(data: SeasonData): CategoryPage[] {
+  return [...availableSections(data).map((s) => SECTION_PAGES[s]), "results"];
+}
+
+/** セクションタブのリンク（文字・URL・今のページか） */
+export function sectionTabs(data: SeasonData, current: CategoryPage): { page: CategoryPage; label: string; href: string; current: boolean }[] {
+  return availablePages(data).map((page) => ({
+    page,
+    label: PAGE_TAB_LABELS[page],
+    href: pagePath(page, data.season, data.category),
+    current: page === current,
+  }));
 }

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CategoryView } from "@/components/CategoryView";
 import { ClubActions } from "@/components/ClubActions";
@@ -127,12 +127,15 @@ describe("AC22 ダウンロードのボタン", () => {
   });
 
   it("画面 1 の「順位表 CSV」はスライダーの節、「推移 CSV」は選択中のクラブで書き出す", async () => {
-    render(<CategoryView data={data} />);
+    // 順位表 CSV は順位表のページ、推移 CSV は推移グラフのページにある（AC135）
+    render(<CategoryView data={data} section="standings" />);
     fireEvent.click(screen.getByRole("button", { name: "順位表 CSV" }));
     expect(downloads).toEqual(["tabletrace_2026-2027_j2_r3.csv"]);
     expect(await bytes(blobs[0])).toEqual(encoded(standingsCsv(data, progress, 3).text));
     expect((await bytes(blobs[0])).slice(0, 3)).toEqual([0xef, 0xbb, 0xbf]);
+    cleanup();
 
+    render(<CategoryView data={data} />);
     fireEvent.click(screen.getByRole("checkbox", { name: /J2AA/ }));
     fireEvent.click(screen.getByRole("button", { name: "推移 CSV" }));
     expect(downloads[1]).toBe("tabletrace_2026-2027_j2_progress.csv");
