@@ -12,7 +12,7 @@ import {
 import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
 import { comparePath, itemKey, MAX_COMPARE_ITEMS, serializeCompareState, type CatalogEntry, type CompareItem } from "@/lib/compare";
-import { parsePastItems } from "@/lib/pastItems";
+import { parsePastItems, parsePastLines } from "@/lib/pastItems";
 import type { PastView } from "@/lib/pastView";
 import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
@@ -185,6 +185,11 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     const known = new Set(past.catalog.flatMap((e) => e.clubs.map((c) => `${e.season}:${e.category}:${c.clubId}`)));
     return parsePastItems(search, pastInitial, (item) => known.has(itemKey(item)));
   }, [past, pastInitial, mode, search]);
+  // 表示中のライン（URL の lines が正。無ければすべて。AC150）
+  const pastLines = useMemo(
+    () => (past && mode === "past" ? parsePastLines(search, past.pastView.lines) : []),
+    [past, mode, search],
+  );
   const isPast = mode === "past" && past !== null && pastInitial !== null;
   const canCompare = isPast
     ? pastItems.length >= 1
@@ -194,7 +199,7 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     ? `/compare${serializeCompareState(
         pastItems,
         "points",
-        past.pastView.lines.map((line) => ({ category: line.category, rank: line.rank })),
+        pastLines.map((line) => ({ category: line.category, rank: line.rank })),
       )}`
     : comparePath(compareItems);
 
@@ -238,6 +243,7 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
                       pastView={past.pastView}
                       catalog={past.catalog}
                       items={pastItems}
+                      lines={pastLines}
                       initial={pastInitial}
                       datasets={past.datasets}
                       compareHref={compareHref}

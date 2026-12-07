@@ -317,3 +317,55 @@ describe("AC149 過去と比較のクラブの追加", () => {
     expect(form()).toBeInTheDocument();
   });
 });
+
+// AC150：過去と比較のラインの削除
+describe("AC150 過去と比較のラインの削除", () => {
+  const lineRows = (c: HTMLElement) => [...c.querySelectorAll(".compare-items li > span")].map((e) => e.textContent);
+
+  it("項目の後ろに 2 本のラインと削除ボタンがあり、「プレーオフラインを削除」で router.replace に lines=j2:2", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past");
+    expect(lineRows(container)).toEqual(["自動昇格ライン", "プレーオフライン"]);
+    expect(screen.getByRole("button", { name: "自動昇格ラインを削除" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "プレーオフラインを削除" }));
+    expect(replace).toHaveBeenCalledWith("/j2?view=past&lines=j2:2", { scroll: false });
+  });
+
+  it("lines=j2:2 では点線は「自動昇格」だけ、説明文は最終2位、比較ページへのリンクも lines=j2:2", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=j2:2");
+    expect(lineLabels(container)).toEqual(["自動昇格"]);
+    expect(container.querySelector(".past-view-note")!.textContent).toContain(
+      "点線は、過去のシーズン（2025・2024）に最終2位だったクラブの、節ごとの勝ち点の平均です。",
+    );
+    expect(screen.getByRole("link", { name: "選択中のクラブを比較" })).toHaveAttribute(
+      "href",
+      `/compare?items=2026-2027:j2:${leader}&lines=j2:2`,
+    );
+  });
+
+  it("lines= では点線も説明文の 1 文めも無く、比較ページへのリンクに lines が無い", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=");
+    expect(lineLabels(container)).toEqual([]);
+    const note = container.querySelector(".past-view-note")!;
+    expect(note.textContent).not.toContain("点線は");
+    expect(within(note as HTMLElement).getByRole("link")).toHaveAttribute("href", `/compare?items=2026-2027:j2:${leader}`);
+  });
+
+  it("lines=j2:17（PAST_VIEW_LINES に無い）は無視されて点線は出ない", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=j2:17");
+    expect(lineLabels(container)).toEqual([]);
+  });
+
+  it("項目の追加・削除をしても lines は保たれる", async () => {
+    await openCurrent("j2", `/j2?view=past&items=2026-2027:j2:${leader},2025:j2:j2b&lines=j2:6`);
+    fireEvent.click(screen.getByRole("button", { name: "J2B クラブ 2025を削除" }));
+    expect(replace).toHaveBeenLastCalledWith("/j2?view=past&lines=j2:6", { scroll: false });
+  });
+
+  it("「勝ち点推移」に切り替えてから「過去と比較」に戻ると、点線は 2 本に戻る", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=j2:2");
+    fireEvent.click(screen.getByRole("tab", { name: "勝ち点推移" }));
+    fireEvent.click(screen.getByRole("tab", { name: "過去と比較" }));
+    expect(window.location.search).toBe("?view=past");
+    expect(lineLabels(container)).toEqual(["自動昇格", "プレーオフ"]);
+  });
+});
