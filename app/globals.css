@@ -272,19 +272,19 @@ button {
   stroke-dashoffset: 1;
 }
 .loading-mark .loading-rule {
-  animation: loading-rule 2.4s ease-out infinite;
+  animation: loading-rule 1.2s ease-out infinite;
 }
 .loading-mark .loading-rule:nth-child(2) {
-  animation-delay: 0.08s;
+  animation-delay: 0.04s;
 }
 .loading-mark .loading-rule:nth-child(3) {
-  animation-delay: 0.16s;
+  animation-delay: 0.08s;
 }
 .loading-mark .loading-rule:nth-child(4) {
-  animation-delay: 0.24s;
+  animation-delay: 0.12s;
 }
 .loading-mark .loading-trace {
-  animation: loading-trace 2.4s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  animation: loading-trace 1.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
 }
 .loading-mark .loading-dot,
 .loading-mark .loading-ring {
@@ -293,11 +293,11 @@ button {
 }
 .loading-mark .loading-dot {
   transform: scale(0);
-  animation: loading-dot 2.4s infinite;
+  animation: loading-dot 1.2s infinite;
 }
 .loading-mark .loading-ring {
   opacity: 0;
-  animation: loading-ring 2.4s ease-out infinite;
+  animation: loading-ring 1.2s ease-out infinite;
 }
 @keyframes loading-rule {
   0% { stroke-dashoffset: 1; opacity: 1; }

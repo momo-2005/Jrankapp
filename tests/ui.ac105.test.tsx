@@ -87,16 +87,16 @@ describe("AC105 読み込み中の表示", () => {
     expect(root.querySelector(".loading-center > .loading-label")).not.toBeNull();
   });
 
-  it("globals.css に 4 つの @keyframes があり、2.4 秒でくり返す。罫線の 2〜4 本目は 0.08 秒ずつ遅れる", () => {
+  it("globals.css に 4 つの @keyframes があり、1.2 秒でくり返す。罫線の 2〜4 本目は 0.04 秒ずつ遅れる", () => {
     const text = css();
     const names = ["loading-rule", "loading-trace", "loading-dot", "loading-ring"];
     for (const name of names) {
       expect(text).toMatch(new RegExp(`@keyframes ${name}\\s*\\{`));
-      expect(ruleIn(text, `.loading-mark .${name}`)).toMatch(new RegExp(`animation:\\s*${name}\\s+2\\.4s[^;]*infinite`));
+      expect(ruleIn(text, `.loading-mark .${name}`)).toMatch(new RegExp(`animation:\\s*${name}\\s+1\\.2s[^;]*infinite`));
     }
-    expect(ruleIn(text, ".loading-mark .loading-rule:nth-child(2)")).toMatch(/animation-delay:\s*0\.08s/);
-    expect(ruleIn(text, ".loading-mark .loading-rule:nth-child(3)")).toMatch(/animation-delay:\s*0\.16s/);
-    expect(ruleIn(text, ".loading-mark .loading-rule:nth-child(4)")).toMatch(/animation-delay:\s*0\.24s/);
+    expect(ruleIn(text, ".loading-mark .loading-rule:nth-child(2)")).toMatch(/animation-delay:\s*0\.04s/);
+    expect(ruleIn(text, ".loading-mark .loading-rule:nth-child(3)")).toMatch(/animation-delay:\s*0\.08s/);
+    expect(ruleIn(text, ".loading-mark .loading-rule:nth-child(4)")).toMatch(/animation-delay:\s*0\.12s/);
   });
 
   it("prefers-reduced-motion: reduce では動きを止め、線は引き終えた形、波紋は出さない", () => {
