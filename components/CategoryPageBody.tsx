@@ -3,7 +3,7 @@ import { previousAttackDefense } from "@/lib/attackDefense";
 import { buildCatalog } from "@/lib/compareData";
 import { getAnySeason } from "@/lib/data";
 import { categorySwitchHrefs, seasonSwitchHrefs } from "@/lib/pageLinks";
-import { categoryStatus } from "@/lib/pageStatus";
+import { categoryRaceStatus, categoryStatus } from "@/lib/pageStatus";
 import { pastViewOf } from "@/lib/pastView";
 import type { RankLine } from "@/lib/rankLines";
 import { pageHeading, SECTION_PAGES } from "@/lib/sections";
@@ -59,7 +59,8 @@ export function CategoryPageBody({
               <ShareButton />
             </div>
           </div>
-          <p className="page-status">{categoryStatus(data)}</p>
+          {/* 状況の文のすぐ後ろに境目の文を続ける（spec 画面 1「境目の文」。AC157） */}
+          <p className="page-status">{categoryStatus(data) + categoryRaceStatus(data)}</p>
           <CategoryTabs current={data.category} links={categorySwitchHrefs(page, data.season)} page={page} />
           <SectionTabs data={data} current={page} />
         </>

@@ -1,4 +1,4 @@
-import { CATEGORY_LABELS, SEASON } from "./config";
+import { CATEGORY_LABELS, SEASON, STANDINGS_ZONES } from "./config";
 import { seasonLabel } from "./seasons";
 import { computeStandings, lastPlayedRound } from "./standings";
 import type { SeasonData, StandingRow } from "./types";
@@ -22,6 +22,30 @@ export function categoryStatus(data: SeasonData): string {
   }
   const rows = [first, ...rest].map((row) => `${row.rank}位が${clubName(data, row.clubId)}${pts(row)}`);
   return `最終順位は${rows.join("、")}。`;
+}
+
+/** 境目の文で見る区切り（spec 5.15。この順に文にする） */
+const RACE_ZONES = [
+  { key: "promotion", label: "自動昇格圏" },
+  { key: "playoff", label: "昇格プレーオフ圏" },
+] as const;
+
+/** 画面 1：昇格圏・プレーオフ圏の境目の 2 クラブと勝ち点差（spec 5.15。AC157）。現行シーズン・L≧1 だけ */
+export function categoryRaceStatus(data: SeasonData): string {
+  if (data.season !== SEASON) return "";
+  const round = lastPlayedRound(data);
+  if (round === 0) return "";
+  const zones = STANDINGS_ZONES[data.season]?.[data.category];
+  if (!zones) return "";
+  const table = computeStandings(data, round);
+  return RACE_ZONES.map(({ key, label }) => {
+    const z = zones[key];
+    if (z === undefined || z < 1 || z >= table.length) return "";
+    const a = table[z - 1];
+    const b = table[z];
+    const side = (row: StandingRow) => `${row.rank}位の${clubName(data, row.clubId)}（勝ち点${row.points}）`;
+    return `${label}の境目は${side(a)}と${side(b)}で、差は勝ち点${a.points - b.points}。`;
+  }).join("");
 }
 
 /** 画面 3：そのクラブの順位・勝ち点・勝敗 */
