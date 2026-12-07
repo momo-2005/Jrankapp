@@ -152,6 +152,7 @@
   - シーズン選択（ドロップダウン。新しい順。現行シーズンは「2026–27（今季）」）と、カテゴリタブ（J1 / J2 / J3。そのシーズンにデータのあるカテゴリだけ）
   - 見出し（`h1`）：「{カテゴリ} {シーズン表記} 勝ち点・順位推移」（例「J1 2026–27 勝ち点・順位推移」。以前の「{カテゴリ} {シーズン表記} シーズン」から変更。検索される言葉を見出しに入れるため。決定事項。AC126）
   - **状況の文**（`<p class="page-status">`）：見出しの行（`.page-head`）のすぐ下、カテゴリタブの上に、5.15 の `categoryStatus` の文を出す（例「第15節終了時点の首位は鹿島アントラーズ（勝ち点32）、2位は柏レイソル（勝ち点30）、3位は浦和レッズ（勝ち点29）。」）。文字は 0.875rem・`--ink-muted`。スマホでも見出しの行のすぐ下に出す。AC127
+    - **境目の文**：同じ `p.page-status` の中で、`categoryStatus` の文のすぐ後ろ（空白を入れない）に、5.15 の `categoryRaceStatus` の文を続ける（例「…3位は〇〇（勝ち点29）。自動昇格圏の境目は2位の〇〇（勝ち点30）と3位の〇〇（勝ち点29）で、差は勝ち点1。昇格プレーオフ圏の境目は…」）。空文字のとき（J1・過去シーズン・開幕前）は何も足さない。説明文（description）には入れない（長くなり検索結果で切れるため。決定事項）。昇格争いの今を本文に文章で出し、「J2 昇格争い」などの検索で中身が伝わるようにする（決定事項）。AC157
   - **ページのタイトル**：「{カテゴリ} 勝ち点・順位推移 {シーズン表記}｜Jリーグ｜TableTrace」（例「J1 勝ち点・順位推移 2026–27｜Jリーグ｜TableTrace」「J2 勝ち点・順位推移 2025｜Jリーグ｜TableTrace」。現行シーズンにもシーズン表記を付ける。`og:title`・`twitter:title` も同じ。AC125）
   - お気に入りクラブの次の試合（見出しの下。「全画面共通：お気に入りクラブ」の「画面 1（次の試合）」）
   - シーズンの振り返り（見出しの下。**過去シーズンだけ**。現行シーズンには出さない）。下の「シーズンの振り返り」のとおり
@@ -834,7 +835,7 @@
 
 ### 全画面共通：検索エンジン向けの情報
 - **`/robots.txt`**（`app/robots.ts`）：すべてのクローラーにサイト全体を許可し（`User-agent: *`・`Allow: /`）、サイトマップの場所 `{サイトの URL}/sitemap.xml` を書く。サイトの URL は `siteUrl()`（「全画面共通：共有」と同じ）
-- **`/sitemap.xml`**（`app/sitemap.ts`）：5.13 の `listSitePaths()` の各パスに `siteUrl()` を付けた絶対 URL を、その順に載せる。`lastModified`・`changeFrequency`・`priority` は付けない
+- **`/sitemap.xml`**（`app/sitemap.ts`）：5.16 の `listSitemapEntries()` の各パスに `siteUrl()` を付けた絶対 URL を、その順に載せる。エントリに `lastModified` があればそのまま `lastModified` に入れ、無ければ付けない。`changeFrequency`・`priority` は付けない（節が進むたびに検索エンジンが読み直しに来やすくするため。決定事項。AC158）
 - **ページごとの説明文（description）**：`<meta name="description">`・`og:description`・`twitter:description` に同じ文を出す。シーズン表記・カテゴリ名・クラブ名・大会の画面の名前は画面と同じもの
 
   | ページ | 説明文 |
@@ -954,7 +955,23 @@
      - L＝0：「{クラブ名}の {シーズン表記} シーズンは開幕前です。」
      - 現行シーズン（L≧1）：「{クラブ名}は、第{L}節終了時点で{R の順位}位（勝ち点{勝ち点}・{勝}勝{分}分{負}敗）。」
      - 過去シーズン（L≧1）：「{クラブ名}の最終順位は{R の順位}位（勝ち点{勝ち点}・{勝}勝{分}分{負}敗）。」
-3. **出力**：文字列。画面 1・3 の状況の文と、説明文（description）の先頭に使う。データはビルド時に読むので、試合結果の取り込み（5.1）→ 再デプロイのたびに新しくなる
+   - **`categoryRaceStatus`**（境目の文。AC157）
+     - 現行シーズンで L≧1 のときだけ作る。過去シーズン・L＝0 は空文字
+     - Z＝`STANDINGS_ZONES[シーズン][カテゴリ]`（画面 2 の区切りと同じ）。次の 2 つをこの順に見て、Z にその値 z があり、かつ z が順位表の行数より小さいものだけ文にする
+       1. `promotion`：圏名「自動昇格圏」
+       2. `playoff`：圏名「昇格プレーオフ圏」
+     - A＝順位表の z 行目、B＝z＋1 行目。文：「{圏名}の境目は{A の順位}位の{A のクラブ名}（勝ち点{A の勝ち点}）と{B の順位}位の{B のクラブ名}（勝ち点{B の勝ち点}）で、差は勝ち点{A の勝ち点−B の勝ち点}。」（順位は `rank`。差が 0 でも「差は勝ち点0」）
+     - 2 つとも文になれば、そのまま続ける（間に空白を入れない）。どちらも無ければ空文字（現行の J1 は `promotion`・`playoff` が無いので空文字）
+3. **出力**：文字列。画面 1・3 の状況の文と、説明文（description）の先頭に使う（`categoryRaceStatus` は画面 1 の状況の文の後ろだけ）。データはビルド時に読むので、試合結果の取り込み（5.1）→ 再デプロイのたびに新しくなる
+
+### 5.16 サイトマップのエントリ（純粋関数 `listSitemapEntries`。`lib/sitePaths.ts`。AC158）
+1. **入力**：5.13 と同じリポジトリのデータ
+2. **処理**：5.13 の `listSitePaths()` の各パスについて、同じ順に `{ path, lastModified? }` を作る。`lastModified` は、下の「元のデータ」の `status` が `finished` の試合の `kickoff` のうち最も遅いもの（ISO 8601 の文字列のまま）。`finished` の試合が 1 つも無いとき・元のデータが無いパスは `lastModified` を付けない。`updatedAt` は使わない（取り込みのたびに変わり、中身が変わっていなくても新しくなるため。決定事項）
+   - 画面 1・セクションのページ・画面 5・画面 3（現行・過去シーズン）：そのシーズン・カテゴリの `SeasonData`
+   - 画面 6（現行・過去シーズン）：その大会・シーズンの `CupData`
+   - `/schedule`：現行シーズンの J1〜J3 の `SeasonData` と、各大会の現行シーズンの `CupData` のすべて
+   - `/compare`・`/privacy`：無し（付けない）
+3. **出力**：`{ path: string; lastModified?: string }` の配列。`path` の並びは `listSitePaths()` と同じ
 
 ### 5.2 勝ち点・順位の計算（純粋関数 `computeStandings`）
 1. **入力**：1 カテゴリの `SeasonData`、対象の節 `N`、表の種類 `table`（`all` / `home` / `away` / `form`。省略時は `all`）
@@ -1247,7 +1264,7 @@
 - [ ] **AC116 グラフの色のコントラスト**：`data/clubs.json` の全クラブについて、ライト用の色と `#fafaf8` とのコントラスト比が 3:1 以上で、色相が `color` と同じ（もともと 3:1 以上の色は `color` のまま。柏 `#E3B500` は暗くなる）。グラフの線・右端ラベル・色見本・散布図の点が、ライト表示でライト用の色を使う。`.club-bar` はライト表示で `color` のまま。`globals.css` で `--axis` はライト `#868d87`・ダーク `#737b75`で、ライトは `#fafaf8`、ダークは `#18181b` に対して 3:1 以上。
 - [ ] **AC117 縦軸の名前と強調中の点**：画面 1 の推移グラフの縦軸に、勝ち点推移で「勝ち点」、順位推移で「順位」、首位との差で「首位との差（点）」が出る。画面 4 の比較グラフにも、勝ち点推移で「勝ち点」、順位推移で「順位」が出る。画面 1 で a の強調を固定すると、a の線の各節の位置に半径 3px の点が出て、ほかの線には点が無い。
 - [ ] **AC118 robots.txt**：`NEXT_PUBLIC_SITE_URL` が `https://www.jtabletrace.com` のとき、`app/robots.ts` の結果は、すべてのクローラー（`userAgent: "*"`）に `allow: "/"` で、`sitemap` が `https://www.jtabletrace.com/sitemap.xml`。`disallow` は無い。
-- [ ] **AC119 サイトマップ**：`listSitePaths()` の最初の 6 つは `/schedule`・`/compare`・`/privacy`・`/j1`・`/j1/results`・`/j1/clubs/{現行の J1 の最初のクラブ}` の順。現行の J1・J2・J3 の全クラブの画面 3、`/seasons/2025/j2`・`/seasons/2025/j2/results`・`/seasons/2020/j1/clubs/{2020 年の J1 のクラブ}`・`/cups/emperors`・`/cups/acle/seasons/2024-2025` を含む。`/seasons/2020/j3`・`/seasons/2026-2027/j1`・`/`・`/settings`・`/cups`・`/cups/emperors/seasons/2026` は含まない。重複は無い。`NEXT_PUBLIC_SITE_URL` が `https://www.jtabletrace.com` のとき、`app/sitemap.ts` の結果は `listSitePaths()` と同じ数・同じ順で、`url` はそれぞれ `https://www.jtabletrace.com` ＋パス、`lastModified`・`changeFrequency`・`priority` は無い。
+- [ ] **AC119 サイトマップ**：`listSitePaths()` の最初の 6 つは `/schedule`・`/compare`・`/privacy`・`/j1`・`/j1/results`・`/j1/clubs/{現行の J1 の最初のクラブ}` の順。現行の J1・J2・J3 の全クラブの画面 3、`/seasons/2025/j2`・`/seasons/2025/j2/results`・`/seasons/2020/j1/clubs/{2020 年の J1 のクラブ}`・`/cups/emperors`・`/cups/acle/seasons/2024-2025` を含む。`/seasons/2020/j3`・`/seasons/2026-2027/j1`・`/`・`/settings`・`/cups`・`/cups/emperors/seasons/2026` は含まない。重複は無い。`NEXT_PUBLIC_SITE_URL` が `https://www.jtabletrace.com` のとき、`app/sitemap.ts` の結果は `listSitePaths()` と同じ数・同じ順で、`url` はそれぞれ `https://www.jtabletrace.com` ＋パス、`changeFrequency`・`priority` は無い（`lastModified` は AC158）。
 - [ ] **AC120 ページごとの説明文**：ルートの layout の `metadata.description` は「J1・J2・J3 の勝ち点と順位の推移を、節ごとのグラフで見られる非公式サイト。日程・結果、節ごとの順位表、クラブごとの記録、過去シーズンとの比較も見られます。」。`/j1` の `generateMetadata` の `description`・`openGraph.description`・`twitter.description` はどれも、`categoryStatus`（J1 の現行データ）のあとに「J1 2026–27 シーズンの勝ち点推移・順位推移を、節ごとのグラフで。節ごとの順位表と試合結果、攻撃と守備の散布図も見られます。」を続けた文（AC129）。`/seasons/2025/j2` は「最終順位は1位が」で始まり、「J2 2025 シーズンの勝ち点推移」を含む。`/j1/clubs/urawa` は、`clubStatus`（J1 の現行データ・urawa）のあとに「浦和レッズ（J1）の 2026–27 シーズンの勝ち点・順位の推移、試合結果、記録、対戦成績。」を続けた文。`/j1/results` は「J1 2026–27 シーズンの対戦表（星取表）。全クラブどうしの結果を一覧で見られます。」。`/compare` は「シーズン・カテゴリをまたいで、最大 6 クラブの…」で始まる。`/cups/emperors` は「天皇杯 2026 のラウンドごとの試合と結果。」。`/privacy` は「TableTrace のプライバシーポリシー。アクセス解析とブラウザへの保存について説明します。」。
 - [ ] **AC121 存在しない URL は HTTP 404**：`isKnownPath` は `/`・`/schedule`・`/j1`・`/j1/`・`/j1/clubs/{現行の J1 のクラブ}`・`/seasons/2025/j2/results`・`/compare`・`/privacy`・`/settings`・`/cups`・`/cups/acle/seasons/2024-2025`・`/seasons/2026-2027/j1`・`/cups/emperors/seasons/2026` で `true`、`/xyz`・`/j4`・`/j1/clubs/no-such-club`・`/j1/clubs/{現行の J2 だけにいるクラブ}`・`/seasons/2020/j3`・`/seasons/2019/j1`・`/cups/foo`・`/cups/emperors/seasons/2024`・`/j1/results/extra` で `false`。`proxy.ts` に `/xyz` のリクエストを渡すと、返すレスポンスのステータスが 404。`/j1` を渡すと、そのまま通す（ステータスを変えず、書き換えもリダイレクトもしない）。`proxy.ts` の `config.matcher` は `/_next/…`・`/_vercel/…`・`/og`・`/robots.txt`・`/sitemap.xml`・`/favicon.ico`・`/icon.svg`・`/apple-icon.png` に当たらず、`/wp-login.php`・`/.env`・`/og/results`・`/xyz` には当たる。`isKnownPath(NOT_FOUND_PATH)` は `false`。
 - [ ] **AC122 フッター**：ルートの layout のフッターに、サイトマップ（AC141）の下に、上から「TableTrace は、Jリーグ・各クラブとは関係のない非公式のファンサイトです。」・「データ提供：TheSportsDB」（`https://www.thesportsdb.com` へのリンク）・リンク「誤りの報告・お問い合わせ」とリンク「プライバシーポリシー」の 3 つの段落がある。「誤りの報告・お問い合わせ」の `href` は `REPORT_FORM_URL`（`https://docs.google.com/forms/` で始まり、`?` を含まない）で `target="_blank"`・`rel="noopener noreferrer"`。「プライバシーポリシー」の `href` は `/privacy` で `target` が無い。
@@ -1285,3 +1302,5 @@
 - [ ] **AC154 順位表の直近 5 試合の吹き出し**：画面 2 の順位表で、直近 5 試合の各札はボタンで、ホームで 2-1 に勝った第 12 節の試合の札にホバーまたはフォーカスすると「第12節 H {相手名} 2–1」の吹き出し（`role="tooltip"`）が出て、読み上げ名は「第12節 H {相手名} 2–1 勝」。種類が「アウェイ」の表ではアウェイの試合の吹き出しになる。タップで開き、もう一度タップ・ほかの場所のタップ・Esc で閉じる（AC25 と同じ）。
 - [ ] **AC155 直近 5 試合の札の見た目**：画面 2・画面 3 の直近 5 試合の札（`.result-badge`）は `globals.css` で `border-radius: 6px`、`color: var(--bg)`、勝・分・負の札の `background` がそれぞれ `var(--win)`・`var(--draw)`・`var(--loss)`。画面 2 の表の中の札（`.recent-form-compact .result-badge`）は幅・高さ 22px。一番新しい札（`.recent-item:last-child .result-badge::after`）に幅 12px・高さ 2px の線がある。
 - [ ] **AC156 過去と比較のラインの追加**：`/j2?view=past` の項目の追加のフォームの下に、読み上げ名「順位ラインを追加」のフォーム（「ライン」「シーズン」のドロップダウンと「追加」）があり、初めはライン「J1 優勝ライン（1位）」・シーズン「平均」が選ばれている。「追加」を押すと `router.replace` に `/j2?view=past&lines=j2:2,j2:6,j1:1` が渡される。`/j2?view=past&lines=j2:2,j2:6,j1:1` で開くと、一覧のラインは「自動昇格ライン」「プレーオフライン」「J1 優勝ライン」の順で、点線の右端ラベルは「自動昇格」「プレーオフ」「J1 優勝ライン」、J1 優勝ラインの第 N 節の値は `computeRankLine({ category: "j1", rank: 1 }, referenceSeasons(今季の J1, J1 の過去シーズン))` と一致する。ラインが 3 本なので「追加」は押せない。説明文の順位は「最終2・6位」のまま。「選択中のクラブを比較」のリンク先は `/compare?items={今季}:j2:{首位}&lines=j2:2,j2:6,j1:1`。`lines=j2:6:2025` で開くと、一覧と右端ラベルに「J2 プレーオフライン 2025」が出て、値は 2025 年の J2 の最終 6 位のクラブの節ごとの勝ち点そのもの。説明文の 1 文めは出ない。`lines=j2:6,j2:2` で開いて「追加」を押すと、`lines=j2:6,j2:2,j1:1` が渡される（並びを保つ）。`lines=j2:2,j2:6` のときに項目を削除すると、URL に `lines` は付かない（初めと同じ並びは省略）。
+- [ ] **AC157 境目の文**：`categoryRaceStatus` は、現行シーズンの J2 のデータ（`STANDINGS_ZONES` で `promotion: 2`・`playoff: 6`）で第 5 節まで終わり、第 5 節終了時点の順位表の 2〜3 行目が a（rank 2・勝ち点 11）・b（rank 3・勝ち点 10）、6〜7 行目が c（rank 6・勝ち点 8）・d（rank 7・勝ち点 8）のとき「自動昇格圏の境目は2位の{a の名前}（勝ち点11）と3位の{b の名前}（勝ち点10）で、差は勝ち点1。昇格プレーオフ圏の境目は6位の{c の名前}（勝ち点8）と7位の{d の名前}（勝ち点8）で、差は勝ち点0。」。現行シーズンの J1 のデータ・2025 年の J2 のデータ・L＝0 のデータでは空文字。`/j2` の `p.page-status` の中身は `categoryStatus(データ) + categoryRaceStatus(データ)` で、`/j1` の `p.page-status` の中身は `categoryStatus(データ)` だけ。`/j2` の `<meta name="description">` に「境目」の文字は入らない。
+- [ ] **AC158 サイトマップの更新日**：`listSitemapEntries()` の `path` の並びは `listSitePaths()` と同じ。`/j2`・`/j2/standings`・`/j2/clubs/{現行の J2 のクラブ}` の `lastModified` は、現行の J2 の `SeasonData` の `finished` の試合の `kickoff` の最大値（文字列そのまま）。`/seasons/2025/j1` は 2025 年の J1 の同じ値、`/cups/emperors` は現行の天皇杯の `CupData` の同じ値、`/schedule` は現行の J1〜J3 と現行の各大会の同じ値の最大。`/compare`・`/privacy` と、`finished` の試合が 1 つも無いデータのパスには `lastModified` が無い。`app/sitemap.ts` の結果は、`lastModified` のあるエントリだけに同じ値の `lastModified` が付く。
