@@ -17,37 +17,70 @@ function categoryPagePaths(data: SeasonData, base?: string): string[] {
   });
 }
 
-/**
- * サイトの URL の一覧（spec 5.13。sitemap.xml の中身）。
- * 各ページの generateStaticParams と同じ材料から作るので、ページと食い違わない。
- * リダイレクトするだけの URL（/cups など）と /settings は入れない
- */
-export function listSitePaths(): string[] {
-  const paths = ["/schedule", "/compare", "/privacy"];
+/** サイトマップの 1 行（spec 5.16） */
+export type SitemapEntry = { path: string; lastModified?: string };
 
-  for (const category of CATEGORIES) {
-    paths.push(...categoryPagePaths(getSeason(category)));
-    for (const club of getSeason(category).clubs) paths.push(`/${category}/clubs/${club.clubId}`);
+/** finished の試合の kickoff のうち最も遅いもの（文字列のまま）。無ければ undefined（spec 5.16） */
+function lastFinishedKickoff(sources: readonly { matches: readonly { status: string; kickoff: string }[] }[]): string | undefined {
+  let latest: string | undefined;
+  for (const source of sources) {
+    for (const m of source.matches) {
+      if (m.status !== "finished") continue;
+      if (latest === undefined || Date.parse(m.kickoff) > Date.parse(latest)) latest = m.kickoff;
+    }
   }
+  return latest;
+}
+
+const entry = (path: string, lastModified: string | undefined): SitemapEntry =>
+  lastModified === undefined ? { path } : { path, lastModified };
+
+/**
+ * サイトマップのエントリ（spec 5.16。AC158）。パスの並びは spec 5.13 のとおりで、
+ * lastModified はそのページの元のデータの finished の試合の最も遅い kickoff。
+ * 各ページの generateStaticParams と同じ材料から作るので、ページと食い違わない
+ */
+export function listSitemapEntries(): SitemapEntry[] {
+  const currentCups = CUP_IDS.flatMap((cupId) => getCupData(cupId, CUPS[cupId].currentSeason) ?? []);
+  const entries: SitemapEntry[] = [
+    entry("/schedule", lastFinishedKickoff([...CATEGORIES.map(getSeason), ...currentCups])),
+    { path: "/compare" },
+    { path: "/privacy" },
+  ];
+
+  const seasonEntries = (data: SeasonData, clubBase: string) => {
+    const lastModified = lastFinishedKickoff([data]);
+    for (const path of categoryPagePaths(data)) entries.push(entry(path, lastModified));
+    for (const club of data.clubs) entries.push(entry(`${clubBase}/clubs/${club.clubId}`, lastModified));
+  };
+
+  for (const category of CATEGORIES) seasonEntries(getSeason(category), `/${category}`);
 
   for (const [season, categories] of Object.entries(PAST_SEASONS)) {
     for (const category of categories) {
       const data = getPastSeason(season, category);
-      if (!data) continue;
-      const base = `/seasons/${season}/${category}`;
-      paths.push(...categoryPagePaths(data));
-      for (const club of data.clubs) paths.push(`${base}/clubs/${club.clubId}`);
+      if (data) seasonEntries(data, `/seasons/${season}/${category}`);
     }
   }
 
   for (const cupId of CUP_IDS) {
-    paths.push(`/cups/${cupId}`);
+    const current = getCupData(cupId, CUPS[cupId].currentSeason);
+    entries.push(entry(`/cups/${cupId}`, current && lastFinishedKickoff([current])));
     for (const season of CUPS[cupId].pastSeasons) {
-      if (getCupData(cupId, season)) paths.push(`/cups/${cupId}/seasons/${season}`);
+      const data = getCupData(cupId, season);
+      if (data) entries.push(entry(`/cups/${cupId}/seasons/${season}`, lastFinishedKickoff([data])));
     }
   }
 
-  return paths;
+  return entries;
+}
+
+/**
+ * サイトの URL の一覧（spec 5.13）。listSitemapEntries のパスだけを並べたもの。
+ * リダイレクトするだけの URL（/cups など）と /settings は入れない
+ */
+export function listSitePaths(): string[] {
+  return listSitemapEntries().map((e) => e.path);
 }
 
 /** 一覧には入れないが、ページがある（またはリダイレクトする）URL */

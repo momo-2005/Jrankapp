@@ -94,12 +94,15 @@ describe("AC119 サイトマップ", () => {
     expect(new Set(paths).size).toBe(paths.length);
   });
 
-  it("sitemap.xml は同じ数・同じ順の絶対 URL で、lastModified などは付けない", () => {
+  // lastModified は AC158 で確かめる
+  it("sitemap.xml は同じ数・同じ順の絶対 URL で、changeFrequency・priority は付けない", () => {
     vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://www.jtabletrace.com");
     const entries = sitemap();
     expect(entries).toHaveLength(paths.length);
     entries.forEach((entry, i) => {
-      expect(entry).toEqual({ url: `https://www.jtabletrace.com${paths[i]}` });
+      expect(entry.url).toBe(`https://www.jtabletrace.com${paths[i]}`);
+      expect(entry).not.toHaveProperty("changeFrequency");
+      expect(entry).not.toHaveProperty("priority");
     });
   });
 });
