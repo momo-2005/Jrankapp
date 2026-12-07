@@ -56,6 +56,15 @@ export function loadCompare(query: {
   for (const item of items) {
     datasets[datasetKey(item.season, item.category)] ??= getAnySeason(item.season, item.category)!;
   }
+  const { lineRefs, rankLines } = loadRankLines(first(query.lines));
+  return { items, mode: first(query.view) === "rank" ? "rank" : "points", datasets, lineRefs, rankLines };
+}
+
+/**
+ * URL の lines → 順位ラインの値（spec 4 章 画面 4。画面 1 の「過去と比較」でも使う。AC156）。
+ * 過去シーズンのデータはここで集計し、値だけをブラウザに渡す
+ */
+export function loadRankLines(value: string | null): { lineRefs: RankLineRef[]; rankLines: RankLine[] } {
   // 参考シーズンが無いラインは無視し、3 本の数にも入れない（消せないまま枠を使わないように。spec 4 章 画面 4）
   const computed = new Map<string, RankLine | null>();
   const lineOf = (ref: RankLineRef) => {
@@ -75,7 +84,6 @@ export function loadCompare(query: {
     }
     return computed.get(key)!;
   };
-  const lineRefs = parseLines(first(query.lines), (ref) => lineOf(ref) !== null);
-  const rankLines = lineRefs.map((ref) => lineOf(ref)!);
-  return { items, mode: first(query.view) === "rank" ? "rank" : "points", datasets, lineRefs, rankLines };
+  const lineRefs = parseLines(value, (ref) => lineOf(ref) !== null);
+  return { lineRefs, rankLines: lineRefs.map((ref) => lineOf(ref)!) };
 }

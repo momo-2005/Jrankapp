@@ -143,18 +143,7 @@ export function CompareView({ items, mode, datasets, lineRefs, rankLines, catalo
           ))}
         </ul>
       ) : null}
-      {rankLines.some((line) => line.clubCountNote) ? (
-        <ul className="line-notes">
-          {rankLines.map((line) =>
-            line.clubCountNote && line.season ? (
-              <li key={line.key}>
-                {seasonLabel(line.season)} は {line.clubCountNote.clubs} クラブ（今季は {line.clubCountNote.current}{" "}
-                クラブ）のため、順位の意味が今季と違います
-              </li>
-            ) : null,
-          )}
-        </ul>
-      ) : null}
+      <LineNotes lines={rankLines} />
 
       {series.length === 0 ? (
         <p className="empty">比較するクラブを追加してください</p>
@@ -381,8 +370,28 @@ function CompareIntro() {
   );
 }
 
-/** 順位ラインの追加：ライン（全カテゴリ）→ シーズン（平均か、データのある過去シーズン）→「追加」 */
-function AddLineForm({
+/** クラブ数が今季と違う年ごとのラインの注意書き（spec 4 章 画面 4。画面 1 の「過去と比較」でも使う） */
+export function LineNotes({ lines }: { lines: readonly RankLine[] }) {
+  if (!lines.some((line) => line.clubCountNote)) return null;
+  return (
+    <ul className="line-notes">
+      {lines.map((line) =>
+        line.clubCountNote && line.season ? (
+          <li key={line.key}>
+            {seasonLabel(line.season)} は {line.clubCountNote.clubs} クラブ（今季は {line.clubCountNote.current}{" "}
+            クラブ）のため、順位の意味が今季と違います
+          </li>
+        ) : null,
+      )}
+    </ul>
+  );
+}
+
+/**
+ * 順位ラインの追加：ライン（全カテゴリ）→ シーズン（平均か、データのある過去シーズン）→「追加」
+ * （画面 4。画面 1 の「過去と比較」でも使う。AC156）
+ */
+export function AddLineForm({
   catalog,
   canAdd,
   onAdd,

@@ -369,3 +369,84 @@ describe("AC150 過去と比較のラインの削除", () => {
     expect(lineLabels(container)).toEqual(["自動昇格", "プレーオフ"]);
   });
 });
+
+// AC156：過去と比較のラインの追加
+describe("AC156 過去と比較のラインの追加", () => {
+  const lineRows = (c: HTMLElement) => [...c.querySelectorAll(".compare-items li > span")].map((e) => e.textContent);
+  const lineForm = () => screen.getByRole("form", { name: "順位ラインを追加" });
+  const itemForm = () => screen.getByRole("form", { name: "比較するクラブを追加" });
+  const ADDED = "&lines=j2:2,j2:6,j1:1";
+  /** ページ（サーバー）が CategoryPageBody に渡す、URL の lines のライン */
+  const pastLinesFor = async (query: Record<string, string>) =>
+    ((await chartPage.default(params({ category: "j2" }, query))) as { props: { pastLines: { key: string; values: (number | null)[] }[] } }).props.pastLines;
+
+  it("項目の追加のフォームの下に「順位ラインを追加」のフォームがあり、初めは「J1 優勝ライン（1位）」「平均」", async () => {
+    await openCurrent("j2", "/j2?view=past");
+    const form = lineForm();
+    // 項目の追加のフォームより後ろにある
+    expect(itemForm().compareDocumentPosition(form) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const [line, season] = within(form).getAllByRole("combobox") as HTMLSelectElement[];
+    expect(line.selectedOptions[0].textContent).toBe("J1 優勝ライン（1位）");
+    expect(season.selectedOptions[0].textContent).toBe("平均");
+  });
+
+  it("「追加」を押すと router.replace に lines=j2:2,j2:6,j1:1 が渡される", async () => {
+    await openCurrent("j2", "/j2?view=past");
+    fireEvent.click(within(lineForm()).getByRole("button", { name: "追加" }));
+    expect(replace).toHaveBeenCalledWith(`/j2?view=past${ADDED}`, { scroll: false });
+  });
+
+  it("lines=j2:2,j2:6,j1:1 では、一覧・右端ラベルに 3 本が並び、「追加」は押せず、説明文は最終2・6位、比較ページへのリンクに 3 本", async () => {
+    const { container } = await openCurrent("j2", `/j2?view=past${ADDED}`);
+    expect(lineRows(container)).toEqual(["自動昇格ライン", "プレーオフライン", "J1 優勝ライン"]);
+    expect(lineLabels(container)).toEqual(["自動昇格", "プレーオフ", "J1 優勝ライン"]);
+    expect(screen.getByRole("button", { name: "J1 優勝ラインを削除" })).toBeInTheDocument();
+    expect(within(lineForm()).getByRole("button", { name: "追加" })).toBeDisabled();
+    expect(container.querySelector(".past-view-note")!.textContent).toContain(
+      "点線は、過去のシーズン（2025・2024）に最終2・6位だったクラブの、節ごとの勝ち点の平均です。",
+    );
+    expect(screen.getByRole("link", { name: "選択中のクラブを比較" })).toHaveAttribute(
+      "href",
+      `/compare?items=2026-2027:j2:${leader}&lines=j2:2,j2:6,j1:1`,
+    );
+  });
+
+  it("J1 優勝ラインの値は computeRankLine(j1・1位, referenceSeasons(今季の J1, J1 の過去シーズン)) と一致する", async () => {
+    const lines = await pastLinesFor({ view: "past", lines: "j2:2,j2:6,j1:1" });
+    const j1Line = lines.find((l) => l.key === "l_j1_1_avg")!;
+    expect(j1Line.values).toEqual(
+      computeRankLine({ category: "j1", rank: 1 }, referenceSeasons(CURRENT.j1, pastOf("j1")))!.values,
+    );
+  });
+
+  it("lines=j2:6:2025 では「J2 プレーオフライン 2025」が出て、値は 2025 年 J2 の最終 6 位のクラブの勝ち点そのもの。説明文の 1 文めは無い", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=j2:6:2025");
+    expect(lineRows(container)).toEqual(["J2 プレーオフライン 2025"]);
+    expect(lineLabels(container)).toEqual(["J2 プレーオフライン 2025"]);
+    expect(container.querySelector(".past-view-note")!.textContent).not.toContain("点線は");
+
+    const progress = computeProgress(PAST["2025"].j2!);
+    const sixth = progress.at(-1)!.find((r) => r.rank === 6)!.clubId;
+    const expected = progress.map((rows) => rows.find((r) => r.clubId === sixth)!.points);
+    const lines = await pastLinesFor({ view: "past", lines: "j2:6:2025" });
+    expect(lines.map((l) => l.values)).toEqual([expected]);
+  });
+
+  it("lines=j2:6,j2:2 で「追加」を押すと、並びを保って lines=j2:6,j2:2,j1:1 が渡される", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=j2:6,j2:2");
+    expect(lineRows(container)).toEqual(["プレーオフライン", "自動昇格ライン"]);
+    fireEvent.click(within(lineForm()).getByRole("button", { name: "追加" }));
+    expect(replace).toHaveBeenCalledWith("/j2?view=past&lines=j2:6,j2:2,j1:1", { scroll: false });
+  });
+
+  it("lines=j2:2,j2:6（初めと同じ並び）のときに項目を削除すると、URL に lines は付かない", async () => {
+    await openCurrent("j2", `/j2?view=past&items=2026-2027:j2:${leader},2025:j2:j2b&lines=j2:2,j2:6`);
+    fireEvent.click(screen.getByRole("button", { name: "J2B クラブ 2025を削除" }));
+    expect(replace).toHaveBeenLastCalledWith("/j2?view=past", { scroll: false });
+  });
+
+  it("lines=j2:5（表に無い）は無視されて点線は出ない", async () => {
+    const { container } = await openCurrent("j2", "/j2?view=past&lines=j2:5");
+    expect(lineLabels(container)).toEqual([]);
+  });
+});

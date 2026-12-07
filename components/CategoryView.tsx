@@ -12,8 +12,9 @@ import {
 import Link from "next/link";
 import { formatUpdatedAt } from "@/lib/clubDetail";
 import { comparePath, itemKey, MAX_COMPARE_ITEMS, serializeCompareState, type CatalogEntry, type CompareItem } from "@/lib/compare";
-import { parsePastItems, parsePastLines } from "@/lib/pastItems";
+import { parsePastItems, parsePastLines, toLineRef } from "@/lib/pastItems";
 import type { PastView } from "@/lib/pastView";
+import type { RankLine } from "@/lib/rankLines";
 import { useFavorites } from "@/lib/favorites";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
@@ -54,6 +55,8 @@ export type PastCompareProps = {
   catalog: CatalogEntry[];
   /** URL の items のうち、このページに無いシーズン・カテゴリのデータ（キーは datasetKey） */
   datasets: Record<string, SeasonData>;
+  /** URL の lines のライン（サーバーで集計した値。初めのラインに無いものを足すため。AC156） */
+  lines: RankLine[];
 };
 
 /**
@@ -187,7 +190,7 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   }, [past, pastInitial, mode, search]);
   // 表示中のライン（URL の lines が正。無ければすべて。AC150）
   const pastLines = useMemo(
-    () => (past && mode === "past" ? parsePastLines(search, past.pastView.lines) : []),
+    () => (past && mode === "past" ? parsePastLines(search, past.pastView.lines, past.lines) : []),
     [past, mode, search],
   );
   const isPast = mode === "past" && past !== null && pastInitial !== null;
@@ -199,7 +202,7 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     ? `/compare${serializeCompareState(
         pastItems,
         "points",
-        pastLines.map((line) => ({ category: line.category, rank: line.rank })),
+        pastLines.map(toLineRef),
       )}`
     : comparePath(compareItems);
 
