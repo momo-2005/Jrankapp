@@ -33,6 +33,12 @@ function item(regionName: string, label: string) {
   return { value: dt.nextElementSibling as HTMLElement, vs: box.querySelector(".vs-league") as HTMLElement | null };
 }
 
+/** 成績の表の、行見出しが label の行（AC153） */
+function tableRow(regionName: string, label: string) {
+  const region = screen.getByRole("region", { name: regionName });
+  return within(region).getByRole("rowheader", { name: label }).parentElement!;
+}
+
 describe("AC59 リーグ平均との比較（表示）", () => {
   it("a の要約の勝ち点は緑で「▲ 1試合平均 3.00点（リーグ平均 1.33点）」", () => {
     show("a");
@@ -76,19 +82,20 @@ describe("AC59 リーグ平均との比較（表示）", () => {
     expect(vs.querySelector(".tone-better")!.textContent).toBe("勝ち点 6");
   });
 
-  it("上位・下位・条件別の各行も「▲ リーグ平均 1.33点」の形。今までの行の文は変わらない。試合なしの行には比較が出ない", () => {
+  it("上位・下位・条件別の各行は、1試合平均の値に色が付き、その下に「▲ 平均 1.33」の形（AC153）。試合なしの行には比較が出ない", () => {
     show("a");
-    const night = item("条件別の成績", "ナイトゲーム（17時以降）");
-    expect(night.value.textContent).toBe("2試合 2勝0分0敗 1試合平均 3.00点");
-    expect(night.value.className).toContain("tone-better");
-    expect(night.vs!.textContent).toBe("▲ リーグ平均 1.33点（リーグ平均より良い）");
-    const day = item("条件別の成績", "デーゲーム（17時より前）");
-    expect(day.value.textContent).toBe("試合なし");
-    expect(day.vs).toBeNull();
+    const night = tableRow("条件別の成績", "ナイトゲーム（17時以降）");
+    const value = night.querySelector(".record-average-value")!;
+    expect(value.textContent).toBe("3.00");
+    expect(value.className).toContain("tone-better");
+    expect(night.querySelector(".vs-league")!.textContent).toBe("▲ 平均 1.33（リーグ平均より良い）");
+    const day = tableRow("条件別の成績", "デーゲーム（17時より前）");
+    expect(day.querySelector("td")!.textContent).toBe("試合なし");
+    expect(day.querySelector(".vs-league")).toBeNull();
     const region = screen.getByRole("region", { name: "上位・下位との相性" });
     const lines = [...region.querySelectorAll(".vs-league")].map((el) => el.textContent);
     expect(lines.length).toBeGreaterThan(0);
-    for (const line of lines) expect(line).toMatch(/^(▲|▼|＝) リーグ平均 \d\.\d\d点（リーグ平均(より良い|より悪い|並み)）$/);
+    for (const line of lines) expect(line).toMatch(/^(▲|▼|＝) 平均 \d\.\d\d（リーグ平均(より良い|より悪い|並み)）$/);
   });
 
   it("最終勝ち点の見込み・現在の順位・試合・成績・次の試合には比較が出ない", () => {

@@ -41,7 +41,7 @@ const row = (clubId: string) =>
   within(screen.getByRole("region", { name: /節終了時点/ }))
     .getAllByRole("row")
     .find((r) => r.getAttribute("data-club-id") === clubId)!;
-const formOf = (clubId: string) => within(row(clubId)).getByRole("img", { name: /^直近/ });
+const formOf = (clubId: string) => within(row(clubId)).getByRole("group", { name: /^直近/ });
 const cells = (clubId: string) => [...row(clubId).querySelectorAll("td")].map((td) => td.textContent);
 
 // AC45：順位表の追加の列（平均勝ち点・直近 5 試合）と横スクロール
@@ -63,13 +63,13 @@ describe("AC45 順位表の追加の列と横スクロール", () => {
     const { container } = render(<CategoryView data={data} section="standings" />);
     expect(formOf("aa")).toHaveAccessibleName("直近5試合 分 負 勝 勝 負");
     expect(formOf("bb")).toHaveAccessibleName("直近5試合 分 勝 負 負 勝");
-    const marks = [...row("aa").querySelectorAll(".form-mark")].map((m) => [m.textContent, m.className]);
+    const marks = [...row("aa").querySelectorAll(".result-badge")].map((m) => [m.textContent, m.className]);
     expect(marks).toEqual([
-      ["分", "form-mark form-draw"],
-      ["負", "form-mark form-loss"],
-      ["勝", "form-mark form-win"],
-      ["勝", "form-mark form-win"],
-      ["負", "form-mark form-loss"],
+      ["分", "result-badge result-badge-draw"],
+      ["負", "result-badge result-badge-loss"],
+      ["勝", "result-badge result-badge-win"],
+      ["勝", "result-badge result-badge-win"],
+      ["負", "result-badge result-badge-loss"],
     ]);
     expect(container).toBeTruthy();
   });

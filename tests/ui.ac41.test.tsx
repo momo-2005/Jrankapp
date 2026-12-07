@@ -32,10 +32,11 @@ function twenty() {
   return season(["x", ...others], [...setup, ...x]);
 }
 
+/** 表の行（行見出し・試合・勝分負・1試合平均）を「 | 」でつなぐ（行の形は AC153） */
 const text = (label: RegExp) => {
   const region = screen.getByRole("region", { name: "上位・下位との相性" });
-  const dt = within(region).getByText(label);
-  return `${dt.textContent} ${dt.nextElementSibling!.textContent}`;
+  const th = within(region).getByRole("rowheader", { name: label });
+  return [...th.parentElement!.children].map((cell) => cell.textContent).join(" | ");
 };
 
 // AC41：上位・下位との相性
@@ -51,8 +52,8 @@ describe("AC41 上位・下位との相性", () => {
 
   it("20 クラブで上位に 2勝1分1敗・下位に 3勝0分0敗なら、1試合平均 1.75点・3.00点（未実施・延期は数えない）", () => {
     render(<ClubDetail data={twenty()} club={club("x")} />);
-    expect(text(/^上位（/)).toBe("上位（1〜10位）との試合 4試合 2勝1分1敗 1試合平均 1.75点");
-    expect(text(/^下位（/)).toBe("下位（11〜20位）との試合 3試合 3勝0分0敗 1試合平均 3.00点");
+    expect(text(/^上位（/)).toBe("上位（1〜10位） | 4 | 2勝1分1敗 | 1.75");
+    expect(text(/^下位（/)).toBe("下位（11〜20位） | 3 | 3勝0分0敗 | 3.00");
   });
 
   it("5 クラブなら上位は 1〜3 位、下位は 4〜5 位。自クラブは数えず、試合の無い側は「試合なし」", () => {
@@ -68,7 +69,7 @@ describe("AC41 上位・下位との相性", () => {
     // a は上位（b・c）とだけ当たっている。a 自身は上位側に数えない
     expect(split.upper.played).toBe(2);
     render(<ClubDetail data={data} club={club("a")} />);
-    expect(text(/^下位（/)).toBe("下位（4〜5位）との試合 試合なし");
+    expect(text(/^下位（/)).toBe("下位（4〜5位） | 試合なし");
   });
 
   it("消化済みの試合が無いシーズンでは欄が出ない", () => {

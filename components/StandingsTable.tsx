@@ -7,13 +7,14 @@ import { useFavorites } from "@/lib/favorites";
 import {
   pointsPerGameLabel,
   rankChangeLabel,
-  recentFormByClub,
-  type FormResult,
+  recentMatchesByClub,
   type StandingsTableKind,
 } from "@/lib/standings";
 import { standingsZones, zoneOfRank } from "@/lib/standingsZones";
 import type { Club, SeasonData, StandingRow } from "@/lib/types";
+import { RESULT_LABELS, type ClubMatchRow } from "@/lib/clubDetail";
 import { ClubBar } from "./ClubBar";
+import { RecentForm } from "./RecentForm";
 
 // CSV（lib/csv.ts）と同じ表記にするため lib/standings に置き、ここからも使えるようにしておく
 export { rankChangeLabel };
@@ -58,7 +59,7 @@ export function StandingsTable({
   const previousRanks = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
   const { favorites } = useFavorites();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const forms = useMemo(() => recentFormByClub(data, round, table), [data, round, table]);
+  const forms = useMemo(() => recentMatchesByClub(data, round, table), [data, round, table]);
   // 境目の線は「全体」の表だけ（spec 4 章 画面 2「境目の線」）
   const zones = table === "all" ? standingsZones(data.season, data.category, rows.length) : [];
   const zoneAfterRank = new Map(zones.map((z) => [z.lineAfterRank, z]));
@@ -210,21 +211,13 @@ export function StandingsTable({
   );
 }
 
-const FORM_LABELS: Record<FormResult, string> = { win: "勝", draw: "分", loss: "負" };
-
-/** 直近 5 試合の丸（古い順に左から）。並べた数と結果を読み上げる */
-function FormCell({ form }: { form: FormResult[] }) {
+/** 直近 5 試合の札（古い順に左から）。各札にホバーで試合を出し、並び全体で結果を読み上げる（AC154） */
+function FormCell({ form }: { form: ClubMatchRow[] }) {
   if (form.length === 0) return <td>—</td>;
-  const labels = form.map((r) => FORM_LABELS[r]);
+  const labels = form.map((row) => RESULT_LABELS[row.result]);
   return (
     <td>
-      <span className="form-list" role="img" aria-label={`直近${form.length}試合 ${labels.join(" ")}`}>
-        {form.map((r, i) => (
-          <span key={i} className={`form-mark form-${r}`} aria-hidden>
-            {FORM_LABELS[r]}
-          </span>
-        ))}
-      </span>
+      <RecentForm matches={form} compact groupLabel={`直近${form.length}試合 ${labels.join(" ")}`} />
     </td>
   );
 }
