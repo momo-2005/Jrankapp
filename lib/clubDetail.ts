@@ -49,6 +49,37 @@ export function clubMatchRows(data: SeasonData, clubId: string): ClubMatchRow[] 
     });
 }
 
+/** 節ごとの、そのクラブの終わった試合（キックオフの早い順）。クラブ詳細のグラフの点に使う（spec 4 章 画面 3。AC151） */
+export type RoundMatches = ReadonlyMap<number, readonly ClubMatchRow[]>;
+
+export function clubRoundMatches(rows: readonly ClubMatchRow[]): RoundMatches {
+  const byRound = new Map<number, ClubMatchRow[]>();
+  const finished = rows
+    .filter((row) => row.result !== "none")
+    .sort(
+      (a, b) =>
+        new Date(a.match.kickoff).getTime() - new Date(b.match.kickoff).getTime() ||
+        a.match.matchId.localeCompare(b.match.matchId),
+    );
+  for (const row of finished) {
+    const list = byRound.get(row.match.round) ?? [];
+    list.push(row);
+    byRound.set(row.match.round, list);
+  }
+  return byRound;
+}
+
+/** その節の点の色に使う結果（同じ節に 2 試合以上あればキックオフの遅い方） */
+export function roundResult(matches: RoundMatches, round: number): Exclude<MatchResult, "none"> | null {
+  const last = matches.get(round)?.at(-1);
+  return last && last.result !== "none" ? last.result : null;
+}
+
+/** ツールチップの試合の行「H 鹿島アントラーズ 2–1 勝」 */
+export function roundMatchLabel(row: ClubMatchRow): string {
+  return `${row.isHome ? "H" : "A"} ${row.opponent?.name ?? "—"} ${row.goalsFor}–${row.goalsAgainst} ${RESULT_LABELS[row.result]}`;
+}
+
 function toResult(goalsFor: number | null, goalsAgainst: number | null): MatchResult {
   if (goalsFor === null || goalsAgainst === null) return "none";
   if (goalsFor > goalsAgainst) return "win";
@@ -195,7 +226,12 @@ export function clubRecords(rows: ClubMatchRow[]): ClubRecords {
 
 /** 「3試合（第1節〜第3節）」「1試合（第4節）」「0試合」 */
 export function streakLabel(streak: Streak): string {
-  if (streak.length === 0) return "0試合";
-  if (streak.length === 1) return `1試合（第${streak.fromRound}節）`;
-  return `${streak.length}試合（第${streak.fromRound}節〜第${streak.toRound}節）`;
+  return `${streak.length}試合${streakRange(streak)}`;
+}
+
+/** 記録の節の範囲「（第1節〜第3節）」「（第4節）」。0 試合なら空（AC152 で数字と分けて出す） */
+export function streakRange(streak: Streak): string {
+  if (streak.length === 0) return "";
+  if (streak.length === 1) return `（第${streak.fromRound}節）`;
+  return `（第${streak.fromRound}節〜第${streak.toRound}節）`;
 }

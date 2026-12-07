@@ -23,31 +23,30 @@ const data = season(["x", "p"], [
 ]);
 
 const region = () => screen.getByRole("region", { name: "条件別の成績" });
+/** 表の各行（行見出し・試合・勝分負・1試合平均）を「 | 」でつなぐ（行の形は AC153） */
 const rows = () =>
-  within(region())
-    .getAllByRole("term")
-    .map((dt) => `${dt.textContent} ${dt.nextElementSibling!.textContent}`);
+  [...region().querySelectorAll("th[scope=\"row\"]")]
+    .map((th) => [...th.parentElement!.children].map((cell) => cell.textContent).join(" | "));
 
 describe("AC57 条件別の成績（表示）", () => {
-  it("7 行がこの順に「{試合数}試合 {勝}勝{分}分{負}敗 1試合平均 {x.xx}点」で並ぶ", () => {
+  it("7 行がこの順に 行見出し・試合・勝分負・1試合平均 で並ぶ", () => {
     render(<ClubDetail data={data} club={club("x")} situational={computeSituationalRecord(data, "x")} />);
     expect(rows()).toEqual([
-      "中3日以下 2試合 0勝1分1敗 1試合平均 0.50点",
-      "中4〜6日 1試合 1勝0分0敗 1試合平均 3.00点",
-      "中7日以上 1試合 1勝0分0敗 1試合平均 3.00点",
-      "平日 1試合 0勝0分1敗 1試合平均 0.00点",
-      "土日 4試合 3勝1分0敗 1試合平均 2.50点",
-      "デーゲーム（17時より前） 3試合 2勝1分0敗 1試合平均 2.33点",
-      "ナイトゲーム（17時以降） 2試合 1勝0分1敗 1試合平均 1.50点",
+      "中3日以下 | 2 | 0勝1分1敗 | 0.50",
+      "中4〜6日 | 1 | 1勝0分0敗 | 3.00",
+      "中7日以上 | 1 | 1勝0分0敗 | 3.00",
+      "平日 | 1 | 0勝0分1敗 | 0.00",
+      "土日 | 4 | 3勝1分0敗 | 2.50",
+      "デーゲーム（17時より前） | 3 | 2勝1分0敗 | 2.33",
+      "ナイトゲーム（17時以降） | 2 | 1勝0分1敗 | 1.50",
     ]);
-    expect(region().textContent).toContain("シーズン最初の試合は数えていません");
+    expect(region().textContent).toContain("間隔はシーズン最初の試合を数えていません");
   });
 
-  it("注記は間隔の 3 行（中3日以下〜中7日以上）のまとまりの直後にある", () => {
+  it("注記「間隔はシーズン最初の試合を数えていません」は表の直後にある", () => {
     render(<ClubDetail data={data} club={club("x")} situational={computeSituationalRecord(data, "x")} />);
-    const rest = within(region()).getByLabelText("間隔");
-    expect(within(rest).getAllByRole("term").map((t) => t.textContent)).toEqual(["中3日以下", "中4〜6日", "中7日以上"]);
-    expect(rest.nextElementSibling!.textContent).toBe("シーズン最初の試合は数えていません");
+    const table = within(region()).getByRole("table");
+    expect(table.nextElementSibling!.textContent).toBe("間隔はシーズン最初の試合を数えていません");
   });
 
   it("上位・下位との相性の直後に置かれる", () => {
@@ -59,13 +58,13 @@ describe("AC57 条件別の成績（表示）", () => {
     const one = season(["x", "p"], [at("2026-08-01T05:00:00Z", [1, 0])]);
     render(<ClubDetail data={one} club={club("x")} situational={computeSituationalRecord(one, "x")} />);
     expect(rows()).toEqual([
-      "中3日以下 試合なし",
-      "中4〜6日 試合なし",
-      "中7日以上 試合なし",
-      "平日 試合なし",
-      "土日 1試合 1勝0分0敗 1試合平均 3.00点",
-      "デーゲーム（17時より前） 1試合 1勝0分0敗 1試合平均 3.00点",
-      "ナイトゲーム（17時以降） 試合なし",
+      "中3日以下 | 試合なし",
+      "中4〜6日 | 試合なし",
+      "中7日以上 | 試合なし",
+      "平日 | 試合なし",
+      "土日 | 1 | 1勝0分0敗 | 3.00",
+      "デーゲーム（17時より前） | 1 | 1勝0分0敗 | 3.00",
+      "ナイトゲーム（17時以降） | 試合なし",
     ]);
   });
 

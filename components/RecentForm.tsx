@@ -6,10 +6,20 @@ import { RESULT_LABELS, recentMatchLabel, type ClubMatchRow } from "@/lib/clubDe
 type Open = { index: number; by: "hover" | "focus" | "click" } | null;
 
 /**
- * 直近 5 試合の丸と吹き出し（spec 4 章 画面 3）。
+ * 直近 5 試合の札と吹き出し（spec 4 章 画面 2・画面 3。AC25・AC154）。
  * ホバー・フォーカスの間は出し、クリック（タップ）で出したものは、もう一度押す・ほかの場所を押すと閉じる。Esc はどれも閉じる
  */
-export function RecentForm({ matches }: { matches: ClubMatchRow[] }) {
+export function RecentForm({
+  matches,
+  compact = false,
+  groupLabel,
+}: {
+  matches: ClubMatchRow[];
+  /** 画面 2 の表の中の小さな札（AC155） */
+  compact?: boolean;
+  /** 並び全体の読み上げ名。渡すと role="group" を付ける（画面 2。AC154） */
+  groupLabel?: string;
+}) {
   const [open, setOpen] = useState<Open>(null);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -33,12 +43,23 @@ export function RecentForm({ matches }: { matches: ClubMatchRow[] }) {
   if (matches.length === 0) return <>—</>;
 
   return (
-    <div className="recent-form" ref={ref}>
+    <div
+      className={compact ? "recent-form recent-form-compact" : "recent-form"}
+      ref={ref}
+      {...(groupLabel ? { role: "group", "aria-label": groupLabel } : {})}
+    >
       {matches.map((row, i) => {
         const label = recentMatchLabel(row);
         const shown = open?.index === i;
         // 端の丸の吹き出しが画面の外にはみ出さないよう、左右の端では寄せる向きを変える
-        const align = i < 2 ? "start" : i >= matches.length - 2 && matches.length > 2 ? "end" : "center";
+        // 表の中（compact）は表の右端の列なので、いつも右に揃えて左へ伸ばす（表の外へはみ出さないように）
+        const align = compact
+          ? "end"
+          : i < 2
+            ? "start"
+            : i >= matches.length - 2 && matches.length > 2
+              ? "end"
+              : "center";
         return (
           <span key={row.match.matchId} className="recent-item">
             <button

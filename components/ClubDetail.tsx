@@ -5,18 +5,19 @@ import { useMemo, useState } from "react";
 import {
   clubMatchRows,
   clubRecords,
+  clubRoundMatches,
   clubSummary,
   formatKickoff,
   pointsOutlook,
   RESULT_LABELS,
-  streakLabel,
+  streakRange,
 } from "@/lib/clubDetail";
 import { clubPath } from "@/lib/seasons";
 import { computeProgress } from "@/lib/standings";
 import { clubFormSeries } from "@/lib/form";
 import type { HistoryMatch } from "@/lib/headToHead";
 import { compareToLeague, type LeagueAverages } from "@/lib/leagueAverage";
-import { opponentSplit, splitLabel } from "@/lib/opponentSplit";
+import { opponentSplit } from "@/lib/opponentSplit";
 import type { SimilarPastView } from "@/lib/similarPast";
 import type { SituationalRecord } from "@/lib/situational";
 import type { Club, SeasonData } from "@/lib/types";
@@ -25,6 +26,7 @@ import { HeadToHead } from "./HeadToHead";
 import { SimilarPastClubs } from "./SimilarPastClubs";
 import { ProgressChart } from "./ProgressChart";
 import { RecentForm } from "./RecentForm";
+import { RecordTable, type RecordTableRow } from "./RecordTable";
 import { rankChangeLabel, rankChangeSpoken } from "./StandingsTable";
 import { formatAverage, perGame, toneClass, VsLeague } from "./VsLeague";
 
@@ -48,6 +50,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
   const progress = useMemo(() => computeProgress(data), [data]);
   const form = useMemo(() => clubFormSeries(data, club.clubId), [data, club.clubId]);
   const rows = useMemo(() => clubMatchRows(data, club.clubId), [data, club.clubId]);
+  const roundMatches = useMemo(() => clubRoundMatches(rows), [rows]);
   const summary = useMemo(() => clubSummary(data, club.clubId, rows), [data, club.clubId, rows]);
   const current = summary.standing;
   const next = summary.next;
@@ -74,14 +77,20 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
       ? null
       : summary.recentMatches.reduce((sum, r) => sum + (r.result === "win" ? 3 : r.result === "draw" ? 1 : 0), 0);
   const vsRecent = vs(recentPoints, league?.recentPoints, 1);
+  /** [項目名, 試合数, 節の範囲, 比較]。値の文（AC32）を数字・「試合」・節の範囲に分けて出す（AC152） */
   const recordItems = [
-    ["最長連勝", streakLabel(records.winStreak), vs(records.winStreak.length, league?.records.winStreak, 1)],
-    ["最長連敗", streakLabel(records.lossStreak), vs(records.lossStreak.length, league?.records.lossStreak, 1, false)],
-    ["最長無敗", streakLabel(records.unbeatenStreak), vs(records.unbeatenStreak.length, league?.records.unbeatenStreak, 1)],
-    ["最長未勝利", streakLabel(records.winlessStreak), vs(records.winlessStreak.length, league?.records.winlessStreak, 1, false)],
-    ["クリーンシート", `${records.cleanSheets}試合`, vs(records.cleanSheets, league?.records.cleanSheets, 1)],
-    ["無得点", `${records.scoreless}試合`, vs(records.scoreless, league?.records.scoreless, 1, false)],
+    ["最長連勝", records.winStreak.length, streakRange(records.winStreak), vs(records.winStreak.length, league?.records.winStreak, 1)],
+    ["最長連敗", records.lossStreak.length, streakRange(records.lossStreak), vs(records.lossStreak.length, league?.records.lossStreak, 1, false)],
+    ["最長無敗", records.unbeatenStreak.length, streakRange(records.unbeatenStreak), vs(records.unbeatenStreak.length, league?.records.unbeatenStreak, 1)],
+    ["最長未勝利", records.winlessStreak.length, streakRange(records.winlessStreak), vs(records.winlessStreak.length, league?.records.winlessStreak, 1, false)],
+    ["クリーンシート", records.cleanSheets, "", vs(records.cleanSheets, league?.records.cleanSheets, 1)],
+    ["無得点", records.scoreless, "", vs(records.scoreless, league?.records.scoreless, 1, false)],
   ] as const;
+  /** 成績の表の行（AC153） */
+  const tableRow = (label: string, record: RecordTableRow["record"], average: number | null | undefined): RecordTableRow => {
+    const v = vs(perGame(record), average, 2);
+    return { label, record, vs: { cmp: v.cmp, average: v.average } };
+  };
 
   return (
     <>
@@ -180,11 +189,15 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
       <div className="club-panels">
         <section className="club-summary club-records" aria-labelledby="club-records-heading">
           <h2 id="club-records-heading">記録</h2>
-          <dl>
-            {recordItems.map(([label, text, v]) => (
+          <dl className="record-tiles">
+            {recordItems.map(([label, count, range, v]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                <dd className={toneClass(v.cmp)}>{text}</dd>
+                <dd className={toneClass(v.cmp)}>
+                  <span className="record-count">{count}</span>
+                  <span className="record-unit">試合</span>
+                  {range ? <span className="record-range">{range}</span> : null}
+                </dd>
                 <VsLeague {...v} />
               </div>
             ))}
@@ -192,72 +205,55 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
         </section>
 
         {split ? (
-          <section className="club-summary club-records club-split" aria-labelledby="club-split-heading">
+          <section className="club-summary club-table-panel club-split" aria-labelledby="club-split-heading">
             <h2 id="club-split-heading">上位・下位との相性</h2>
-            <dl>
-              {[split.upper, split.lower].map((side, i) => {
-                const v = vs(perGame(side), i === 0 ? league?.split.upper : league?.split.lower, 2);
-                return (
-                  <div key={i}>
-                    <dt>
-                      {i === 0 ? "上位" : "下位"}（{side.fromRank}〜{side.toRank}位）との試合
-                    </dt>
-                    <dd className={toneClass(v.cmp)}>{splitLabel(side)}</dd>
-                    <VsLeague {...v} unit="点" />
-                  </div>
-                );
-              })}
-            </dl>
+            <RecordTable
+              caption="上位・下位との相性"
+              headLabel="相手"
+              groups={[
+                {
+                  rows: [
+                    tableRow(`上位（${split.upper.fromRank}〜${split.upper.toRank}位）`, split.upper, league?.split.upper),
+                    tableRow(`下位（${split.lower.fromRank}〜${split.lower.toRank}位）`, split.lower, league?.split.lower),
+                  ],
+                },
+              ]}
+            />
           </section>
         ) : null}
 
         {situational ? (
-          <section className="club-summary club-records club-situational" aria-labelledby="club-situational-heading">
+          <section className="club-summary club-table-panel club-situational" aria-labelledby="club-situational-heading">
             <h2 id="club-situational-heading">条件別の成績</h2>
-            {/* 間隔・曜日・時間帯の 3 つのまとまり。間隔の下に小さく注記（spec 4 章 画面 3） */}
-            {(
-              [
+            <RecordTable
+              caption="条件別の成績"
+              headLabel="条件"
+              groups={[
                 {
                   name: "間隔",
                   rows: [
-                    ["中3日以下", situational.rest.short, league?.situational.rest.short],
-                    ["中4〜6日", situational.rest.mid, league?.situational.rest.mid],
-                    ["中7日以上", situational.rest.long, league?.situational.rest.long],
+                    tableRow("中3日以下", situational.rest.short, league?.situational.rest.short),
+                    tableRow("中4〜6日", situational.rest.mid, league?.situational.rest.mid),
+                    tableRow("中7日以上", situational.rest.long, league?.situational.rest.long),
                   ],
-                  note: "シーズン最初の試合は数えていません",
                 },
                 {
                   name: "曜日",
                   rows: [
-                    ["平日", situational.day.weekday, league?.situational.day.weekday],
-                    ["土日", situational.day.weekend, league?.situational.day.weekend],
+                    tableRow("平日", situational.day.weekday, league?.situational.day.weekday),
+                    tableRow("土日", situational.day.weekend, league?.situational.day.weekend),
                   ],
                 },
                 {
                   name: "時間帯",
                   rows: [
-                    ["デーゲーム（17時より前）", situational.time.day, league?.situational.time.day],
-                    ["ナイトゲーム（17時以降）", situational.time.night, league?.situational.time.night],
+                    tableRow("デーゲーム（17時より前）", situational.time.day, league?.situational.time.day),
+                    tableRow("ナイトゲーム（17時以降）", situational.time.night, league?.situational.time.night),
                   ],
                 },
-              ] as const
-            ).map((group) => (
-              <div key={group.name} className="situational-group">
-                <dl aria-label={group.name}>
-                  {group.rows.map(([label, record, average]) => {
-                    const v = vs(perGame(record), average, 2);
-                    return (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd className={toneClass(v.cmp)}>{splitLabel(record)}</dd>
-                        <VsLeague {...v} unit="点" />
-                      </div>
-                    );
-                  })}
-                </dl>
-                {"note" in group ? <p className="summary-note">{group.note}</p> : null}
-              </div>
-            ))}
+              ]}
+            />
+            <p className="summary-note">間隔はシーズン最初の試合を数えていません</p>
           </section>
         ) : null}
       </div>
@@ -272,6 +268,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
               mode="points"
               clubCount={data.clubs.length}
               height={200}
+              clubMatches={roundMatches}
             />
           </div>
           <div>
@@ -282,12 +279,13 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
               mode="rank"
               clubCount={data.clubs.length}
               height={200}
+              clubMatches={roundMatches}
             />
           </div>
           <div>
             <h2>調子の推移</h2>
             <p className="summary-note">各節の終了時点の、直近5試合の1試合平均勝ち点</p>
-            <FormChart series={form} club={club} height={200} />
+            <FormChart series={form} club={club} height={200} clubMatches={roundMatches} />
           </div>
         </section>
       ) : (

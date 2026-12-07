@@ -22,9 +22,11 @@ import {
   toChartRows,
   type ProgressMode,
 } from "@/lib/chart";
+import type { RoundMatches } from "@/lib/clubDetail";
 import { clubColorVars, lightModeColor } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
 import { IGNORE_TOUCH } from "@/lib/touch";
+import { ClubRoundTooltip, resultDot } from "./ClubRoundMarks";
 
 type Props = {
   progress: StandingRow[][];
@@ -41,6 +43,11 @@ type Props = {
   /** お気に入りのクラブ。線を少し太くして手前に描く */
   favoriteClubIds?: ReadonlySet<string>;
   height?: number;
+  /**
+   * クラブ詳細（1 クラブだけ）のとき、そのクラブの節ごとの終わった試合。渡すと、試合の無い節は点を打たず線を途切れさせ、
+   * 試合のある節に結果の色の点を打ち、ツールチップにその節の試合を出す（spec 4 章 画面 3。AC151）
+   */
+  clubMatches?: RoundMatches;
 };
 
 const MODE_LABELS: Record<ProgressMode, string> = {
@@ -76,8 +83,19 @@ export function ProgressChart({
   markerRound,
   favoriteClubIds,
   height = 380,
+  clubMatches,
 }: Props) {
-  const rows = toChartRows(progress, mode);
+  const baseRows = toChartRows(progress, mode);
+  // 試合の無い節は値を外す（null で線が途切れる）
+  const rows: Array<Record<string, number | null>> = clubMatches
+    ? baseRows.map((row) =>
+        clubMatches.has(row.round)
+          ? row
+          : { ...Object.fromEntries(clubs.map((c) => [c.clubId, null])), round: row.round },
+      )
+    : baseRows;
+  /** 右端ラベルを付ける行：各クラブの値のある最後の行 */
+  const lastIndexOf = (clubId: string) => rows.findLastIndex((row) => row[clubId] != null);
   const clubsById = new Map(clubs.map((c) => [c.clubId, c]));
   const label = MODE_LABELS[mode];
   const axisEnd = roundAxisEnd(progress.length);
@@ -96,9 +114,8 @@ export function ProgressChart({
     const ratio = max === min ? 0 : (value - min) / (max - min);
     return MARGIN.top + (mode === "points" ? 1 - ratio : ratio) * plotHeight;
   };
-  const lastRow = rows.at(-1);
   const labelOffsets = layoutEndLabels(
-    clubs.map((club) => ({ id: club.clubId, y: toPixel(lastRow?.[club.clubId] ?? 0) })),
+    clubs.map((club) => ({ id: club.clubId, y: toPixel(rows[lastIndexOf(club.clubId)]?.[club.clubId] ?? 0) })),
     LABEL_GAP,
     MARGIN.top + plotHeight,
   );
@@ -158,17 +175,27 @@ export function ProgressChart({
             />
           ) : null}
           <Tooltip
-            content={({ active, label, payload }) => (
-              <ChartTooltip
-                active={active}
-                label={label}
-                payload={payload}
-                progress={progress}
-                clubsById={clubsById}
-                highlightedClubId={highlightedClubId}
-                mode={mode}
-              />
-            )}
+            content={({ active, label, payload }) =>
+              clubMatches ? (
+                active ? (
+                  <ClubRoundTooltip
+                    matches={clubMatches}
+                    round={label}
+                    footer={clubRoundFooter(progress, clubs[0]?.clubId, label)}
+                  />
+                ) : null
+              ) : (
+                <ChartTooltip
+                  active={active}
+                  label={label}
+                  payload={payload}
+                  progress={progress}
+                  clubsById={clubsById}
+                  highlightedClubId={highlightedClubId}
+                  mode={mode}
+                />
+              )
+            }
             cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
           />
           {orderedClubs.map((club) => {
@@ -186,7 +213,9 @@ export function ProgressChart({
                 strokeWidth={emphasized || isFavorite(club.clubId) ? 3 : 2}
                 strokeOpacity={dimmed ? 0.15 : 1}
                 dot={
-                  emphasized
+                  clubMatches
+                    ? resultDot(clubMatches, `dot-${club.clubId}`)
+                    : emphasized
                     ? (props: { cx?: number; cy?: number; index?: number }) =>
                         props.cx == null || props.cy == null ? (
                           <g key={`dot-${club.clubId}-${props.index}`} />
@@ -210,7 +239,7 @@ export function ProgressChart({
                 onClick={() => onSelectClub?.(club.clubId)}
                 style={{ ...clubColorVars(club.color), ...(onSelectClub ? { cursor: "pointer" } : {}) }}
                 label={(props) => {
-                  if (props.index !== rows.length - 1) return null;
+                  if (props.index !== lastIndexOf(club.clubId)) return null;
                   const point = props.viewBox as { x?: number; y?: number } | undefined;
                   const x = Number(point?.x ?? props.x ?? 0);
                   const y = Number(point?.y ?? props.y ?? 0) + (labelOffsets.get(club.clubId) ?? 0);
@@ -296,6 +325,13 @@ export function ChartTooltip({ active, label, payload, progress, clubsById, high
       </ol>
     </div>
   );
+}
+
+/** クラブ詳細のツールチップの最後の行「3位 勝ち点29」 */
+export function clubRoundFooter(progress: StandingRow[][], clubId: string | undefined, round: unknown): string | null {
+  if (typeof round !== "number" || clubId === undefined) return null;
+  const row = progress[round - 1]?.find((r) => r.clubId === clubId);
+  return row ? `${row.rank}位 勝ち点${row.points}` : null;
 }
 
 /** ツールチップの首位との差：「首位まで 3点」、首位は「首位」 */

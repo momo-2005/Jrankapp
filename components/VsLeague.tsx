@@ -29,20 +29,23 @@ export function VsLeague({
   average,
   digits,
   unit = "",
+  as: Tag = "dd",
   children,
 }: {
   cmp: LeagueComparison | null;
   average: number | null;
   digits: number;
   unit?: string;
+  /** 外側の要素。表のセルの中では span（spec 4 章 画面 3「成績の表」） */
+  as?: "dd" | "span";
   children?: ReactNode;
 }) {
   if (cmp === null || average === null) return null;
   return (
-    <dd className={`vs-league vs-${cmp}`}>
+    <Tag className={`vs-league vs-${cmp}`}>
       <span aria-hidden="true">{SYMBOL[cmp]} </span>
       {children ?? `リーグ平均 ${formatAverage(average, digits)}${unit}`}
       <span className="visually-hidden">（{SPOKEN[cmp]}）</span>
-    </dd>
+    </Tag>
   );
 }

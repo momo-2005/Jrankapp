@@ -1,3 +1,4 @@
+import type { ClubMatchRow } from "./clubDetail";
 import type { Match, SeasonData, StandingRow } from "./types";
 
 const POINTS_WIN = 3;
@@ -168,19 +169,44 @@ export function recentFormByClub(
   round: number,
   table: StandingsTableKind = "all",
 ): Map<string, FormResult[]> {
-  const forms = new Map<string, FormResult[]>(data.clubs.map((c) => [c.clubId, []]));
+  const matches = recentMatchesByClub(data, round, table);
+  return new Map([...matches].map(([clubId, rows]) => [clubId, rows.map((row) => row.result as FormResult)]));
+}
+
+/**
+ * recentFormByClub と同じ選び方の試合を、吹き出し用に相手・スコアつきで返す（spec 4 章 画面 2「吹き出し」。AC154）。
+ * 古い順。累積勝ち点・順位は使わないので null
+ */
+export function recentMatchesByClub(
+  data: SeasonData,
+  round: number,
+  table: StandingsTableKind = "all",
+): Map<string, ClubMatchRow[]> {
+  const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
+  const recent = new Map<string, ClubMatchRow[]>(data.clubs.map((c) => [c.clubId, []]));
   const latestFirst = data.matches.filter((m) => isCounted(m, round)).sort(byKickoffDesc);
-  const push = (clubId: string, scored: number, conceded: number) => {
-    const form = forms.get(clubId);
-    if (!form || form.length >= FORM_MATCHES) return;
-    form.push(scored > conceded ? "win" : scored === conceded ? "draw" : "loss");
+  const push = (match: CountedMatch, isHome: boolean) => {
+    const list = recent.get(isHome ? match.homeClubId : match.awayClubId);
+    if (!list || list.length >= FORM_MATCHES) return;
+    const goalsFor = isHome ? match.homeScore : match.awayScore;
+    const goalsAgainst = isHome ? match.awayScore : match.homeScore;
+    list.push({
+      match,
+      isHome,
+      opponent: clubsById.get(isHome ? match.awayClubId : match.homeClubId),
+      goalsFor,
+      goalsAgainst,
+      result: goalsFor > goalsAgainst ? "win" : goalsFor === goalsAgainst ? "draw" : "loss",
+      points: null,
+      rank: null,
+    });
   };
   for (const match of latestFirst) {
-    if (table !== "away") push(match.homeClubId, match.homeScore, match.awayScore);
-    if (table !== "home") push(match.awayClubId, match.awayScore, match.homeScore);
+    if (table !== "away") push(match, true);
+    if (table !== "home") push(match, false);
   }
-  for (const form of forms.values()) form.reverse();
-  return forms;
+  for (const list of recent.values()) list.reverse();
+  return recent;
 }
 
 /** 平均勝ち点（小数 2 桁）。試合数 0 なら — */

@@ -50,9 +50,9 @@ describe("AC72 詳細ページの並べ方", () => {
     expect(box.querySelector("figure[aria-label='攻撃と守備の推移']")).not.toBeNull();
   });
 
-  it("CSS：.club-panels は 240px 以上・.club-charts は 260px 以上・.season-trends-charts は 300px 以上で横に並べ、760px 未満は 1 列", () => {
+  it("CSS：.club-panels は 320px 以上・.club-charts は 260px 以上・.season-trends-charts は 300px 以上で横に並べ、760px 未満は 1 列", () => {
     const text = css();
-    expect(text).toMatch(/\.club-panels\s*\{[^}]*repeat\(auto-fit,\s*minmax\(240px,\s*1fr\)\)/);
+    expect(text).toMatch(/\.club-panels\s*\{[^}]*repeat\(auto-fit,\s*minmax\(320px,\s*1fr\)\)/);
     expect(text).toMatch(/\.club-charts\s*\{[^}]*repeat\(auto-fit,\s*minmax\(260px,\s*1fr\)\)/);
     expect(text).toMatch(/\.season-trends-charts\s*\{[^}]*repeat\(auto-fit,\s*minmax\(300px,\s*1fr\)\)/);
     expect(text).toMatch(/@media \(max-width: 759px\)\s*\{\s*\.club-panels,\s*\.club-charts\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/);

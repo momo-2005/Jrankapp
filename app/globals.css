@@ -1621,37 +1621,6 @@ tbody tr + tr td {
   background: color-mix(in srgb, var(--club-dark) 12%, var(--bg));
 }
 
-/* 直近 5 試合の丸：勝敗の色の枠と文字（Figma の Result） */
-.form-list {
-  display: inline-flex;
-  gap: 4px;
-  vertical-align: middle;
-}
-
-.form-mark {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.form-win {
-  color: var(--win);
-}
-
-.form-draw {
-  color: var(--draw);
-}
-
-.form-loss {
-  color: var(--loss);
-}
-
 /* 表の中のリンクは本文色にして、青が並んでうるさくならないようにする */
 td a {
   color: var(--ink);
@@ -1737,25 +1706,83 @@ td.num.strong {
   gap: 4px;
 }
 
-/* 直近 5 試合の丸（画面 3）：勝敗の色の枠と文字（Figma の Result） */
+/* 直近 5 試合の札（画面 2・画面 3。AC155）：結果の色で塗った角丸の四角に、文字を地の色で抜く */
 .result-badge {
+  position: relative;
   display: inline-grid;
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink-muted);
+  color: var(--bg);
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0;
+  line-height: 1;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
-/* 直近 5 試合の丸は押せるボタン（吹き出しを出す） */
+/* 画面 2 の表の中は小さく */
+.recent-form-compact {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+
+.recent-form-compact .result-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 0.6875rem;
+}
+
+/* 一番新しい試合（右端）の札の下に短い線 */
+.recent-item:last-child .result-badge::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  transform: translateX(-50%);
+}
+
+.recent-item:last-child .result-badge-win::after {
+  background: var(--win);
+}
+
+.recent-item:last-child .result-badge-draw::after {
+  background: var(--draw);
+}
+
+.recent-item:last-child .result-badge-loss::after {
+  background: var(--loss);
+}
+
+/* 直近 5 試合の札は押せるボタン（吹き出しを出す） */
 button.result-badge {
   padding: 0;
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  button.result-badge:hover {
+    transform: translateY(var(--badge-lift, -1px));
+    box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.12), 0 3px 8px var(--shadow);
+  }
+}
+
+/* 動きを減らす設定では浮かせない */
+@media (prefers-reduced-motion: reduce) {
+  .result-badge {
+    --badge-lift: 0px;
+    transition: none;
+  }
 }
 
 button.result-badge:focus-visible {
@@ -1796,15 +1823,15 @@ button.result-badge:focus-visible {
 }
 
 .result-badge-win {
-  color: var(--win);
+  background: var(--win);
 }
 
 .result-badge-draw {
-  color: var(--draw);
+  background: var(--draw);
 }
 
 .result-badge-loss {
-  color: var(--loss);
+  background: var(--loss);
 }
 
 .row-pending td {
@@ -1959,6 +1986,17 @@ button.result-badge:focus-visible {
     transform: none;
     max-width: calc(100vw - 32px);
     white-space: normal;
+  }
+}
+
+/* 順位表の中の吹き出し（AC154）：狭い画面でも列の右端に揃えて 1 行で出す（列が狭く、折り返すと読みにくいため） */
+@media (max-width: 639px) {
+  .recent-form-compact .recent-tooltip {
+    left: auto;
+    right: 0;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    white-space: nowrap;
   }
 }
 
@@ -2733,7 +2771,7 @@ button.result-badge:focus-visible {
 
 /* 指で触る端末では押す場所を 44px 以上にする。文字の大きさは変えない
    （spec 4 章「全画面共通：スマホでの使いやすさ」の押す場所の大きさ）。
-   表の中の小さな丸（.result-badge）は表の行が崩れるので対象にしない */
+   表の中の小さな札（.result-badge）は表の行が崩れるので対象にしない */
 @media (pointer: coarse) {
   /* 高さを増やしても文字が縦の真ん中に来るように（タブは左寄せのまま） */
   .tab,
@@ -2785,15 +2823,6 @@ button.result-badge:focus-visible {
 .similar-past-summary {
   margin: 0 0 8px;
   font-weight: 600;
-}
-
-/* 条件別の成績（spec 4 章 画面 3）：間隔・曜日・時間帯のまとまりの間をあける */
-.situational-group + .situational-group {
-  margin-top: 16px;
-}
-
-.situational-group .summary-note {
-  margin: 6px 0 0;
 }
 
 /* リーグ平均との比較（spec 4 章 画面 3）：良い＝--win・悪い＝--loss。平均並みは色を変えない */
@@ -3145,10 +3174,10 @@ button.result-badge:focus-visible {
   }
 }
 
-/* 画面 3 の欄の並べ方（spec 4 章 画面 3「欄の並べ方」）。記録・相性・条件別を横に並べ（1 列 240px 以上）、各欄の項目は縦に積む */
+/* 画面 3 の欄の並べ方（spec 4 章 画面 3「欄の並べ方」）。記録は横幅いっぱいの 1 段、その下に相性・条件別の表を横に並べる（1 列 320px 以上） */
 .club-panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 0 32px;
   border-top: 1px solid var(--border);
 }
@@ -3158,13 +3187,159 @@ button.result-badge:focus-visible {
   padding: 20px 0 24px;
 }
 
-.club-panels .club-summary dl {
-  flex-direction: column;
-  gap: 12px;
+/* 記録のタイル（AC152）：数字を大きく、「試合」と節の範囲は小さく */
+.club-panels > .club-records {
+  grid-column: 1 / -1;
 }
 
-.club-panels .situational-group + .situational-group {
-  margin-top: 12px;
+.club-records dl.record-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.record-tiles > div {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+}
+
+/* 記録のタイルの文字は要約より一回り小さい程度にとどめる（小さすぎて読みにくかったため） */
+.club-records .record-tiles dt {
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+
+.club-records .record-tiles dd.vs-league {
+  margin-top: 4px;
+  font-size: 0.8125rem;
+}
+
+.club-records .record-tiles dd:not(.vs-league) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.club-records .record-tiles dd.tone-better,
+.club-records .record-tiles dd.tone-worse {
+  color: inherit;
+}
+
+.record-count {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.tone-better .record-count {
+  color: var(--win);
+}
+
+.tone-worse .record-count {
+  color: var(--loss);
+}
+
+.record-unit {
+  margin-left: 2px;
+}
+
+.record-range {
+  display: block;
+}
+
+/* 成績の表（AC153）：相性・条件別で共通 */
+.record-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.record-table th,
+.record-table td {
+  padding: 6px 8px 6px 0;
+  border-bottom: 1px solid var(--grid);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.record-table thead th {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.record-table .num {
+  text-align: right;
+  font-family: var(--font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+.record-table tbody th[scope="row"] {
+  font-weight: 600;
+}
+
+.record-table .record-group th {
+  padding-top: 12px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.record-table .record-none {
+  color: var(--ink-muted);
+}
+
+.record-wdl {
+  width: 36%;
+  min-width: 64px;
+}
+
+.wdl-bar {
+  display: flex;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--grid);
+}
+
+.wdl-win {
+  background: var(--win);
+}
+
+.wdl-draw {
+  background: var(--draw);
+}
+
+.wdl-loss {
+  background: var(--loss);
+}
+
+.wdl-text {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+  font-family: var(--font-num);
+}
+
+.record-average-value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.record-table .vs-league {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.club-situational .summary-note {
+  margin: 8px 0 0;
 }
 
 /* 勝ち点推移・順位推移・調子の推移の 3 枚（spec 4 章 画面 3）。1 枚 260px 以上で横に並べる */
@@ -3323,3 +3498,22 @@ button.result-badge:focus-visible {
   fill: var(--club-dark);
 }
 
+
+/* クラブ詳細のグラフのツールチップ（spec 4 章 画面 3「3 枚のグラフの点と線」。AC151） */
+.club-round-tooltip {
+  white-space: nowrap;
+}
+
+.club-round-tooltip-matches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.club-round-tooltip-footer {
+  margin: 4px 0 0;
+  padding-top: 4px;
+  border-top: 1px solid var(--grid);
+  color: var(--ink-muted);
+}
