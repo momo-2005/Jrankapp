@@ -1,7 +1,7 @@
 {
   "cup": "acl2",
   "season": "2026-2027",
-  "updatedAt": "2026-12-08T18:14:19.732Z",
+  "updatedAt": "2026-12-09T20:49:11.125Z",
   "teams": [
     {
       "teamId": "134472",
@@ -1175,10 +1175,10 @@
       "kickoff": "2026-12-09T13:45:00Z",
       "homeTeamId": "139157",
       "awayTeamId": "139832",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580333",
@@ -1186,10 +1186,10 @@
       "kickoff": "2026-12-09T13:45:00Z",
       "homeTeamId": "147344",
       "awayTeamId": "137830",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 2,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580334",
@@ -1197,10 +1197,10 @@
       "kickoff": "2026-12-09T16:00:00Z",
       "homeTeamId": "137836",
       "awayTeamId": "139378",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580335",
@@ -1208,10 +1208,10 @@
       "kickoff": "2026-12-09T16:00:00Z",
       "homeTeamId": "138050",
       "awayTeamId": "136012",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 3,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580336",
@@ -1219,10 +1219,10 @@
       "kickoff": "2026-12-09T16:00:00Z",
       "homeTeamId": "145457",
       "awayTeamId": "139529",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 3,
+      "awayScore": 2,
+      "decidedBy": "regular"
     },
     {
       "matchId": "2580337",
@@ -1230,10 +1230,10 @@
       "kickoff": "2026-12-09T16:00:00Z",
       "homeTeamId": "143645",
       "awayTeamId": "139510",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0,
+      "decidedBy": "regular"
     }
   ]
 }
