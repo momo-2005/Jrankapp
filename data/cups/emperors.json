@@ -1,7 +1,7 @@
 {
   "cup": "emperors",
   "season": "2026",
-  "updatedAt": "2026-12-09T20:48:50.282Z",
+  "updatedAt": "2026-12-10T00:41:41.143Z",
   "teams": [
     {
       "teamId": "137703",
@@ -1199,10 +1199,10 @@
       "kickoff": "2026-12-09T09:00:00Z",
       "homeTeamId": "137705",
       "awayTeamId": "137716",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1,
+      "decidedBy": "extraTime"
     },
     {
       "matchId": "2618880",
@@ -1232,10 +1232,10 @@
       "kickoff": "2026-12-09T10:00:00Z",
       "homeTeamId": "137717",
       "awayTeamId": "137714",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 1,
+      "awayScore": 1,
+      "decidedBy": "penalties"
     },
     {
       "matchId": "2618876",
@@ -1276,10 +1276,10 @@
       "kickoff": "2026-12-09T10:00:00Z",
       "homeTeamId": "137720",
       "awayTeamId": "137704",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null,
-      "decidedBy": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 2,
+      "decidedBy": "penalties"
     }
   ]
 }
