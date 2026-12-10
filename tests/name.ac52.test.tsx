@@ -25,8 +25,8 @@ describe("AC52 サイト名 TableTrace", () => {
     expect(link.getAttribute("href")).toBe("/");
   });
 
-  it("トップの title は「TableTrace｜Jリーグ 勝ち点・順位推移」", () => {
-    expect(metadata.title).toBe("TableTrace｜Jリーグ 勝ち点・順位推移");
+  it("トップの title は「TableTrace｜Jリーグ 勝ち点推移グラフ・順位推移」", () => {
+    expect(metadata.title).toBe("TableTrace｜Jリーグ 勝ち点推移グラフ・順位推移");
   });
 
   it("各ページの title は ｜TableTrace で終わる（/j2・/compare）", async () => {
@@ -34,7 +34,7 @@ describe("AC52 サイト名 TableTrace", () => {
       params: Promise.resolve({ category: "j2" }),
       searchParams: Promise.resolve({}),
     } as Parameters<typeof categoryMetadata>[0]);
-    expect(j2.title).toBe("J2 勝ち点・順位推移 2026–27｜Jリーグ｜TableTrace");
+    expect(j2.title).toBe("J2 勝ち点推移グラフ・順位推移 2026–27｜Jリーグ｜TableTrace");
     const compare = await compareMetadata({ searchParams: Promise.resolve({}) } as Parameters<typeof compareMetadata>[0]);
     expect(compare.title).toBe("比較｜TableTrace");
   });
