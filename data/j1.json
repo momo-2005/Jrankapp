@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j1",
   "totalRounds": 38,
-  "updatedAt": "2026-12-13T09:07:13.525Z",
+  "updatedAt": "2026-12-13T21:26:18.994Z",
   "clubs": [
     {
       "clubId": "kashima",
@@ -2022,9 +2022,9 @@
       "kickoff": "2026-12-13T05:00:00Z",
       "homeClubId": "okayama",
       "awayClubId": "kashiwa",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 0
     },
     {
       "matchId": "2492966",

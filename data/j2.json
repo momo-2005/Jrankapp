@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-12-13T09:07:29.129Z",
+  "updatedAt": "2026-12-13T21:26:34.585Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -2352,9 +2352,9 @@
       "kickoff": "2026-12-13T05:00:00Z",
       "homeClubId": "iwata",
       "awayClubId": "niigata",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 6
     },
     {
       "matchId": "2551926",
@@ -2362,14 +2362,14 @@
       "kickoff": "2026-12-13T05:00:00Z",
       "homeClubId": "shonan",
       "awayClubId": "imabari",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 2,
+      "awayScore": 1
     },
     {
       "matchId": "2551927",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
+      "kickoff": "2027-02-20T05:00:00Z",
       "homeClubId": "iwata",
       "awayClubId": "kofu",
       "status": "scheduled",
@@ -2379,7 +2379,7 @@
     {
       "matchId": "2551928",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
+      "kickoff": "2027-02-20T05:00:00Z",
       "homeClubId": "shonan",
       "awayClubId": "hachinohe",
       "status": "scheduled",
@@ -2389,7 +2389,7 @@
     {
       "matchId": "2551929",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
+      "kickoff": "2027-02-20T05:00:00Z",
       "homeClubId": "tosu",
       "awayClubId": "niigata",
       "status": "scheduled",
@@ -2397,29 +2397,9 @@
       "awayScore": null
     },
     {
-      "matchId": "2551930",
-      "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
-      "homeClubId": "oita",
-      "awayClubId": "sendai",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "matchId": "2551931",
-      "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
-      "homeClubId": "tokushima",
-      "awayClubId": "toyama",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
       "matchId": "2551932",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
+      "kickoff": "2027-02-20T05:00:00Z",
       "homeClubId": "yokohama-fc",
       "awayClubId": "omiya",
       "status": "scheduled",
@@ -2427,19 +2407,9 @@
       "awayScore": null
     },
     {
-      "matchId": "2551933",
-      "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
-      "homeClubId": "iwaki",
-      "awayClubId": "fujieda",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
       "matchId": "2551934",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
+      "kickoff": "2027-02-20T05:00:00Z",
       "homeClubId": "tochigi-city",
       "awayClubId": "sapporo",
       "status": "scheduled",
@@ -2447,11 +2417,21 @@
       "awayScore": null
     },
     {
-      "matchId": "2551935",
+      "matchId": "2551933",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
-      "homeClubId": "imabari",
-      "awayClubId": "akita",
+      "kickoff": "2027-02-21T04:00:00Z",
+      "homeClubId": "iwaki",
+      "awayClubId": "fujieda",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchId": "2551931",
+      "round": 23,
+      "kickoff": "2027-02-21T04:10:00Z",
+      "homeClubId": "tokushima",
+      "awayClubId": "toyama",
       "status": "scheduled",
       "homeScore": null,
       "awayScore": null
@@ -2459,9 +2439,29 @@
     {
       "matchId": "2551936",
       "round": 23,
-      "kickoff": "2027-02-20T11:00:00Z",
+      "kickoff": "2027-02-21T04:10:00Z",
       "homeClubId": "miyazaki",
       "awayClubId": "yamagata",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchId": "2551930",
+      "round": 23,
+      "kickoff": "2027-02-21T05:00:00Z",
+      "homeClubId": "oita",
+      "awayClubId": "sendai",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
+      "matchId": "2551935",
+      "round": 23,
+      "kickoff": "2027-02-21T05:00:00Z",
+      "homeClubId": "imabari",
+      "awayClubId": "akita",
       "status": "scheduled",
       "homeScore": null,
       "awayScore": null
