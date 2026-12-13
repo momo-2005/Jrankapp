@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j2",
   "totalRounds": 38,
-  "updatedAt": "2026-12-12T11:03:11.481Z",
+  "updatedAt": "2026-12-13T09:07:29.129Z",
   "clubs": [
     {
       "clubId": "sapporo",
@@ -2342,9 +2342,9 @@
       "kickoff": "2026-12-13T04:00:00Z",
       "homeClubId": "yamagata",
       "awayClubId": "hachinohe",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
+      "status": "finished",
+      "homeScore": 0,
+      "awayScore": 1
     },
     {
       "matchId": "2551925",
