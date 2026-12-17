@@ -2,7 +2,7 @@
   "season": "2026-2027",
   "category": "j1",
   "totalRounds": 38,
-  "updatedAt": "2026-12-16T17:08:30.064Z",
+  "updatedAt": "2026-12-17T12:55:58.715Z",
   "clubs": [
     {
       "clubId": "kashima",
@@ -2077,6 +2077,16 @@
       "awayScore": null
     },
     {
+      "matchId": "2492975",
+      "round": 20,
+      "kickoff": "2026-12-19T04:00:00Z",
+      "homeClubId": "kyoto",
+      "awayClubId": "okayama",
+      "status": "scheduled",
+      "homeScore": null,
+      "awayScore": null
+    },
+    {
       "matchId": "2492976",
       "round": 20,
       "kickoff": "2026-12-19T05:00:00Z",
@@ -2152,16 +2162,6 @@
       "kickoff": "2026-12-19T07:00:00Z",
       "homeClubId": "kawasaki",
       "awayClubId": "kashiwa",
-      "status": "scheduled",
-      "homeScore": null,
-      "awayScore": null
-    },
-    {
-      "matchId": "2492975",
-      "round": 20,
-      "kickoff": "2026-12-19T11:00:00Z",
-      "homeClubId": "kyoto",
-      "awayClubId": "okayama",
       "status": "scheduled",
       "homeScore": null,
       "awayScore": null
