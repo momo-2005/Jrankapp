@@ -37,10 +37,10 @@ afterEach(() => {
 
 // AC167：クラブを選ぶパネル（spec「全画面共通：スマホの画面」のフェーズ 2）
 describe("AC167 クラブを選ぶパネル", () => {
-  it("760px 未満の /j1：グラフの種類のプルダウンと同じ行に「クラブを選ぶ 6/20」があり、以前のボタン「表示するクラブ」とグラフの横のパネルは無い", () => {
+  it("760px 未満の /j1：グラフの種類のプルダウンと同じ行に「クラブを選ぶ 20/20」（初めは全クラブ）があり、以前のボタン「表示するクラブ」とグラフの横のパネルは無い", () => {
     setWidth(true);
     const { container } = render(<CategoryView data={data} />);
-    expect(sheetButton()).toHaveTextContent("クラブを選ぶ 6/20");
+    expect(sheetButton()).toHaveTextContent("クラブを選ぶ 20/20");
     expect(sheetButton()).toHaveAttribute("aria-haspopup", "dialog");
     expect(sheetButton()).toHaveAttribute("aria-expanded", "false");
     expect(sheetButton().closest(".progress-controls")).toBe(container.querySelector(".progress-controls"));
@@ -60,7 +60,7 @@ describe("AC167 クラブを選ぶパネル", () => {
     for (const name of ["全選択", "全解除", "閉じる"]) expect(within(dialog()).getByRole("button", { name })).toBeTruthy();
     const boxes = within(dialog()).getAllByRole("checkbox");
     expect(boxes.map((b) => b.closest("label")!.textContent)).toEqual(order.map(nameOf));
-    expect(boxes.filter((b) => (b as HTMLInputElement).checked)).toHaveLength(6);
+    expect(boxes.filter((b) => (b as HTMLInputElement).checked)).toHaveLength(20);
     expect(within(dialog()).queryAllByRole("link")).toHaveLength(0);
     // 開いたら最初の部品（全選択）にフォーカスがある
     expect(document.activeElement).toBe(within(dialog()).getByRole("button", { name: "全選択" }));
@@ -72,9 +72,13 @@ describe("AC167 クラブを選ぶパネル", () => {
     fireEvent.click(sheetButton());
     const seventh = nameOf(order[6]);
     fireEvent.click(within(dialog()).getByText(seventh));
+    expect(within(dialog()).getByRole("checkbox", { name: seventh })).not.toBeChecked();
+    expect(sheetButton()).toHaveTextContent("クラブを選ぶ 19/20");
+    expect(container.querySelectorAll(".club-line-muted")).toHaveLength(1);
+    fireEvent.click(within(dialog()).getByText(seventh));
     expect(within(dialog()).getByRole("checkbox", { name: seventh })).toBeChecked();
-    expect(sheetButton()).toHaveTextContent("クラブを選ぶ 7/20");
-    expect(container.querySelectorAll(".club-line-muted")).toHaveLength(13);
+    expect(sheetButton()).toHaveTextContent("クラブを選ぶ 20/20");
+    expect(container.querySelectorAll(".club-line-muted")).toHaveLength(0);
   });
 
   it.each([

@@ -60,8 +60,10 @@ describe("AC171 「…」メニュー", () => {
     fireEvent.click(bottomCsv(container));
     expect(downloads).toHaveLength(2);
     expect(downloads[0]).toEqual(downloads[1]);
-    // 「選択中のクラブを比較」は今の場所（.page-csv でない）に残す
-    expect(screen.getByRole("link", { name: "選択中のクラブを比較" })).not.toHaveClass("page-csv");
+    // 「選択中のクラブを比較」は今の場所（.page-csv でない）に残す（初めは全クラブなので押せない表示。AC166）
+    const compare = screen.getByText("選択中のクラブを比較");
+    expect(compare).not.toHaveClass("page-csv");
+    expect(compare.closest(".page-actions")).toBe(bottomCsv(container).closest(".page-actions"));
   });
 
   it("760px 未満の /j1/standings：一覧の CSV は「順位表 CSV」で、中身は下の CSV ボタンと同じ", () => {

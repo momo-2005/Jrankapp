@@ -20,15 +20,9 @@ export type ViewState = {
 
 /**
  * クエリ → 状態。知らない値・そのカテゴリに無い clubId は無視する。
- * pastAllowed は「過去と比較」を使えるページか（現行シーズンで、出せるラインがあるとき。AC148）。
- * initialSelected は clubs が無いときの選択（省略時は全クラブ。760px 未満の推移グラフでは初めの 6 クラブ。AC166）
+ * pastAllowed は「過去と比較」を使えるページか（現行シーズンで、出せるラインがあるとき。AC148）
  */
-export function parseViewState(
-  search: string,
-  clubIds: readonly string[],
-  pastAllowed = false,
-  initialSelected: readonly string[] = clubIds,
-): ViewState {
+export function parseViewState(search: string, clubIds: readonly string[], pastAllowed = false): ViewState {
   const params = new URLSearchParams(search);
   const known = new Set(clubIds);
   const view = params.get("view");
@@ -36,7 +30,7 @@ export function parseViewState(
   const mode: GraphView = view === "rank" || view === "gap" || (view === "past" && pastAllowed) ? view : "points";
   const clubs = params.get("clubs");
   const selected =
-    clubs === null ? new Set(initialSelected) : new Set(clubs.split(",").filter((id) => known.has(id)));
+    clubs === null ? new Set(clubIds) : new Set(clubs.split(",").filter((id) => known.has(id)));
   const focus = params.get("focus");
   const pinned = focus !== null && selected.has(focus) ? focus : null;
   const tableParam = params.get("table");
@@ -50,22 +44,14 @@ export type Section = (typeof SECTIONS)[number];
 
 /**
  * 状態 → クエリ（先頭の "?" つき。すべて省略時の値なら空文字）。
- * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く。
- * 選択が初めの選択（initialSelected。省略時は全クラブ）と同じときは clubs を省く。
- * 初めの選択が全クラブでないとき（760px 未満）に全クラブを選ぶと、clubs に全クラブを並べて書く（AC166）
+ * clubId は英小文字・数字・ハイフンだけなので、カンマを含めてそのまま書く
  */
-export function serializeViewState(
-  state: ViewState,
-  clubIds: readonly string[],
-  initialSelected: readonly string[] = clubIds,
-): string {
+export function serializeViewState(state: ViewState, clubIds: readonly string[]): string {
   // 「過去と比較」は clubs・focus を使わない（項目は items。lib/pastItems）。切り替えると項目は初めに戻る（AC149）
   if (state.mode === "past") return "?view=past";
   const parts: string[] = [];
   if (state.mode !== "points") parts.push(`view=${state.mode}`);
-  const initial = new Set(initialSelected);
-  const sameAsInitial = clubIds.every((id) => state.selected.has(id) === initial.has(id));
-  if (!sameAsInitial) {
+  if (clubIds.some((id) => !state.selected.has(id))) {
     parts.push(`clubs=${clubIds.filter((id) => state.selected.has(id)).join(",")}`);
   }
   if (state.pinned !== null && state.selected.has(state.pinned)) parts.push(`focus=${state.pinned}`);

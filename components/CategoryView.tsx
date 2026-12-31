@@ -16,8 +16,7 @@ import { parsePastItems, parsePastLines, toLineRef } from "@/lib/pastItems";
 import type { PastView } from "@/lib/pastView";
 import type { RankLine } from "@/lib/rankLines";
 import { useFavorites } from "@/lib/favorites";
-import { useIsNarrow, useNarrowAtLoad } from "@/lib/media";
-import { mobileDefaultClubs } from "@/lib/mobileClubs";
+import { useIsNarrow } from "@/lib/media";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
@@ -97,21 +96,15 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
   const { favorites } = useFavorites();
-  // 760px 未満の推移グラフは、clubs が無いときお気に入りを含む最大 6 クラブ（無ければ上位 6 クラブ）を選ぶ（AC165・AC166）。
-  // 幅は読み込んだ時点で決め、あとで変わっても選択は変えない。並びは消化済みの最大節の順位表の順（試合が無ければ clubId の昇順）
-  const narrowAtLoad = useNarrowAtLoad();
+  // クラブを選ぶパネル（760px 未満。AC167）の並び：消化済みの最大節の順位表の順（試合が無ければ clubId の昇順）
   const rankOrder = useMemo(() => {
     const latest = progress.at(-1);
     return latest ? [...latest].sort((a, b) => a.rank - b.rank).map((r) => r.clubId) : [...clubIds].sort();
   }, [progress, clubIds]);
-  const initialSelected = useMemo(
-    () => (narrowAtLoad && section === "chart" ? mobileDefaultClubs(rankOrder, favorites) : clubIds),
-    [narrowAtLoad, section, rankOrder, clubIds, favorites],
-  );
   // そのページで使うクエリだけを読む（推移グラフは view・clubs・focus、順位表は table。spec「画面 1：セクションのページ」）
   const { mode, selected, pinned, table } = useMemo(
-    () => pageViewState(parseViewState(search, clubIds, pastAllowed, initialSelected), section, clubIds),
-    [search, clubIds, section, pastAllowed, initialSelected],
+    () => pageViewState(parseViewState(search, clubIds, pastAllowed), section, clubIds),
+    [search, clubIds, section, pastAllowed],
   );
   // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
   const tableProgress = useMemo(
@@ -148,19 +141,19 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   const writeState = (patch: Partial<ViewState>) => {
     // 描画時点ではなく今の URL を土台にし、続けて呼ばれても前の変更を消さない
     const next = {
-      ...pageViewState(parseViewState(window.location.search, clubIds, pastAllowed, initialSelected), section, clubIds),
+      ...pageViewState(parseViewState(window.location.search, clubIds, pastAllowed), section, clubIds),
       ...patch,
     };
     // 固定中のクラブの線が消えたら固定を解除する（spec 4 章 画面 1）
     if (next.pinned !== null && !next.selected.has(next.pinned)) next.pinned = null;
-    const query = serializeViewState(next, clubIds, initialSelected);
+    const query = serializeViewState(next, clubIds);
     // 操作のたびに履歴を増やさない
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${query}`);
     window.dispatchEvent(new Event(URL_CHANGE));
   };
 
   // クラブ詳細の「一覧へ戻る」で今の状態に戻れるよう、推移グラフのページの状態（view・clubs・focus）を覚えておく（spec 4 章 画面 3）
-  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds, initialSelected);
+  const currentQuery = serializeViewState({ mode, selected, pinned, table }, clubIds);
   useEffect(() => {
     if (section !== "chart") return;
     try {
