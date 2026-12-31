@@ -11,8 +11,15 @@ export function SectionTabs({ data, current }: { data: SeasonData; current: Cate
   return (
     <nav className="tabs section-tabs" aria-label="表示する内容">
       {sectionTabs(data, current).map((tab) => (
-        <Link key={tab.page} href={tab.href} className="tab" aria-current={tab.current ? "page" : undefined}>
-          {tab.label}
+        // 760px 未満では長い文字を隠し、::after で data-short の短い文字を出す（AC163）
+        <Link
+          key={tab.page}
+          href={tab.href}
+          className="tab"
+          data-short={tab.shortLabel}
+          aria-current={tab.current ? "page" : undefined}
+        >
+          <span className="tab-label">{tab.label}</span>
         </Link>
       ))}
     </nav>

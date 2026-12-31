@@ -704,6 +704,33 @@ button {
   margin-bottom: 4px;
 }
 
+/* 760px 未満：セクションタブは短い文字（data-short）にして横幅を等分し、360px 幅でもすべて見せる。
+   横スクロールはさせない（spec「全画面共通：スマホの画面」の短いセクションタブ。AC163） */
+@media (max-width: 759px) {
+  .section-tabs {
+    overflow-x: visible;
+  }
+
+  .section-tabs .tab {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding-left: 2px;
+    padding-right: 2px;
+    text-align: center;
+  }
+
+  .section-tabs .tab-label {
+    display: none;
+  }
+
+  .section-tabs .tab::after {
+    content: attr(data-short);
+  }
+}
+
 .updated-at {
   color: var(--ink-muted);
   font-size: 0.75rem;
