@@ -5,7 +5,7 @@ import { getPastSeason, getSeason } from "@/lib/data";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }) }));
 
-const head = (container: HTMLElement) => container.querySelector<HTMLElement>(".category-page > .page-head")!;
+const head = (container: HTMLElement) => container.querySelector<HTMLElement>(".category-page .page-top > .page-head")!;
 
 describe("AC126 画面 1 の見出し", () => {
   it("/j1 の見出しは「J1 2026–27 勝ち点・順位推移」", () => {

@@ -17,16 +17,19 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
   return (
     <>
       {/* 画面 1 のほかのページと同じ上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（spec 4 章 画面 5。AC135） */}
-      <div className="page-head">
-        <h1>{pageHeading("results", data.season, data.category)}</h1>
-        <div className="page-head-tools">
-          <SeasonSelect season={data.season} category={data.category} page="results" hrefs={seasonSwitchHrefs("results", data.category)} />
-          <ShareButton />
+      {/* 760px 未満は .page-top のグリッドで画面 1 と同じ並びにする（AC160） */}
+      <div className="page-top">
+        <div className="page-head">
+          <h1>{pageHeading("results", data.season, data.category)}</h1>
+          <div className="page-head-tools">
+            <SeasonSelect season={data.season} category={data.category} page="results" hrefs={seasonSwitchHrefs("results", data.category)} />
+            <ShareButton />
+          </div>
         </div>
+        <p className="page-status">{categoryStatus(data)}</p>
+        <CategoryTabs current={data.category} links={categorySwitchHrefs("results", data.season)} page="results" />
+        <SectionTabs data={data} current="results" />
       </div>
-      <p className="page-status">{categoryStatus(data)}</p>
-      <CategoryTabs current={data.category} links={categorySwitchHrefs("results", data.season)} page="results" />
-      <SectionTabs data={data} current="results" />
       <section className="results-grid" aria-labelledby="results-caption">
         <p id="results-caption" className="results-note">
           行がホーム、列がアウェイ。色はホームから見た結果です

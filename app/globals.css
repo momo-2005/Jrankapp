@@ -718,7 +718,7 @@ button {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: 0 0 8px;
+    margin: 0 0 4px;
   }
 
   .progress-mode-select {
@@ -3634,4 +3634,107 @@ button.result-badge:focus-visible {
   padding-top: 4px;
   border-top: 1px solid var(--grid);
   color: var(--ink-muted);
+}
+
+/* 760px 未満の上の部分（画面 1 のセクションのページ・画面 5。spec「全画面共通：スマホの画面」のフェーズ 1。AC160）。
+   HTML の順（見出しの行 → 状況の文 → カテゴリタブ → セクションタブ）は変えず、グリッドの配置で
+   「見出し」「カテゴリタブ・シーズン選択・共有」「状況の文（1 行）」「セクションタブ」の順に見せる。
+   既存の .category-page .page-status + .tabs（詳細度 0,3,0）より後ろに置き、同じ詳細度で上書きする */
+@media (max-width: 759px) {
+  .page-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head head head"
+      "cat season share"
+      "status status status"
+      "section section section";
+    align-items: center;
+    column-gap: 8px;
+    margin: 0;
+  }
+
+  /* 上の部分のあるページは、ヘッダーと見出しの間を詰める（グラフを上から約 250px 以内に出す。AC164） */
+  .site-main:has(.page-top) {
+    padding-top: 8px;
+  }
+
+  /* 中身の最初の欄（グラフ切り替えの欄など）の上の余白も詰める */
+  .category-page > .section-body > .progress:first-child {
+    padding-top: 4px;
+  }
+
+  .page-top > .page-head,
+  .page-top > .page-head > .page-head-tools {
+    display: contents;
+  }
+
+  .page-top > .page-head > h1 {
+    grid-area: head;
+    margin: 0 0 6px;
+    font-size: 1.125rem;
+  }
+
+  .page-top .page-head-tools > .season-select {
+    grid-area: season;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .page-top .season-select select {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    text-overflow: ellipsis;
+  }
+
+  .page-top .season-select .season-select-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .page-top .page-head-tools > .share {
+    grid-area: share;
+  }
+
+  .page-top .share-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .page-top > p.page-status {
+    grid-area: status;
+    margin: 4px 0 2px;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-top > .tabs.category-tabs {
+    grid-area: cat;
+    display: flex;
+    margin: 0;
+    border-bottom: 0;
+  }
+
+  .page-top > .tabs.category-tabs .tab {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .page-top > .tabs.section-tabs {
+    grid-area: section;
+    margin: 0;
+  }
 }

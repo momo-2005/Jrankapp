@@ -24,7 +24,7 @@ export function CategoryTabs({
 }) {
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
   return (
-    <nav className="tabs" aria-label="カテゴリ">
+    <nav className="tabs category-tabs" aria-label="カテゴリ">
       {links.map(({ category, href, page: dest }) => (
         <Link
           key={category}

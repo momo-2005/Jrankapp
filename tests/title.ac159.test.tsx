@@ -29,7 +29,7 @@ describe("AC159 タイトルに「勝ち点推移グラフ」", () => {
   it("画面 1 の見出し（h1）は変わらない", () => {
     window.history.replaceState(null, "", "/j1");
     const { container } = render(<CategoryPageBody data={getSeason("j1")} />);
-    const head = container.querySelector<HTMLElement>(".category-page > .page-head")!;
+    const head = container.querySelector<HTMLElement>(".category-page .page-top > .page-head")!;
     expect(within(head).getByRole("heading", { level: 1 }).textContent).toBe("J1 2026–27 勝ち点・順位推移");
   });
 
