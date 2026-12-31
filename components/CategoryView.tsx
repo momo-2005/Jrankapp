@@ -38,6 +38,7 @@ import { AttackDefenseChart } from "./AttackDefenseChart";
 import type { PreviousAttackDefense } from "@/lib/attackDefense";
 import { ClubSelector } from "./ClubSelector";
 import { ClubSheet } from "./ClubSheet";
+import { PageCsvContext, type PageCsv } from "./pageCsv";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { PastCompare } from "./PastCompare";
 import { ProgressChart } from "./ProgressChart";
@@ -235,8 +236,24 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
       )}`
     : comparePath(compareItems);
 
+  // そのページの CSV。中身の下のボタンと、760px 未満の見出しの行の「…」の一覧で同じものを使う（AC171）
+  const pageCsv: PageCsv | null =
+    section === "standings"
+      ? {
+          label: "順位表 CSV",
+          disabled: progress.length === 0,
+          download: () => downloadCsv(standingsCsv(data, tableProgress, round, table)),
+        }
+      : section === "chart"
+        ? {
+            label: "推移 CSV",
+            disabled: progress.length === 0 || selected.size === 0,
+            download: () => downloadCsv(progressCsv(data, progress, selected)),
+          }
+        : null;
+
   return (
-    <>
+    <PageCsvContext.Provider value={pageCsv}>
       {/* 上の部分（intro）→ セクションの中身 → 中身の下、の順。どの画面幅でも同じ HTML の順（spec「画面 1：セクションのページ」。AC139） */}
       <div className="category-page">
         {intro}
@@ -375,27 +392,18 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
         {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
 
         {/* ダウンロードと比較。推移グラフのページは推移 CSV と比較、順位表のページは順位表 CSV。ほかのページには行ごと無い */}
-        {section === "standings" ? (
-          <div className="page-actions">
-            <button
-              type="button"
-              className="action-button"
-              disabled={progress.length === 0}
-              onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
-            >
-              順位表 CSV
+        {/* 760px 未満では CSV のボタン（.page-csv）を隠し、見出しの行の「…」の一覧に出す（AC171） */}
+        {section === "standings" && pageCsv ? (
+          <div className="page-actions page-actions-csv-only">
+            <button type="button" className="action-button page-csv" disabled={pageCsv.disabled} onClick={pageCsv.download}>
+              {pageCsv.label}
             </button>
           </div>
         ) : null}
-        {section === "chart" ? (
+        {section === "chart" && pageCsv ? (
           <div className="page-actions">
-            <button
-              type="button"
-              className="action-button"
-              disabled={progress.length === 0 || selected.size === 0}
-              onClick={() => downloadCsv(progressCsv(data, progress, selected))}
-            >
-              推移 CSV
+            <button type="button" className="action-button page-csv" disabled={pageCsv.disabled} onClick={pageCsv.download}>
+              {pageCsv.label}
             </button>
             {progress.length > 0 ? (
               canCompare ? (
@@ -414,6 +422,6 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
         ) : null}
         {outro}
       </div>
-    </>
+    </PageCsvContext.Provider>
   );
 }

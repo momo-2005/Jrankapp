@@ -24,7 +24,7 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
           <h1>{pageHeading("results", data.season, data.category)}</h1>
           <div className="page-head-tools">
             <SeasonSelect season={data.season} category={data.category} page="results" hrefs={seasonSwitchHrefs("results", data.category)} />
-            <ShareButton />
+            <ShareButton moreOnNarrow />
           </div>
         </div>
         <p className="page-status">{categoryStatus(data)}</p>

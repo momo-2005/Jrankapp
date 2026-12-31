@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { LineLogo, LinkIcon, ShareIcon, XLogo } from "./SnsIcons";
+import { useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useIsNarrow } from "@/lib/media";
+import { PageCsvContext, type PageCsv } from "./pageCsv";
+import { LineLogo, LinkIcon, MoreIcon, ShareIcon, XLogo } from "./SnsIcons";
 
 /** 「リンクをコピーしました」を出しておく時間 */
 export const SHARE_STATUS_MS = 3000;
@@ -30,9 +32,16 @@ const useCanShare = () =>
 
 /**
  * 共有のボタン（spec 4 章「全画面共通：共有」）。共有アイコン 1 つで、押すと共有の方法
- * （X でポスト・LINE で送る・リンクをコピー・その他の方法で共有）の一覧を出す
+ * （X でポスト・LINE で送る・リンクをコピー・その他の方法で共有）の一覧を出す。
+ * moreOnNarrow を付けると、760px 未満では「…」のボタン（読み上げ名「共有・ダウンロード」）になり、
+ * 一覧の最後に区切り線をはさんでそのページの CSV のボタンを並べる（AC171）。CSV は csv か PageCsvContext から受け取る
  */
-export function ShareButton() {
+export function ShareButton({ moreOnNarrow = false, csv }: { moreOnNarrow?: boolean; csv?: PageCsv } = {}) {
+  const narrow = useIsNarrow();
+  const contextCsv = useContext(PageCsvContext);
+  const more = moreOnNarrow && narrow;
+  const pageCsv = more ? (csv ?? contextCsv) : null;
+  const toggleLabel = more ? "共有・ダウンロード" : "共有";
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
   const canShare = useCanShare();
@@ -109,17 +118,17 @@ export function ShareButton() {
         ref={toggleRef}
         type="button"
         className="action-button share-toggle"
-        aria-label="共有"
-        title="共有"
+        aria-label={toggleLabel}
+        title={toggleLabel}
         aria-haspopup="true"
         aria-expanded={open}
         aria-controls={menuId}
         onClick={() => setOpen(!open)}
       >
-        <ShareIcon />
+        {more ? <MoreIcon /> : <ShareIcon />}
       </button>
       {open ? (
-        <ul id={menuId} className="share-menu" aria-label="共有の方法">
+        <ul id={menuId} className="share-menu" aria-label={more ? "共有・ダウンロード" : "共有の方法"}>
           <li>
             <button type="button" className="share-menu-item" onClick={() => choose(() => openSnsShare("x"))}>
               <XLogo />
@@ -145,6 +154,21 @@ export function ShareButton() {
                 <span>その他の方法で共有</span>
               </button>
             </li>
+          ) : null}
+          {pageCsv ? (
+            <>
+              <li role="separator" className="share-menu-separator" />
+              <li>
+                <button
+                  type="button"
+                  className="share-menu-item"
+                  disabled={pageCsv.disabled}
+                  onClick={() => choose(pageCsv.download)}
+                >
+                  <span>{pageCsv.label}</span>
+                </button>
+              </li>
+            </>
           ) : null}
         </ul>
       ) : null}

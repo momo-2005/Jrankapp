@@ -58,7 +58,7 @@ export function CategoryPageBody({
               <h1>{pageHeading(page, data.season, data.category)}</h1>
               <div className="page-head-tools">
                 <SeasonSelect season={data.season} category={data.category} page={page} hrefs={seasonSwitchHrefs(page, data.category)} />
-                <ShareButton />
+                <ShareButton moreOnNarrow />
               </div>
             </div>
             {/* 状況の文のすぐ後ろに境目の文を続ける（spec 画面 1「境目の文」。AC157） */}

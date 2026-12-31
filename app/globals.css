@@ -3920,3 +3920,40 @@ button.result-badge:focus-visible {
     pointer-events: none;
   }
 }
+
+/* 「…」メニュー（spec「全画面共通：スマホの画面」のフェーズ 4。AC171）。
+   共有の方法と CSV のあいだの区切り線。760px 以上では CSV の項目が無いので出ない */
+.share-menu-separator {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--border);
+}
+
+.share-menu-item:disabled {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+@media (max-width: 759px) {
+  /* 中身の下の CSV のボタンは隠し、見出しの行の「…」の一覧に出す。CSV しか無い行（順位表のページ）は行ごと隠す */
+  .page-csv,
+  .page-actions-csv-only {
+    display: none;
+  }
+
+  /* 「…」は見出しの行の右端にあるので、一覧は右端をそろえて画面の外にはみ出さないようにする */
+  .page-top .share-menu {
+    right: 0;
+    left: auto;
+  }
+
+  .share-menu-item:disabled {
+    background: transparent;
+  }
+
+  /* 「…」・共有のボタンは 44×44px（画面 3 の見出しの部分は .page-top の外なので、ここでそろえる） */
+  .share-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
