@@ -14,6 +14,7 @@ import { BackToCategoryLink } from "./BackToCategoryLink";
 import { ClubCupMatches } from "./ClubCupMatches";
 import { ClubActions } from "./ClubActions";
 import { ClubDetail } from "./ClubDetail";
+import { ClubTabs } from "./ClubTabs";
 import { FavoriteButton } from "./FavoriteButton";
 import { SeasonTrends } from "./SeasonTrends";
 
@@ -45,23 +46,26 @@ export function ClubPageBody({ data, club, history, trends, similar, cupRows = [
       </p>
       <p className="page-status">{clubStatus(data, club.clubId)}</p>
       <ClubActions data={data} clubId={club.clubId} />
-      <ClubDetail data={data} club={club} history={history}
-        similar={similar}
-        situational={computeSituationalRecord(data, club.clubId)}
-        league={computeLeagueAverages(data)}
-      />
-      {/* 対戦成績（ClubDetail の最後）の下・過去の順位表の上（spec 4 章 画面 3） */}
-      <ClubCupMatches rows={cupRows} />
-      {trends ? (
-        <SeasonTrends
-          clubId={club.clubId}
-          season={data.season}
-          trends={trends}
-          categoryRanks={categoryRankSeries(trends)}
-          trail={attackTrail(trends, data.season)}
-          color={club.color}
+      {/* 760px 未満は「概要」「試合」「データ」のタブで欄を分ける（各欄の data-tab-group。AC173） */}
+      <ClubTabs>
+        <ClubDetail data={data} club={club} history={history}
+          similar={similar}
+          situational={computeSituationalRecord(data, club.clubId)}
+          league={computeLeagueAverages(data)}
         />
-      ) : null}
+        {/* 対戦成績（ClubDetail の最後）の下・過去の順位表の上（spec 4 章 画面 3） */}
+        <ClubCupMatches rows={cupRows} />
+        {trends ? (
+          <SeasonTrends
+            clubId={club.clubId}
+            season={data.season}
+            trends={trends}
+            categoryRanks={categoryRankSeries(trends)}
+            trail={attackTrail(trends, data.season)}
+            color={club.color}
+          />
+        ) : null}
+      </ClubTabs>
     </>
   );
 }

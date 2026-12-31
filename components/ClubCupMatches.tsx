@@ -9,7 +9,7 @@ import { CUP_RESULT_LABELS, type ClubCupRow } from "@/lib/cupView";
 export function ClubCupMatches({ rows }: { rows: readonly ClubCupRow[] }) {
   if (rows.length === 0) return null;
   return (
-    <section className="club-cups" aria-labelledby="club-cups-heading">
+    <section className="club-cups" aria-labelledby="club-cups-heading" data-tab-group="matches">
       <h2 id="club-cups-heading">カップ戦</h2>
       <div className="table-scroll">
         <table>

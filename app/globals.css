@@ -3997,3 +3997,31 @@ button.result-badge:focus-visible {
     transition: none;
   }
 }
+
+/* クラブ詳細をタブで分ける（spec「全画面共通：スマホの画面」のフェーズ 4。AC173）。
+   760px 以上はタブを出さず、すべての欄を今までどおり縦に出す */
+.club-tabs {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .club-tabs {
+    display: flex;
+    width: 100%;
+    margin: 16px 0;
+  }
+
+  /* 3 つのタブで横幅を分ける */
+  .club-tabs .tab {
+    flex: 1 1 0;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  /* 選んだタブの欄だけを見せる（ほかの欄も HTML には残す） */
+  .club-tab-body[data-tab="overview"] > [data-tab-group]:not([data-tab-group="overview"]),
+  .club-tab-body[data-tab="matches"] > [data-tab-group]:not([data-tab-group="matches"]),
+  .club-tab-body[data-tab="data"] > [data-tab-group]:not([data-tab-group="data"]) {
+    display: none;
+  }
+}

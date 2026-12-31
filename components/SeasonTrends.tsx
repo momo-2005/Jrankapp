@@ -41,7 +41,7 @@ export function SeasonTrends({ clubId, season, trends, categoryRanks, trail, col
   const showCategoryRanks = categoryRanks !== undefined && categoryRanks.points.some((p) => p !== null);
 
   return (
-    <section className="club-matches season-trends" aria-labelledby="season-trends-heading">
+    <section className="club-matches season-trends" aria-labelledby="season-trends-heading" data-tab-group="data">
       <h2 id="season-trends-heading">過去の順位表</h2>
       <div className="table-scroll">
         <table>
