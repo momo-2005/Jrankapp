@@ -1428,16 +1428,109 @@ button.home-date-step {
   min-width: 0;
 }
 
-/* 狭い画面のクラブ選択パネルの開閉ボタン（AC143） */
-.club-selector-toggle {
-  margin-top: 12px;
-}
-
 @media (max-width: 759px) {
-  /* 初めは閉じておく。JS が動く前（サーバーの描画）でも隠れるよう CSS でも指定する */
-  .club-selector:not([data-open="true"]) {
+  /* 760px 未満は「クラブを選ぶ」のパネル（.club-sheet。AC167）を使う。
+     サーバーの描画は広い画面として描くので、JS が動く前でも隠れるよう CSS でも指定する */
+  .club-selector {
     display: none;
   }
+}
+
+/* 「クラブを選ぶ」ボタンと、画面の下から出るパネル（spec「全画面共通：スマホの画面」のフェーズ 2。AC167）。
+   ボタンは .progress-controls の中なので、760px 以上では行ごと隠れる */
+.club-sheet-toggle {
+  min-height: 44px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.club-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgb(0 0 0 / 20%);
+}
+
+.club-sheet {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  /* iOS Safari のアドレスバーの分ずれないよう、使えるブラウザでは見えている高さで決める */
+  max-height: 50dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -8px 24px var(--shadow);
+}
+
+.club-sheet-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.club-sheet-action {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.club-sheet-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.club-sheet-list {
+  flex: 1;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.club-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.club-sheet-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--win);
 }
 
 .club-selector legend {

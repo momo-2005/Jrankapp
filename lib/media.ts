@@ -1,5 +1,5 @@
 // 画面幅の判定（spec 4 章「画面 1：セクションタブ」の 760px の区切り）
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 /** globals.css の @media (max-width: 759px) と同じ区切り */
 export const NARROW_QUERY = "(max-width: 759px)";
@@ -19,6 +19,20 @@ export function useIsNarrow(): boolean {
     () => query()?.matches ?? false,
     () => false,
   );
+}
+
+const subscribeNever = () => () => {};
+
+/**
+ * 読み込んだ時点で画面幅が 760px 未満だったか（spec「全画面共通：スマホの画面」の初めの選択。AC166）。
+ * サーバーの描画とハイドレーションの間は false で、ブラウザで描いたときの幅を覚え、そのあと幅が変わっても変えない
+ */
+export function useNarrowAtLoad(): boolean {
+  const hydrated = useSyncExternalStore(subscribeNever, () => true, () => false);
+  const narrow = useIsNarrow();
+  const [atLoad, setAtLoad] = useState<boolean | null>(null);
+  if (hydrated && atLoad === null) setAtLoad(narrow);
+  return atLoad ?? false;
 }
 
 /** ヘッダーのナビゲーションの区切り。globals.css の @media (max-width: 959px) と同じ（spec「全画面共通：ヘッダーのナビゲーション」） */

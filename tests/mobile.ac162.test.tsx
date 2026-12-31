@@ -149,3 +149,20 @@ describe("AC162 グラフの種類のプルダウン", () => {
     expect(rules.get(".progress-mode-select")).toMatch(/min-height:\s*44px/);
   });
 });
+
+// AC167（過去と比較）：「過去と比較」では「クラブを選ぶ」ボタンもパネルも無い
+describe("AC167 クラブを選ぶパネル（過去と比較）", () => {
+  it("760px 未満の /j2?view=past には「クラブを選ぶ」が無く、/j2 にはある", async () => {
+    const { NARROW_QUERY } = await import("@/lib/media");
+    vi.stubGlobal(
+      "matchMedia",
+      vi.fn((query: string) => ({ matches: query === NARROW_QUERY, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+    );
+    const view = await openCurrent("j2", "/j2?view=past");
+    expect(screen.queryByRole("button", { name: /^クラブを選ぶ / })).toBeNull();
+    view.unmount();
+    await openCurrent("j2", "/j2");
+    expect(screen.getByRole("button", { name: /^クラブを選ぶ / })).toBeTruthy();
+    vi.unstubAllGlobals();
+  });
+});
