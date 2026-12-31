@@ -94,7 +94,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
 
   return (
     <>
-      <section className="club-summary" aria-label="現在の成績">
+      <section className="club-summary" aria-label="現在の成績" data-tab-group="overview">
         <dl>
           <div>
             <dt>現在の順位</dt>
@@ -186,7 +186,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
       {similar ? <SimilarPastClubs similar={similar} category={data.category} clubCount={data.clubs.length} /> : null}
 
       {/* 記録・上位・下位との相性・条件別の成績を横に並べる（spec 4 章 画面 3「欄の並べ方」） */}
-      <div className="club-panels">
+      <div className="club-panels" data-tab-group="data">
         <section className="club-summary club-records" aria-labelledby="club-records-heading">
           <h2 id="club-records-heading">記録</h2>
           <dl className="record-tiles">
@@ -259,7 +259,7 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
       </div>
 
       {progress.length > 0 ? (
-        <section className="club-charts progress">
+        <section className="club-charts progress" data-tab-group="overview">
           <div>
             <h2>勝ち点推移</h2>
             <ProgressChart
@@ -289,10 +289,12 @@ export function ClubDetail({ data, club, history = NO_HISTORY, similar, situatio
           </div>
         </section>
       ) : (
-        <p className="empty">まだ試合結果がありません</p>
+        <p className="empty" data-tab-group="overview">
+          まだ試合結果がありません
+        </p>
       )}
 
-      <section className="club-matches" aria-labelledby="club-matches-heading">
+      <section className="club-matches" aria-labelledby="club-matches-heading" data-tab-group="matches">
         <h2 id="club-matches-heading">節ごとの結果</h2>
         <div className="table-scroll">
           <table>

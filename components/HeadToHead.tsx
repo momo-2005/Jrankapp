@@ -52,7 +52,7 @@ export function HeadToHead({ data, club, history, initialOpponentId }: Props) {
   if (opponentId === null || result === null) return null;
 
   return (
-    <section className="head-to-head" aria-labelledby="head-to-head-heading">
+    <section className="head-to-head" aria-labelledby="head-to-head-heading" data-tab-group="matches">
       <h2 id="head-to-head-heading">対戦成績</h2>
       <p className="head-to-head-pick">
         <label htmlFor={selectId}>相手</label>

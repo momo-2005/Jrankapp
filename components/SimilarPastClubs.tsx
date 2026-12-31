@@ -27,7 +27,7 @@ export function SimilarPastClubs({ similar, category, clubCount }: Props) {
   const shown = expanded || hidden <= 0 ? clubs : clubs.slice(0, SIMILAR_VISIBLE_ROWS);
 
   return (
-    <section className="club-matches similar-past" aria-labelledby="similar-past-heading">
+    <section className="club-matches similar-past" aria-labelledby="similar-past-heading" data-tab-group="overview">
       <h2 id="similar-past-heading">
         第{round}節で勝ち点 {from}〜{to} だった過去のクラブ
       </h2>

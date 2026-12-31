@@ -37,6 +37,15 @@ export const PAGE_TAB_LABELS: Record<CategoryPage, string> = {
   results: "対戦表",
 };
 
+/** 画面幅 760px 未満のセクションタブの短い文字（spec「全画面共通：スマホの画面」の短いセクションタブ。AC163） */
+export const PAGE_TAB_SHORT_LABELS: Record<CategoryPage, string> = {
+  category: "グラフ",
+  standings: "順位表",
+  matches: "試合",
+  "attack-defense": "攻守",
+  results: "対戦表",
+};
+
 /** 見出し（h1）のカテゴリ・シーズンの後ろの言葉 */
 const HEADING_NAMES: Record<CategoryPage, string> = {
   category: "勝ち点・順位推移",
@@ -59,11 +68,18 @@ export function availablePages(data: SeasonData): CategoryPage[] {
   return [...availableSections(data).map((s) => SECTION_PAGES[s]), "results"];
 }
 
+/**
+ * セクションタブの最後に置く、画面 4（比較ページ）への入口（spec「画面 1：セクションのページ」。AC176）。
+ * このシーズン・カテゴリのページではないので、置く条件も今のページの印（aria-current）も無い
+ */
+export const COMPARE_TAB = { label: "データを比較", shortLabel: "比較", href: "/compare" } as const;
+
 /** セクションタブのリンク（文字・URL・今のページか） */
-export function sectionTabs(data: SeasonData, current: CategoryPage): { page: CategoryPage; label: string; href: string; current: boolean }[] {
+export function sectionTabs(data: SeasonData, current: CategoryPage): { page: CategoryPage; label: string; shortLabel: string; href: string; current: boolean }[] {
   return availablePages(data).map((page) => ({
     page,
     label: PAGE_TAB_LABELS[page],
+    shortLabel: PAGE_TAB_SHORT_LABELS[page],
     href: pagePath(page, data.season, data.category),
     current: page === current,
   }));

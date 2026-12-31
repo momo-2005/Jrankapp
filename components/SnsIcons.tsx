@@ -64,6 +64,17 @@ export function ShareIcon() {
   );
 }
 
+/** 「…」のアイコン（横に並ぶ 3 つの点。共有・ダウンロードの一覧を開くボタン。AC171） */
+export function MoreIcon() {
+  return (
+    <svg className="sns-icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="5" cy="12" r="2" fill="currentColor" />
+      <circle cx="12" cy="12" r="2" fill="currentColor" />
+      <circle cx="19" cy="12" r="2" fill="currentColor" />
+    </svg>
+  );
+}
+
 /** リンク（鎖）のアイコン */
 export function LinkIcon() {
   return (

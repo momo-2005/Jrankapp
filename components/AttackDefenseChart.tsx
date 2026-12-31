@@ -31,6 +31,8 @@ import { seasonLabel } from "@/lib/seasons";
 import type { SeasonData } from "@/lib/types";
 import { IGNORE_TOUCH } from "@/lib/touch";
 import { LABEL_FONT_SIZE, labelWidth, nearestOnBox, placeLabels } from "@/lib/labelPlacement";
+import { chartTextSize } from "@/lib/chart";
+import { useIsNarrow } from "@/lib/media";
 
 type Props = {
   data: SeasonData;
@@ -51,7 +53,8 @@ const QUADRANTS = [
 const EMPTY_SHAPE = () => <g />;
 
 /** 目盛りの数字（軸の線・目盛りの線は出さない） */
-const TICK = { fill: "var(--ink-muted)", fontSize: 11 };
+/** 軸の目盛り。760px 未満は 12px（AC174） */
+const tick = (narrow: boolean) => ({ fill: "var(--ink-muted)", fontSize: chartTextSize(11, narrow) });
 
 /** ツールチップと点の縁の間（spec「ツールチップ」） */
 const TOOLTIP_GAP = 8;
@@ -78,6 +81,7 @@ const MARGIN = { top: 16, right: 48, bottom: 24, left: 8 };
 /** 攻撃と守備の散布図（spec 4 章「画面 1 の下：攻撃と守備の散布図」）。クラブ選択・スライダーには連動しない */
 export function AttackDefenseChart({ data, basePath, previous = null, height = 420 }: Props) {
   const { favorites } = useFavorites();
+  const narrow = useIsNarrow();
   // ホバー・フォーカス中のクラブ。位置と値は描くたびに今のデータ・大きさから引く（古い値を残さない）
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hoveredData, setHoveredData] = useState(data);
@@ -133,7 +137,7 @@ export function AttackDefenseChart({ data, basePath, previous = null, height = 4
               ticks={axisTicks(xMax)}
               axisLine={false}
               tickLine={false}
-              tick={TICK}
+              tick={tick(narrow)}
               label={{ value: "1試合平均得点 →", position: "insideBottomRight", offset: -12, className: "axis-title" }}
             />
             {/* 失点は少ない方が上（spec） */}
@@ -146,7 +150,7 @@ export function AttackDefenseChart({ data, basePath, previous = null, height = 4
               width={40}
               axisLine={false}
               tickLine={false}
-              tick={TICK}
+              tick={tick(narrow)}
               label={{ value: "1試合平均失点（少ない ↑）", angle: -90, position: "insideLeft", className: "axis-title" }}
             />
             {/* 軸の線は出さず、目盛りの位置にごく薄い格子だけ引く */}
@@ -232,6 +236,8 @@ function ScatterPoints({
   const xScale = useXAxisScale();
   const yScale = useYAxisScale();
   const area = usePlotArea();
+  // 略称の大きさ。760px 未満は 12px にして、置き場所の計算も同じ大きさで行う（AC174）
+  const labelSize = chartTextSize(LABEL_FONT_SIZE, useIsNarrow());
   if (!xScale || !yScale || !area) return null;
 
   const located = [...points].sort(byPlacementOrder).flatMap((point) => {
@@ -247,10 +253,11 @@ function ScatterPoints({
       x,
       y,
       r,
-      width: labelWidth(point.club.shortName),
-      height: LABEL_FONT_SIZE,
+      width: labelWidth(point.club.shortName, labelSize),
+      height: labelSize,
     })),
     area,
+    labelSize,
   );
 
   const hovered = located.find(({ point }) => point.club.clubId === hoveredId);
@@ -298,7 +305,7 @@ function ScatterPoints({
               x={box.x}
               y={box.y + box.height / 2}
               dominantBaseline="middle"
-              fontSize={LABEL_FONT_SIZE}
+              fontSize={labelSize}
               fontWeight={700}
               fill={lightModeColor(club.color)}
               aria-hidden

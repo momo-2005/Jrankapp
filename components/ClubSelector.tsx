@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
 import { clubColorVars } from "@/lib/color";
-import { useIsNarrow } from "@/lib/media";
 import type { Club } from "@/lib/types";
 
 type Props = {
@@ -17,7 +15,10 @@ type Props = {
   onHighlight: (clubId: string | null) => void;
 };
 
-/** クラブ選択パネル。グラフの凡例を兼ねる（色だけでクラブを見分けさせないため） */
+/**
+ * クラブ選択パネル。グラフの凡例を兼ねる（色だけでクラブを見分けさせないため）。
+ * 画面幅 760px 以上だけで使う（760px 未満は ClubSheet の「クラブを選ぶ」のパネル。AC167）
+ */
 export function ClubSelector({
   basePath,
   clubs,
@@ -27,31 +28,10 @@ export function ClubSelector({
   onClearAll,
   onHighlight,
 }: Props) {
-  // 画面幅 760px 未満では初めは閉じておき、ボタンで開閉する（AC143）。開閉の状態は覚えない
-  const narrow = useIsNarrow();
-  const [open, setOpen] = useState(false);
-  const panelId = useId();
-  const shownCount = clubs.filter((club) => selected.has(club.clubId)).length;
   return (
     <>
-      {narrow ? (
-        <button
-          type="button"
-          className="action-button club-selector-toggle"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => setOpen(!open)}
-        >
-          表示するクラブ {shownCount}/{clubs.length}
-        </button>
-      ) : null}
-      {/* サーバーの描画は広い画面として描く。狭い画面では、読み込んだ直後も CSS（data-open）で隠しておく */}
-      <fieldset
-        id={panelId}
-        className="club-selector"
-        data-open={open}
-        hidden={narrow && !open}
-      >
+      {/* サーバーの描画は広い画面として描く。狭い画面では、読み込んだ直後も CSS で隠しておく */}
+      <fieldset className="club-selector">
         <legend>表示するクラブ</legend>
         <div className="club-selector-actions">
           <button type="button" onClick={onSelectAll}>

@@ -21,15 +21,13 @@ export type LabelPlacement = {
   leader: boolean;
 };
 
+/** 略称の文字の大きさ（px）。760px 未満では 12px にする（AC174。lib/chart の chartTextSize） */
 export const LABEL_FONT_SIZE = 11;
 const GAP = 4;
-const FAR_EXTRA = LABEL_FONT_SIZE;
-const FULL_WIDTH = LABEL_FONT_SIZE;
-const HALF_WIDTH = LABEL_FONT_SIZE * 0.6;
 
-/** 略称の幅の見積もり：全角 11px・半角 6.6px */
-export const labelWidth = (text: string) =>
-  Array.from(text).reduce((sum, ch) => sum + (ch.codePointAt(0)! > 0xff ? FULL_WIDTH : HALF_WIDTH), 0);
+/** 略称の幅の見積もり：全角は文字の大きさ、半角はその 0.6 倍（11px なら全角 11px・半角 6.6px） */
+export const labelWidth = (text: string, fontSize = LABEL_FONT_SIZE) =>
+  Array.from(text).reduce((sum, ch) => sum + (ch.codePointAt(0)! > 0xff ? fontSize : fontSize * 0.6), 0);
 
 /** 右・左・上・下・右上・右下・左上・左下（点の縁から d 離す） */
 function candidates(p: LabelPoint, d: number): Box[] {
@@ -66,9 +64,9 @@ const circleBox = (p: LabelPoint): Box => ({ x: p.x - p.r, y: p.y - p.r, width: 
 
 /**
  * 略称の置き場所を決める。points は決める順（平均得点の小さい順など）に並べて渡す。
- * 近い 8 か所 → 1 段遠い 8 か所（線で結ぶ）→ 近い 8 か所のうち重なりが最小の場所、の順。
+ * 近い 8 か所 → 1 段遠い 8 か所（線で結ぶ。文字の大きさぶん遠い）→ 近い 8 か所のうち重なりが最小の場所、の順。
  */
-export function placeLabels(points: LabelPoint[], area: Box): Map<string, LabelPlacement> {
+export function placeLabels(points: LabelPoint[], area: Box, fontSize = LABEL_FONT_SIZE): Map<string, LabelPlacement> {
   const placed: Box[] = [];
   const result = new Map<string, LabelPlacement>();
 
@@ -92,7 +90,7 @@ export function placeLabels(points: LabelPoint[], area: Box): Map<string, LabelP
     const freeNear = near.find(isFree);
     if (freeNear) choice = { box: freeNear, leader: false };
     if (!choice) {
-      const freeFar = candidates(p, p.r + GAP + FAR_EXTRA).find(isFree);
+      const freeFar = candidates(p, p.r + GAP + fontSize).find(isFree);
       if (freeFar) choice = { box: freeFar, leader: true };
     }
     if (!choice) {

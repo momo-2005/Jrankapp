@@ -16,6 +16,7 @@ import { parsePastItems, parsePastLines, toLineRef } from "@/lib/pastItems";
 import type { PastView } from "@/lib/pastView";
 import type { RankLine } from "@/lib/rankLines";
 import { useFavorites } from "@/lib/favorites";
+import { useIsNarrow } from "@/lib/media";
 import { downloadCsv, progressCsv, standingsCsv } from "@/lib/csv";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { categoryPath } from "@/lib/seasons";
@@ -35,6 +36,8 @@ import {
 import { AttackDefenseChart } from "./AttackDefenseChart";
 import type { PreviousAttackDefense } from "@/lib/attackDefense";
 import { ClubSelector } from "./ClubSelector";
+import { ClubSheet } from "./ClubSheet";
+import { PageCsvContext, type PageCsv } from "./pageCsv";
 import { FavoriteNextMatches } from "./FavoriteNextMatches";
 import { PastCompare } from "./PastCompare";
 import { ProgressChart } from "./ProgressChart";
@@ -92,15 +95,25 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   // グラフの種類・クラブ選択・強調の固定は URL のクエリが正（spec 4 章 画面 1）。
   // 事前描画（サーバー）ではクエリが分からないので省略時の状態で描き、ブラウザで読み直す
   const search = useSyncExternalStore(subscribeSearch, getSearch, getServerSearch);
+  const { favorites } = useFavorites();
+  // クラブを選ぶパネル（760px 未満。AC167）の並び：消化済みの最大節の順位表の順（試合が無ければ clubId の昇順）
+  const rankOrder = useMemo(() => {
+    const latest = progress.at(-1);
+    return latest ? [...latest].sort((a, b) => a.rank - b.rank).map((r) => r.clubId) : [...clubIds].sort();
+  }, [progress, clubIds]);
   // そのページで使うクエリだけを読む（推移グラフは view・clubs・focus、順位表は table。spec「画面 1：セクションのページ」）
-  const { mode, selected, pinned, table } = useMemo(() => pageViewState(parseViewState(search, clubIds, pastAllowed), section, clubIds), [search, clubIds, section, pastAllowed]);
+  const { mode, selected, pinned, table } = useMemo(
+    () => pageViewState(parseViewState(search, clubIds, pastAllowed), section, clubIds),
+    [search, clubIds, section, pastAllowed],
+  );
   // 画面 2 の順位表は、選んでいる種類で数える（全体のときはグラフと同じものを使う）
   const tableProgress = useMemo(
     () => (table === "all" ? progress : computeProgress(data, table)),
     [data, progress, table],
   );
   const [hovered, setHovered] = useState<string | null>(null);
-  const { favorites } = useFavorites();
+  // 760px 未満では、選んでいないクラブの線を灰色で後ろに描く（今の幅で決める。AC166）
+  const narrow = useIsNarrow();
   // 初期値は消化済みの最大節（spec 4 章 画面 2）
   const [round, setRound] = useState(progress.length);
   // 節ごとの試合で、消化済みの最大節より先の節を見ているときだけその節（spec 4 章「画面 1：節ごとの試合」）。
@@ -127,7 +140,10 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
 
   const writeState = (patch: Partial<ViewState>) => {
     // 描画時点ではなく今の URL を土台にし、続けて呼ばれても前の変更を消さない
-    const next = { ...pageViewState(parseViewState(window.location.search, clubIds, pastAllowed), section, clubIds), ...patch };
+    const next = {
+      ...pageViewState(parseViewState(window.location.search, clubIds, pastAllowed), section, clubIds),
+      ...patch,
+    };
     // 固定中のクラブの線が消えたら固定を解除する（spec 4 章 画面 1）
     if (next.pinned !== null && !next.selected.has(next.pinned)) next.pinned = null;
     const query = serializeViewState(next, clubIds);
@@ -162,6 +178,9 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
     updateSelected(next);
   };
 
+  const selectAll = () => updateSelected(new Set(clubIds));
+  const clearAll = () => updateSelected(new Set());
+
   const togglePin = (clubId: string) => writeState({ pinned: pinned === clubId ? null : clubId });
 
   const onTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -174,6 +193,10 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
   };
 
   const shownClubs = data.clubs.filter((c) => selected.has(c.clubId));
+  // 「クラブを選ぶ」のパネルの並びは順位表の順（AC167）
+  const clubsById = new Map(data.clubs.map((c) => [c.clubId, c]));
+  const rankedClubs = rankOrder.flatMap((id) => clubsById.get(id) ?? []);
+  const mutedClubs = narrow ? data.clubs.filter((c) => !selected.has(c.clubId)) : [];
   // 「選択中のクラブを比較」：順位表の今の順位順（spec 4 章 画面 1）
   const compareItems = (progress[round - 1] ?? [])
     .filter((row) => selected.has(row.clubId))
@@ -206,8 +229,24 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
       )}`
     : comparePath(compareItems);
 
+  // そのページの CSV。中身の下のボタンと、760px 未満の見出しの行の「…」の一覧で同じものを使う（AC171）
+  const pageCsv: PageCsv | null =
+    section === "standings"
+      ? {
+          label: "順位表 CSV",
+          disabled: progress.length === 0,
+          download: () => downloadCsv(standingsCsv(data, tableProgress, round, table)),
+        }
+      : section === "chart"
+        ? {
+            label: "推移 CSV",
+            disabled: progress.length === 0 || selected.size === 0,
+            download: () => downloadCsv(progressCsv(data, progress, selected)),
+          }
+        : null;
+
   return (
-    <>
+    <PageCsvContext.Provider value={pageCsv}>
       {/* 上の部分（intro）→ セクションの中身 → 中身の下、の順。どの画面幅でも同じ HTML の順（spec「画面 1：セクションのページ」。AC139） */}
       <div className="category-page">
         {intro}
@@ -237,6 +276,33 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
                       {label}
                     </button>
                   ))}
+                </div>
+                {/* 760px 未満はタブの代わりにこのプルダウンを出す（CSS でどちらか一方だけ。状態は同じ view。AC162） */}
+                <div className="progress-controls">
+                  <select
+                    className="progress-mode-select"
+                    aria-label="グラフの種類"
+                    value={mode}
+                    onChange={(event) => setMode(event.target.value as GraphView)}
+                  >
+                    {MODES.map(({ mode: m, label }) => (
+                      <option key={m} value={m}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                  {/* 「クラブを選ぶ」と下から出るパネル（AC167）。この行ごと 760px 以上では隠れる。「過去と比較」では出さない */}
+                  {isPast ? null : (
+                    <ClubSheet
+                      // 開いたまま 760px 以上に広げたら閉じる（幅が変わると作り直す）
+                      key={narrow ? "narrow" : "wide"}
+                      clubs={rankedClubs}
+                      selected={selected}
+                      onToggle={toggle}
+                      onSelectAll={selectAll}
+                      onClearAll={clearAll}
+                    />
+                  )}
                 </div>
                 {isPast ? (
                   <div className="progress-past" id="progress-panel" role="tabpanel" aria-labelledby="tab-past">
@@ -268,16 +334,20 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
                     onHighlight={setHovered}
                     onSelectClub={togglePin}
                     favoriteClubIds={favorites}
+                    mutedClubs={mutedClubs}
                   />
-                  <ClubSelector
-                    basePath={basePath}
-                    clubs={data.clubs}
-                    selected={selected}
-                    onToggle={toggle}
-                    onSelectAll={() => updateSelected(new Set(data.clubs.map((c) => c.clubId)))}
-                    onClearAll={() => updateSelected(new Set())}
-                    onHighlight={setHovered}
-                  />
+                  {/* 760px 未満では「クラブを選ぶ」のパネルに置きかえる（AC167。以前の AC143 の折りたたみ） */}
+                  {narrow ? null : (
+                    <ClubSelector
+                      basePath={basePath}
+                      clubs={data.clubs}
+                      selected={selected}
+                      onToggle={toggle}
+                      onSelectAll={selectAll}
+                      onClearAll={clearAll}
+                      onHighlight={setHovered}
+                    />
+                  )}
                 </div>
                 )}
               </section>
@@ -315,27 +385,18 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
         {data.updatedAt ? <p className="updated-at">最終更新：{formatUpdatedAt(data.updatedAt)}</p> : null}
 
         {/* ダウンロードと比較。推移グラフのページは推移 CSV と比較、順位表のページは順位表 CSV。ほかのページには行ごと無い */}
-        {section === "standings" ? (
-          <div className="page-actions">
-            <button
-              type="button"
-              className="action-button"
-              disabled={progress.length === 0}
-              onClick={() => downloadCsv(standingsCsv(data, tableProgress, round, table))}
-            >
-              順位表 CSV
+        {/* 760px 未満では CSV のボタン（.page-csv）を隠し、見出しの行の「…」の一覧に出す（AC171） */}
+        {section === "standings" && pageCsv ? (
+          <div className="page-actions page-actions-csv-only">
+            <button type="button" className="action-button page-csv" disabled={pageCsv.disabled} onClick={pageCsv.download}>
+              {pageCsv.label}
             </button>
           </div>
         ) : null}
-        {section === "chart" ? (
+        {section === "chart" && pageCsv ? (
           <div className="page-actions">
-            <button
-              type="button"
-              className="action-button"
-              disabled={progress.length === 0 || selected.size === 0}
-              onClick={() => downloadCsv(progressCsv(data, progress, selected))}
-            >
-              推移 CSV
+            <button type="button" className="action-button page-csv" disabled={pageCsv.disabled} onClick={pageCsv.download}>
+              {pageCsv.label}
             </button>
             {progress.length > 0 ? (
               canCompare ? (
@@ -354,6 +415,6 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
         ) : null}
         {outro}
       </div>
-    </>
+    </PageCsvContext.Provider>
   );
 }

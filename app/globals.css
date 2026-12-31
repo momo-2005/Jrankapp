@@ -704,6 +704,63 @@ button {
   margin-bottom: 4px;
 }
 
+/* グラフの種類のプルダウン（760px 未満だけ。広い画面はタブ。spec「全画面共通：スマホの画面」。AC162） */
+.progress-controls {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .progress > .tabs[role="tablist"] {
+    display: none;
+  }
+
+  .progress-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+  }
+
+  .progress-mode-select {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+}
+
+/* 760px 未満：セクションタブは短い文字（data-short）にして横幅を等分し、360px 幅でもすべて見せる。
+   横スクロールはさせない（spec「全画面共通：スマホの画面」の短いセクションタブ。AC163） */
+@media (max-width: 759px) {
+  .section-tabs {
+    overflow-x: visible;
+  }
+
+  .section-tabs .tab {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding-left: 2px;
+    padding-right: 2px;
+    text-align: center;
+  }
+
+  .section-tabs .tab-label {
+    display: none;
+  }
+
+  .section-tabs .tab::after {
+    content: attr(data-short);
+  }
+}
+
 .updated-at {
   color: var(--ink-muted);
   font-size: 0.75rem;
@@ -839,7 +896,7 @@ button {
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 759px) {
   .home-calendar-toggle {
     width: 44px;
     height: 44px;
@@ -1371,16 +1428,109 @@ button.home-date-step {
   min-width: 0;
 }
 
-/* 狭い画面のクラブ選択パネルの開閉ボタン（AC143） */
-.club-selector-toggle {
-  margin-top: 12px;
-}
-
 @media (max-width: 759px) {
-  /* 初めは閉じておく。JS が動く前（サーバーの描画）でも隠れるよう CSS でも指定する */
-  .club-selector:not([data-open="true"]) {
+  /* 760px 未満は「クラブを選ぶ」のパネル（.club-sheet。AC167）を使う。
+     サーバーの描画は広い画面として描くので、JS が動く前でも隠れるよう CSS でも指定する */
+  .club-selector {
     display: none;
   }
+}
+
+/* 「クラブを選ぶ」ボタンと、画面の下から出るパネル（spec「全画面共通：スマホの画面」のフェーズ 2。AC167）。
+   ボタンは .progress-controls の中なので、760px 以上では行ごと隠れる */
+.club-sheet-toggle {
+  min-height: 44px;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.club-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+  background: rgb(0 0 0 / 20%);
+}
+
+.club-sheet {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  max-height: 50vh;
+  /* iOS Safari のアドレスバーの分ずれないよう、使えるブラウザでは見えている高さで決める */
+  max-height: 50dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  background: var(--bg);
+  box-shadow: 0 -8px 24px var(--shadow);
+}
+
+.club-sheet-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.club-sheet-action {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.club-sheet-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.club-sheet-list {
+  flex: 1;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.club-sheet-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.club-sheet-row input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--win);
 }
 
 .club-selector legend {
@@ -2758,6 +2908,67 @@ button.result-badge:focus-visible {
   }
 }
 
+/* 760px 未満のクラブ検索：虫めがねのボタンだけを出し、押したらヘッダーに重ねて検索窓を横幅いっぱいに開く
+   （spec「全画面共通：スマホの画面」。AC161）。760px 以上ではボタンと × を出さない */
+.site-search-toggle,
+.site-search-close {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .site-search-toggle,
+  .site-search-close {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .site-search-toggle {
+    margin: -6px -10px -6px auto;
+  }
+
+  .site-header-search {
+    display: none;
+  }
+
+  .site-header-search.is-open {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 6px 0 16px;
+    background: var(--bg);
+  }
+
+  .site-header-search.is-open .club-search {
+    flex: 1;
+  }
+
+  /* 候補の一覧は検索窓の幅いっぱいに出す（959px 未満の右寄せ・幅 320px の .club-search-list より詳細度が高いので、書く順に関係なく上書きする） */
+  .site-header-search.is-open .club-search-list,
+  .site-header-search.is-open .club-search-empty {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+}
+
 /* iPhone は 16px 未満の入力欄にフォーカスすると画面を拡大するので、狭い画面では 1rem にする
    （spec 4 章「全画面共通：スマホでの使いやすさ」の入力欄の文字の大きさ） */
 @media (max-width: 759px) {
@@ -2769,10 +2980,10 @@ button.result-badge:focus-visible {
   }
 }
 
-/* 指で触る端末では押す場所を 44px 以上にする。文字の大きさは変えない
+/* 指で触る端末と 760px 未満（端末にかかわらず。AC174）では押す場所を 44px 以上にする。文字の大きさは変えない
    （spec 4 章「全画面共通：スマホでの使いやすさ」の押す場所の大きさ）。
    表の中の小さな札（.result-badge）は表の行が崩れるので対象にしない */
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 759px) {
   /* 高さを増やしても文字が縦の真ん中に来るように（タブは左寄せのまま） */
   .tab,
   .action-button {
@@ -3516,4 +3727,290 @@ button.result-badge:focus-visible {
   padding-top: 4px;
   border-top: 1px solid var(--grid);
   color: var(--ink-muted);
+}
+
+/* 760px 未満の上の部分（画面 1 のセクションのページ・画面 5。spec「全画面共通：スマホの画面」のフェーズ 1。AC160）。
+   HTML の順（見出しの行 → 状況の文 → カテゴリタブ → セクションタブ）は変えず、グリッドの配置で
+   「見出し」「カテゴリタブ・シーズン選択・共有」「状況の文（1 行）」「セクションタブ」の順に見せる。
+   既存の .category-page .page-status + .tabs（詳細度 0,3,0）より後ろに置き、同じ詳細度で上書きする */
+@media (max-width: 759px) {
+  .page-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head head head"
+      "cat season share"
+      "status status status"
+      "section section section";
+    align-items: center;
+    column-gap: 8px;
+    margin: 0;
+  }
+
+  /* 上の部分のあるページは、ヘッダーと見出しの間を詰める（グラフを上から約 250px 以内に出す。AC164） */
+  .site-main:has(.page-top) {
+    padding-top: 8px;
+  }
+
+  /* 中身の最初の欄（グラフ切り替えの欄など）の上の余白も詰める */
+  .category-page > .section-body > .progress:first-child {
+    padding-top: 4px;
+  }
+
+  .page-top > .page-head,
+  .page-top > .page-head > .page-head-tools {
+    display: contents;
+  }
+
+  .page-top > .page-head > h1 {
+    grid-area: head;
+    margin: 0 0 6px;
+    font-size: 1.125rem;
+  }
+
+  .page-top .page-head-tools > .season-select {
+    grid-area: season;
+    justify-self: end;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .page-top .season-select select {
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    text-overflow: ellipsis;
+  }
+
+  .page-top .season-select .season-select-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .page-top .page-head-tools > .share {
+    grid-area: share;
+  }
+
+  .page-top .share-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .page-top > p.page-status {
+    grid-area: status;
+    margin: 4px 0 2px;
+    overflow: hidden;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .page-top > .tabs.category-tabs {
+    grid-area: cat;
+    display: flex;
+    margin: 0;
+    border-bottom: 0;
+  }
+
+  .page-top > .tabs.category-tabs .tab {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0 10px;
+  }
+
+  .page-top > .tabs.section-tabs {
+    grid-area: section;
+    margin: 0;
+  }
+}
+
+/* 順位表を短くする（spec「全画面共通：スマホの画面」のフェーズ 3。AC168）。
+   760px 以上はボタンを出さず、いつもすべての列 */
+.standings-tools {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .standings-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 8px;
+  }
+
+  .standings-detail-toggle {
+    min-height: 44px;
+  }
+
+  .standings:not(.is-detailed) .col-extra {
+    display: none;
+  }
+
+  .standings th[data-short] .th-label {
+    display: none;
+  }
+
+  .standings th[data-short]::after {
+    content: attr(data-short);
+  }
+}
+
+/* クラブ名を略称にする（spec「全画面共通：スマホの画面」のフェーズ 3。AC169）。
+   順位表のクラブ名と節ごとの試合の行だけ。リンクの data-short を ::after で出し、折り返さない */
+@media (max-width: 759px) {
+  .standings .club-name a[data-short] .club-name-long,
+  .round-results .match-side a[data-short] .club-name-long {
+    display: none;
+  }
+
+  .standings .club-name a[data-short]::after,
+  .round-results .match-side a[data-short]::after {
+    content: attr(data-short);
+  }
+
+  .standings .club-name a[data-short],
+  .round-results .match-side a[data-short] {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  /* 順位表のセルは中身で幅が決まり max-width: 100% が効かないので、長い略称は文字数で切る */
+  .standings .club-name a[data-short] {
+    max-width: 7em;
+  }
+}
+
+/* 対戦表の続きの印（spec「全画面共通：スマホの画面」のフェーズ 3。AC170）。
+   文と右端の影は 760px 未満だけ。760px 以上は今までどおり（外側の .scroll-fade は見た目に影響しない） */
+.scroll-hint {
+  display: none;
+}
+
+.scroll-fade {
+  position: relative;
+}
+
+@media (max-width: 759px) {
+  .scroll-hint {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+  }
+
+  .scroll-fade[data-more="true"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    background: linear-gradient(to right, transparent, var(--bg));
+    pointer-events: none;
+  }
+}
+
+/* 「…」メニュー（spec「全画面共通：スマホの画面」のフェーズ 4。AC171）。
+   共有の方法と CSV のあいだの区切り線。760px 以上では CSV の項目が無いので出ない */
+.share-menu-separator {
+  height: 1px;
+  margin: 6px 0;
+  background: var(--border);
+}
+
+.share-menu-item:disabled {
+  color: var(--ink-muted);
+  cursor: default;
+}
+
+@media (max-width: 759px) {
+  /* 中身の下の CSV のボタンは隠し、見出しの行の「…」の一覧に出す。CSV しか無い行（順位表のページ）は行ごと隠す */
+  .page-csv,
+  .page-actions-csv-only {
+    display: none;
+  }
+
+  /* 「…」は見出しの行の右端にあるので、一覧は右端をそろえて画面の外にはみ出さないようにする */
+  .page-top .share-menu {
+    right: 0;
+    left: auto;
+  }
+
+  .share-menu-item:disabled {
+    background: transparent;
+  }
+
+  /* 「…」・共有のボタンは 44×44px（画面 3 の見出しの部分は .page-top の外なので、ここでそろえる） */
+  .share-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* クラブ詳細をタブで分ける（spec「全画面共通：スマホの画面」のフェーズ 4。AC173）。
+   760px 以上はタブを出さず、すべての欄を今までどおり縦に出す */
+.club-tabs {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .club-tabs {
+    display: flex;
+    width: 100%;
+    margin: 16px 0;
+  }
+
+  /* 3 つのタブで横幅を分ける */
+  .club-tabs .tab {
+    flex: 1 1 0;
+    min-height: 44px;
+    text-align: center;
+  }
+
+  /* 選んだタブの欄だけを見せる（ほかの欄も HTML には残す） */
+  .club-tab-body[data-tab="overview"] > [data-tab-group]:not([data-tab-group="overview"]),
+  .club-tab-body[data-tab="matches"] > [data-tab-group]:not([data-tab-group="matches"]),
+  .club-tab-body[data-tab="data"] > [data-tab-group]:not([data-tab-group="data"]) {
+    display: none;
+  }
+}
+
+/* 文字と押す場所の大きさ（spec「全画面共通：スマホの画面」のフェーズ 4。AC174）。
+   押す場所の 44px は上の「(pointer: coarse), (max-width: 759px)」のブロック。ここでは、それに無い部品と文字の大きさをそろえる。
+   本文（表のセル＝td と行見出し）は 14px 以上、補足（列見出し・表の中の札や小さな行・グラフの文字）は 12px 以上 */
+@media (max-width: 759px) {
+  .round-slider input[type="range"] {
+    min-height: 44px;
+  }
+
+  td.num,
+  .results-grid table,
+  .record-table {
+    font-size: 0.875rem;
+  }
+
+  .cup-score-tag,
+  .recent-form-compact .result-badge,
+  .record-table thead th,
+  .record-table .record-group th,
+  .wdl-text,
+  .record-table .vs-league,
+  .attack-defense-chart .quadrant-label,
+  .attack-defense-chart .average-label,
+  .attack-defense-chart .axis-title,
+  .cr-rank-tick,
+  .cr-season {
+    font-size: 0.75rem;
+  }
 }

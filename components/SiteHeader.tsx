@@ -6,7 +6,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { useIsNavNarrow } from "@/lib/media";
 import { NAV_ITEMS, navCurrent, SETTINGS_ITEM } from "@/lib/siteNav";
 import { ClubSearch } from "./ClubSearch";
-import { MenuIcon, SettingsIcon } from "./NavIcons";
+import { MenuIcon, SearchIcon, SettingsIcon } from "./NavIcons";
 import { SiteIcon } from "./SiteIcon";
 
 // 全画面共通のヘッダーとナビゲーション（spec 4 章「全画面共通：ヘッダーのナビゲーション」。AC133・AC134）。
@@ -32,6 +32,32 @@ export function SiteHeader() {
     setOpen(false);
   }
   const drawer = narrow && open;
+  // 760px 未満のクラブ検索：虫めがねのボタンで開く（spec「全画面共通：スマホの画面」。AC161）。ページが変わったら閉じる
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [prevSearchPath, setPrevSearchPath] = useState(pathname);
+  if (prevSearchPath !== pathname) {
+    setPrevSearchPath(pathname);
+    setSearchOpen(false);
+  }
+  const searchToggleRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  // 開いたら入力欄へフォーカスを移す（display: none が外れたあと）
+  useEffect(() => {
+    if (searchOpen) searchInputRef.current?.focus();
+  }, [searchOpen]);
+  /** ×・Esc で閉じたら、虫めがねのボタンへフォーカスを戻す */
+  const closeSearch = () => {
+    setSearchOpen(false);
+    searchToggleRef.current?.focus();
+  };
+  // 候補の一覧が出ている間の Esc は ClubSearch が候補だけを閉じて止めるので、ここに届くのは候補が無いときだけ
+  const onSearchKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    // 日本語入力の変換中の Esc は変換の取り消しに任せる（ClubSearch と同じ判定）
+    if (event.nativeEvent.isComposing || event.keyCode === 229) return;
+    if (event.key !== "Escape" || !searchOpen) return;
+    event.preventDefault();
+    closeSearch();
+  };
   const toggleRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -86,11 +112,12 @@ export function SiteHeader() {
             className="site-menu-toggle"
             aria-expanded={open}
             aria-controls="site-drawer"
+            aria-label={label}
             title={label}
             onClick={toggle}
           >
+            {/* アイコンだけのボタンなので、名前は aria-label で付ける（AC175） */}
             <MenuIcon />
-            <span className="visually-hidden">{label}</span>
           </button>
         ) : null}
         {/* `/` は Proxy が人ごとの「最初に開くリーグ」へ移すので、画面内の遷移（プリフェッチ・ルーターのキャッシュ）を使わず、
@@ -114,9 +141,31 @@ export function SiteHeader() {
             </ul>
           </nav>
         )}
-        {/* クラブ検索は、狭い画面でもヘッダーの右端に出す（メニューを開かずに探せるように。AC147） */}
-        <div className="site-header-search">
-          <ClubSearch />
+        {/* クラブ検索は、狭い画面でもヘッダーの右端に出す（メニューを開かずに探せるように。AC147）。
+            760px 未満は虫めがねのボタンだけを出し、押したらヘッダーに重ねて開く（AC161。ボタンと × は 760px 以上では CSS で隠す） */}
+        <button
+          ref={searchToggleRef}
+          type="button"
+          className="site-search-toggle"
+          aria-label="クラブを検索"
+          aria-expanded={searchOpen}
+          aria-controls="site-header-search"
+          // 開いている間は検索窓の下に隠れるので、Tab で止まらないようにする
+          tabIndex={searchOpen ? -1 : undefined}
+          onClick={() => setSearchOpen(true)}
+        >
+          <SearchIcon />
+        </button>
+        <div
+          id="site-header-search"
+          className={searchOpen ? "site-header-search is-open" : "site-header-search"}
+          onKeyDown={onSearchKeyDown}
+        >
+          {/* 候補から移ったときは閉じるだけ（フォーカスは移った先のページに任せる） */}
+          <ClubSearch ref={searchInputRef} onNavigate={() => setSearchOpen(false)} />
+          <button type="button" className="site-search-close" aria-label="検索を閉じる" onClick={closeSearch}>
+            <span aria-hidden>×</span>
+          </button>
         </div>
         {narrow ? null : (
           <Link

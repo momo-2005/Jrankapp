@@ -7,6 +7,8 @@ import { twoDecimals } from "@/lib/attackDefense";
 import type { AttackTrail, TrailPoint } from "@/lib/attackTrail";
 import { CATEGORY_LABELS } from "@/lib/config";
 import { LABEL_FONT_SIZE, labelWidth, nearestOnBox, placeLabels } from "@/lib/labelPlacement";
+import { chartTextSize } from "@/lib/chart";
+import { useIsNarrow } from "@/lib/media";
 import { seasonLabel, SEASONS } from "@/lib/seasons";
 import { IGNORE_TOUCH } from "@/lib/touch";
 
@@ -181,6 +183,8 @@ function TrailMarks({ trail, color, hover }: Props & { hover: Hover }) {
   const xScale = useXAxisScale();
   const yScale = useYAxisScale();
   const area = usePlotArea();
+  // ラベルの大きさ。760px 未満は 12px にして、置き場所の計算も同じ大きさで行う（AC174）
+  const labelSize = chartTextSize(LABEL_FONT_SIZE, useIsNarrow());
   if (!xScale || !yScale || !area) return null;
 
   const at = (p: { scored: number; conceded: number }) => {
@@ -200,10 +204,11 @@ function TrailMarks({ trail, color, hover }: Props & { hover: Hover }) {
         x,
         y,
         r,
-        width: labelWidth(pointLabel(point)),
-        height: LABEL_FONT_SIZE,
+        width: labelWidth(pointLabel(point), labelSize),
+        height: labelSize,
       })),
     area,
+    labelSize,
   );
 
   const shown = located.find(({ point }) => point.season === hover.active);
@@ -290,7 +295,7 @@ function TrailMarks({ trail, color, hover }: Props & { hover: Hover }) {
               x={box.x}
               y={box.y + box.height / 2}
               dominantBaseline="middle"
-              fontSize={LABEL_FONT_SIZE}
+              fontSize={labelSize}
               fontWeight={point.current ? 700 : 400}
               fill={tint}
               stroke="var(--bg)"

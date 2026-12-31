@@ -4,20 +4,21 @@ import { describe, expect, it } from "vitest";
 
 const css = readFileSync(path.join(process.cwd(), "app/globals.css"), "utf8");
 
-/** `@media (pointer: coarse) { ... }` の中身をすべて取り出す（入れ子の波かっこを数えて閉じを探す） */
+/**
+ * 指で触る端末に効く `@media` の中身をすべて取り出す（入れ子の波かっこを数えて閉じを探す）。
+ * 条件は `(pointer: coarse)` を含むもの（760px 未満にも効かせる `(pointer: coarse), (max-width: 759px)` も含む。AC174）
+ */
 function coarseBlocks(): string[] {
-  const head = "@media (pointer: coarse) {";
   const blocks: string[] = [];
-  let from = css.indexOf(head);
-  while (from !== -1) {
-    let depth = 0;
-    let i = from + head.length - 1;
+  for (const m of css.matchAll(/@media [^{]*\(pointer: coarse\)[^{]*\{/g)) {
+    const start = m.index + m[0].length;
+    let depth = 1;
+    let i = start;
     for (; i < css.length; i++) {
       if (css[i] === "{") depth++;
       else if (css[i] === "}" && --depth === 0) break;
     }
-    blocks.push(css.slice(from + head.length, i));
-    from = css.indexOf(head, i);
+    blocks.push(css.slice(start, i));
   }
   return blocks;
 }

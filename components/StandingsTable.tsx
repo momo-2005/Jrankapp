@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useRef, type KeyboardEvent } from "react";
+import { useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { clubColorVars } from "@/lib/color";
 import { useFavorites } from "@/lib/favorites";
 import {
@@ -59,6 +59,9 @@ export function StandingsTable({
   const previousRanks = new Map((progress[round - 2] ?? []).map((r) => [r.clubId, r.rank]));
   const { favorites } = useFavorites();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // 760px 未満は初めは 5 列（順位・クラブ・勝ち点・試合・得失点差）で、「詳細」ですべての列を出す（AC168）。
+  // 列は CSS（.col-extra）で隠す。状態は URL にも保存にも入れない
+  const [detailed, setDetailed] = useState(false);
   const forms = useMemo(() => recentMatchesByClub(data, round, table), [data, round, table]);
   // 境目の線は「全体」の表だけ（spec 4 章 画面 2「境目の線」）
   const zones = table === "all" ? standingsZones(data.season, data.category, rows.length) : [];
@@ -76,7 +79,7 @@ export function StandingsTable({
   };
 
   return (
-    <section className="standings" aria-labelledby="standings-heading">
+    <section className={detailed ? "standings is-detailed" : "standings"} aria-labelledby="standings-heading">
       <h2 id="standings-heading">第{round}節終了時点</h2>
       <div className="round-slider">
         <button
@@ -125,6 +128,17 @@ export function StandingsTable({
           </button>
         ))}
       </div>
+      {/* 「詳細」ボタンは 760px 未満だけ（760px 以上は CSS で隠し、いつもすべての列。AC168） */}
+      <div className="standings-tools">
+        <button
+          type="button"
+          className="action-button standings-detail-toggle"
+          aria-pressed={detailed}
+          onClick={() => setDetailed(!detailed)}
+        >
+          詳細
+        </button>
+      </div>
       <div
         className="table-scroll"
         id="standings-panel"
@@ -135,18 +149,21 @@ export function StandingsTable({
           <thead>
             <tr>
               <th scope="col" className="num sticky-rank">順位</th>
-              <th scope="col" className="num">前節比</th>
+              <th scope="col" className="num col-extra">前節比</th>
               <th scope="col" className="sticky-club">クラブ</th>
               <th scope="col" className="num">勝ち点</th>
               <th scope="col" className="num">試合</th>
-              <th scope="col" className="num">勝</th>
-              <th scope="col" className="num">分</th>
-              <th scope="col" className="num">負</th>
-              <th scope="col" className="num">得点</th>
-              <th scope="col" className="num">失点</th>
-              <th scope="col" className="num">得失点差</th>
-              <th scope="col" className="num">平均勝ち点</th>
-              <th scope="col">直近 5 試合</th>
+              <th scope="col" className="num col-extra">勝</th>
+              <th scope="col" className="num col-extra">分</th>
+              <th scope="col" className="num col-extra">負</th>
+              <th scope="col" className="num col-extra">得点</th>
+              <th scope="col" className="num col-extra">失点</th>
+              {/* 760px 未満は ::after で「得失差」と出す（AC168） */}
+              <th scope="col" className="num" data-short="得失差">
+                <span className="th-label">得失点差</span>
+              </th>
+              <th scope="col" className="num col-extra">平均勝ち点</th>
+              <th scope="col" className="col-extra">直近 5 試合</th>
             </tr>
           </thead>
           <tbody>
@@ -177,18 +194,21 @@ export function StandingsTable({
                   <RankChange previous={previousRanks.get(row.clubId)} current={row.rank} />
                   <td className="club-name sticky-club">
                     <ClubBar club={club} />
-                    <Link href={`${basePath}/clubs/${row.clubId}`}>{club?.name ?? row.clubId}</Link>
+                    {/* 760px 未満は ::after で略称（data-short）を出す（AC169） */}
+                    <Link href={`${basePath}/clubs/${row.clubId}`} data-short={club?.shortName ?? row.clubId}>
+                      <span className="club-name-long">{club?.name ?? row.clubId}</span>
+                    </Link>
                     {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
                   </td>
                   <td className="num strong">{row.points}</td>
                   <td className="num">{row.played}</td>
-                  <td className="num">{row.won}</td>
-                  <td className="num">{row.drawn}</td>
-                  <td className="num">{row.lost}</td>
-                  <td className="num">{row.goalsFor}</td>
-                  <td className="num">{row.goalsAgainst}</td>
+                  <td className="num col-extra">{row.won}</td>
+                  <td className="num col-extra">{row.drawn}</td>
+                  <td className="num col-extra">{row.lost}</td>
+                  <td className="num col-extra">{row.goalsFor}</td>
+                  <td className="num col-extra">{row.goalsAgainst}</td>
                   <td className="num">{row.goalDiff > 0 ? `+${row.goalDiff}` : row.goalDiff}</td>
-                  <td className="num">{pointsPerGameLabel(row)}</td>
+                  <td className="num col-extra">{pointsPerGameLabel(row)}</td>
                   <FormCell form={forms.get(row.clubId) ?? []} />
                 </tr>
               );
@@ -213,10 +233,10 @@ export function StandingsTable({
 
 /** 直近 5 試合の札（古い順に左から）。各札にホバーで試合を出し、並び全体で結果を読み上げる（AC154） */
 function FormCell({ form }: { form: ClubMatchRow[] }) {
-  if (form.length === 0) return <td>—</td>;
+  if (form.length === 0) return <td className="col-extra">—</td>;
   const labels = form.map((row) => RESULT_LABELS[row.result]);
   return (
-    <td>
+    <td className="col-extra">
       <RecentForm matches={form} compact groupLabel={`直近${form.length}試合 ${labels.join(" ")}`} />
     </td>
   );
@@ -232,7 +252,7 @@ function RankChange({ previous, current }: { previous: number | undefined; curre
   const diff = previous === undefined ? 0 : previous - current;
   const tone = diff > 0 ? "rank-up" : diff < 0 ? "rank-down" : "rank-same";
   return (
-    <td className={`num ${tone}`}>
+    <td className={`num col-extra ${tone}`}>
       {/* 矢印の記号は読み上げが不確かなので、文章で読ませる */}
       <span role="img" aria-label={rankChangeSpoken(previous, current)}>
         {rankChangeLabel(previous, current)}

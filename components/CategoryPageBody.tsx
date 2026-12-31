@@ -51,18 +51,21 @@ export function CategoryPageBody({
       past={pastView ? { pastView, catalog: buildCatalog(), datasets: pastDatasets, lines: pastLines } : null}
       intro={
         <>
-          {/* どのページにも共通の上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（AC135） */}
-          <div className="page-head">
-            <h1>{pageHeading(page, data.season, data.category)}</h1>
-            <div className="page-head-tools">
-              <SeasonSelect season={data.season} category={data.category} page={page} hrefs={seasonSwitchHrefs(page, data.category)} />
-              <ShareButton />
+          {/* どのページにも共通の上の部分：見出しの行・状況の文・カテゴリタブ・セクションタブ（AC135）。
+              760px 未満は .page-top のグリッドで並べ替えて見せる（HTML の順は変えない。AC160） */}
+          <div className="page-top">
+            <div className="page-head">
+              <h1>{pageHeading(page, data.season, data.category)}</h1>
+              <div className="page-head-tools">
+                <SeasonSelect season={data.season} category={data.category} page={page} hrefs={seasonSwitchHrefs(page, data.category)} />
+                <ShareButton moreOnNarrow />
+              </div>
             </div>
+            {/* 状況の文のすぐ後ろに境目の文を続ける（spec 画面 1「境目の文」。AC157） */}
+            <p className="page-status">{categoryStatus(data) + categoryRaceStatus(data)}</p>
+            <CategoryTabs current={data.category} links={categorySwitchHrefs(page, data.season)} page={page} />
+            <SectionTabs data={data} current={page} />
           </div>
-          {/* 状況の文のすぐ後ろに境目の文を続ける（spec 画面 1「境目の文」。AC157） */}
-          <p className="page-status">{categoryStatus(data) + categoryRaceStatus(data)}</p>
-          <CategoryTabs current={data.category} links={categorySwitchHrefs(page, data.season)} page={page} />
-          <SectionTabs data={data} current={page} />
         </>
       }
       // 振り返りは過去シーズンの推移グラフのページだけで、中身の下のいちばん後ろ（spec「画面 1：セクションのページ」。AC139）

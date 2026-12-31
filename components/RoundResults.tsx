@@ -39,6 +39,7 @@ export function RoundResults({ data, basePath, round, onRoundChange, finalRound,
         side={which}
         basePath={basePath}
         favorite={favorites.has(clubId)}
+        shortName={clubsById.get(clubId)?.shortName ?? clubId}
         note={standing ? `${standing.rank}位・${standing.points}点` : undefined}
       />
     );

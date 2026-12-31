@@ -20,8 +20,10 @@ import {
   roundAxisEnd,
   roundTicks,
   toChartRows,
+  chartTextSize,
   type ProgressMode,
 } from "@/lib/chart";
+import { useIsNarrow } from "@/lib/media";
 import type { RoundMatches } from "@/lib/clubDetail";
 import { clubColorVars, lightModeColor } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
@@ -48,6 +50,11 @@ type Props = {
    * 試合のある節に結果の色の点を打ち、ツールチップにその節の試合を出す（spec 4 章 画面 3。AC151）
    */
   clubMatches?: RoundMatches;
+  /**
+   * 選んでいないクラブ（760px 未満の推移グラフだけ）。薄い灰色の細い線で、ほかの線の後ろに描く。
+   * 右端ラベル・点・ツールチップは付けず、押しても反応しない（spec「全画面共通：スマホの画面」。AC166）
+   */
+  mutedClubs?: Club[];
 };
 
 const MODE_LABELS: Record<ProgressMode, string> = {
@@ -84,7 +91,10 @@ export function ProgressChart({
   favoriteClubIds,
   height = 380,
   clubMatches,
+  mutedClubs = [],
 }: Props) {
+  // 右端のクラブ名の大きさ。760px 未満は 12px（AC174。並べる間隔 LABEL_GAP は 12px のままで重ならない）
+  const endLabelSize = chartTextSize(11, useIsNarrow());
   const baseRows = toChartRows(progress, mode);
   // 試合の無い節は値を外す（null で線が途切れる）
   const rows: Array<Record<string, number | null>> = clubMatches
@@ -198,6 +208,22 @@ export function ProgressChart({
             }
             cursor={{ stroke: "var(--axis)", strokeWidth: 1 }}
           />
+          {mutedClubs.map((club) => (
+            <Line
+              key={`muted-${club.clubId}`}
+              className={`club-line-muted club-line-muted-${club.clubId}`}
+              dataKey={club.clubId}
+              name={club.shortName}
+              type="linear"
+              stroke="var(--border)"
+              strokeWidth={1}
+              dot={false}
+              activeDot={false}
+              tooltipType="none"
+              isAnimationActive={false}
+              style={{ pointerEvents: "none" }}
+            />
+          ))}
           {orderedClubs.map((club) => {
             const dimmed = isDimmed(club.clubId);
             const color = lightModeColor(club.color);
@@ -252,7 +278,7 @@ export function ProgressChart({
                       dominantBaseline="middle"
                       fill={color}
                       fillOpacity={dimmed ? 0.2 : 1}
-                      fontSize={11}
+                      fontSize={endLabelSize}
                       fontWeight={700}
                       style={{ ...clubColorVars(club.color), ...(onSelectClub ? { cursor: "pointer" } : {}) }}
                       {...(onSelectClub
@@ -296,7 +322,8 @@ type TooltipProps = {
 /** その節の、表示中クラブの順位・勝ち点（順位順）。強調中のクラブがあればそのクラブだけ */
 export function ChartTooltip({ active, label, payload, progress, clubsById, highlightedClubId, mode }: TooltipProps) {
   if (!active || !payload?.length || typeof label !== "number") return null;
-  const shown = new Set(payload.map((p) => String(p.dataKey)));
+  // 灰色の線（選んでいないクラブ）は clubsById に無いので入れない（AC166）
+  const shown = new Set(payload.map((p) => String(p.dataKey)).filter((id) => clubsById.has(id)));
   const focus = highlightedClubId !== null && shown.has(highlightedClubId) ? highlightedClubId : null;
   const roundRows = progress[label - 1] ?? [];
   const standings = roundRows.filter((r) =>

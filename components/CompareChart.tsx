@@ -1,7 +1,8 @@
 "use client";
 
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { layoutEndLabels, pointTicks, rankTicks, roundAxisEnd, roundTicks, type ChartMode } from "@/lib/chart";
+import { chartTextSize, layoutEndLabels, pointTicks, rankTicks, roundAxisEnd, roundTicks, type ChartMode } from "@/lib/chart";
+import { useIsNarrow } from "@/lib/media";
 import { clubColorVars, lightModeColor } from "@/lib/color";
 import { compareRows, seriesLabel, seriesName, standingAt, type CompareSeries } from "@/lib/compare";
 import { formatLineValue, type RankLine } from "@/lib/rankLines";
@@ -26,6 +27,8 @@ const LABEL_GAP = 12;
 
 /** 比較ページの折れ線グラフ（spec 4 章 画面 4）。1 項目＝1 本の線 */
 export function CompareChart({ series, rankLines = [], mode, markerRound, extendToLines = false, height = 380 }: Props) {
+  // 右端のラベルの大きさ。760px 未満は 12px（AC174）
+  const narrow = useIsNarrow();
   const axisEnd = Math.max(
     roundAxisEnd(Math.max(0, ...series.map((s) => s.progress.length))),
     ...(extendToLines ? rankLines.map((line) => line.values.findLastIndex((v) => v !== null) + 1) : []),
@@ -150,7 +153,7 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, extend
                     y={y}
                     dominantBaseline="middle"
                     fill="var(--ink-muted)"
-                    fontSize={10}
+                    fontSize={chartTextSize(10, narrow)}
                     style={{ pointerEvents: "none" }}
                   >
                     {line.endLabel ?? line.name}
@@ -187,7 +190,7 @@ export function CompareChart({ series, rankLines = [], mode, markerRound, extend
                     y={y}
                     dominantBaseline="middle"
                     fill={lightModeColor(s.club.color)}
-                    fontSize={11}
+                    fontSize={chartTextSize(11, narrow)}
                     fontWeight={700}
                     style={clubColorVars(s.club.color)}
                   >

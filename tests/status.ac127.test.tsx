@@ -90,7 +90,7 @@ describe("AC127 画面 1 の状況の文", () => {
     window.history.replaceState(null, "", "/j1");
     const data = getSeason("j1");
     const { container } = render(<CategoryPageBody data={data} />);
-    const next = container.querySelector(".category-page > .page-head")!.nextElementSibling!;
+    const next = container.querySelector(".category-page .page-top > .page-head")!.nextElementSibling!;
     expect(next.tagName).toBe("P");
     expect(next.className).toBe("page-status");
     expect(next.textContent).toBe(categoryStatus(data));
