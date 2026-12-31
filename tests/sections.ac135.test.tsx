@@ -70,7 +70,7 @@ describe("AC135 セクションのページ", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("J1 2026–27 攻撃と守備（得点・失点）");
   });
 
-  it("どのページも 見出しの行・状況の文・カテゴリタブ・セクションタブ の順で、セクションタブは 5 つのリンクで今のページだけ aria-current", async () => {
+  it("どのページも 見出しの行・状況の文・カテゴリタブ・セクションタブ の順で、セクションタブは 5 つのページのリンク（と最後に「データを比較」。AC176）で今のページだけ aria-current", async () => {
     const cases = [
       [routes.chart, "推移グラフ"],
       [routes.standings, "順位表"],
@@ -95,6 +95,8 @@ describe("AC135 セクションのページ", () => {
           ["節ごとの試合", "/j1/matches"],
           ["攻撃と守備", "/j1/attack-defense"],
           ["対戦表", "/j1/results"],
+          // 比較ページへの入口はいつも最後で、今のページの印は付かない（AC176）
+          ["データを比較", "/compare"],
         ].map(([name, href]) => [name, href, name === current ? "page" : null]),
       );
       // ページのタブ（role="tab" のセクションタブ）と、隠したセクションの入れ物は無い
@@ -115,7 +117,7 @@ describe("AC135 セクションのページ", () => {
     expect(screen.queryByRole("link", { name: "一覧へ戻る" })).toBeNull();
   });
 
-  it("消化済みの試合が無いカテゴリでは、順位表・攻撃と守備のページは 404 で、セクションタブは 推移グラフ・節ごとの試合・対戦表 だけ", async () => {
+  it("消化済みの試合が無いカテゴリでは、順位表・攻撃と守備のページは 404 で、セクションタブは 推移グラフ・節ごとの試合・対戦表（と「データを比較」）だけ", async () => {
     await expect(routes.standings.default(params({ category: "j3" }))).rejects.toThrow("NOT_FOUND");
     await expect(routes.attackDefense.default(params({ category: "j3" }))).rejects.toThrow("NOT_FOUND");
     expect(routes.standings.generateStaticParams()).toEqual([{ category: "j1" }, { category: "j2" }]);
@@ -125,6 +127,7 @@ describe("AC135 セクションのページ", () => {
       ["推移グラフ", "/j3"],
       ["節ごとの試合", "/j3/matches"],
       ["対戦表", "/j3/results"],
+      ["データを比較", "/compare"],
     ]);
     expect(routes.standings.dynamicParams).toBe(false);
   });

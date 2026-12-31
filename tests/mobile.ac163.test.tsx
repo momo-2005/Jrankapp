@@ -25,6 +25,8 @@ describe("AC163 短いセクションタブ", () => {
       ["節ごとの試合", "試合", null],
       ["攻撃と守備", "攻守", null],
       ["対戦表", "対戦表", "page"],
+      // 最後は比較ページへの入口（AC176）
+      ["データを比較", "比較", null],
     ]);
     // 長い文字は .tab-label の中（760px 未満で隠す対象）
     for (const a of links) expect(a.querySelector(".tab-label")?.textContent).toBe(a.textContent);

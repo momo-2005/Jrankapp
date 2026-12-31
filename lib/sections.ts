@@ -68,6 +68,12 @@ export function availablePages(data: SeasonData): CategoryPage[] {
   return [...availableSections(data).map((s) => SECTION_PAGES[s]), "results"];
 }
 
+/**
+ * セクションタブの最後に置く、画面 4（比較ページ）への入口（spec「画面 1：セクションのページ」。AC176）。
+ * このシーズン・カテゴリのページではないので、置く条件も今のページの印（aria-current）も無い
+ */
+export const COMPARE_TAB = { label: "データを比較", shortLabel: "比較", href: "/compare" } as const;
+
 /** セクションタブのリンク（文字・URL・今のページか） */
 export function sectionTabs(data: SeasonData, current: CategoryPage): { page: CategoryPage; label: string; shortLabel: string; href: string; current: boolean }[] {
   return availablePages(data).map((page) => ({
