@@ -19,15 +19,28 @@ type Props = {
   favorite?: boolean;
   /** クラブ名の下に小さく出す文（次節の「{順位}位・{勝ち点}点」） */
   note?: ReactNode;
+  /**
+   * 760px 未満で出す短い名前（節ごとの試合だけ。リンクの data-short に入れ、CSS の ::after で出す。AC169）。
+   * 省略時は今までどおり（日程・結果やカップ戦の行は変えない）
+   */
+  shortName?: string;
 };
 
 /** 試合の行のホーム・アウェイの欄（spec 4 章「試合の行の見た目」） */
-export function MatchSide({ clubId, club, side, basePath = "", href, name, favorite = false, note }: Props) {
+export function MatchSide({ clubId, club, side, basePath = "", href, name, favorite = false, note, shortName }: Props) {
   const label = name ?? club?.name ?? clubId;
   const target = href === undefined ? `${basePath}/clubs/${clubId}` : href;
   const text = (
     <span className="match-side-text">
-      {target === null ? <span>{label}</span> : <Link href={target}>{label}</Link>}
+      {target === null ? (
+        <span>{label}</span>
+      ) : shortName ? (
+        <Link href={target} data-short={shortName}>
+          <span className="club-name-long">{label}</span>
+        </Link>
+      ) : (
+        <Link href={target}>{label}</Link>
+      )}
       {favorite ? <span className="visually-hidden">（お気に入り）</span> : null}
       {note ? <span className="next-round-standing">{note}</span> : null}
     </span>

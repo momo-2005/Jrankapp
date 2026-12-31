@@ -3831,3 +3831,63 @@ button.result-badge:focus-visible {
     margin: 0;
   }
 }
+
+/* 順位表を短くする（spec「全画面共通：スマホの画面」のフェーズ 3。AC168）。
+   760px 以上はボタンを出さず、いつもすべての列 */
+.standings-tools {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .standings-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin: 0 0 8px;
+  }
+
+  .standings-detail-toggle {
+    min-height: 44px;
+  }
+
+  .standings:not(.is-detailed) .col-extra {
+    display: none;
+  }
+
+  .standings th[data-short] .th-label {
+    display: none;
+  }
+
+  .standings th[data-short]::after {
+    content: attr(data-short);
+  }
+}
+
+/* クラブ名を略称にする（spec「全画面共通：スマホの画面」のフェーズ 3。AC169）。
+   順位表のクラブ名と節ごとの試合の行だけ。リンクの data-short を ::after で出し、折り返さない */
+@media (max-width: 759px) {
+  .standings .club-name a[data-short] .club-name-long,
+  .round-results .match-side a[data-short] .club-name-long {
+    display: none;
+  }
+
+  .standings .club-name a[data-short]::after,
+  .round-results .match-side a[data-short]::after {
+    content: attr(data-short);
+  }
+
+  .standings .club-name a[data-short],
+  .round-results .match-side a[data-short] {
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+  }
+
+  /* 順位表のセルは中身で幅が決まり max-width: 100% が効かないので、長い略称は文字数で切る */
+  .standings .club-name a[data-short] {
+    max-width: 7em;
+  }
+}
+
