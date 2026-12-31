@@ -704,6 +704,36 @@ button {
   margin-bottom: 4px;
 }
 
+/* グラフの種類のプルダウン（760px 未満だけ。広い画面はタブ。spec「全画面共通：スマホの画面」。AC162） */
+.progress-controls {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .progress > .tabs[role="tablist"] {
+    display: none;
+  }
+
+  .progress-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 8px;
+  }
+
+  .progress-mode-select {
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1rem;
+  }
+}
+
 /* 760px 未満：セクションタブは短い文字（data-short）にして横幅を等分し、360px 幅でもすべて見せる。
    横スクロールはさせない（spec「全画面共通：スマホの画面」の短いセクションタブ。AC163） */
 @media (max-width: 759px) {

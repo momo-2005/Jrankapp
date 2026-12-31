@@ -238,6 +238,21 @@ export function CategoryView({ data, section = "chart", intro, outro, previousSc
                     </button>
                   ))}
                 </div>
+                {/* 760px 未満はタブの代わりにこのプルダウンを出す（CSS でどちらか一方だけ。状態は同じ view。AC162） */}
+                <div className="progress-controls">
+                  <select
+                    className="progress-mode-select"
+                    aria-label="グラフの種類"
+                    value={mode}
+                    onChange={(event) => setMode(event.target.value as GraphView)}
+                  >
+                    {MODES.map(({ mode: m, label }) => (
+                      <option key={m} value={m}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 {isPast ? (
                   <div className="progress-past" id="progress-panel" role="tabpanel" aria-labelledby="tab-past">
                     <PastCompare
