@@ -20,8 +20,10 @@ import {
   roundAxisEnd,
   roundTicks,
   toChartRows,
+  chartTextSize,
   type ProgressMode,
 } from "@/lib/chart";
+import { useIsNarrow } from "@/lib/media";
 import type { RoundMatches } from "@/lib/clubDetail";
 import { clubColorVars, lightModeColor } from "@/lib/color";
 import type { Club, StandingRow } from "@/lib/types";
@@ -91,6 +93,8 @@ export function ProgressChart({
   clubMatches,
   mutedClubs = [],
 }: Props) {
+  // 右端のクラブ名の大きさ。760px 未満は 12px（AC174。並べる間隔 LABEL_GAP は 12px のままで重ならない）
+  const endLabelSize = chartTextSize(11, useIsNarrow());
   const baseRows = toChartRows(progress, mode);
   // 試合の無い節は値を外す（null で線が途切れる）
   const rows: Array<Record<string, number | null>> = clubMatches
@@ -274,7 +278,7 @@ export function ProgressChart({
                       dominantBaseline="middle"
                       fill={color}
                       fillOpacity={dimmed ? 0.2 : 1}
-                      fontSize={11}
+                      fontSize={endLabelSize}
                       fontWeight={700}
                       style={{ ...clubColorVars(club.color), ...(onSelectClub ? { cursor: "pointer" } : {}) }}
                       {...(onSelectClub

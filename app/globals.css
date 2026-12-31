@@ -896,7 +896,7 @@ button {
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 759px) {
   .home-calendar-toggle {
     width: 44px;
     height: 44px;
@@ -2980,10 +2980,10 @@ button.result-badge:focus-visible {
   }
 }
 
-/* 指で触る端末では押す場所を 44px 以上にする。文字の大きさは変えない
+/* 指で触る端末と 760px 未満（端末にかかわらず。AC174）では押す場所を 44px 以上にする。文字の大きさは変えない
    （spec 4 章「全画面共通：スマホでの使いやすさ」の押す場所の大きさ）。
    表の中の小さな札（.result-badge）は表の行が崩れるので対象にしない */
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 759px) {
   /* 高さを増やしても文字が縦の真ん中に来るように（タブは左寄せのまま） */
   .tab,
   .action-button {
@@ -4023,5 +4023,34 @@ button.result-badge:focus-visible {
   .club-tab-body[data-tab="matches"] > [data-tab-group]:not([data-tab-group="matches"]),
   .club-tab-body[data-tab="data"] > [data-tab-group]:not([data-tab-group="data"]) {
     display: none;
+  }
+}
+
+/* 文字と押す場所の大きさ（spec「全画面共通：スマホの画面」のフェーズ 4。AC174）。
+   押す場所の 44px は上の「(pointer: coarse), (max-width: 759px)」のブロック。ここでは、それに無い部品と文字の大きさをそろえる。
+   本文（表のセル＝td と行見出し）は 14px 以上、補足（列見出し・表の中の札や小さな行・グラフの文字）は 12px 以上 */
+@media (max-width: 759px) {
+  .round-slider input[type="range"] {
+    min-height: 44px;
+  }
+
+  td.num,
+  .results-grid table,
+  .record-table {
+    font-size: 0.875rem;
+  }
+
+  .cup-score-tag,
+  .recent-form-compact .result-badge,
+  .record-table thead th,
+  .record-table .record-group th,
+  .wdl-text,
+  .record-table .vs-league,
+  .attack-defense-chart .quadrant-label,
+  .attack-defense-chart .average-label,
+  .attack-defense-chart .axis-title,
+  .cr-rank-tick,
+  .cr-season {
+    font-size: 0.75rem;
   }
 }

@@ -77,3 +77,9 @@ export function layoutEndLabels(
   }
   return new Map(sorted.map((item, i) => [item.id, placed[i] - item.y]));
 }
+
+/** 760px 未満のグラフの中の文字の最小（spec「全画面共通：スマホの画面」の AC174。12px 未満の文字は使わない） */
+export const NARROW_MIN_TEXT = 12;
+
+/** グラフの中の文字の大きさ。760px 未満では 12px 未満を 12px にし、760px 以上はそのまま */
+export const chartTextSize = (px: number, narrow: boolean) => (narrow ? Math.max(px, NARROW_MIN_TEXT) : px);
