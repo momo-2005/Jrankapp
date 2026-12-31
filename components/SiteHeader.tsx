@@ -112,11 +112,12 @@ export function SiteHeader() {
             className="site-menu-toggle"
             aria-expanded={open}
             aria-controls="site-drawer"
+            aria-label={label}
             title={label}
             onClick={toggle}
           >
+            {/* アイコンだけのボタンなので、名前は aria-label で付ける（AC175） */}
             <MenuIcon />
-            <span className="visually-hidden">{label}</span>
           </button>
         ) : null}
         {/* `/` は Proxy が人ごとの「最初に開くリーグ」へ移すので、画面内の遷移（プリフェッチ・ルーターのキャッシュ）を使わず、
