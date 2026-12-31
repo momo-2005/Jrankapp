@@ -7,6 +7,7 @@ import type { SeasonData } from "@/lib/types";
 import { pageHeading } from "@/lib/sections";
 import { CategoryTabs } from "./CategoryTabs";
 import { SeasonSelect } from "./SeasonSelect";
+import { ScrollHint } from "./ScrollHint";
 import { SectionTabs } from "./SectionTabs";
 import { ShareButton } from "./ShareButton";
 
@@ -39,7 +40,8 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
           <li><span className="results-swatch result-cell-draw" />分</li>
           <li><span className="results-swatch result-cell-loss" />負</li>
         </ul>
-        <div className="table-scroll">
+        {/* 右に続きがある間は影と「横にスクロールできます →」を出す（760px 未満だけ。AC170） */}
+        <ScrollHint labelledBy="results-caption">
           <table aria-labelledby="results-caption">
             <thead>
               <tr>
@@ -87,7 +89,7 @@ export function ResultsPageBody({ data }: { data: SeasonData }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollHint>
       </section>
     </>
   );

@@ -3891,3 +3891,32 @@ button.result-badge:focus-visible {
   }
 }
 
+/* 対戦表の続きの印（spec「全画面共通：スマホの画面」のフェーズ 3。AC170）。
+   文と右端の影は 760px 未満だけ。760px 以上は今までどおり（外側の .scroll-fade は見た目に影響しない） */
+.scroll-hint {
+  display: none;
+}
+
+.scroll-fade {
+  position: relative;
+}
+
+@media (max-width: 759px) {
+  .scroll-hint {
+    display: block;
+    margin: 0 0 6px;
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+  }
+
+  .scroll-fade[data-more="true"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 24px;
+    background: linear-gradient(to right, transparent, var(--bg));
+    pointer-events: none;
+  }
+}
