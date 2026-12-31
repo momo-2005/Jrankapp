@@ -3957,3 +3957,43 @@ button.result-badge:focus-visible {
     min-height: 44px;
   }
 }
+
+/* フッターのサイトマップを折りたたむ（spec「全画面共通：スマホの画面」のフェーズ 4。AC172）。
+   760px 以上はボタンを出さず、いつも開いている */
+.footer-nav-toggle {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .footer-nav-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    margin-bottom: 16px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* 開いているかどうかの印（読み上げは aria-expanded で伝えるので、印は読ませない） */
+  .footer-nav-toggle::after {
+    content: "▾" / "";
+    transition: transform 0.15s;
+  }
+
+  .footer-nav-toggle[aria-expanded="true"]::after {
+    transform: rotate(180deg);
+  }
+
+  /* 閉じている間はリンクを隠すだけ（HTML には残す） */
+  .footer-sitemap[data-open="false"] .footer-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) and (prefers-reduced-motion: reduce) {
+  .footer-nav-toggle::after {
+    transition: none;
+  }
+}
