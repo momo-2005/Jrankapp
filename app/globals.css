@@ -2815,6 +2815,67 @@ button.result-badge:focus-visible {
   }
 }
 
+/* 760px 未満のクラブ検索：虫めがねのボタンだけを出し、押したらヘッダーに重ねて検索窓を横幅いっぱいに開く
+   （spec「全画面共通：スマホの画面」。AC161）。760px 以上ではボタンと × を出さない */
+.site-search-toggle,
+.site-search-close {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .site-search-toggle,
+  .site-search-close {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .site-search-toggle {
+    margin: -6px -10px -6px auto;
+  }
+
+  .site-header-search {
+    display: none;
+  }
+
+  .site-header-search.is-open {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0 6px 0 16px;
+    background: var(--bg);
+  }
+
+  .site-header-search.is-open .club-search {
+    flex: 1;
+  }
+
+  /* 候補の一覧は検索窓の幅いっぱいに出す（959px 未満の右寄せ・幅 320px の .club-search-list より詳細度が高いので、書く順に関係なく上書きする） */
+  .site-header-search.is-open .club-search-list,
+  .site-header-search.is-open .club-search-empty {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+}
+
 /* iPhone は 16px 未満の入力欄にフォーカスすると画面を拡大するので、狭い画面では 1rem にする
    （spec 4 章「全画面共通：スマホでの使いやすさ」の入力欄の文字の大きさ） */
 @media (max-width: 759px) {
